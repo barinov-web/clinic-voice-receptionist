@@ -18,7 +18,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import RESULTS_DIR, SITE_DIR, audio, safety
+from . import RESULTS_DIR, ROOT, SITE_DIR, audio, safety, world
 
 AGENT_KINDS = ("greeting", "reply", "filler", "transfer", "emergency_script", "guard_fallback", "fallback")
 GAPS = {"to_agent": 0.8, "agent_to_agent": 1.1, "to_caller": 0.6}
@@ -52,9 +52,32 @@ def _silence(dst: Path, secs: float) -> None:
                     f"anullsrc=r={RATE}:cl=mono", "-t", f"{secs:.3f}", str(dst)], check=True, capture_output=True)
 
 
+def caller_speaker(rec: dict, lang: str) -> int:
+    """Voice index for the caller: 0 for a woman, 1 for a man (audio.VOICES is ordered that way), taken from
+    the patient the caller plays; unknown callers get a fixed voice from the call id."""
+    from . import scenarios
+
+    scn = next((s for s in scenarios.load() if s["id"] == rec["id"]), None)
+    m = re.match(r"You are ([^\W\d_]+) ([^\W\d_-]+(?:-[^\W\d_]+)?)", scn["caller_brief"]) if scn else None
+    if m:
+        pats = json.loads((ROOT / "data" / "world" / "patients.json").read_text("utf-8"))
+        for p in (pats if isinstance(pats, list) else pats.values()):
+            if p["first_name"] == m.group(1) and p["last_name"] == m.group(2):
+                return 0 if p["gender"] == "f" else 1
+        if m.group(1) in world.FIRST_F + world.UA_FIRST_F + world.EN_FIRST_F:   # a new patient
+            return 0
+        if m.group(1) in world.FIRST_M + world.UA_FIRST_M + world.EN_FIRST_M:
+            return 1
+    said = " ".join(e.get("said", e["text"]) for e in rec["events"] if e["type"] == "caller").lower()
+    if re.search(r"\b(chciałabym|byłam|urodziłam|mogłabym)\b", said):   # Polish past forms show the gender
+        return 0
+    if re.search(r"\b(chciałbym|byłem|urodziłem|mógłbym)\b", said):
+        return 1
+    return audio.speaker_for(rec["id"], lang)
+
+
 def build_call(rec: dict, agent_dir: Path, out_mp3: Path) -> dict:
     """Mix one call. Returns the timeline {audio, duration_s, segments:[{i, t0, t1}]}."""
-    cid = rec["id"]
     parts: list[Path] = []
     segs = []
     t = 0.0
@@ -86,7 +109,7 @@ def build_call(rec: dict, agent_dir: Path, out_mp3: Path) -> dict:
                 lang = safety.guess_lang(e.get("said", e["text"])) or last_lang
                 lang = lang if lang in audio.VOICES else rec["lang"]
                 raw = td / f"c{i}.wav"
-                audio.tts_say(e.get("said", e["text"]), audio.VOICES[lang][audio.speaker_for(cid, lang)], raw)
+                audio.tts_say(e.get("said", e["text"]), audio.VOICES[lang][caller_speaker(rec, lang)], raw)
                 _wav(raw, w)
             d = audio.duration(w)
             segs.append({"i": i, "t0": round(t, 2), "t1": round(t + d, 2)})
