@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinic-voice-receptionist"
+version = "1.0.0"
+description = "A voice AI receptionist for a clinic network, with measured quality: booking accuracy, safe hand-offs, red flags, privacy, speech recognition of names, dates and phone numbers, latency and cost."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dmytro Barinov" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+api = ["anthropic>=0.70"]
+asr = ["mlx-whisper>=0.4"]
+
+[project.scripts]
+cvr = "cvr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cvr = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+# prompts, red-flag patterns and scenario briefs are long natural-language lines
+"src/cvr/{caller,judge,safety,scenarios}.py" = ["E501"]

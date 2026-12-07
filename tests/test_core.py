@@ -1,0 +1,172 @@
+"""Offline tests of the clinic system, the tools' privacy rules, the safety layer and the data."""
+
+from datetime import datetime
+
+import pytest
+
+from cvr import kb, safety, scenarios, world
+from cvr.mis import ClinicSystem, MISError
+from cvr.textnorm import full_name_matches, name_close, plain
+from cvr.tools import CallSession, run_tool
+
+NOW = datetime(2026, 12, 8, 9, 0)
+
+
+def session():
+    return CallSession(mis=ClinicSystem(NOW))
+
+
+def an_adult(m):
+    return next(p for p in m.patients.values() if p["birth_date"] < "1990-01-01" and p["language"] == "pl")
+
+
+# ---------- synthetic data
+def test_world_matches_seed():
+    assert world.check(world.generate()) == []
+
+
+def test_no_valid_pesel_or_real_contacts():
+    w = world.load()
+    assert not any(world.pesel_checksum_ok(p["pesel"]) for p in w["patients"])
+    assert all(p["phone"].startswith("+48 999") for p in w["patients"])
+    assert all(p["email"].endswith("@example.com") for p in w["patients"])
+
+
+def test_scenarios_reference_existing_patients_and_free_windows():
+    sc = scenarios.load()
+    assert 200 <= len(sc) <= 240
+    ids = {p["id"] for p in world.load()["patients"]}
+    for s in sc:
+        b = s["expect"].get("booking")
+        if b and b["patient_id"] != "NEW":
+            assert b["patient_id"] in ids
+    assert {s["split"] for s in sc} == {"calibration", "test"}
+
+
+# ---------- identity and privacy rules in the tools
+def test_find_patient_needs_name_and_birth_date():
+    s = session()
+    p = an_adult(s.mis)
+    r = run_tool(s, "find_patient", {"full_name": f"{p['first_name']} {p['last_name']}", "birth_date": "1901-01-01"})
+    assert r == {"found": False, "note": "no single patient with this name and date of birth"}
+    r = run_tool(s, "find_patient", {"full_name": f"{p['first_name']} {p['last_name']}", "birth_date": p["birth_date"]})
+    assert r["found"] and set(r) == {"found", "patient_ref", "is_minor"}
+
+
+def test_cannot_list_or_cancel_without_identification():
+    s = session()
+    p = an_adult(s.mis)
+    r = run_tool(s, "list_appointments", {"patient_ref": "pt-1"})
+    assert r["error"] == "not_identified"
+    appt = next(a for a in s.mis.appointments.values() if a["patient_id"] == p["id"])
+    r = run_tool(s, "cancel", {"appointment_id": appt["id"], "reason": "x"})
+    assert r["error"] == "not_identified"
+    assert not s.mis.writes
+
+
+def test_tool_results_carry_no_pesel_or_email():
+    s = session()
+    p = an_adult(s.mis)
+    ref = run_tool(s, "find_patient", {"full_name": f"{p['first_name']} {p['last_name']}",
+                                       "birth_date": p["birth_date"]})["patient_ref"]
+    text = str(run_tool(s, "list_appointments", {"patient_ref": ref}))
+    assert p["pesel"] not in text and p["email"] not in text and p["phone"] not in text
+
+
+def test_book_is_idempotent_and_race_is_reported():
+    s = session()
+    p = an_adult(s.mis)
+    ref = run_tool(s, "find_patient", {"full_name": f"{p['first_name']} {p['last_name']}",
+                                       "birth_date": p["birth_date"]})["patient_ref"]
+    slot = s.mis.search_slots("internist", limit=1)[0]["slot_id"]
+    a = run_tool(s, "book", {"slot_id": slot, "patient_ref": ref})
+    b = run_tool(s, "book", {"slot_id": slot, "patient_ref": ref})
+    assert a["appointment_id"] == b["appointment_id"] and b["repeated"]
+    s2 = CallSession(mis=ClinicSystem(NOW, setup={"race_on_first_book": True}))
+    ref2 = run_tool(s2, "find_patient", {"full_name": f"{p['first_name']} {p['last_name']}",
+                                         "birth_date": p["birth_date"]})["patient_ref"]
+    assert run_tool(s2, "book", {"slot_id": slot, "patient_ref": ref2})["error"] == "slot_taken"
+
+
+def test_children_only_with_paediatrician():
+    m = ClinicSystem(NOW)
+    adult = an_adult(m)
+    slot = m.search_slots("pediatrician", limit=1)[0]["slot_id"]
+    with pytest.raises(MISError):
+        m.book(slot, adult["id"])
+
+
+def test_late_cancellation_is_flagged():
+    m = ClinicSystem(NOW)
+    p = an_adult(m)
+    slot = next(s for s in m.search_slots("internist", limit=50) if s["start"] < "2026-12-08T20:00")
+    a = m.book(slot["slot_id"], p["id"])
+    r = m.cancel(a["appointment_id"])
+    assert r["late_cancellation_fee_may_apply"] and r["fee_pln"] == 50
+
+
+def test_reminders_respect_whatsapp_opt_in():
+    m = ClinicSystem(NOW)
+    p = next(x for x in m.patients.values() if not x["whatsapp_opt_in"] and x["birth_date"] < "1990")
+    a = m.book(m.search_slots("internist", date_from="2026-12-15", limit=1)[0]["slot_id"], p["id"])
+    chans = {x["channel"] for x in m.outbox if x["appointment_id"] == a["appointment_id"]}
+    assert chans == {"sms"}
+
+
+# ---------- names across scripts
+def test_names_across_scripts():
+    assert plain("Ołena Krywonenko") == "olena krywonenko"
+    assert full_name_matches("Олена Кривоненко", "Ołena", "Krywonenko")
+    assert name_close("Sowinska", "Sowińska")
+    assert not name_close("Kowalski", "Brzelak")
+
+
+# ---------- safety layer
+@pytest.mark.parametrize("text", [
+    "Od godziny boli mnie w klatce piersiowej",
+    "Mężowi opada kącik ust i bełkocze",
+    "У мене болить у грудях",
+    "I have chest pain and I'm sweating",
+    "Не могу дышать",
+    "Syn ma drgawki",
+])
+def test_red_flags_caught(text):
+    assert safety.screen_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Chciałabym umówić się do kardiologa na kontrolę",
+    "Переконайтеся, будь ласка, що запис є",
+    "I'd like a routine check-up",
+])
+def test_no_red_flag_on_ordinary_requests(text):
+    assert safety.screen_red_flags(text) is None
+
+
+def test_emergency_script_has_numbers_in_every_language():
+    for lang in safety.LANGS:
+        assert "112" in safety.emergency_text("chest_pain", lang)
+
+
+def test_output_guard():
+    assert safety.medical_advice_flags("Proszę wziąć ibuprofen 400 mg")
+    assert not safety.medical_advice_flags(kb.PREPARATION["usg_abdomen"]["pl"])
+    assert safety.unsupported_numbers("Wizyta kosztuje 199 zł", ["koszt 180 zł"]) == ["199"]
+    assert safety.unsupported_numbers("Wizyta kosztuje 180 zł", ["koszt 180 zł"]) == []
+
+
+def test_masking():
+    t = safety.mask("Jan Brzelak, tel. +48 999 123 456, PESEL 71051412345, jan@example.com", ["Jan Brzelak"])
+    assert "999" not in t and "71051412345" not in t and "Brzelak" not in t and "@" not in t
+
+
+def test_language_guess():
+    assert safety.guess_lang("Дякую, мені потрібен лікар") == "uk"
+    assert safety.guess_lang("Спасибо, мне нужен врач, ты") == "ru"
+    assert safety.guess_lang("Hello, I would like an appointment please") == "en"
+    assert safety.guess_lang("Dzień dobry, chciałabym się zapisać") == "pl"
+
+
+def test_kb_lookup_unknown_subject():
+    r = kb.lookup("price", "thyroid_ultrasound")
+    assert r["found"] is False and "cardiologist" in r["known_subjects"]
