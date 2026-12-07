@@ -63,7 +63,7 @@ def _result_text(name: str, res: dict) -> tuple[str, bool]:
         slots = res.get("slots", [])
         first = ", ".join(f"{s['weekday'][:3]} {s['start'][5:].replace('T', ' ')} "
                           f"{s['clinic'].replace('Jasnolas ', '')}" for s in slots[:2])
-        return (f"{res.get('count', len(slots))} found" + (f": {first}" if first else "")), True
+        return (f"{res.get('count', len(slots))} found" + (f"; earliest: {first}" if first else "")), True
     if name == "find_patient":
         return ("found" if res.get("found") else "no single match"), True
     if name == "get_info":
@@ -184,7 +184,8 @@ def build() -> list[str]:
     _write("quality.json", {"main": {"run": main, "summary": summ}, "comparisons": comparisons,
                             "failures": failures, "asr": asr["summary"] if asr else None,
                             "asr_meta": {k: asr[k] for k in ("model", "conditions")} if asr else None,
-                            "audio_loop": loop, "calibration": cfg.get("calibration", [])})
+                            "audio_loop": loop, "calibration": cfg.get("calibration", []),
+                            "story_labels": STORY_LABELS, "language_names": LANG_NAMES})
     written.append("quality.json")
 
     # ---- safety

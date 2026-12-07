@@ -105,7 +105,8 @@ def run_call(scenario: dict, agent: Agent, caller: Caller, run_name: str | None 
         if said:
             heard = garble(said, f"{cid}:{turn}") if turn in noisy else said
             if asr_hook is not None:
-                heard, info = asr_hook(said, scenario["lang"], cid, turn)
+                # the recogniser is told the language the call is in so far (as a live system would be)
+                heard, info = asr_hook(said, session.lang if turn else scenario["lang"], cid, turn)
                 asr_info.append(info)
             ev = {"type": "caller", "text": heard}
             if heard != said:

@@ -68,7 +68,9 @@ class ClinicSystem:
         s = self.slots[sid]
         d = self.doctors[s["doctor_id"]]
         c = self.clinics[s["clinic_id"]]
-        return {"slot_id": sid, "start": s["start"], "weekday": _weekday(s["start"]),
+        days = (datetime.fromisoformat(s["start"]).date() - self.now.date()).days
+        relative = {0: "today", 1: "tomorrow"}.get(days, f"in {days} days" if days > 1 else "past")
+        return {"slot_id": sid, "start": s["start"], "weekday": _weekday(s["start"]), "relative_day": relative,
                 "specialty": s["specialty"], "doctor": self.doctor_name(d["id"]),
                 "doctor_languages": d["languages"], "clinic_id": c["id"], "clinic": c["name"],
                 "address": c["address"]}

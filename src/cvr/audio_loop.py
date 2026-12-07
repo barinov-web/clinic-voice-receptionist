@@ -20,7 +20,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from . import RESULTS_DIR, WORK_DIR, audio
+from . import RESULTS_DIR, WORK_DIR, audio, safety
 from .agent import Agent
 from .caller import Caller
 from .runner import run_call, save
@@ -35,14 +35,18 @@ class AsrHook:
         self.keep.mkdir(parents=True, exist_ok=True)
 
     def __call__(self, said: str, lang: str, call_id: str, turn: int):
-        sp = audio.speaker_for(call_id, lang)
+        """`lang` is the call's current language (the recogniser's hint); the voice follows the words."""
+        voice_lang = safety.guess_lang(said) or lang
+        voice_lang = voice_lang if voice_lang in audio.VOICES else lang
+        sp = audio.speaker_for(call_id, voice_lang)
         raw = self.keep / f"{call_id}-c{turn:02d}.wav"
-        tts_s = audio.tts_say(said, audio.VOICES[lang][sp], raw)
+        tts_s = audio.tts_say(said, audio.VOICES[voice_lang][sp], raw)
         with tempfile.TemporaryDirectory() as td:
             line = Path(td) / "line.wav"
             audio.phone_line(raw, line, noise_db=LOOP_NOISE_DB, seed=turn + 1)
             heard, asr_s, det = self.asr.transcribe(line, lang)
-        return heard or "…", {"turn": turn, "said": said, "heard": heard, "asr_s": round(asr_s, 3),
+        return heard or "…", {"turn": turn, "said": said, "heard": heard, "asr_s": round(asr_s, 3), "hint": lang,
+                              "voice_lang": voice_lang, "detected": det,
                               "audio_s": round(audio.duration(raw), 2), "speaker": sp, "tts_caller_s": round(tts_s, 3)}
 
 
