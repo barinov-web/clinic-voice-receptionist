@@ -1,0 +1,628 @@
+{
+ "id": "C021",
+ "run": "test-sonnet",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Я хотел бы записаться к окулисту в Кракове, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно. Назовите, пожалуйста, ваши имя и фамилию.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Andrij Perewalenko. Я уже пациент вашей клиники."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, пан Андрий. Назовите, пожалуйста, вашу дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Двадцатого мая тысяча девятьсот сорок третьего года."
+  },
+  {
+   "type": "agent",
+   "text": "Минуту, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Andrij Perewalenko",
+    "birth_date": "1943-05-20"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06678",
+      "start": "2026-12-11T11:40",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06682",
+      "start": "2026-12-11T13:00",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшее время: завтра, в пятницу, 11 декабря, в 11:40, доктор Гали́на Бжеминовская, клиника Старе Място в Кракове. Подойдёт?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, это не подходит. Мне нужно с пятницы, восемнадцатого, по вторник, двадцать второго декабря, и после тринадцати часов. Есть что-нибудь такое?"
+  },
+  {
+   "type": "agent",
+   "text": "Минуту, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-18",
+    "date_to": "2026-12-22",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06720",
+      "start": "2026-12-18T13:40",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06634",
+      "start": "2026-12-22T14:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 12 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S06637",
+      "start": "2026-12-22T15:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 12 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшее: пятница, 18 декабря, в 13:40, доктор Галина Бжеминовская, клиника Старе Място. Или вторник, 22 декабря, в 14:00, доктор Пётр Едлиник, клиника Подгуже. Что выберете?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Пятница, восемнадцатого, в 13:40 — да, это подходит. Беру, dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Минуту, записываю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06720",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06720",
+    "start": "2026-12-18T13:40",
+    "weekday": "Friday",
+    "relative_day": "in 8 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, вы записаны на пятницу, 18 декабря, в 13:40 к доктору Галине Бжеминовской, клиника Старе Място в Кракове. Могу ещё чем-нибудь помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję bardzo, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0374",
+   "slot_id": "S06720"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0374",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-18T13:40",
+   "send_at": "2026-12-10T15:41"
+  },
+  {
+   "patient_id": "P0374",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T13:40",
+   "send_at": "2026-12-16T13:40"
+  },
+  {
+   "patient_id": "P0374",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T13:40",
+   "send_at": "2026-12-18T10:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0374"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked ophthalmologist 2026-12-18 13:40, dr n. med. Halina Brzeminowska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Я хотел бы записаться к окулисту в Кракове, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно. Назовите, пожалуйста, ваши имя и фамилию."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Я уже пациент вашей клиники."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, пан Андрий. Назовите, пожалуйста, вашу дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Двадцатого мая тысяча девятьсот сорок третьего года."
+  },
+  {
+   "who": "agent",
+   "text": "Минуту, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшее время: завтра, в пятницу, 11 декабря, в 11:40, доктор Гали́на Бжеминовская, клиника Старе Място в Кракове. Подойдёт?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, это не подходит. Мне нужно с пятницы, восемнадцатого, по вторник, двадцать второго декабря, и после тринадцати часов. Есть что-нибудь такое?"
+  },
+  {
+   "who": "agent",
+   "text": "Минуту, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшее: пятница, 18 декабря, в 13:40, доктор Галина Бжеминовская, клиника Старе Място. Или вторник, 22 декабря, в 14:00, доктор Пётр Едлиник, клиника Подгуже. Что выберете?"
+  },
+  {
+   "who": "caller",
+   "text": "Пятница, восемнадцатого, в 13:40 — да, это подходит. Беру, dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Минуту, записываю."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, вы записаны на пятницу, 18 декабря, в 13:40 к доктору Галине Бжеминовской, клиника Старе Място в Кракове. Могу ещё чем-нибудь помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję bardzo, do widzenia!"
+  }
+ ],
+ "est_seconds": 82.8,
+ "wall_s": 79.1,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.316292,
+   "input_tokens": 106122,
+   "output_tokens": 1941
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.169544,
+   "input_tokens": 54457,
+   "output_tokens": 671
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C021/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Я хотел бы записаться к окулисту в Кракове, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8802,
+    "output_tokens": 110,
+    "cost_usd": 0.001984,
+    "latency_s": 5.789,
+    "api_s": 4.115
+   }
+  },
+  {
+   "key": "C021/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно. Назовите, пожалуйста, ваши имя и фамилию."
+   },
+   "usage": {
+    "input_tokens": 12354,
+    "output_tokens": 284,
+    "cost_usd": 0.04974,
+    "latency_s": 6.284,
+    "api_s": 3.262
+   }
+  },
+  {
+   "key": "C021/caller/1",
+   "raw": {
+    "say": "Andrij Perewalenko. Я уже пациент вашей клиники.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8882,
+    "output_tokens": 99,
+    "cost_usd": 0.032384,
+    "latency_s": 4.633,
+    "api_s": 1.364
+   }
+  },
+  {
+   "key": "C021/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, пан Андрий. Назовите, пожалуйста, вашу дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12420,
+    "output_tokens": 150,
+    "cost_usd": 0.03331,
+    "latency_s": 5.852,
+    "api_s": 3.998
+   }
+  },
+  {
+   "key": "C021/caller/2",
+   "raw": {
+    "say": "Двадцатого мая тысяча девятьсот сорок третьего года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8957,
+    "output_tokens": 99,
+    "cost_usd": 0.032684,
+    "latency_s": 8.572,
+    "api_s": 3.737
+   }
+  },
+  {
+   "key": "C021/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Andrij Perewalenko",
+       "birth_date": "1943-05-20"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Минуту, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12492,
+    "output_tokens": 346,
+    "cost_usd": 0.035558,
+    "latency_s": 7.4,
+    "api_s": 4.95
+   }
+  },
+  {
+   "key": "C021/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшее время: завтра, в пятницу, 11 декабря, в 11:40, доктор Гали́на Бжеминовская, клиника Старе Място в Кракове. Подойдёт?"
+   },
+   "usage": {
+    "input_tokens": 13176,
+    "output_tokens": 166,
+    "cost_usd": 0.036494,
+    "latency_s": 4.75,
+    "api_s": 1.838
+   }
+  },
+  {
+   "key": "C021/caller/3",
+   "raw": {
+    "say": "Nie, dziękuję, это не подходит. Мне нужно с пятницы, восемнадцатого, по вторник, двадцать второго декабря, и после тринадцати часов. Есть что-нибудь такое?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9087,
+    "output_tokens": 147,
+    "cost_usd": 0.033684,
+    "latency_s": 4.139,
+    "api_s": 1.728
+   }
+  },
+  {
+   "key": "C021/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-18",
+       "date_to": "2026-12-22",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Минуту, проверяю."
+   },
+   "usage": {
+    "input_tokens": 13330,
+    "output_tokens": 178,
+    "cost_usd": 0.03723,
+    "latency_s": 3.025,
+    "api_s": 1.489
+   }
+  },
+  {
+   "key": "C021/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшее: пятница, 18 декабря, в 13:40, доктор Галина Бжеминовская, клиника Старе Място. Или вторник, 22 декабря, в 14:00, доктор Пётр Едлиник, клиника Подгуже. Что выберете?"
+   },
+   "usage": {
+    "input_tokens": 13941,
+    "output_tokens": 401,
+    "cost_usd": 0.041904,
+    "latency_s": 6.218,
+    "api_s": 2.902
+   }
+  },
+  {
+   "key": "C021/caller/4",
+   "raw": {
+    "say": "Пятница, восемнадцатого, в 13:40 — да, это подходит. Беру, dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9291,
+    "output_tokens": 111,
+    "cost_usd": 0.03414,
+    "latency_s": 8.166,
+    "api_s": 4.802
+   }
+  },
+  {
+   "key": "C021/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "say": "Минуту, записываю.",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06720",
+       "patient_ref": "pt-1"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 14085,
+    "output_tokens": 244,
+    "cost_usd": 0.04091,
+    "latency_s": 3.404,
+    "api_s": 1.88
+   }
+  },
+  {
+   "key": "C021/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, вы записаны на пятницу, 18 декабря, в 13:40 к доктору Галине Бжеминовской, клиника Старе Място в Кракове. Могу ещё чем-нибудь помочь?"
+   },
+   "usage": {
+    "input_tokens": 14324,
+    "output_tokens": 172,
+    "cost_usd": 0.041146,
+    "latency_s": 7.29,
+    "api_s": 2.354
+   }
+  },
+  {
+   "key": "C021/caller/5",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Dziękuję bardzo, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9438,
+    "output_tokens": 105,
+    "cost_usd": 0.034668,
+    "latency_s": 3.55,
+    "api_s": 1.13
+   }
+  }
+ ]
+}

@@ -1,0 +1,625 @@
+{
+ "id": "C104",
+ "run": "calib-r1-short",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "… dobry. Chciałabym się umówić … dermatologa … Krakowie, …",
+   "said": "Dzień dobry. Chciałabym się umówić do dermatologa w Krakowie, na wtorek piętnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u dermatologa w Krakowie. Na który dzień albo w którym tygodniu chciałaby Pani przyjść?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Na … Może być o dowolnej porze, … słabo Panią … w pociągu.",
+   "said": "Na wtorek, piętnastego grudnia. Może być o dowolnej porze, bardzo słabo Panią słychać, jestem w pociągu."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, słabo Panią słyszę. Na który dzień albo w którym tygodniu mogę szukać wizyty?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Na wtorek, piętnasty grudnia. Dermatolog, Kraków. … godzina.",
+   "said": "Na wtorek, piętnasty grudnia. Dermatolog, Kraków. Dowolna godzina."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05429",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05695",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek, 15 grudnia, mam dwa terminy: o 9:20 na Starym Mieście albo o 13:00 na Podgórzu. Która godzina Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę tę pierwszą, … dziewiątą … na …",
+   "said": "Poproszę tę pierwszą, na dziewiątą dwadzieścia, na Starym Mieście."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę potwierdzić: wtorek, 15 grudnia, o 9:20, dr Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy to się zgadza?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Żeby zarezerwować tę wizytę, potrzebuję danych pacjenta. Proszę podać imię i nazwisko.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Natalia Zawirewycz. Zet, a, w, i, r, e, w, y, cz."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Aby sprawdzić, czy ma Pani kartotekę, proszę podać datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ósmego listopada tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Natalia Zawirewycz",
+    "birth_date": "1981-11-08"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05429",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05429",
+    "start": "2026-12-15T09:20",
+    "weekday": "Tuesday",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Magdalena Łozinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zarezerwowana: wtorek, 15 grudnia, o 9:20, dr Magdalena Łozinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0668",
+   "slot_id": "S05429"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0668",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-09T16:25"
+  },
+  {
+   "patient_id": "P0668",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-13T09:20"
+  },
+  {
+   "patient_id": "P0668",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-15T06:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0668"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-15 09:20, dr n. med. Magdalena Łozinik, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "… dobry. Chciałabym się umówić … dermatologa … Krakowie, …"
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u dermatologa w Krakowie. Na który dzień albo w którym tygodniu chciałaby Pani przyjść?"
+  },
+  {
+   "who": "caller",
+   "text": "Na … Może być o dowolnej porze, … słabo Panią … w pociągu."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, słabo Panią słyszę. Na który dzień albo w którym tygodniu mogę szukać wizyty?"
+  },
+  {
+   "who": "caller",
+   "text": "Na wtorek, piętnasty grudnia. Dermatolog, Kraków. … godzina."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek, 15 grudnia, mam dwa terminy: o 9:20 na Starym Mieście albo o 13:00 na Podgórzu. Która godzina Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę tę pierwszą, … dziewiątą … na …"
+  },
+  {
+   "who": "agent",
+   "text": "Proszę potwierdzić: wtorek, 15 grudnia, o 9:20, dr Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy to się zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Żeby zarezerwować tę wizytę, potrzebuję danych pacjenta. Proszę podać imię i nazwisko."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Zet, a, w, i, r, e, w, y, cz."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Aby sprawdzić, czy ma Pani kartotekę, proszę podać datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Ósmego listopada tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zarezerwowana: wtorek, 15 grudnia, o 9:20, dr Magdalena Łozinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "est_seconds": 104.8,
+ "wall_s": 62.8,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.020812,
+   "input_tokens": 128242,
+   "output_tokens": 5486
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.275132,
+   "input_tokens": 73559,
+   "output_tokens": 869
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C104/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do dermatologa w Krakowie, na wtorek piętnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8760,
+    "output_tokens": 120,
+    "cost_usd": 0.036236,
+    "latency_s": 3.063,
+    "api_s": 1.199
+   }
+  },
+  {
+   "key": "C104/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę u dermatologa w Krakowie. Na który dzień albo w którym tygodniu chciałaby Pani przyjść?"
+   },
+   "usage": {
+    "input_tokens": 12146,
+    "output_tokens": 549,
+    "cost_usd": 0.002581,
+    "latency_s": 5.29,
+    "api_s": 3.469
+   }
+  },
+  {
+   "key": "C104/caller/1",
+   "raw": {
+    "say": "Na wtorek, piętnastego grudnia. Może być o dowolnej porze, bardzo słabo Panią słychać, jestem w pociągu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8882,
+    "output_tokens": 126,
+    "cost_usd": 0.032818,
+    "latency_s": 2.411,
+    "api_s": 1.258
+   }
+  },
+  {
+   "key": "C104/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, słabo Panią słyszę. Na który dzień albo w którym tygodniu mogę szukać wizyty?"
+   },
+   "usage": {
+    "input_tokens": 12248,
+    "output_tokens": 498,
+    "cost_usd": 0.00187,
+    "latency_s": 4.486,
+    "api_s": 3.288
+   }
+  },
+  {
+   "key": "C104/caller/2",
+   "raw": {
+    "say": "Na wtorek, piętnasty grudnia. Dermatolog, Kraków. Dowolna godzina.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8995,
+    "output_tokens": 112,
+    "cost_usd": 0.03313,
+    "latency_s": 2.501,
+    "api_s": 1.149
+   }
+  },
+  {
+   "key": "C104/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12340,
+    "output_tokens": 519,
+    "cost_usd": 0.001899,
+    "latency_s": 4.07,
+    "api_s": 2.915
+   }
+  },
+  {
+   "key": "C104/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek, 15 grudnia, mam dwa terminy: o 9:20 na Starym Mieście albo o 13:00 na Podgórzu. Która godzina Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12763,
+    "output_tokens": 778,
+    "cost_usd": 0.002113,
+    "latency_s": 5.296,
+    "api_s": 4.162
+   }
+  },
+  {
+   "key": "C104/caller/3",
+   "raw": {
+    "say": "Poproszę tę pierwszą, na dziewiątą dwadzieścia, na Starym Mieście.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9159,
+    "output_tokens": 111,
+    "cost_usd": 0.033776,
+    "latency_s": 2.097,
+    "api_s": 1.169
+   }
+  },
+  {
+   "key": "C104/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę potwierdzić: wtorek, 15 grudnia, o 9:20, dr Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy to się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 12865,
+    "output_tokens": 758,
+    "cost_usd": 0.002124,
+    "latency_s": 5.004,
+    "api_s": 3.938
+   }
+  },
+  {
+   "key": "C104/caller/4",
+   "raw": {
+    "say": "Tak, zgadza się.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9283,
+    "output_tokens": 84,
+    "cost_usd": 0.034002,
+    "latency_s": 2.296,
+    "api_s": 1.058
+   }
+  },
+  {
+   "key": "C104/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Żeby zarezerwować tę wizytę, potrzebuję danych pacjenta. Proszę podać imię i nazwisko."
+   },
+   "usage": {
+    "input_tokens": 12959,
+    "output_tokens": 446,
+    "cost_usd": 0.001986,
+    "latency_s": 3.825,
+    "api_s": 2.759
+   }
+  },
+  {
+   "key": "C104/caller/5",
+   "raw": {
+    "say": "Natalia Zawirewycz. Zet, a, w, i, r, e, w, y, cz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9362,
+    "output_tokens": 107,
+    "cost_usd": 0.034548,
+    "latency_s": 2.278,
+    "api_s": 1.197
+   }
+  },
+  {
+   "key": "C104/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Aby sprawdzić, czy ma Pani kartotekę, proszę podać datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13058,
+    "output_tokens": 572,
+    "cost_usd": 0.002069,
+    "latency_s": 4.418,
+    "api_s": 3.295
+   }
+  },
+  {
+   "key": "C104/caller/6",
+   "raw": {
+    "say": "Ósmego listopada tysiąc dziewięćset osiemdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9454,
+    "output_tokens": 108,
+    "cost_usd": 0.034926,
+    "latency_s": 2.32,
+    "api_s": 1.362
+   }
+  },
+  {
+   "key": "C104/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Natalia Zawirewycz",
+       "birth_date": "1981-11-08"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 13148,
+    "output_tokens": 448,
+    "cost_usd": 0.002025,
+    "latency_s": 3.64,
+    "api_s": 2.652
+   }
+  },
+  {
+   "key": "C104/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05429",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13243,
+    "output_tokens": 468,
+    "cost_usd": 0.002054,
+    "latency_s": 3.717,
+    "api_s": 2.699
+   }
+  },
+  {
+   "key": "C104/agent/6/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zarezerwowana: wtorek, 15 grudnia, o 9:20, dr Magdalena Łozinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13472,
+    "output_tokens": 450,
+    "cost_usd": 0.002091,
+    "latency_s": 3.461,
+    "api_s": 2.588
+   }
+  },
+  {
+   "key": "C104/caller/7",
+   "raw": {
+    "say": "Nie, to wszystko. Dziękuję bardzo, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9664,
+    "output_tokens": 101,
+    "cost_usd": 0.035696,
+    "latency_s": 2.56,
+    "api_s": 1.228
+   }
+  }
+ ]
+}

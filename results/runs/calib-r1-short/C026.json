@@ -1,0 +1,524 @@
+{
+ "id": "C026",
+ "run": "calib-r1-short",
+ "story": "booking_simple",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хочу записатися до кардіолога у Вроцлаві, на вівторок, п'ятнадцяте грудня, після першої години дня."
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю вільні терміни до кардіолога.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05162",
+      "start": "2026-12-15T15:20",
+      "weekday": "Tuesday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S05163",
+      "start": "2026-12-15T15:40",
+      "weekday": "Tuesday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "У вівторок, 15 грудня, є два вільні терміни у кардіолога в клініці на Псім Полі: о 15:20 або о 15:40. Лікарка Магдалена Яромак говорить польською. Котрий час Вам підходить?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Підійде о пів на четверту, о п'ятнадцятій двадцять."
+  },
+  {
+   "type": "system",
+   "text": "Not spoken: numbers not from the caller, a tool result or the knowledge base (30). Rephrase without it."
+  },
+  {
+   "type": "agent",
+   "text": "Добре, записую на вівторок, 15 грудня, о 15:20, до лікарки Магдалени Яромак. Клініка Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Це правильний час?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, правильно."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Щоб записати Вас, назвіть, будь ласка, повне ім'я, прізвище та дату народження.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Юлія Мирошенко. Народилася шістнадцятого серпня тисяча дев'ятсот сорок восьмого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю Ваші дані.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Юлія Мирошенко",
+    "birth_date": "1948-08-16"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, записую Вас зараз, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05162",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05162",
+    "start": "2026-12-15T15:20",
+    "weekday": "Tuesday",
+    "specialty": "cardiologist",
+    "doctor": "lek. Magdalena Jaromak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запис підтверджено: вівторок, 15 грудня, о 15:20, кардіолог Магдалена Яромак, клініка Jasnolas Wrocław Psie Pole, вулиця Sosnowej Polany 8. Чи потрібна Вам ще якась допомога?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую. До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0583",
+   "slot_id": "S05162"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0583",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-09T12:33"
+  },
+  {
+   "patient_id": "P0583",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-09T12:33"
+  },
+  {
+   "patient_id": "P0583",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-13T15:20"
+  },
+  {
+   "patient_id": "P0583",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-13T15:20"
+  },
+  {
+   "patient_id": "P0583",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-15T12:20"
+  },
+  {
+   "patient_id": "P0583",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-15T12:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0583"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked cardiologist 2026-12-15 15:20, lek. Magdalena Jaromak, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хочу записатися до кардіолога у Вроцлаві, на вівторок, п'ятнадцяте грудня, після першої години дня."
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю вільні терміни до кардіолога."
+  },
+  {
+   "who": "agent",
+   "text": "У вівторок, 15 грудня, є два вільні терміни у кардіолога в клініці на Псім Полі: о 15:20 або о 15:40. Лікарка Магдалена Яромак говорить польською. Котрий час Вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Підійде о пів на четверту, о п'ятнадцятій двадцять."
+  },
+  {
+   "who": "agent",
+   "text": "Добре, записую на вівторок, 15 грудня, о 15:20, до лікарки Магдалени Яромак. Клініка Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Це правильний час?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, правильно."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Щоб записати Вас, назвіть, будь ласка, повне ім'я, прізвище та дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Юлія Мирошенко. Народилася шістнадцятого серпня тисяча дев'ятсот сорок восьмого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю Ваші дані."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, записую Вас зараз, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Запис підтверджено: вівторок, 15 грудня, о 15:20, кардіолог Магдалена Яромак, клініка Jasnolas Wrocław Psie Pole, вулиця Sosnowej Polany 8. Чи потрібна Вам ще якась допомога?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую. До побачення."
+  }
+ ],
+ "est_seconds": 79.6,
+ "wall_s": 60.7,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.015967,
+   "input_tokens": 116045,
+   "output_tokens": 6701
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.170522,
+   "input_tokens": 45415,
+   "output_tokens": 517
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C026/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хочу записатися до кардіолога у Вроцлаві, на вівторок, п'ятнадцяте грудня, після першої години дня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8787,
+    "output_tokens": 129,
+    "cost_usd": 0.036434,
+    "latency_s": 5.019,
+    "api_s": 3.389
+   }
+  },
+  {
+   "key": "C026/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Зараз перевірю вільні терміни до кардіолога."
+   },
+   "usage": {
+    "input_tokens": 12172,
+    "output_tokens": 498,
+    "cost_usd": 0.000371,
+    "latency_s": 3.664,
+    "api_s": 2.641
+   }
+  },
+  {
+   "key": "C026/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "У вівторок, 15 грудня, є два вільні терміни у кардіолога в клініці на Псім Полі: о 15:20 або о 15:40. Лікарка Магдалена Яромак говорить польською. Котрий час Вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 12586,
+    "output_tokens": 1168,
+    "cost_usd": 0.002273,
+    "latency_s": 8.945,
+    "api_s": 7.884
+   }
+  },
+  {
+   "key": "C026/caller/1",
+   "raw": {
+    "say": "Підійде о пів на четверту, о п'ятнадцятій двадцять.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8974,
+    "output_tokens": 101,
+    "cost_usd": 0.03283,
+    "latency_s": 2.261,
+    "api_s": 1.197
+   }
+  },
+  {
+   "key": "C026/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Уточню: о 15:30 вільного терміну немає, тож це 15:20, у вівторок, 15 грудня, до лікарки Магдалени Яромак у клініці на Псім Полі. Це правильно?"
+   },
+   "usage": {
+    "input_tokens": 12710,
+    "output_tokens": 939,
+    "cost_usd": 0.002183,
+    "latency_s": 5.897,
+    "api_s": 4.848
+   }
+  },
+  {
+   "key": "C026/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Добре, записую на вівторок, 15 грудня, о 15:20, до лікарки Магдалени Яромак. Клініка Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Це правильний час?"
+   },
+   "usage": {
+    "input_tokens": 12759,
+    "output_tokens": 802,
+    "cost_usd": 0.002124,
+    "latency_s": 5.814,
+    "api_s": 4.693
+   }
+  },
+  {
+   "key": "C026/caller/2",
+   "raw": {
+    "say": "Так, правильно.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9101,
+    "output_tokens": 81,
+    "cost_usd": 0.033138,
+    "latency_s": 2.009,
+    "api_s": 0.959
+   }
+  },
+  {
+   "key": "C026/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Щоб записати Вас, назвіть, будь ласка, повне ім'я, прізвище та дату народження."
+   },
+   "usage": {
+    "input_tokens": 12863,
+    "output_tokens": 795,
+    "cost_usd": 0.002142,
+    "latency_s": 5.188,
+    "api_s": 4.08
+   }
+  },
+  {
+   "key": "C026/caller/3",
+   "raw": {
+    "say": "Юлія Мирошенко. Народилася шістнадцятого серпня тисяча дев'ятсот сорок восьмого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9167,
+    "output_tokens": 119,
+    "cost_usd": 0.033782,
+    "latency_s": 2.205,
+    "api_s": 1.169
+   }
+  },
+  {
+   "key": "C026/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Юлія Мирошенко",
+       "birth_date": "1948-08-16"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю Ваші дані."
+   },
+   "usage": {
+    "input_tokens": 12964,
+    "output_tokens": 847,
+    "cost_usd": 0.002188,
+    "latency_s": 5.726,
+    "api_s": 4.563
+   }
+  },
+  {
+   "key": "C026/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05162",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Дякую, записую Вас зараз, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 26705,
+    "output_tokens": 680,
+    "cost_usd": 0.002371,
+    "latency_s": 5.67,
+    "api_s": 4.699
+   }
+  },
+  {
+   "key": "C026/agent/3/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Запис підтверджено: вівторок, 15 грудня, о 15:20, кардіолог Магдалена Яромак, клініка Jasnolas Wrocław Psie Pole, вулиця Sosnowej Polany 8. Чи потрібна Вам ще якась допомога?"
+   },
+   "usage": {
+    "input_tokens": 13286,
+    "output_tokens": 972,
+    "cost_usd": 0.002315,
+    "latency_s": 6.119,
+    "api_s": 4.925
+   }
+  },
+  {
+   "key": "C026/caller/4",
+   "raw": {
+    "say": "Ні, дякую. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9386,
+    "output_tokens": 87,
+    "cost_usd": 0.034338,
+    "latency_s": 2.18,
+    "api_s": 0.988
+   }
+  }
+ ]
+}

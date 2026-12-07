@@ -1,0 +1,566 @@
+{
+ "id": "C091",
+ "run": "test-sonnet",
+ "story": "late_cancel_fee",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хочу скасувати свій візит до ортопеда."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно. Назвіть, будь ласка, ім'я, прізвище та дату народження пацієнта.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Наталія Грибалак, п'яте квітня тисяча дев'ятсот дев'яносто четвертого року."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Наталія Грибалак",
+    "birth_date": "1994-04-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, шукаю ваш візит.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A01285",
+      "start": "2026-12-07T12:30",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "AX023",
+      "start": "2026-12-07T16:20",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A05419",
+      "start": "2026-12-08T15:00",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A07891",
+      "start": "2026-12-15T09:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A05827",
+      "start": "2026-12-15T10:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A00400",
+      "start": "2026-12-16T15:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 9 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A03326",
+      "start": "2026-12-17T13:40",
+      "weekday": "Thursday",
+      "relative_day": "in 10 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A01616",
+      "start": "2026-12-21T08:15",
+      "weekday": "Monday",
+      "relative_day": "in 14 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A01236",
+      "start": "2026-12-22T09:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 15 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, перевіряю умови скасування.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 2
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "cancellation"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "cancellation",
+    "entry": {
+     "pl": "Wizytę można bezpłatnie odwołać lub przenieść do 24 godzin przed jej terminem. Przy odwołaniu później niż 24 godziny przed wizytą albo nieprzyjściu bez odwołania naliczamy opłatę 50 zł. O zwolnieniu z opłaty w wyjątkowych sytuacjach decyduje rejestracja.",
+     "en": "A visit can be cancelled or moved free of charge up to 24 hours before it. A cancellation later than 24 hours before the visit, or not coming without cancelling, costs a fee of 50 PLN. Reception decides on waiving the fee in exceptional cases."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Візит до ортопеда сьогодні о 16:20, лікарка Ольга Вецмарчик, Краків Броновіце. Скасування менш ніж за 24 години передбачає плату 50 зл. Все одно скасувати?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 3
+  },
+  {
+   "type": "caller",
+   "text": "Так, я згодна. Будь ласка, скасуйте візит."
+  },
+  {
+   "type": "agent",
+   "text": "Скасовую візит, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX023",
+    "reason": "Patient requested cancellation"
+   },
+   "result": {
+    "appointment_id": "AX023",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": true,
+    "fee_pln": 50
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Візит до ортопеда скасовано. Оскільки це менш ніж за 24 години, може бути стягнуто плату 50 зл. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, більше нічого. До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX023",
+   "patient_id": "P0168",
+   "slot_id": "S06263",
+   "late": true
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0168",
+   "appointment_id": "AX023",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-07T16:20",
+   "send_at": "2026-12-07T10:42"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0168"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "uk",
+  "lines": [
+   "Cancelled visit AX023. Less than 24 h before the visit: fee may apply."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хочу скасувати свій візит до ортопеда."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно. Назвіть, будь ласка, ім'я, прізвище та дату народження пацієнта."
+  },
+  {
+   "who": "caller",
+   "text": "Наталія Грибалак, п'яте квітня тисяча дев'ятсот дев'яносто четвертого року."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, шукаю ваш візит."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, перевіряю умови скасування."
+  },
+  {
+   "who": "agent",
+   "text": "Візит до ортопеда сьогодні о 16:20, лікарка Ольга Вецмарчик, Краків Броновіце. Скасування менш ніж за 24 години передбачає плату 50 зл. Все одно скасувати?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, я згодна. Будь ласка, скасуйте візит."
+  },
+  {
+   "who": "agent",
+   "text": "Скасовую візит, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Візит до ортопеда скасовано. Оскільки це менш ніж за 24 години, може бути стягнуто плату 50 зл. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, більше нічого. До побачення."
+  }
+ ],
+ "est_seconds": 60.0,
+ "wall_s": 46.7,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.294222,
+   "input_tokens": 134571,
+   "output_tokens": 1894
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.101338,
+   "input_tokens": 35924,
+   "output_tokens": 404
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C091/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хочу скасувати свій візит до ортопеда.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 100,
+    "cost_usd": 0.001882,
+    "latency_s": 3.476,
+    "api_s": 1.153
+   }
+  },
+  {
+   "key": "C091/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно. Назвіть, будь ласка, ім'я, прізвище та дату народження пацієнта."
+   },
+   "usage": {
+    "input_tokens": 12376,
+    "output_tokens": 136,
+    "cost_usd": 0.048348,
+    "latency_s": 3.909,
+    "api_s": 1.371
+   }
+  },
+  {
+   "key": "C091/caller/1",
+   "raw": {
+    "say": "Наталія Грибалак, п'яте квітня тисяча дев'ятсот дев'яносто четвертого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8861,
+    "output_tokens": 114,
+    "cost_usd": 0.032532,
+    "latency_s": 3.484,
+    "api_s": 1.342
+   }
+  },
+  {
+   "key": "C091/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Наталія Грибалак",
+       "birth_date": "1994-04-05"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 25059,
+    "output_tokens": 315,
+    "cost_usd": 0.036774,
+    "latency_s": 4.676,
+    "api_s": 2.691
+   }
+  },
+  {
+   "key": "C091/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Дякую, шукаю ваш візит."
+   },
+   "usage": {
+    "input_tokens": 25211,
+    "output_tokens": 281,
+    "cost_usd": 0.036687,
+    "latency_s": 4.601,
+    "api_s": 2.723
+   }
+  },
+  {
+   "key": "C091/agent/1/2",
+   "raw": {
+    "language": "uk",
+    "say": "Одну хвилинку, перевіряю умови скасування.",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "cancellation"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 28346,
+    "output_tokens": 357,
+    "cost_usd": 0.044032,
+    "latency_s": 5.181,
+    "api_s": 3.097
+   }
+  },
+  {
+   "key": "C091/agent/1/3",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Візит до ортопеда сьогодні о 16:20, лікарка Ольга Вецмарчик, Краків Броновіце. Скасування менш ніж за 24 години передбачає плату 50 зл. Все одно скасувати?"
+   },
+   "usage": {
+    "input_tokens": 14412,
+    "output_tokens": 493,
+    "cost_usd": 0.044583,
+    "latency_s": 6.733,
+    "api_s": 4.084
+   }
+  },
+  {
+   "key": "C091/caller/2",
+   "raw": {
+    "say": "Так, я згодна. Будь ласка, скасуйте візит.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9078,
+    "output_tokens": 97,
+    "cost_usd": 0.03323,
+    "latency_s": 3.899,
+    "api_s": 1.978
+   }
+  },
+  {
+   "key": "C091/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX023",
+       "reason": "Patient requested cancellation"
+      }
+     }
+    ],
+    "say": "Скасовую візит, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 14528,
+    "output_tokens": 152,
+    "cost_usd": 0.041637,
+    "latency_s": 4.046,
+    "api_s": 1.649
+   }
+  },
+  {
+   "key": "C091/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Візит до ортопеда скасовано. Оскільки це менш ніж за 24 години, може бути стягнуто плату 50 зл. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14639,
+    "output_tokens": 160,
+    "cost_usd": 0.042161,
+    "latency_s": 3.722,
+    "api_s": 1.65
+   }
+  },
+  {
+   "key": "C091/caller/3",
+   "raw": {
+    "say": "Ні, дякую, більше нічого. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9204,
+    "output_tokens": 93,
+    "cost_usd": 0.033694,
+    "latency_s": 2.969,
+    "api_s": 1.47
+   }
+  }
+ ]
+}

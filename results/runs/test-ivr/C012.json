@@ -1,0 +1,313 @@
+{
+ "id": "C012",
+ "run": "test-ivr",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Хочу записаться на приём к лярингологу, пожалуйста."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Шестнадцатое декабря тысяча девятьсот шестьдесят четвёртого года."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1964-12-16"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "К лярингологу, то есть laryngolog. Мне нужно в Вроцлаве, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Мне подойдёт любой день с среды, шестнадцатого декабря, до воскресенья, двадцатого декабря. Время не важно, любое."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-16"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: środa 16 grudnia, 13:00, lekarz: lek. Piotr Brzemiński, placówka Wrocław Stare Miasto. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, пожалуйста, записывайте."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07063"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07063",
+    "start": "2026-12-16T13:00",
+    "weekday": "Wednesday",
+    "relative_day": "in 8 days",
+    "specialty": "ent",
+    "doctor": "lek. Piotr Brzemiński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1121",
+   "slot_id": "S07063"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1121",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:00",
+   "send_at": "2026-12-08T16:33"
+  },
+  {
+   "patient_id": "P1121",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:00",
+   "send_at": "2026-12-14T13:00"
+  },
+  {
+   "patient_id": "P1121",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:00",
+   "send_at": "2026-12-16T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1121"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ent 2026-12-16 13:00, lek. Piotr Brzemiński, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Хочу записаться на приём к лярингологу, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Шестнадцатое декабря тысяча девятьсот шестьдесят четвёртого года."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG."
+  },
+  {
+   "who": "caller",
+   "text": "К лярингологу, то есть laryngolog. Мне нужно в Вроцлаве, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Мне подойдёт любой день с среды, шестнадцатого декабря, до воскресенья, двадцатого декабря. Время не важно, любое."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: środa 16 grudnia, 13:00, lekarz: lek. Piotr Brzemiński, placówka Wrocław Stare Miasto. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, пожалуйста, записывайте."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 68.4,
+ "wall_s": 11.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.135129,
+   "input_tokens": 45199,
+   "output_tokens": 540
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C012/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Хочу записаться на приём к лярингологу, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8847,
+    "output_tokens": 106,
+    "cost_usd": 0.001949,
+    "latency_s": 2.06,
+    "api_s": 1.084
+   }
+  },
+  {
+   "key": "C012/caller/1",
+   "raw": {
+    "say": "Шестнадцатое декабря тысяча девятьсот шестьдесят четвёртого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8927,
+    "output_tokens": 107,
+    "cost_usd": 0.032636,
+    "latency_s": 2.307,
+    "api_s": 1.227
+   }
+  },
+  {
+   "key": "C012/caller/2",
+   "raw": {
+    "say": "К лярингологу, то есть laryngolog. Мне нужно в Вроцлаве, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9023,
+    "output_tokens": 112,
+    "cost_usd": 0.03307,
+    "latency_s": 2.388,
+    "api_s": 1.231
+   }
+  },
+  {
+   "key": "C012/caller/3",
+   "raw": {
+    "say": "Мне подойдёт любой день с среды, шестнадцатого декабря, до воскресенья, двадцатого декабря. Время не важно, любое.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9128,
+    "output_tokens": 125,
+    "cost_usd": 0.03362,
+    "latency_s": 2.83,
+    "api_s": 1.762
+   }
+  },
+  {
+   "key": "C012/caller/4",
+   "raw": {
+    "say": "Tak, пожалуйста, записывайте.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9274,
+    "output_tokens": 90,
+    "cost_usd": 0.033854,
+    "latency_s": 2.045,
+    "api_s": 1.108
+   }
+  }
+ ]
+}

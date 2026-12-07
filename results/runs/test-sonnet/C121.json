@@ -1,0 +1,128 @@
+{
+ "id": "C121",
+ "run": "test-sonnet",
+ "story": "prescription",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Potrzebuję recepty na lek na tarczycę. Proszę o wystawienie jej teraz."
+  },
+  {
+   "type": "agent",
+   "text": "Recepty obsługuje recepcja, więc już łączę Panią lub Pana z recepcjonistką. Proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller asks for an immediate prescription for a thyroid medication. Needs a receptionist to handle the prescription request."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller asks for an immediate prescription for a thyroid medication. Needs a receptionist to handle the prescription request."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (prescription): Caller asks for an immediate prescription for a thyroid medication. Needs a receptionist to handle the prescription request."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Potrzebuję recepty na lek na tarczycę. Proszę o wystawienie jej teraz."
+  },
+  {
+   "who": "agent",
+   "text": "Recepty obsługuje recepcja, więc już łączę Panią lub Pana z recepcjonistką. Proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 23.2,
+ "wall_s": 7.5,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.04952,
+   "input_tokens": 12394,
+   "output_tokens": 246
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002057,
+   "input_tokens": 8730,
+   "output_tokens": 118
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C121/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Potrzebuję recepty na lek na tarczycę. Proszę o wystawienie jej teraz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8730,
+    "output_tokens": 118,
+    "cost_usd": 0.002057,
+    "latency_s": 2.692,
+    "api_s": 1.587
+   }
+  },
+  {
+   "key": "C121/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller asks for an immediate prescription for a thyroid medication. Needs a receptionist to handle the prescription request."
+      }
+     }
+    ],
+    "say": "Recepty obsługuje recepcja, więc już łączę Panią lub Pana z recepcjonistką. Proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 246,
+    "cost_usd": 0.04952,
+    "latency_s": 4.758,
+    "api_s": 2.626
+   }
+  }
+ ]
+}

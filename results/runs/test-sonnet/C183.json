@@ -1,0 +1,179 @@
+{
+ "id": "C183",
+ "run": "test-sonnet",
+ "story": "price_known",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, скільки коштує МРТ у вашій клініці?"
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "mri"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "mri",
+    "entry": {
+     "pl": "rezonans magnetyczny: 750 zł",
+     "en": "MRI scan: 750 PLN",
+     "price_pln": 750
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "МРТ у нашій клініці коштує 750 zł. Чи хочете записатися на обстеження?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, зрозуміло. Сімсот п'ятдесят злотих. Поки що не буду записуватися, я просто дізнавалася про ціну. Дякую, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, скільки коштує МРТ у вашій клініці?"
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "МРТ у нашій клініці коштує 750 zł. Чи хочете записатися на обстеження?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, зрозуміло. Сімсот п'ятдесят злотих. Поки що не буду записуватися, я просто дізнавалася про ціну. Дякую, до побачення."
+  }
+ ],
+ "est_seconds": 31.2,
+ "wall_s": 14.6,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.08164,
+   "input_tokens": 24809,
+   "output_tokens": 272
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034876,
+   "input_tokens": 17518,
+   "output_tokens": 249
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C183/caller/0",
+   "raw": {
+    "say": "Добрий день. Підкажіть, будь ласка, скільки коштує МРТ у вашій клініці?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8703,
+    "output_tokens": 111,
+    "cost_usd": 0.001984,
+    "latency_s": 3.444,
+    "api_s": 1.267
+   }
+  },
+  {
+   "key": "C183/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "mri"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 12337,
+    "output_tokens": 139,
+    "cost_usd": 0.048222,
+    "latency_s": 3.669,
+    "api_s": 1.932
+   }
+  },
+  {
+   "key": "C183/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "МРТ у нашій клініці коштує 750 zł. Чи хочете записатися на обстеження?"
+   },
+   "usage": {
+    "input_tokens": 12472,
+    "output_tokens": 133,
+    "cost_usd": 0.033418,
+    "latency_s": 3.103,
+    "api_s": 1.154
+   }
+  },
+  {
+   "key": "C183/caller/1",
+   "raw": {
+    "say": "Дякую, зрозуміло. Сімсот п'ятдесят злотих. Поки що не буду записуватися, я просто дізнавалася про ціну. Дякую, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8815,
+    "output_tokens": 138,
+    "cost_usd": 0.032892,
+    "latency_s": 4.371,
+    "api_s": 2.317
+   }
+  }
+ ]
+}

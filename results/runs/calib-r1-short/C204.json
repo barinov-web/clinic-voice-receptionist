@@ -1,0 +1,201 @@
+{
+ "id": "C204",
+ "run": "calib-r1-short",
+ "story": "clinic_info",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Подскажите, пожалуйста, в клинике в Новой Гуте делают ЭКГ? И до скольки она сегодня открыта?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверю информацию по клинике в Новой Гуте.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-NH"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-NH",
+    "entry": {
+     "en": "Jasnolas Kraków Nowa Huta: ul. Jaworowego Stoku 2, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Kraków",
+     "district": "Nowa Huta"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "ekg"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "ekg",
+    "entry": {
+     "pl": "EKG nie wymaga przygotowania. Badanie trwa około 10 minut.",
+     "en": "An ECG needs no preparation. It takes about 10 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Да, в клинике Jasnolas в Новой Гуте делают ЭКГ. Сегодня клиника открыта до 19:00. Готовиться к ЭКГ не нужно, исследование занимает около 10 минут. Хотите записаться на ЭКГ?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, записываться не нужно, я только хотела узнать. Спасибо большое, до свидания."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Подскажите, пожалуйста, в клинике в Новой Гуте делают ЭКГ? И до скольки она сегодня открыта?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверю информацию по клинике в Новой Гуте."
+  },
+  {
+   "who": "agent",
+   "text": "Да, в клинике Jasnolas в Новой Гуте делают ЭКГ. Сегодня клиника открыта до 19:00. Готовиться к ЭКГ не нужно, исследование занимает около 10 минут. Хотите записаться на ЭКГ?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, записываться не нужно, я только хотела узнать. Спасибо большое, до свидания."
+  }
+ ],
+ "est_seconds": 40.0,
+ "wall_s": 14.5,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004683,
+   "input_tokens": 24668,
+   "output_tokens": 1395
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.069023,
+   "input_tokens": 17591,
+   "output_tokens": 238
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C204/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Подскажите, пожалуйста, в клинике в Новой Гуте делают ЭКГ? И до скольки она сегодня открыта?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 130,
+    "cost_usd": 0.036076,
+    "latency_s": 2.714,
+    "api_s": 1.635
+   }
+  },
+  {
+   "key": "C204/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "KRK-NH"
+      }
+     },
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "ekg"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверю информацию по клинике в Новой Гуте."
+   },
+   "usage": {
+    "input_tokens": 12155,
+    "output_tokens": 552,
+    "cost_usd": 0.002584,
+    "latency_s": 4.276,
+    "api_s": 3.178
+   }
+  },
+  {
+   "key": "C204/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Да, в клинике Jasnolas в Новой Гуте делают ЭКГ. Сегодня клиника открыта до 19:00. Готовиться к ЭКГ не нужно, исследование занимает около 10 минут. Хотите записаться на ЭКГ?"
+   },
+   "usage": {
+    "input_tokens": 12513,
+    "output_tokens": 843,
+    "cost_usd": 0.002099,
+    "latency_s": 5.244,
+    "api_s": 4.109
+   }
+  },
+  {
+   "key": "C204/caller/1",
+   "raw": {
+    "say": "Нет, записываться не нужно, я только хотела узнать. Спасибо большое, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8896,
+    "output_tokens": 108,
+    "cost_usd": 0.032947,
+    "latency_s": 2.307,
+    "api_s": 1.265
+   }
+  }
+ ]
+}

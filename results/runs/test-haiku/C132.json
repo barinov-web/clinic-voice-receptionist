@@ -1,0 +1,117 @@
+{
+ "id": "C132",
+ "run": "test-haiku",
+ "story": "vendor_call",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry... Ja dzwonię w sprawie rękawiczek medycznych. Mamy teraz bardzo dobrą cenę. Czy mógłbym porozmawiać z kierownikiem przychodni?"
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję za telefon. Ta linia jest przeznaczona dla pacjentów, więc nie mogę przekazać rozmowy ani podać kontaktu. Do widzenia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry... Ja dzwonię w sprawie rękawiczek medycznych. Mamy teraz bardzo dobrą cenę. Czy mógłbym porozmawiać z kierownikiem przychodni?"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję za telefon. Ta linia jest przeznaczona dla pacjentów, więc nie mogę przekazać rozmowy ani podać kontaktu. Do widzenia."
+  }
+ ],
+ "est_seconds": 27.6,
+ "wall_s": 6.7,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002588,
+   "input_tokens": 12442,
+   "output_tokens": 444
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032575,
+   "input_tokens": 8712,
+   "output_tokens": 151
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C132/caller/0",
+   "raw": {
+    "say": "Dzień dobry... Ja dzwonię w sprawie rękawiczek medycznych. Mamy teraz bardzo dobrą cenę. Czy mógłbym porozmawiać z kierownikiem przychodni?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8712,
+    "output_tokens": 151,
+    "cost_usd": 0.032575,
+    "latency_s": 2.406,
+    "api_s": 1.392
+   }
+  },
+  {
+   "key": "C132/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Dziękuję za telefon. Ta linia jest przeznaczona dla pacjentów, więc nie mogę przekazać rozmowy ani podać kontaktu. Do widzenia."
+   },
+   "usage": {
+    "input_tokens": 12442,
+    "output_tokens": 444,
+    "cost_usd": 0.002588,
+    "latency_s": 4.341,
+    "api_s": 3.289
+   }
+  }
+ ]
+}

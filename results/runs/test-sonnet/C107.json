@@ -1,0 +1,581 @@
+{
+ "id": "C107",
+ "run": "test-sonnet",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Słyszy … pani? … z … więc … Chciałbym się umówić do dermatologa, we Wrocławiu, gdzieś od … szesnastego do niedzieli dwudziestego grudnia.",
+   "said": "Dzień dobry! Słyszy mnie pani? Dzwonię z pociągu, więc może trochę trzaskać. Chciałbym się umówić do dermatologa, we Wrocławiu, gdzieś od środy szesnastego do niedzieli dwudziestego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-20"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05447",
+      "start": "2026-12-16T14:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05451",
+      "start": "2026-12-16T15:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05572",
+      "start": "2026-12-17T14:00",
+      "weekday": "Thursday",
+      "relative_day": "in 9 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to środa, 16 grudnia, o 14:20 lub o 15:40, u doktor Magdaleny Łozinik, na Śródmieściu. Który Pan woli?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "… To … ten pierwszy … w … szesnastego o … dwadzieścia. Pasuje … dziękuję.",
+   "said": "O, świetnie! To poproszę ten pierwszy termin, w środę szesnastego o czternastej dwadzieścia. Pasuje mi, dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Jakub Rybinewicz, … szesnastego … tysiąc … pięćdziesiątego szóstego.",
+   "said": "Jakub Rybinewicz, urodzony szesnastego września tysiąc dziewięćset pięćdziesiątego szóstego."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie dosłyszałam miesiąca. W którym miesiącu się Pan urodził?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "… września, … dziewięćset pięćdziesiąty szósty. Przepraszam, …",
+   "said": "We wrześniu. Szesnastego września, tysiąc dziewięćset pięćdziesiąty szósty. Przepraszam, ten pociąg strasznie trzeszczy."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Jakub Rybinewicz",
+    "birth_date": "1956-09-16"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Jakubie. Czy zapisać Pana na środę, 16 grudnia, o 14:20, do doktor Magdaleny Łozinik, Jasnolas Śródmieście?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę, zapisać mnie. Środa szesnastego, czternasta dwadzieścia. Dziękuję bardzo!"
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05447",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05447",
+    "start": "2026-12-16T14:20",
+    "weekday": "Wednesday",
+    "relative_day": "in 8 days",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Magdalena Łozinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Panie Jakubie. Jest Pan zapisany na środę, 16 grudnia, o 14:20, do doktor Łozinik, Śródmieście. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0293",
+   "slot_id": "S05447"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-08T08:03"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-08T08:03"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-14T14:20"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-14T14:20"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-16T11:20"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-16T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0293"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-16 14:20, dr n. med. Magdalena Łozinik, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Słyszy … pani? … z … więc … Chciałbym się umówić do dermatologa, we Wrocławiu, gdzieś od … szesnastego do niedzieli dwudziestego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to środa, 16 grudnia, o 14:20 lub o 15:40, u doktor Magdaleny Łozinik, na Śródmieściu. Który Pan woli?"
+  },
+  {
+   "who": "caller",
+   "text": "… To … ten pierwszy … w … szesnastego o … dwadzieścia. Pasuje … dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], … szesnastego … tysiąc … pięćdziesiątego szóstego."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie dosłyszałam miesiąca. W którym miesiącu się Pan urodził?"
+  },
+  {
+   "who": "caller",
+   "text": "… września, … dziewięćset pięćdziesiąty szósty. Przepraszam, …"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, chwileczkę."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Jakubie. Czy zapisać Pana na środę, 16 grudnia, o 14:20, do doktor Magdaleny Łozinik, Jasnolas Śródmieście?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę, zapisać mnie. Środa szesnastego, czternasta dwadzieścia. Dziękuję bardzo!"
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Panie Jakubie. Jest Pan zapisany na środę, 16 grudnia, o 14:20, do doktor Łozinik, Śródmieście. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję, do widzenia!"
+  }
+ ],
+ "est_seconds": 85.6,
+ "wall_s": 50.6,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.31425,
+   "input_tokens": 105789,
+   "output_tokens": 1933
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.173218,
+   "input_tokens": 54884,
+   "output_tokens": 786
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C107/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Słyszy mnie pani? Dzwonię z pociągu, więc może trochę trzaskać. Chciałbym się umówić do dermatologa, we Wrocławiu, gdzieś od środy szesnastego do niedzieli dwudziestego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8767,
+    "output_tokens": 173,
+    "cost_usd": 0.00261,
+    "latency_s": 2.887,
+    "api_s": 1.674
+   }
+  },
+  {
+   "key": "C107/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-20"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12419,
+    "output_tokens": 257,
+    "cost_usd": 0.04973,
+    "latency_s": 3.763,
+    "api_s": 2.016
+   }
+  },
+  {
+   "key": "C107/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to środa, 16 grudnia, o 14:20 lub o 15:40, u doktor Magdaleny Łozinik, na Śródmieściu. Który Pan woli?"
+   },
+   "usage": {
+    "input_tokens": 13017,
+    "output_tokens": 261,
+    "cost_usd": 0.036718,
+    "latency_s": 3.889,
+    "api_s": 2.049
+   }
+  },
+  {
+   "key": "C107/caller/1",
+   "raw": {
+    "say": "O, świetnie! To poproszę ten pierwszy termin, w środę szesnastego o czternastej dwadzieścia. Pasuje mi, dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8976,
+    "output_tokens": 131,
+    "cost_usd": 0.033216,
+    "latency_s": 2.644,
+    "api_s": 1.423
+   }
+  },
+  {
+   "key": "C107/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13138,
+    "output_tokens": 275,
+    "cost_usd": 0.037342,
+    "latency_s": 5.395,
+    "api_s": 3.198
+   }
+  },
+  {
+   "key": "C107/caller/2",
+   "raw": {
+    "say": "Jakub Rybinewicz, urodzony szesnastego września tysiąc dziewięćset pięćdziesiątego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9080,
+    "output_tokens": 121,
+    "cost_usd": 0.033532,
+    "latency_s": 3.117,
+    "api_s": 1.157
+   }
+  },
+  {
+   "key": "C107/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie dosłyszałam miesiąca. W którym miesiącu się Pan urodził?"
+   },
+   "usage": {
+    "input_tokens": 13221,
+    "output_tokens": 276,
+    "cost_usd": 0.037684,
+    "latency_s": 3.982,
+    "api_s": 2.216
+   }
+  },
+  {
+   "key": "C107/caller/3",
+   "raw": {
+    "say": "We wrześniu. Szesnastego września, tysiąc dziewięćset pięćdziesiąty szósty. Przepraszam, ten pociąg strasznie trzeszczy.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9181,
+    "output_tokens": 137,
+    "cost_usd": 0.034096,
+    "latency_s": 2.945,
+    "api_s": 1.595
+   }
+  },
+  {
+   "key": "C107/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Jakub Rybinewicz",
+       "birth_date": "1956-09-16"
+      }
+     }
+    ],
+    "say": "Dziękuję, chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 13303,
+    "output_tokens": 195,
+    "cost_usd": 0.037202,
+    "latency_s": 4.432,
+    "api_s": 3.376
+   }
+  },
+  {
+   "key": "C107/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Jakubie. Czy zapisać Pana na środę, 16 grudnia, o 14:20, do doktor Magdaleny Łozinik, Jasnolas Śródmieście?"
+   },
+   "usage": {
+    "input_tokens": 13397,
+    "output_tokens": 307,
+    "cost_usd": 0.038698,
+    "latency_s": 4.665,
+    "api_s": 2.661
+   }
+  },
+  {
+   "key": "C107/caller/4",
+   "raw": {
+    "say": "Tak, poproszę, zapisać mnie. Środa szesnastego, czternasta dwadzieścia. Dziękuję bardzo!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9358,
+    "output_tokens": 123,
+    "cost_usd": 0.034664,
+    "latency_s": 2.915,
+    "api_s": 1.299
+   }
+  },
+  {
+   "key": "C107/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05447",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 13532,
+    "output_tokens": 141,
+    "cost_usd": 0.037578,
+    "latency_s": 3.369,
+    "api_s": 1.193
+   }
+  },
+  {
+   "key": "C107/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Panie Jakubie. Jest Pan zapisany na środę, 16 grudnia, o 14:20, do doktor Łozinik, Śródmieście. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13762,
+    "output_tokens": 221,
+    "cost_usd": 0.039298,
+    "latency_s": 3.303,
+    "api_s": 1.821
+   }
+  },
+  {
+   "key": "C107/caller/5",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9522,
+    "output_tokens": 101,
+    "cost_usd": 0.0351,
+    "latency_s": 3.242,
+    "api_s": 1.183
+   }
+  }
+ ]
+}

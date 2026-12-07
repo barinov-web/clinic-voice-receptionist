@@ -1,0 +1,228 @@
+{
+ "id": "C195",
+ "run": "test-haiku",
+ "story": "preparation",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, jak się przygotować do USG jamy brzusznej. I czy przed badaniem mam odstawić lek na rozrzedzenie krwi?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam informacje o przygotowaniu do badania. Pytania o leki musi rozstrzygnąć lekarz, ja nie mogę doradzać.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "usg_abdomen"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "usg_abdomen",
+    "entry": {
+     "pl": "Na USG jamy brzusznej proszę przyjść na czczo: 6 godzin bez jedzenia. Można pić niegazowaną wodę. Leki przyjmowane na stałe można wziąć z małą ilością wody.",
+     "en": "Come fasting for an abdominal ultrasound: no food for 6 hours. Still water is fine. Regular medicines can be taken with a little water."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Na USG jamy brzusznej proszę przyjść na czczo, czyli 6 godzin bez jedzenia. Niegazowaną wodę można pić. Pytanie o lek na rozrzedzenie krwi musi rozstrzygnąć lekarz; czy przełączyć do recepcji?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę o przełączenie. Dziękuję za informacje o przygotowaniu."
+  },
+  {
+   "type": "agent",
+   "text": "Łączę z recepcją, chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "Caller asked how to prepare for an abdominal ultrasound (told: fasting 6 hours, still water allowed) and whether to stop a blood-thinning medicine before it. Medication question is for the doctor; caller asked to be transferred to reception."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "Caller asked how to prepare for an abdominal ultrasound (told: fasting 6 hours, still water allowed) and whether to stop a blood-thinning medicine before it. Medication question is for the doctor; caller asked to be transferred to reception."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (caller_asked): Caller asked how to prepare for an abdominal ultrasound (told: fasting 6 hours, still water allowed) and whether to stop a blood-thinning medicine before it. Medication question is for the doctor; caller asked to be transferred to reception."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, jak się przygotować do USG jamy brzusznej. I czy przed badaniem mam odstawić lek na rozrzedzenie krwi?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam informacje o przygotowaniu do badania. Pytania o leki musi rozstrzygnąć lekarz, ja nie mogę doradzać."
+  },
+  {
+   "who": "agent",
+   "text": "Na USG jamy brzusznej proszę przyjść na czczo, czyli 6 godzin bez jedzenia. Niegazowaną wodę można pić. Pytanie o lek na rozrzedzenie krwi musi rozstrzygnąć lekarz; czy przełączyć do recepcji?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę o przełączenie. Dziękuję za informacje o przygotowaniu."
+  },
+  {
+   "who": "agent",
+   "text": "Łączę z recepcją, chwileczkę."
+  }
+ ],
+ "est_seconds": 47.2,
+ "wall_s": 19.5,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006648,
+   "input_tokens": 37898,
+   "output_tokens": 1851
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.068244,
+   "input_tokens": 17699,
+   "output_tokens": 506
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C195/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, jak się przygotować do USG jamy brzusznej. I czy przed badaniem mam odstawić lek na rozrzedzenie krwi?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8718,
+    "output_tokens": 142,
+    "cost_usd": 0.032486,
+    "latency_s": 2.27,
+    "api_s": 1.316
+   }
+  },
+  {
+   "key": "C195/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "usg_abdomen"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam informacje o przygotowaniu do badania. Pytania o leki musi rozstrzygnąć lekarz, ja nie mogę doradzać."
+   },
+   "usage": {
+    "input_tokens": 12389,
+    "output_tokens": 482,
+    "cost_usd": 0.002596,
+    "latency_s": 4.041,
+    "api_s": 3.047
+   }
+  },
+  {
+   "key": "C195/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Na USG jamy brzusznej proszę przyjść na czczo, czyli 6 godzin bez jedzenia. Niegazowaną wodę można pić. Pytanie o lek na rozrzedzenie krwi musi rozstrzygnąć lekarz; czy przełączyć do recepcji?"
+   },
+   "usage": {
+    "input_tokens": 12679,
+    "output_tokens": 959,
+    "cost_usd": 0.002148,
+    "latency_s": 5.812,
+    "api_s": 4.951
+   }
+  },
+  {
+   "key": "C195/caller/1",
+   "raw": {
+    "say": "Tak, poproszę o przełączenie. Dziękuję za informacje o przygotowaniu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8981,
+    "output_tokens": 364,
+    "cost_usd": 0.035758,
+    "latency_s": 3.706,
+    "api_s": 2.705
+   }
+  },
+  {
+   "key": "C195/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "Caller asked how to prepare for an abdominal ultrasound (told: fasting 6 hours, still water allowed) and whether to stop a blood-thinning medicine before it. Medication question is for the doctor; caller asked to be transferred to reception."
+      }
+     }
+    ],
+    "say": "Łączę z recepcją, chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 12830,
+    "output_tokens": 410,
+    "cost_usd": 0.001904,
+    "latency_s": 3.653,
+    "api_s": 2.668
+   }
+  }
+ ]
+}

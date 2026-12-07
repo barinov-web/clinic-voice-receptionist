@@ -1,0 +1,448 @@
+{
+ "id": "C075",
+ "run": "test-sonnet",
+ "story": "no_slot_waitlist",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Мені потрібно записатися на МРТ у Вроцлаві, на неділю, тринадцятого грудня, після тринадцятої години."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-13",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "На жаль, на неділю, 13 грудня, після 13:00 вільних місць на МРТ у Вроцлаві немає. Чи підійде інший день?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "На жаль, інший день мені не підійде, я можу тільки в цю неділю, тринадцятого грудня, після тринадцятої, через роботу. Чи є можливість записатися в листу очікування?"
+  },
+  {
+   "type": "agent",
+   "text": "Так, можу записати вас до листа очікування. Назвіть, будь ласка, ваше повне ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мене звати Олександр Лугowak. Ołeksandr Łuhowak."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Назвіть, будь ласка, вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Двадцwork шостого серпня тисяча дев'ятсот дев'яностого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ołeksandr Łuhowak",
+    "birth_date": "1990-08-26"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, записую вас до листа очікування.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-13",
+    "time_from": "13:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, ви в листі очікування на МРТ у Вроцлаві, на неділю, 13 грудня, після 13:00. Якщо місце з'явиться, ви отримаєте SMS. Чим ще можу допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, більше нічого не потрібно. До побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0011",
+   "specialty": "mri"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0011",
+   "specialty": "mri",
+   "city": "Wrocław",
+   "date_from": "2026-12-13",
+   "date_to": "2026-12-13",
+   "time_from": "13:00",
+   "time_to": null,
+   "created_at": "2026-12-07T17:52",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0011"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "uk",
+  "lines": [
+   "Waiting list: mri, Wrocław, 2026-12-13 to 2026-12-13."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Мені потрібно записатися на МРТ у Вроцлаві, на неділю, тринадцятого грудня, після тринадцятої години."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "На жаль, на неділю, 13 грудня, після 13:00 вільних місць на МРТ у Вроцлаві немає. Чи підійде інший день?"
+  },
+  {
+   "who": "caller",
+   "text": "На жаль, інший день мені не підійде, я можу тільки в цю неділю, тринадцятого грудня, після тринадцятої, через роботу. Чи є можливість записатися в листу очікування?"
+  },
+  {
+   "who": "agent",
+   "text": "Так, можу записати вас до листа очікування. Назвіть, будь ласка, ваше повне ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Мене звати Олександр Лугowak. [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Назвіть, будь ласка, вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Двадцwork шостого серпня тисяча дев'ятсот дев'яностого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, записую вас до листа очікування."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, ви в листі очікування на МРТ у Вроцлаві, на неділю, 13 грудня, після 13:00. Якщо місце з'явиться, ви отримаєте SMS. Чим ще можу допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, більше нічого не потрібно. До побачення!"
+  }
+ ],
+ "est_seconds": 75.6,
+ "wall_s": 42.7,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.265247,
+   "input_tokens": 101601,
+   "output_tokens": 1770
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.136047,
+   "input_tokens": 45243,
+   "output_tokens": 572
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C075/caller/0",
+   "raw": {
+    "say": "Добрий день! Мені потрібно записатися на МРТ у Вроцлаві, на неділю, тринадцятого грудня, після тринадцятої години.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8791,
+    "output_tokens": 128,
+    "cost_usd": 0.002163,
+    "latency_s": 2.514,
+    "api_s": 1.381
+   }
+  },
+  {
+   "key": "C075/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-13",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 25014,
+    "output_tokens": 442,
+    "cost_usd": 0.053589,
+    "latency_s": 6.308,
+    "api_s": 3.981
+   }
+  },
+  {
+   "key": "C075/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "На жаль, на неділю, 13 грудня, після 13:00 вільних місць на МРТ у Вроцлаві немає. Чи підійде інший день?"
+   },
+   "usage": {
+    "input_tokens": 12506,
+    "output_tokens": 243,
+    "cost_usd": 0.034459,
+    "latency_s": 3.631,
+    "api_s": 2.238
+   }
+  },
+  {
+   "key": "C075/caller/1",
+   "raw": {
+    "say": "На жаль, інший день мені не підійде, я можу тільки в цю неділю, тринадцятого грудня, після тринадцятої, через роботу. Чи є можливість записатися в листу очікування?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8939,
+    "output_tokens": 142,
+    "cost_usd": 0.033085,
+    "latency_s": 2.723,
+    "api_s": 1.44
+   }
+  },
+  {
+   "key": "C075/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Так, можу записати вас до листа очікування. Назвіть, будь ласка, ваше повне ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 12641,
+    "output_tokens": 222,
+    "cost_usd": 0.034789,
+    "latency_s": 3.455,
+    "api_s": 2.085
+   }
+  },
+  {
+   "key": "C075/caller/2",
+   "raw": {
+    "say": "Мене звати Олександр Лугowak. Ołeksandr Łuhowak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9066,
+    "output_tokens": 103,
+    "cost_usd": 0.033203,
+    "latency_s": 3.564,
+    "api_s": 1.169
+   }
+  },
+  {
+   "key": "C075/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Назвіть, будь ласка, вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 12726,
+    "output_tokens": 178,
+    "cost_usd": 0.034689,
+    "latency_s": 3.147,
+    "api_s": 1.771
+   }
+  },
+  {
+   "key": "C075/caller/3",
+   "raw": {
+    "say": "Двадцwork шостого серпня тисяча дев'ятсот дев'яностого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9136,
+    "output_tokens": 104,
+    "cost_usd": 0.033493,
+    "latency_s": 2.745,
+    "api_s": 1.455
+   }
+  },
+  {
+   "key": "C075/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ołeksandr Łuhowak",
+       "birth_date": "1990-08-26"
+      }
+     }
+    ],
+    "say": "Дякую, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 12795,
+    "output_tokens": 211,
+    "cost_usd": 0.035295,
+    "latency_s": 4.156,
+    "api_s": 1.747
+   }
+  },
+  {
+   "key": "C075/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-13",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Дякую, записую вас до листа очікування."
+   },
+   "usage": {
+    "input_tokens": 12888,
+    "output_tokens": 297,
+    "cost_usd": 0.036527,
+    "latency_s": 4.073,
+    "api_s": 2.158
+   }
+  },
+  {
+   "key": "C075/agent/3/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, ви в листі очікування на МРТ у Вроцлаві, на неділю, 13 грудня, після 13:00. Якщо місце з'явиться, ви отримаєте SMS. Чим ще можу допомогти?"
+   },
+   "usage": {
+    "input_tokens": 13031,
+    "output_tokens": 177,
+    "cost_usd": 0.035899,
+    "latency_s": 2.656,
+    "api_s": 1.493
+   }
+  },
+  {
+   "key": "C075/caller/4",
+   "raw": {
+    "say": "Дякую, більше нічого не потрібно. До побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9311,
+    "output_tokens": 95,
+    "cost_usd": 0.034103,
+    "latency_s": 3.702,
+    "api_s": 1.042
+   }
+  }
+ ]
+}

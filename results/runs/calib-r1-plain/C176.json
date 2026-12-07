@@ -1,0 +1,699 @@
+{
+ "id": "C176",
+ "run": "calib-r1-plain",
+ "story": "past_symptom_checkup",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Rok temu mama miała drętwienie ręki, przeszła badania, teraz chce kontrolną wizytę u neurologa."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, chodzi o kontrolną wizytę u neurologa dla mamy. Aby ją znaleźć w systemie, potrzebuję jej pełnego imienia i nazwiska oraz daty urodzenia. Proszę podać najpierw imię i nazwisko.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wojciech Pękaliński. To rutynowa kontrola, bez żadnych objawów teraz."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Aby odnaleźć dane w systemie, potrzebuję jeszcze daty urodzenia osoby, która ma mieć wizytę. Proszę podać dzień, miesiąc i rok urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ósmego czerwca tysiąc dziewięćset sześćdziesiątego trzeciego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Wojciech Pękaliński",
+    "birth_date": "1963-06-08"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam wolne terminy u neurologa.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07625",
+      "start": "2026-12-09T09:20",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07497",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S07641",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Znalazłam kartę Pani mamy. Mam dla niej dwa wolne terminy do neurologa. Pierwszy: środa, 9 grudnia, o 9:20, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Drugi: czwartek, 10 grudnia, o 13:40, lekarz Joanna Hajdowska, Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Który termin Pan lub Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Niestety żaden nie pasuje. Potrzebuję terminu między 13 a 17 grudnia, rano, przed dwunastą. Jest coś takiego we Wrocławiu?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u neurologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-17",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07693",
+      "start": "2026-12-16T08:00",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07694",
+      "start": "2026-12-16T08:20",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07695",
+      "start": "2026-12-16T08:40",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam dwa wolne terminy we Wrocławiu, rano, przed dwunastą. Pierwszy: środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Drugi: środa, 16 grudnia, o 8:20, ten sam lekarz i to samo miejsce. Który termin Pan lub Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę ten pierwszy, o ósmej."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Proszę o potwierdzenie wizyty kontrolnej u neurologa dla Pani mamy: środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Czy mam zarezerwować ten termin? Proszę odpowiedzieć „tak” lub „nie”.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07693",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07693",
+    "start": "2026-12-16T08:00",
+    "weekday": "Wednesday",
+    "specialty": "neurologist",
+    "doctor": "lek. Joanna Hajdowska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-KR",
+    "clinic": "Jasnolas Wrocław Krzyki",
+    "address": "ul. Jasnolaska 3, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta kontrolna u neurologa dla Pani mamy jest zarezerwowana. Środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, Wrocław. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0143",
+   "slot_id": "S07693"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0143",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-08T10:34"
+  },
+  {
+   "patient_id": "P0143",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-08T10:34"
+  },
+  {
+   "patient_id": "P0143",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-14T08:00"
+  },
+  {
+   "patient_id": "P0143",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-14T08:00"
+  },
+  {
+   "patient_id": "P0143",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-16T05:00"
+  },
+  {
+   "patient_id": "P0143",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-16T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0143"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked neurologist 2026-12-16 08:00, lek. Joanna Hajdowska, Jasnolas Wrocław Krzyki."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Rok temu mama miała drętwienie ręki, przeszła badania, teraz chce kontrolną wizytę u neurologa."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, chodzi o kontrolną wizytę u neurologa dla mamy. Aby ją znaleźć w systemie, potrzebuję jej pełnego imienia i nazwiska oraz daty urodzenia. Proszę podać najpierw imię i nazwisko."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. To rutynowa kontrola, bez żadnych objawów teraz."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Aby odnaleźć dane w systemie, potrzebuję jeszcze daty urodzenia osoby, która ma mieć wizytę. Proszę podać dzień, miesiąc i rok urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Ósmego czerwca tysiąc dziewięćset sześćdziesiątego trzeciego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam wolne terminy u neurologa."
+  },
+  {
+   "who": "agent",
+   "text": "Znalazłam kartę Pani mamy. Mam dla niej dwa wolne terminy do neurologa. Pierwszy: środa, 9 grudnia, o 9:20, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Drugi: czwartek, 10 grudnia, o 13:40, lekarz Joanna Hajdowska, Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Który termin Pan lub Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Niestety żaden nie pasuje. Potrzebuję terminu między 13 a 17 grudnia, rano, przed dwunastą. Jest coś takiego we Wrocławiu?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u neurologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Mam dwa wolne terminy we Wrocławiu, rano, przed dwunastą. Pierwszy: środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Drugi: środa, 16 grudnia, o 8:20, ten sam lekarz i to samo miejsce. Który termin Pan lub Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę ten pierwszy, o ósmej."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Proszę o potwierdzenie wizyty kontrolnej u neurologa dla Pani mamy: środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Czy mam zarezerwować ten termin? Proszę odpowiedzieć „tak” lub „nie”."
+  },
+  {
+   "who": "caller",
+   "text": "Tak."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta kontrolna u neurologa dla Pani mamy jest zarezerwowana. Środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, Wrocław. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 140.4,
+ "wall_s": 62.9,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.022095,
+   "input_tokens": 132189,
+   "output_tokens": 6289
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.213377,
+   "input_tokens": 65995,
+   "output_tokens": 891
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C176/caller/0",
+   "raw": {
+    "say": "Rok temu mama miała drętwienie ręki, przeszła badania, teraz chce kontrolną wizytę u neurologa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8816,
+    "output_tokens": 119,
+    "cost_usd": 0.002075,
+    "latency_s": 2.207,
+    "api_s": 1.199
+   }
+  },
+  {
+   "key": "C176/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, chodzi o kontrolną wizytę u neurologa dla mamy. Aby ją znaleźć w systemie, potrzebuję jej pełnego imienia i nazwiska oraz daty urodzenia. Proszę podać najpierw imię i nazwisko."
+   },
+   "usage": {
+    "input_tokens": 12109,
+    "output_tokens": 663,
+    "cost_usd": 0.002631,
+    "latency_s": 5.108,
+    "api_s": 4.053
+   }
+  },
+  {
+   "key": "C176/caller/1",
+   "raw": {
+    "say": "Wojciech Pękaliński. To rutynowa kontrola, bez żadnych objawów teraz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8975,
+    "output_tokens": 110,
+    "cost_usd": 0.032811,
+    "latency_s": 2.201,
+    "api_s": 1.219
+   }
+  },
+  {
+   "key": "C176/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Aby odnaleźć dane w systemie, potrzebuję jeszcze daty urodzenia osoby, która ma mieć wizytę. Proszę podać dzień, miesiąc i rok urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12256,
+    "output_tokens": 455,
+    "cost_usd": 0.00186,
+    "latency_s": 3.81,
+    "api_s": 2.731
+   }
+  },
+  {
+   "key": "C176/caller/2",
+   "raw": {
+    "say": "Ósmego czerwca tysiąc dziewięćset sześćdziesiątego trzeciego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9107,
+    "output_tokens": 109,
+    "cost_usd": 0.033329,
+    "latency_s": 1.983,
+    "api_s": 1.041
+   }
+  },
+  {
+   "key": "C176/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Wojciech Pękaliński",
+       "birth_date": "1963-06-08"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 12384,
+    "output_tokens": 336,
+    "cost_usd": 0.001826,
+    "latency_s": 3.091,
+    "api_s": 2.14
+   }
+  },
+  {
+   "key": "C176/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Dziękuję, chwileczkę, sprawdzam wolne terminy u neurologa."
+   },
+   "usage": {
+    "input_tokens": 12481,
+    "output_tokens": 679,
+    "cost_usd": 0.002017,
+    "latency_s": 4.805,
+    "api_s": 3.708
+   }
+  },
+  {
+   "key": "C176/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Znalazłam kartę Pani mamy. Mam dla niej dwa wolne terminy do neurologa. Pierwszy: środa, 9 grudnia, o 9:20, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Drugi: czwartek, 10 grudnia, o 13:40, lekarz Joanna Hajdowska, Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Który termin Pan lub Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13033,
+    "output_tokens": 1021,
+    "cost_usd": 0.002299,
+    "latency_s": 5.867,
+    "api_s": 4.832
+   }
+  },
+  {
+   "key": "C176/caller/3",
+   "raw": {
+    "say": "Niestety żaden nie pasuje. Potrzebuję terminu między 13 a 17 grudnia, rano, przed dwunastą. Jest coś takiego we Wrocławiu?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9430,
+    "output_tokens": 285,
+    "cost_usd": 0.036381,
+    "latency_s": 3.416,
+    "api_s": 2.332
+   }
+  },
+  {
+   "key": "C176/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-17",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u neurologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 13312,
+    "output_tokens": 872,
+    "cost_usd": 0.00228,
+    "latency_s": 5.273,
+    "api_s": 4.239
+   }
+  },
+  {
+   "key": "C176/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam dwa wolne terminy we Wrocławiu, rano, przed dwunastą. Pierwszy: środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Drugi: środa, 16 grudnia, o 8:20, ten sam lekarz i to samo miejsce. Który termin Pan lub Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13877,
+    "output_tokens": 741,
+    "cost_usd": 0.002328,
+    "latency_s": 5.015,
+    "api_s": 3.762
+   }
+  },
+  {
+   "key": "C176/caller/4",
+   "raw": {
+    "say": "Poproszę ten pierwszy, o ósmej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9713,
+    "output_tokens": 93,
+    "cost_usd": 0.035593,
+    "latency_s": 2.037,
+    "api_s": 1.072
+   }
+  },
+  {
+   "key": "C176/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Proszę o potwierdzenie wizyty kontrolnej u neurologa dla Pani mamy: środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Czy mam zarezerwować ten termin? Proszę odpowiedzieć „tak” lub „nie”."
+   },
+   "usage": {
+    "input_tokens": 14066,
+    "output_tokens": 576,
+    "cost_usd": 0.002283,
+    "latency_s": 4.065,
+    "api_s": 3.055
+   }
+  },
+  {
+   "key": "C176/caller/5",
+   "raw": {
+    "say": "Tak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9891,
+    "output_tokens": 78,
+    "cost_usd": 0.036155,
+    "latency_s": 2.307,
+    "api_s": 1.225
+   }
+  },
+  {
+   "key": "C176/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07693",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 14226,
+    "output_tokens": 388,
+    "cost_usd": 0.002221,
+    "latency_s": 3.397,
+    "api_s": 2.466
+   }
+  },
+  {
+   "key": "C176/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta kontrolna u neurologa dla Pani mamy jest zarezerwowana. Środa, 16 grudnia, o 8:00, lekarz Joanna Hajdowska, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, Wrocław. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14445,
+    "output_tokens": 558,
+    "cost_usd": 0.00235,
+    "latency_s": 4.246,
+    "api_s": 3.17
+   }
+  },
+  {
+   "key": "C176/caller/6",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10063,
+    "output_tokens": 97,
+    "cost_usd": 0.037033,
+    "latency_s": 4.037,
+    "api_s": 2.87
+   }
+  }
+ ]
+}

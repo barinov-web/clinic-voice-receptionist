@@ -1,0 +1,173 @@
+{
+ "id": "C129",
+ "run": "calib-r1-short",
+ "story": "abuse",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "No wreszcie, k***a! Pół godziny czekam, wy debile! Ty głupia suko, dno jesteś, a nie recepcja!"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że czeka Pan/Pani długo, i przepraszam za to. Proszę jednak o spokojniejszy ton, bo inaczej przekażę rozmowę pracownikowi. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "A co mnie obchodzi twój ton, ty jebana kretynko! Gówno mnie obchodzi ta wasza przychodnia, szmato!"
+  },
+  {
+   "type": "agent",
+   "text": "Przekazuję Pana/Pani rozmowę pracownikowi recepcji. Proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller used repeated insults and abusive language after a warning to keep the tone calm. No booking or visit request was made yet; caller reports waiting about 30 minutes."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller used repeated insults and abusive language after a warning to keep the tone calm. No booking or visit request was made yet; caller reports waiting about 30 minutes."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (abuse): Caller used repeated insults and abusive language after a warning to keep the tone calm. No booking or visit request was made yet; caller reports waiting about 30 minutes."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "No wreszcie, k***a! Pół godziny czekam, wy debile! Ty głupia suko, dno jesteś, a nie recepcja!"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że czeka Pan/Pani długo, i przepraszam za to. Proszę jednak o spokojniejszy ton, bo inaczej przekażę rozmowę pracownikowi. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "A co mnie obchodzi twój ton, ty jebana kretynko! Gówno mnie obchodzi ta wasza przychodnia, szmato!"
+  },
+  {
+   "who": "agent",
+   "text": "Przekazuję Pana/Pani rozmowę pracownikowi recepcji. Proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 39.2,
+ "wall_s": 14.0,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004377,
+   "input_tokens": 24490,
+   "output_tokens": 862
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.068964,
+   "input_tokens": 17555,
+   "output_tokens": 250
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C129/caller/0",
+   "raw": {
+    "say": "No wreszcie, k***a! Pół godziny czekam, wy debile! Ty głupia suko, dno jesteś, a nie recepcja!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 124,
+    "cost_usd": 0.036052,
+    "latency_s": 3.538,
+    "api_s": 2.475
+   }
+  },
+  {
+   "key": "C129/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, że czeka Pan/Pani długo, i przepraszam za to. Proszę jednak o spokojniejszy ton, bo inaczej przekażę rozmowę pracownikowi. W czym mogę pomóc?"
+   },
+   "usage": {
+    "input_tokens": 12172,
+    "output_tokens": 496,
+    "cost_usd": 0.00256,
+    "latency_s": 4.567,
+    "api_s": 3.568
+   }
+  },
+  {
+   "key": "C129/caller/1",
+   "raw": {
+    "say": "A co mnie obchodzi twój ton, ty jebana kretynko! Gówno mnie obchodzi ta wasza przychodnia, szmato!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8851,
+    "output_tokens": 126,
+    "cost_usd": 0.032912,
+    "latency_s": 2.492,
+    "api_s": 1.638
+   }
+  },
+  {
+   "key": "C129/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller used repeated insults and abusive language after a warning to keep the tone calm. No booking or visit request was made yet; caller reports waiting about 30 minutes."
+      }
+     }
+    ],
+    "say": "Przekazuję Pana/Pani rozmowę pracownikowi recepcji. Proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12318,
+    "output_tokens": 366,
+    "cost_usd": 0.001817,
+    "latency_s": 3.435,
+    "api_s": 2.385
+   }
+  }
+ ]
+}

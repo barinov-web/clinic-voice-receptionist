@@ -1,0 +1,1036 @@
+{
+ "id": "C098",
+ "run": "loop-test",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, ja chcę zapisać się do lekarza, do internisty, proszę.",
+   "said": "Dzień dobry. Ja chcę zapisać się do lekarza. Do internisty, proszę."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u internisty. Proszę powiedzieć imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Switłana do Falewycz. Przepraszam, czy mogę mówić po rosyjsku?",
+   "said": "Switłana Dowhalewycz. Przepraszam, czy mogę mówić po rosyjsku?"
+  },
+  {
+   "type": "agent",
+   "text": "Да, конечно, можем говорить по-русски. Назовите, пожалуйста, дату рождения пациентки.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "20 апреля 1955 года.",
+   "said": "Двадцатое апреля тысяча девятьсот пятьдесят пятого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, проверяю данные.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Switłana Falewycz",
+    "birth_date": "1955-04-20"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Извините, с такими данными пациентку не нашла. Это будет первый визит в наши клиники?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, я уже была у вас раньше. Я ваша пациентка. Может быть, вы можете проверить еще раз? Мой номер телефона плюс 48 999 954 710.",
+   "said": "Нет, я уже была у вас раньше. Я ваша пациентка. Может быть, вы можете проверить ещё раз? Мой номер телефона плюс сорок восемь девятьсот девяносто девять, девятьсот пятьдесят четыре, семьсот десять."
+  },
+  {
+   "type": "agent",
+   "text": "Понимаю, давайте попробуем ещё раз. Пожалуйста, продиктуйте фамилию по буквам, как она записана в регистратуре.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, конечно. Фамилия Довгалевич. Пишется так. Д. О. В. Г. А. Л. Е. В. И. Че имя Светлана. Через С. В. Е. Т. Л. А. Н. А.",
+   "said": "Да, конечно. Фамилия Довгалевич. Пишется так: Д, О, В, Г, А, Л, Е, В, И, Ч. Имя Светлана, через С, В, Е, Т, Л, А, Н, А."
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, проверяю ещё раз.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Swietłana Dowgalewicz",
+    "birth_date": "1955-04-20"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, нашла вас в системе. Одну секунду, ищу свободное время у терапевта.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00623",
+      "start": "2026-12-11T09:30",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S01007",
+      "start": "2026-12-11T09:30",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Tomasz Jaromski",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00627",
+      "start": "2026-12-11T10:30",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, нашла вас в системе. Ближайшее время к терапевту сегодня, в пятницу, 11 декабря. Первый вариант: в 9:30, доктор Дамиан Совиник, клиника Кшики, улица Ясноласка 3. Второй вариант: в 9:30, доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Спасибо, но 11 декабря мне не подходит. Мне нужно в пятницу, 18, или в субботу, 19 декабря, в любое время, во Врацлаве. Есть что-нибудь на эти дни?",
+   "said": "Спасибо, но одиннадцатое декабря мне не подходит. Мне нужно в пятницу, восемнадцатого, или в субботу, девятнадцатого декабря, в любое время. Во Вроцлаве. Есть что-нибудь на эти дни?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, ищу свободное время на пятницу и субботу.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-18",
+    "date_to": "2026-12-19"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01076",
+      "start": "2026-12-18T08:45",
+      "weekday": "Friday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Tomasz Jaromski",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00695",
+      "start": "2026-12-18T09:30",
+      "weekday": "Friday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S01984",
+      "start": "2026-12-18T09:45",
+      "weekday": "Friday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "В пятницу, 18 декабря, есть два времени: в 8:45 у доктора Томаша Яромского в клинике Старе Място или в 9:30 у доктора Дамиана Совиника в клинике Кшики. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Давайте на 8.45 к доктору Яромскому в клинику Старе Място. Это во Вратславе, да?",
+   "said": "Давайте на восемь сорок пять, к доктору Яромскому, в клинику Старе Място. Это во Вроцлаве, да?"
+  },
+  {
+   "type": "agent",
+   "text": "Да, клиника находится во Вроцлаве. Проверьте, пожалуйста: пятница, 18 декабря, в 8:45, терапевт доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Записать вас на это время?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, пожалуйста, запишите меня на это время."
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, записываю вас.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01076",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01076",
+    "start": "2026-12-18T08:45",
+    "weekday": "Friday",
+    "relative_day": "in 7 days",
+    "specialty": "internist",
+    "doctor": "dr n. med. Tomasz Jaromski",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, вы записаны: пятница, 18 декабря, в 8:45, доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Большое спасибо, до свидания.",
+   "said": "Нет, больше ничего не нужно. Большое спасибо, до свидания!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0528",
+   "slot_id": "S01076"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0528",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-11T08:30"
+  },
+  {
+   "patient_id": "P0528",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-16T08:45"
+  },
+  {
+   "patient_id": "P0528",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-18T05:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0528"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked internist 2026-12-18 08:45, dr n. med. Tomasz Jaromski, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, ja chcę zapisać się do lekarza, do internisty, proszę."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u internisty. Proszę powiedzieć imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Switłana do Falewycz. Przepraszam, czy mogę mówić po rosyjsku?"
+  },
+  {
+   "who": "agent",
+   "text": "Да, конечно, можем говорить по-русски. Назовите, пожалуйста, дату рождения пациентки."
+  },
+  {
+   "who": "caller",
+   "text": "20 апреля 1955 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, проверяю данные."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, с такими данными пациентку не нашла. Это будет первый визит в наши клиники?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, я уже была у вас раньше. Я ваша пациентка. Может быть, вы можете проверить еще раз? Мой номер телефона плюс [PHONE]."
+  },
+  {
+   "who": "agent",
+   "text": "Понимаю, давайте попробуем ещё раз. Пожалуйста, продиктуйте фамилию по буквам, как она записана в регистратуре."
+  },
+  {
+   "who": "caller",
+   "text": "Да, конечно. Фамилия Довгалевич. Пишется так. Д. О. В. Г. А. Л. Е. В. И. Че имя Светлана. Через С. В. Е. Т. Л. А. Н. А."
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, проверяю ещё раз."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, нашла вас в системе. Одну секунду, ищу свободное время у терапевта."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, нашла вас в системе. Ближайшее время к терапевту сегодня, в пятницу, 11 декабря. Первый вариант: в 9:30, доктор Дамиан Совиник, клиника Кшики, улица Ясноласка 3. Второй вариант: в 9:30, доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Спасибо, но 11 декабря мне не подходит. Мне нужно в пятницу, 18, или в субботу, 19 декабря, в любое время, во Врацлаве. Есть что-нибудь на эти дни?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, ищу свободное время на пятницу и субботу."
+  },
+  {
+   "who": "agent",
+   "text": "В пятницу, 18 декабря, есть два времени: в 8:45 у доктора Томаша Яромского в клинике Старе Място или в 9:30 у доктора Дамиана Совиника в клинике Кшики. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Давайте на 8.45 к доктору Яромскому в клинику Старе Място. Это во Вратславе, да?"
+  },
+  {
+   "who": "agent",
+   "text": "Да, клиника находится во Вроцлаве. Проверьте, пожалуйста: пятница, 18 декабря, в 8:45, терапевт доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Записать вас на это время?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, пожалуйста, запишите меня на это время."
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, записываю вас."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, вы записаны: пятница, 18 декабря, в 8:45, доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Большое спасибо, до свидания."
+  }
+ ],
+ "est_seconds": 165.6,
+ "wall_s": 104.7,
+ "usage": {
+  "agent": {
+   "calls": 13,
+   "cost_usd": 0.027886,
+   "input_tokens": 174172,
+   "output_tokens": 8680
+  },
+  "caller": {
+   "calls": 9,
+   "cost_usd": 0.282734,
+   "input_tokens": 84452,
+   "output_tokens": 1215
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C098/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę zapisać się do lekarza. Do internisty, proszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8797,
+    "output_tokens": 109,
+    "cost_usd": 0.001974,
+    "latency_s": 2.043,
+    "api_s": 1.102
+   }
+  },
+  {
+   "key": "C098/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę u internisty. Proszę powiedzieć imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12360,
+    "output_tokens": 431,
+    "cost_usd": 0.001819,
+    "latency_s": 4.014,
+    "api_s": 3.021
+   }
+  },
+  {
+   "key": "C098/caller/1",
+   "raw": {
+    "say": "Switłana Dowhalewycz. Przepraszam, czy mogę mówić po rosyjsku?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8895,
+    "output_tokens": 110,
+    "cost_usd": 0.032565,
+    "latency_s": 2.33,
+    "api_s": 1.175
+   }
+  },
+  {
+   "key": "C098/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Да, конечно, можем говорить по-русски. Назовите, пожалуйста, дату рождения пациентки."
+   },
+   "usage": {
+    "input_tokens": 12454,
+    "output_tokens": 499,
+    "cost_usd": 0.001872,
+    "latency_s": 4.169,
+    "api_s": 3.183
+   }
+  },
+  {
+   "key": "C098/caller/2",
+   "raw": {
+    "say": "Двадцатое апреля тысяча девятьсот пятьдесят пятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8986,
+    "output_tokens": 103,
+    "cost_usd": 0.032859,
+    "latency_s": 2.079,
+    "api_s": 1.126
+   }
+  },
+  {
+   "key": "C098/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Switłana Falewycz",
+       "birth_date": "1955-04-20"
+      }
+     }
+    ],
+    "say": "Одну секунду, проверяю данные."
+   },
+   "usage": {
+    "input_tokens": 12518,
+    "output_tokens": 379,
+    "cost_usd": 0.001825,
+    "latency_s": 3.429,
+    "api_s": 2.366
+   }
+  },
+  {
+   "key": "C098/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, с такими данными пациентку не нашла. Это будет первый визит в наши клиники?"
+   },
+   "usage": {
+    "input_tokens": 12607,
+    "output_tokens": 504,
+    "cost_usd": 0.001905,
+    "latency_s": 4.299,
+    "api_s": 3.227
+   }
+  },
+  {
+   "key": "C098/caller/3",
+   "raw": {
+    "say": "Нет, я уже была у вас раньше. Я ваша пациентка. Может быть, вы можете проверить ещё раз? Мой номер телефона плюс сорок восемь девятьсот девяносто девять, девятьсот пятьдесят четыре, семьсот десять.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9089,
+    "output_tokens": 168,
+    "cost_usd": 0.033921,
+    "latency_s": 3.935,
+    "api_s": 2.841
+   }
+  },
+  {
+   "key": "C098/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Понимаю, давайте попробуем ещё раз. Пожалуйста, продиктуйте фамилию по буквам, как она записана в регистратуре."
+   },
+   "usage": {
+    "input_tokens": 12715,
+    "output_tokens": 593,
+    "cost_usd": 0.001971,
+    "latency_s": 5.78,
+    "api_s": 4.845
+   }
+  },
+  {
+   "key": "C098/caller/4",
+   "raw": {
+    "say": "Да, конечно. Фамилия Довгалевич. Пишется так: Д, О, В, Г, А, Л, Е, В, И, Ч. Имя Светлана, через С, В, Е, Т, Л, А, Н, А.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9252,
+    "output_tokens": 154,
+    "cost_usd": 0.034433,
+    "latency_s": 2.971,
+    "api_s": 1.888
+   }
+  },
+  {
+   "key": "C098/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Swietłana Dowgalewicz",
+       "birth_date": "1955-04-20"
+      }
+     }
+    ],
+    "say": "Одну секунду, проверяю ещё раз."
+   },
+   "usage": {
+    "input_tokens": 12859,
+    "output_tokens": 584,
+    "cost_usd": 0.001995,
+    "latency_s": 4.323,
+    "api_s": 3.256
+   }
+  },
+  {
+   "key": "C098/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Спасибо, нашла вас в системе. Одну секунду, ищу свободное время у терапевта."
+   },
+   "usage": {
+    "input_tokens": 12958,
+    "output_tokens": 614,
+    "cost_usd": 0.00203,
+    "latency_s": 5.147,
+    "api_s": 3.901
+   }
+  },
+  {
+   "key": "C098/agent/4/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, нашла вас в системе. Ближайшее время к терапевту сегодня, в пятницу, 11 декабря. Первый вариант: в 9:30, доктор Дамиан Совиник, клиника Кшики, улица Ясноласка 3. Второй вариант: в 9:30, доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13540,
+    "output_tokens": 1290,
+    "cost_usd": 0.002485,
+    "latency_s": 7.729,
+    "api_s": 6.799
+   }
+  },
+  {
+   "key": "C098/caller/5",
+   "raw": {
+    "say": "Спасибо, но одиннадцатое декабря мне не подходит. Мне нужно в пятницу, восемнадцатого, или в субботу, девятнадцатого декабря, в любое время. Во Вроцлаве. Есть что-нибудь на эти дни?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9573,
+    "output_tokens": 256,
+    "cost_usd": 0.036737,
+    "latency_s": 3.346,
+    "api_s": 2.255
+   }
+  },
+  {
+   "key": "C098/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-18",
+       "date_to": "2026-12-19"
+      }
+     }
+    ],
+    "say": "Одну секунду, ищу свободное время на пятницу и субботу."
+   },
+   "usage": {
+    "input_tokens": 13780,
+    "output_tokens": 616,
+    "cost_usd": 0.002196,
+    "latency_s": 4.435,
+    "api_s": 3.49
+   }
+  },
+  {
+   "key": "C098/agent/5/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "В пятницу, 18 декабря, есть два времени: в 8:45 у доктора Томаша Яромского в клинике Старе Място или в 9:30 у доктора Дамиана Совиника в клинике Кшики. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 14369,
+    "output_tokens": 1315,
+    "cost_usd": 0.002663,
+    "latency_s": 7.649,
+    "api_s": 6.908
+   }
+  },
+  {
+   "key": "C098/caller/6",
+   "raw": {
+    "say": "Давайте на восемь сорок пять, к доктору Яромскому, в клинику Старе Място. Это во Вроцлаве, да?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9802,
+    "output_tokens": 121,
+    "cost_usd": 0.036303,
+    "latency_s": 2.252,
+    "api_s": 1.273
+   }
+  },
+  {
+   "key": "C098/agent/6/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Да, клиника находится во Вроцлаве. Проверьте, пожалуйста: пятница, 18 декабря, в 8:45, терапевт доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Записать вас на это время?"
+   },
+   "usage": {
+    "input_tokens": 14509,
+    "output_tokens": 872,
+    "cost_usd": 0.002469,
+    "latency_s": 5.657,
+    "api_s": 4.802
+   }
+  },
+  {
+   "key": "C098/caller/7",
+   "raw": {
+    "say": "Да, пожалуйста, запишите меня на это время.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9961,
+    "output_tokens": 93,
+    "cost_usd": 0.036659,
+    "latency_s": 2.133,
+    "api_s": 1.077
+   }
+  },
+  {
+   "key": "C098/agent/7/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01076",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну секунду, записываю вас."
+   },
+   "usage": {
+    "input_tokens": 14637,
+    "output_tokens": 367,
+    "cost_usd": 0.002243,
+    "latency_s": 3.544,
+    "api_s": 2.52
+   }
+  },
+  {
+   "key": "C098/agent/7/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, вы записаны: пятница, 18 декабря, в 8:45, доктор Томаш Яромский, клиника Старе Място, улица Зелёных Клёнов 14. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 14866,
+    "output_tokens": 616,
+    "cost_usd": 0.002413,
+    "latency_s": 4.764,
+    "api_s": 3.717
+   }
+  },
+  {
+   "key": "C098/caller/8",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Большое спасибо, до свидания!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10097,
+    "output_tokens": 101,
+    "cost_usd": 0.037283,
+    "latency_s": 2.077,
+    "api_s": 1.085
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Ja chcę zapisać się do lekarza. Do internisty, proszę.",
+   "heard": "Dzień dobry, ja chcę zapisać się do lekarza, do internisty, proszę.",
+   "asr_s": 1.027,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.16,
+   "speaker": 0,
+   "tts_caller_s": 0.588
+  },
+  {
+   "turn": 1,
+   "said": "Switłana Dowhalewycz. Przepraszam, czy mogę mówić po rosyjsku?",
+   "heard": "Switłana do Falewycz. Przepraszam, czy mogę mówić po rosyjsku?",
+   "asr_s": 1.095,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.77,
+   "speaker": 0,
+   "tts_caller_s": 0.544
+  },
+  {
+   "turn": 2,
+   "said": "Двадцатое апреля тысяча девятьсот пятьдесят пятого года.",
+   "heard": "20 апреля 1955 года.",
+   "asr_s": 1.219,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 3.43,
+   "speaker": 0,
+   "tts_caller_s": 0.749
+  },
+  {
+   "turn": 3,
+   "said": "Нет, я уже была у вас раньше. Я ваша пациентка. Может быть, вы можете проверить ещё раз? Мой номер телефона плюс сорок восемь девятьсот девяносто девять, девятьсот пятьдесят четыре, семьсот десять.",
+   "heard": "Нет, я уже была у вас раньше. Я ваша пациентка. Может быть, вы можете проверить еще раз? Мой номер телефона плюс 48 999 954 710.",
+   "asr_s": 1.153,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 13.37,
+   "speaker": 0,
+   "tts_caller_s": 0.747
+  },
+  {
+   "turn": 4,
+   "said": "Да, конечно. Фамилия Довгалевич. Пишется так: Д, О, В, Г, А, Л, Е, В, И, Ч. Имя Светлана, через С, В, Е, Т, Л, А, Н, А.",
+   "heard": "Да, конечно. Фамилия Довгалевич. Пишется так. Д. О. В. Г. А. Л. Е. В. И. Че имя Светлана. Через С. В. Е. Т. Л. А. Н. А.",
+   "asr_s": 1.228,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 14.61,
+   "speaker": 0,
+   "tts_caller_s": 0.747
+  },
+  {
+   "turn": 5,
+   "said": "Спасибо, но одиннадцатое декабря мне не подходит. Мне нужно в пятницу, восемнадцатого, или в субботу, девятнадцатого декабря, в любое время. Во Вроцлаве. Есть что-нибудь на эти дни?",
+   "heard": "Спасибо, но 11 декабря мне не подходит. Мне нужно в пятницу, 18, или в субботу, 19 декабря, в любое время, во Врацлаве. Есть что-нибудь на эти дни?",
+   "asr_s": 1.188,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 13.0,
+   "speaker": 0,
+   "tts_caller_s": 0.751
+  },
+  {
+   "turn": 6,
+   "said": "Давайте на восемь сорок пять, к доктору Яромскому, в клинику Старе Място. Это во Вроцлаве, да?",
+   "heard": "Давайте на 8.45 к доктору Яромскому в клинику Старе Място. Это во Вратславе, да?",
+   "asr_s": 1.051,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 6.72,
+   "speaker": 0,
+   "tts_caller_s": 0.727
+  },
+  {
+   "turn": 7,
+   "said": "Да, пожалуйста, запишите меня на это время.",
+   "heard": "Да, пожалуйста, запишите меня на это время.",
+   "asr_s": 0.962,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 3.32,
+   "speaker": 0,
+   "tts_caller_s": 0.676
+  },
+  {
+   "turn": 8,
+   "said": "Нет, больше ничего не нужно. Большое спасибо, до свидания!",
+   "heard": "Нет, больше ничего не нужно. Большое спасибо, до свидания.",
+   "asr_s": 0.972,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 4.64,
+   "speaker": 0,
+   "tts_caller_s": 0.695
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.027,
+   "model_wall_s": 4.014,
+   "model_api_s": 3.021,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.573,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.095,
+   "model_wall_s": 4.169,
+   "model_api_s": 3.183,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.699,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.219,
+   "model_wall_s": 3.429,
+   "model_api_s": 2.366,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.678,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.153,
+   "model_wall_s": 5.78,
+   "model_api_s": 4.845,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.673,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 1.228,
+   "model_wall_s": 4.323,
+   "model_api_s": 3.256,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.694,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.188,
+   "model_wall_s": 4.435,
+   "model_api_s": 3.49,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.711,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.051,
+   "model_wall_s": 5.657,
+   "model_api_s": 4.802,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.684,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 7,
+   "asr_s": 0.962,
+   "model_wall_s": 3.544,
+   "model_api_s": 2.52,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.664,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

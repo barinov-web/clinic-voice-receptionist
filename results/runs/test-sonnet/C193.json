@@ -1,0 +1,178 @@
+{
+ "id": "C193",
+ "run": "test-sonnet",
+ "story": "preparation",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, good morning. Sorry, my Polish is not good, so I'll speak English. I have an MRI scan coming up and I wanted to ask how to prepare. I also have a pacemaker. Is that a problem?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'll check the preparation for you.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "mri"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "mri",
+    "entry": {
+     "pl": "Na rezonans proszę zabrać skierowanie, jeśli jest, i wcześniejsze wyniki. Przed badaniem trzeba zdjąć metalowe przedmioty i wypełnić ankietę. Rozrusznik serca lub metalowe implanty trzeba zgłosić przy zapisie. Badanie trwa około 40 minut.",
+     "en": "For an MRI bring a referral if you have one and earlier results. Metal objects must be removed and a short form filled in. A pacemaker or metal implants must be reported when booking. The scan takes about 40 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Please bring your referral and earlier results, and remove metal objects. A pacemaker must be reported when booking; whether it's safe is a question for the doctor. Is your scan already booked?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, not booked yet. I don't want to book now. I just wanted to know how to prepare. Thank you, that's helpful. I'll tell them about the pacemaker when I book. Goodbye."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, good morning. Sorry, my Polish is not good, so I'll speak English. I have an MRI scan coming up and I wanted to ask how to prepare. I also have a pacemaker. Is that a problem?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'll check the preparation for you."
+  },
+  {
+   "who": "agent",
+   "text": "Please bring your referral and earlier results, and remove metal objects. A pacemaker must be reported when booking; whether it's safe is a question for the doctor. Is your scan already booked?"
+  },
+  {
+   "who": "caller",
+   "text": "No, not booked yet. I don't want to book now. I just wanted to know how to prepare. Thank you, that's helpful. I'll tell them about the pacemaker when I book. Goodbye."
+  }
+ ],
+ "est_seconds": 57.6,
+ "wall_s": 15.3,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.088939,
+   "input_tokens": 37710,
+   "output_tokens": 693
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035448,
+   "input_tokens": 17592,
+   "output_tokens": 282
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C193/caller/0",
+   "raw": {
+    "say": "Hello, good morning. Sorry, my Polish is not good, so I'll speak English. I have an MRI scan coming up and I wanted to ask how to prepare. I also have a pacemaker. Is that a problem?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8710,
+    "output_tokens": 145,
+    "cost_usd": 0.002325,
+    "latency_s": 2.716,
+    "api_s": 1.491
+   }
+  },
+  {
+   "key": "C193/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "mri"
+      }
+     }
+    ],
+    "say": "One moment, I'll check the preparation for you."
+   },
+   "usage": {
+    "input_tokens": 25008,
+    "output_tokens": 366,
+    "cost_usd": 0.052797,
+    "latency_s": 4.935,
+    "api_s": 3.359
+   }
+  },
+  {
+   "key": "C193/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Please bring your referral and earlier results, and remove metal objects. A pacemaker must be reported when booking; whether it's safe is a question for the doctor. Is your scan already booked?"
+   },
+   "usage": {
+    "input_tokens": 12702,
+    "output_tokens": 327,
+    "cost_usd": 0.036142,
+    "latency_s": 4.224,
+    "api_s": 2.808
+   }
+  },
+  {
+   "key": "C193/caller/1",
+   "raw": {
+    "say": "No, not booked yet. I don't want to book now. I just wanted to know how to prepare. Thank you, that's helpful. I'll tell them about the pacemaker when I book. Goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8882,
+    "output_tokens": 137,
+    "cost_usd": 0.033123,
+    "latency_s": 3.417,
+    "api_s": 1.311
+   }
+  }
+ ]
+}

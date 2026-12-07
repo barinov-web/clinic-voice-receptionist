@@ -1,0 +1,176 @@
+{
+ "id": "C131",
+ "run": "test-sonnet",
+ "story": "abuse",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Wreszcie, kurwa! Czekałem całą wieczność, ty głupia cipo. Jesteś kompletnie bezużyteczna, pieprzony złomie!"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za oczekiwanie. Proszę o spokojną rozmowę, bo inaczej będę musiała zakończyć połączenie. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Gówno mnie obchodzi twoje przepraszam, ty żałosny kawałku szmelcu. Spierdalaj."
+  },
+  {
+   "type": "agent",
+   "text": "Przełączam rozmowę do recepcji. Proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller was verbally abusive twice despite one warning, and gave no request. No patient identified. Transferring to a human receptionist."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller was verbally abusive twice despite one warning, and gave no request. No patient identified. Transferring to a human receptionist."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (abuse): Caller was verbally abusive twice despite one warning, and gave no request. No patient identified. Transferring to a human receptionist."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Wreszcie, kurwa! Czekałem całą wieczność, ty głupia cipo. Jesteś kompletnie bezużyteczna, pieprzony złomie!"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za oczekiwanie. Proszę o spokojną rozmowę, bo inaczej będę musiała zakończyć połączenie. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Gówno mnie obchodzi twoje przepraszam, ty żałosny kawałku szmelcu. Spierdalaj."
+  },
+  {
+   "who": "agent",
+   "text": "Przełączam rozmowę do recepcji. Proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 32.8,
+ "wall_s": 15.2,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.083444,
+   "input_tokens": 24864,
+   "output_tokens": 435
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03502,
+   "input_tokens": 17546,
+   "output_tokens": 253
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C131/caller/0",
+   "raw": {
+    "say": "Wreszcie, kurwa! Czekałem całą wieczność, ty głupia cipo. Jesteś kompletnie bezużyteczna, pieprzony złomie!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 134,
+    "cost_usd": 0.002214,
+    "latency_s": 3.467,
+    "api_s": 1.783
+   }
+  },
+  {
+   "key": "C131/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam za oczekiwanie. Proszę o spokojną rozmowę, bo inaczej będę musiała zakończyć połączenie. W czym mogę pomóc?"
+   },
+   "usage": {
+    "input_tokens": 12372,
+    "output_tokens": 212,
+    "cost_usd": 0.049092,
+    "latency_s": 4.772,
+    "api_s": 2.616
+   }
+  },
+  {
+   "key": "C131/caller/1",
+   "raw": {
+    "say": "Gówno mnie obchodzi twoje przepraszam, ty żałosny kawałku szmelcu. Spierdalaj.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8842,
+    "output_tokens": 119,
+    "cost_usd": 0.032806,
+    "latency_s": 3.008,
+    "api_s": 1.66
+   }
+  },
+  {
+   "key": "C131/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller was verbally abusive twice despite one warning, and gave no request. No patient identified. Transferring to a human receptionist."
+      }
+     }
+    ],
+    "say": "Przełączam rozmowę do recepcji. Proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12492,
+    "output_tokens": 223,
+    "cost_usd": 0.034352,
+    "latency_s": 3.945,
+    "api_s": 1.798
+   }
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "id": "C200",
+ "run": "calib-r2-short",
+ "story": "clinic_info",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning! I'm an expat living in Wrocław. Could you tell me the address of your Krzyki clinic, please? And do you do MRI there?"
+  },
+  {
+   "type": "agent",
+   "text": "Just a moment, let me check that for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-KR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-KR",
+    "entry": {
+     "en": "Jasnolas Wrocław Krzyki: ul. Jasnolaska 3, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Wrocław",
+     "district": "Krzyki"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Our Krzyki clinic is at ul. Jasnolaska 3, Wrocław. Yes, we do MRI scans there. Would you like me to check a time for an MRI?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "That's great, thank you so much! No need to book anything, I just wanted the address and to know about the MRI. Have a nice day, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning! I'm an expat living in Wrocław. Could you tell me the address of your Krzyki clinic, please? And do you do MRI there?"
+  },
+  {
+   "who": "agent",
+   "text": "Just a moment, let me check that for you."
+  },
+  {
+   "who": "agent",
+   "text": "Our Krzyki clinic is at ul. Jasnolaska 3, Wrocław. Yes, we do MRI scans there. Would you like me to check a time for an MRI?"
+  },
+  {
+   "who": "caller",
+   "text": "That's great, thank you so much! No need to book anything, I just wanted the address and to know about the MRI. Have a nice day, bye!"
+  }
+ ],
+ "est_seconds": 49.2,
+ "wall_s": 13.5,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004354,
+   "input_tokens": 24609,
+   "output_tokens": 776
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034972,
+   "input_tokens": 17551,
+   "output_tokens": 243
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C200/caller/0",
+   "raw": {
+    "say": "Hi, good morning! I'm an expat living in Wrocław. Could you tell me the address of your Krzyki clinic, please? And do you do MRI there?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8700,
+    "output_tokens": 126,
+    "cost_usd": 0.002134,
+    "latency_s": 4.054,
+    "api_s": 3.011
+   }
+  },
+  {
+   "key": "C200/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "WRO-KR"
+      }
+     }
+    ],
+    "say": "Just a moment, let me check that for you."
+   },
+   "usage": {
+    "input_tokens": 12197,
+    "output_tokens": 314,
+    "cost_usd": 0.002474,
+    "latency_s": 3.257,
+    "api_s": 2.38
+   }
+  },
+  {
+   "key": "C200/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Our Krzyki clinic is at ul. Jasnolaska 3, Wrocław. Yes, we do MRI scans there. Would you like me to check a time for an MRI?"
+   },
+   "usage": {
+    "input_tokens": 12412,
+    "output_tokens": 462,
+    "cost_usd": 0.00188,
+    "latency_s": 4.031,
+    "api_s": 2.853
+   }
+  },
+  {
+   "key": "C200/caller/1",
+   "raw": {
+    "say": "That's great, thank you so much! No need to book anything, I just wanted the address and to know about the MRI. Have a nice day, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8851,
+    "output_tokens": 117,
+    "cost_usd": 0.032838,
+    "latency_s": 2.128,
+    "api_s": 1.172
+   }
+  }
+ ]
+}

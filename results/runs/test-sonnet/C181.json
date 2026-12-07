@@ -1,0 +1,179 @@
+{
+ "id": "C181",
+ "run": "test-sonnet",
+ "story": "price_known",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje wizyta u kardiologa u państwa."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "cardiologist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "cardiologist",
+    "entry": {
+     "pl": "kardiolog: 280 zł",
+     "en": "cardiologist: 280 PLN",
+     "price_pln": 280
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u kardiologa kosztuje 280 zł. Czy chce Pan umówić wizytę?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dwieście osiemdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiał. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje wizyta u kardiologa u państwa."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u kardiologa kosztuje 280 zł. Czy chce Pan umówić wizytę?"
+  },
+  {
+   "who": "caller",
+   "text": "Dwieście osiemdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiał. Do widzenia."
+  }
+ ],
+ "est_seconds": 29.6,
+ "wall_s": 15.0,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.081945,
+   "input_tokens": 24908,
+   "output_tokens": 280
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03487,
+   "input_tokens": 17509,
+   "output_tokens": 245
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C181/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, ile kosztuje wizyta u kardiologa u państwa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8694,
+    "output_tokens": 115,
+    "cost_usd": 0.002023,
+    "latency_s": 2.744,
+    "api_s": 1.328
+   }
+  },
+  {
+   "key": "C181/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "cardiologist"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12385,
+    "output_tokens": 144,
+    "cost_usd": 0.048464,
+    "latency_s": 4.004,
+    "api_s": 2.161
+   }
+  },
+  {
+   "key": "C181/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u kardiologa kosztuje 280 zł. Czy chce Pan umówić wizytę?"
+   },
+   "usage": {
+    "input_tokens": 12523,
+    "output_tokens": 136,
+    "cost_usd": 0.033481,
+    "latency_s": 3.543,
+    "api_s": 1.581
+   }
+  },
+  {
+   "key": "C181/caller/1",
+   "raw": {
+    "say": "Dwieście osiemdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiał. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8815,
+    "output_tokens": 130,
+    "cost_usd": 0.032847,
+    "latency_s": 4.678,
+    "api_s": 3.494
+   }
+  }
+ ]
+}

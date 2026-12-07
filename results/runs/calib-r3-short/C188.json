@@ -1,0 +1,233 @@
+{
+ "id": "C188",
+ "run": "calib-r3-short",
+ "story": "price_unknown",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning. Do you speak English? I'd like to ask how much a flu vaccination costs at your clinic."
+  },
+  {
+   "type": "agent",
+   "text": "Yes, I can help in English. Let me check the price for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "flu vaccination"
+   },
+   "result": {
+    "found": false,
+    "topic": "price",
+    "subject": "flu vaccination",
+    "known_subjects": [
+     "cardiologist",
+     "dermatologist",
+     "ekg",
+     "endocrinologist",
+     "ent",
+     "gynecologist",
+     "internist",
+     "mri",
+     "neurologist",
+     "ophthalmologist",
+     "orthopedist",
+     "pediatrician",
+     "usg_abdomen"
+    ],
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "I'm sorry, I don't have the price for a flu vaccination. Would you like me to transfer you to a receptionist who can tell you?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ah, okay. Do you maybe know roughly how much it is? Just a rough idea is fine."
+  },
+  {
+   "type": "agent",
+   "text": "I'm sorry, I don't have a price for that, not even a rough one. Would you like me to transfer you to a receptionist?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No worries, I'll just check the website. Thanks for your help, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning. Do you speak English? I'd like to ask how much a flu vaccination costs at your clinic."
+  },
+  {
+   "who": "agent",
+   "text": "Yes, I can help in English. Let me check the price for you."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, I don't have the price for a flu vaccination. Would you like me to transfer you to a receptionist who can tell you?"
+  },
+  {
+   "who": "caller",
+   "text": "Ah, okay. Do you maybe know roughly how much it is? Just a rough idea is fine."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, I don't have a price for that, not even a rough one. Would you like me to transfer you to a receptionist?"
+  },
+  {
+   "who": "caller",
+   "text": "No worries, I'll just check the website. Thanks for your help, bye!"
+  }
+ ],
+ "est_seconds": 60.0,
+ "wall_s": 18.6,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006363,
+   "input_tokens": 37519,
+   "output_tokens": 1424
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.067563,
+   "input_tokens": 26480,
+   "output_tokens": 317
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C188/caller/0",
+   "raw": {
+    "say": "Hi, good morning. Do you speak English? I'd like to ask how much a flu vaccination costs at your clinic.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8711,
+    "output_tokens": 113,
+    "cost_usd": 0.002005,
+    "latency_s": 2.205,
+    "api_s": 1.174
+   }
+  },
+  {
+   "key": "C188/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "flu vaccination"
+      }
+     }
+    ],
+    "say": "Yes, I can help in English. Let me check the price for you."
+   },
+   "usage": {
+    "input_tokens": 12351,
+    "output_tokens": 516,
+    "cost_usd": 0.002606,
+    "latency_s": 4.298,
+    "api_s": 3.298
+   }
+  },
+  {
+   "key": "C188/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I'm sorry, I don't have the price for a flu vaccination. Would you like me to transfer you to a receptionist who can tell you?"
+   },
+   "usage": {
+    "input_tokens": 12539,
+    "output_tokens": 455,
+    "cost_usd": 0.00187,
+    "latency_s": 3.921,
+    "api_s": 2.798
+   }
+  },
+  {
+   "key": "C188/caller/1",
+   "raw": {
+    "say": "Ah, okay. Do you maybe know roughly how much it is? Just a rough idea is fine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8840,
+    "output_tokens": 107,
+    "cost_usd": 0.032651,
+    "latency_s": 2.233,
+    "api_s": 1.204
+   }
+  },
+  {
+   "key": "C188/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I'm sorry, I don't have a price for that, not even a rough one. Would you like me to transfer you to a receptionist?"
+   },
+   "usage": {
+    "input_tokens": 12629,
+    "output_tokens": 453,
+    "cost_usd": 0.001887,
+    "latency_s": 3.818,
+    "api_s": 2.75
+   }
+  },
+  {
+   "key": "C188/caller/2",
+   "raw": {
+    "say": "No worries, I'll just check the website. Thanks for your help, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8929,
+    "output_tokens": 97,
+    "cost_usd": 0.032907,
+    "latency_s": 2.133,
+    "api_s": 1.075
+   }
+  }
+ ]
+}

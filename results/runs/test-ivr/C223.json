@@ -1,0 +1,345 @@
+{
+ "id": "C223",
+ "run": "test-ivr",
+ "story": "elderly_slow",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry... chciałabym się zapisać na wizytę. Do okulisty."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Czwartego grudnia... tysiąc dziewięćset czterdziestego szóstego."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1946-12-04"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Kraków."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Może... od wtorku piętnastego do czwartku siedemnastego grudnia. O każdej porze."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: wtorek 15 grudnia, 14:20, lekarz: dr n. med. Piotr Jedlinik, placówka Kraków Podgórze. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam... jaki to był dzień? Proszę powtórzyć datę."
+  },
+  {
+   "type": "agent",
+   "text": "Termin: wtorek 15 grudnia, 17:40, lekarz: dr n. med. Piotr Jedlinik, placówka Kraków Podgórze. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak... może być."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06609"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06609",
+    "start": "2026-12-15T17:40",
+    "weekday": "Tuesday",
+    "relative_day": "in 7 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Piotr Jedlinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0556",
+   "slot_id": "S06609"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T17:40",
+   "send_at": "2026-12-08T14:06"
+  },
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T17:40",
+   "send_at": "2026-12-13T17:40"
+  },
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T17:40",
+   "send_at": "2026-12-15T14:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0556"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ophthalmologist 2026-12-15 17:40, dr n. med. Piotr Jedlinik, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry... chciałabym się zapisać na wizytę. Do okulisty."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Czwartego grudnia... tysiąc dziewięćset czterdziestego szóstego."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Kraków."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Może... od wtorku piętnastego do czwartku siedemnastego grudnia. O każdej porze."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: wtorek 15 grudnia, 14:20, lekarz: dr n. med. Piotr Jedlinik, placówka Kraków Podgórze. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam... jaki to był dzień? Proszę powtórzyć datę."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: wtorek 15 grudnia, 17:40, lekarz: dr n. med. Piotr Jedlinik, placówka Kraków Podgórze. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak... może być."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 71.2,
+ "wall_s": 14.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.169458,
+   "input_tokens": 54175,
+   "output_tokens": 738
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C223/caller/0",
+   "raw": {
+    "say": "Dzień dobry... chciałabym się zapisać na wizytę. Do okulisty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8822,
+    "output_tokens": 105,
+    "cost_usd": 0.001936,
+    "latency_s": 2.329,
+    "api_s": 1.022
+   }
+  },
+  {
+   "key": "C223/caller/1",
+   "raw": {
+    "say": "Czwartego grudnia... tysiąc dziewięćset czterdziestego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8901,
+    "output_tokens": 106,
+    "cost_usd": 0.03262,
+    "latency_s": 2.213,
+    "api_s": 1.129
+   }
+  },
+  {
+   "key": "C223/caller/2",
+   "raw": {
+    "say": "Kraków.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8961,
+    "output_tokens": 79,
+    "cost_usd": 0.03259,
+    "latency_s": 2.119,
+    "api_s": 0.959
+   }
+  },
+  {
+   "key": "C223/caller/3",
+   "raw": {
+    "say": "Może... od wtorku piętnastego do czwartku siedemnastego grudnia. O każdej porze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9033,
+    "output_tokens": 111,
+    "cost_usd": 0.033198,
+    "latency_s": 2.881,
+    "api_s": 1.315
+   }
+  },
+  {
+   "key": "C223/caller/4",
+   "raw": {
+    "say": "Przepraszam... jaki to był dzień? Proszę powtórzyć datę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9166,
+    "output_tokens": 172,
+    "cost_usd": 0.03434,
+    "latency_s": 2.612,
+    "api_s": 1.619
+   }
+  },
+  {
+   "key": "C223/caller/5",
+   "raw": {
+    "say": "Tak... może być.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9292,
+    "output_tokens": 165,
+    "cost_usd": 0.034774,
+    "latency_s": 2.45,
+    "api_s": 1.508
+   }
+  }
+ ]
+}

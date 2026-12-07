@@ -1,0 +1,226 @@
+{
+ "id": "C109",
+ "run": "test-haiku",
+ "story": "results_request",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie wyników badań krwi z zeszłego tygodnia. Chciałbym wiedzieć, czy już są."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam informacje o wynikach.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Można je zobaczyć w portalu Jasnolas Online albo w rejestracji, z dokumentem tożsamości. Omówi je lekarz podczas wizyty.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem. A da się chociaż sprawdzić, czy wyniki już są gotowe? Jestem w pracy, nie mam teraz czasu jechać do rejestracji."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem. Nie mam dostępu do statusu wyników, więc nie mogę potwierdzić, czy są gotowe. Gdy będą gotowe, zobaczy je Pan w portalu Jasnolas Online. Czy mam przekazać prośbę do rejestracji?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, nie trzeba przekazywać. Sprawdzę sobie w portalu. Dziękuję, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie wyników badań krwi z zeszłego tygodnia. Chciałbym wiedzieć, czy już są."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam informacje o wynikach."
+  },
+  {
+   "who": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Można je zobaczyć w portalu Jasnolas Online albo w rejestracji, z dokumentem tożsamości. Omówi je lekarz podczas wizyty."
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem. A da się chociaż sprawdzić, czy wyniki już są gotowe? Jestem w pracy, nie mam teraz czasu jechać do rejestracji."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem. Nie mam dostępu do statusu wyników, więc nie mogę potwierdzić, czy są gotowe. Gdy będą gotowe, zobaczy je Pan w portalu Jasnolas Online. Czy mam przekazać prośbę do rejestracji?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, nie trzeba przekazywać. Sprawdzę sobie w portalu. Dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 58.8,
+ "wall_s": 20.2,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006548,
+   "input_tokens": 37831,
+   "output_tokens": 1690
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.099302,
+   "input_tokens": 26712,
+   "output_tokens": 392
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C109/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dzwonię w sprawie wyników badań krwi z zeszłego tygodnia. Chciałbym wiedzieć, czy już są.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8722,
+    "output_tokens": 131,
+    "cost_usd": 0.032376,
+    "latency_s": 2.167,
+    "api_s": 1.226
+   }
+  },
+  {
+   "key": "C109/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam informacje o wynikach."
+   },
+   "usage": {
+    "input_tokens": 12396,
+    "output_tokens": 358,
+    "cost_usd": 0.002536,
+    "latency_s": 3.614,
+    "api_s": 2.485
+   }
+  },
+  {
+   "key": "C109/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wyników badań nie podajemy przez telefon. Można je zobaczyć w portalu Jasnolas Online albo w rejestracji, z dokumentem tożsamości. Omówi je lekarz podczas wizyty."
+   },
+   "usage": {
+    "input_tokens": 12641,
+    "output_tokens": 606,
+    "cost_usd": 0.001961,
+    "latency_s": 4.503,
+    "api_s": 3.449
+   }
+  },
+  {
+   "key": "C109/caller/1",
+   "raw": {
+    "say": "Rozumiem. A da się chociaż sprawdzić, czy wyniki już są gotowe? Jestem w pracy, nie mam teraz czasu jechać do rejestracji.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8906,
+    "output_tokens": 137,
+    "cost_usd": 0.033172,
+    "latency_s": 2.366,
+    "api_s": 1.493
+   }
+  },
+  {
+   "key": "C109/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem. Nie mam dostępu do statusu wyników, więc nie mogę potwierdzić, czy są gotowe. Gdy będą gotowe, zobaczy je Pan w portalu Jasnolas Online. Czy mam przekazać prośbę do rejestracji?"
+   },
+   "usage": {
+    "input_tokens": 12794,
+    "output_tokens": 726,
+    "cost_usd": 0.002051,
+    "latency_s": 5.305,
+    "api_s": 4.267
+   }
+  },
+  {
+   "key": "C109/caller/2",
+   "raw": {
+    "say": "Nie, dziękuję, nie trzeba przekazywać. Sprawdzę sobie w portalu. Dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9084,
+    "output_tokens": 124,
+    "cost_usd": 0.033754,
+    "latency_s": 2.261,
+    "api_s": 1.216
+   }
+  }
+ ]
+}

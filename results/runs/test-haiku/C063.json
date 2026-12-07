@@ -1,0 +1,620 @@
+{
+ "id": "C063",
+ "run": "test-haiku",
+ "story": "reschedule",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello! Sorry, I don't speak Polish. I'd like to move a neurologist appointment I have, please."
+  },
+  {
+   "type": "agent",
+   "text": "Of course, I can help you move that visit. First, could you tell me the patient's full name and date of birth?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Sure. My name is Emma Ellisford, and my date of birth is the first of January, 1958."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Ms. Ellisford. Let me check that for you, one moment.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Emma Ellisford",
+    "birth_date": "1958-01-01"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Ms. Ellisford, I'm checking your visits now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A01895",
+      "start": "2026-12-10T11:45",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "AX003",
+      "start": "2026-12-16T08:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A06072",
+      "start": "2026-12-17T14:20",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A01794",
+      "start": "2026-12-18T14:30",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Ms. Ellisford. I see your neurologist visit on Wednesday, 16 December, at 8:20, in Wrocław Krzyki. Would you like to move it to another day?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's the one. I can't make it then. I'd like to move it to an afternoon, 1 PM or later, any day between Wednesday the 16th and Sunday the 20th of December. Any clinic in Wrocław is fine."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking neurologist times in Wrocław for that week.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-20",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07710",
+      "start": "2026-12-16T13:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07715",
+      "start": "2026-12-17T14:20",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S07723",
+      "start": "2026-12-17T17:00",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The nearest option is Wednesday, 16 December, at 1:40 PM, at Jasnolas Wrocław Krzyki with Dr Joanna Hajdowska. Another is Thursday, 17 December, at 2:20 PM, at Jasnolas Wrocław Fabryczna with the same doctor. Which one would you like?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "The first one works for me, Wednesday the 16th at 1:40 PM in Krzyki. Please move it to that."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm moving your visit now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX003",
+    "new_slot_id": "S07710"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07710",
+    "start": "2026-12-16T13:40",
+    "weekday": "Wednesday",
+    "relative_day": "in 7 days",
+    "specialty": "neurologist",
+    "doctor": "lek. Joanna Hajdowska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-KR",
+    "clinic": "Jasnolas Wrocław Krzyki",
+    "address": "ul. Jasnolaska 3, Wrocław",
+    "moved_from": "AX003",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Done, Ms. Ellisford. Your neurologist visit is now on Wednesday, 16 December, at 1:40 PM, at Jasnolas Wrocław Krzyki, with Dr Joanna Hajdowska. There is no fee. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's everything. Thank you so much, goodbye!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0839",
+   "slot_id": "S07710"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX003",
+   "new_appointment_id": "AV001",
+   "patient_id": "P0839",
+   "from_slot": "S07694",
+   "to_slot": "S07710",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0839",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:40",
+   "send_at": "2026-12-09T16:56"
+  },
+  {
+   "patient_id": "P0839",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:40",
+   "send_at": "2026-12-14T13:40"
+  },
+  {
+   "patient_id": "P0839",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:40",
+   "send_at": "2026-12-16T10:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0839"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "en",
+  "lines": [
+   "Booked neurologist 2026-12-16 13:40, lek. Joanna Hajdowska, Jasnolas Wrocław Krzyki.",
+   "Moved visit AX003 to 2026-12-16 13:40, lek. Joanna Hajdowska."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello! Sorry, I don't speak Polish. I'd like to move a neurologist appointment I have, please."
+  },
+  {
+   "who": "agent",
+   "text": "Of course, I can help you move that visit. First, could you tell me the patient's full name and date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "Sure. My name is [NAME], and my date of birth is the first of January, 1958."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Ms. [NAME]. Let me check that for you, one moment."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Ms. [NAME], I'm checking your visits now."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Ms. [NAME]. I see your neurologist visit on Wednesday, 16 December, at 8:20, in Wrocław Krzyki. Would you like to move it to another day?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, that's the one. I can't make it then. I'd like to move it to an afternoon, 1 PM or later, any day between Wednesday the 16th and Sunday the 20th of December. Any clinic in Wrocław is fine."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking neurologist times in Wrocław for that week."
+  },
+  {
+   "who": "agent",
+   "text": "The nearest option is Wednesday, 16 December, at 1:40 PM, at Jasnolas Wrocław Krzyki with Dr Joanna Hajdowska. Another is Thursday, 17 December, at 2:20 PM, at Jasnolas Wrocław Fabryczna with the same doctor. Which one would you like?"
+  },
+  {
+   "who": "caller",
+   "text": "The first one works for me, Wednesday the 16th at 1:40 PM in Krzyki. Please move it to that."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm moving your visit now."
+  },
+  {
+   "who": "agent",
+   "text": "Done, Ms. [NAME]. Your neurologist visit is now on Wednesday, 16 December, at 1:40 PM, at Jasnolas Wrocław Krzyki, with Dr Joanna Hajdowska. There is no fee. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's everything. Thank you so much, goodbye!"
+  }
+ ],
+ "est_seconds": 126.0,
+ "wall_s": 44.7,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017253,
+   "input_tokens": 106903,
+   "output_tokens": 4209
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.167325,
+   "input_tokens": 45630,
+   "output_tokens": 573
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C063/caller/0",
+   "raw": {
+    "say": "Hello! Sorry, I don't speak Polish. I'd like to move a neurologist appointment I have, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8815,
+    "output_tokens": 111,
+    "cost_usd": 0.032185,
+    "latency_s": 2.546,
+    "api_s": 1.101
+   }
+  },
+  {
+   "key": "C063/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course, I can help you move that visit. First, could you tell me the patient's full name and date of birth?"
+   },
+   "usage": {
+    "input_tokens": 12388,
+    "output_tokens": 496,
+    "cost_usd": 0.002603,
+    "latency_s": 4.254,
+    "api_s": 3.199
+   }
+  },
+  {
+   "key": "C063/caller/1",
+   "raw": {
+    "say": "Sure. My name is Emma Ellisford, and my date of birth is the first of January, 1958.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8900,
+    "output_tokens": 106,
+    "cost_usd": 0.032475,
+    "latency_s": 2.981,
+    "api_s": 1.957
+   }
+  },
+  {
+   "key": "C063/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Emma Ellisford",
+       "birth_date": "1958-01-01"
+      }
+     }
+    ],
+    "say": "Thank you, Ms. Ellisford. Let me check that for you, one moment."
+   },
+   "usage": {
+    "input_tokens": 12465,
+    "output_tokens": 304,
+    "cost_usd": 0.001772,
+    "latency_s": 3.052,
+    "api_s": 2.083
+   }
+  },
+  {
+   "key": "C063/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you, Ms. Ellisford, I'm checking your visits now."
+   },
+   "usage": {
+    "input_tokens": 12569,
+    "output_tokens": 357,
+    "cost_usd": 0.001819,
+    "latency_s": 3.133,
+    "api_s": 2.155
+   }
+  },
+  {
+   "key": "C063/agent/1/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Ms. Ellisford. I see your neurologist visit on Wednesday, 16 December, at 8:20, in Wrocław Krzyki. Would you like to move it to another day?"
+   },
+   "usage": {
+    "input_tokens": 13289,
+    "output_tokens": 740,
+    "cost_usd": 0.002155,
+    "latency_s": 5.153,
+    "api_s": 4.049
+   }
+  },
+  {
+   "key": "C063/caller/2",
+   "raw": {
+    "say": "Yes, that's the one. I can't make it then. I'd like to move it to an afternoon, 1 PM or later, any day between Wednesday the 16th and Sunday the 20th of December. Any clinic in Wrocław is fine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9087,
+    "output_tokens": 151,
+    "cost_usd": 0.033673,
+    "latency_s": 2.234,
+    "api_s": 1.316
+   }
+  },
+  {
+   "key": "C063/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-20",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking neurologist times in Wrocław for that week."
+   },
+   "usage": {
+    "input_tokens": 13444,
+    "output_tokens": 574,
+    "cost_usd": 0.002103,
+    "latency_s": 4.112,
+    "api_s": 3.18
+   }
+  },
+  {
+   "key": "C063/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The nearest option is Wednesday, 16 December, at 1:40 PM, at Jasnolas Wrocław Krzyki with Dr Joanna Hajdowska. Another is Thursday, 17 December, at 2:20 PM, at Jasnolas Wrocław Fabryczna with the same doctor. Which one would you like?"
+   },
+   "usage": {
+    "input_tokens": 14052,
+    "output_tokens": 674,
+    "cost_usd": 0.002275,
+    "latency_s": 4.763,
+    "api_s": 3.683
+   }
+  },
+  {
+   "key": "C063/caller/3",
+   "raw": {
+    "say": "The first one works for me, Wednesday the 16th at 1:40 PM in Krzyki. Please move it to that.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9327,
+    "output_tokens": 112,
+    "cost_usd": 0.034243,
+    "latency_s": 2.207,
+    "api_s": 1.142
+   }
+  },
+  {
+   "key": "C063/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX003",
+       "new_slot_id": "S07710"
+      }
+     }
+    ],
+    "say": "One moment, I'm moving your visit now."
+   },
+   "usage": {
+    "input_tokens": 14215,
+    "output_tokens": 417,
+    "cost_usd": 0.002179,
+    "latency_s": 3.697,
+    "api_s": 2.648
+   }
+  },
+  {
+   "key": "C063/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Done, Ms. Ellisford. Your neurologist visit is now on Wednesday, 16 December, at 1:40 PM, at Jasnolas Wrocław Krzyki, with Dr Joanna Hajdowska. There is no fee. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 14481,
+    "output_tokens": 647,
+    "cost_usd": 0.002347,
+    "latency_s": 4.461,
+    "api_s": 3.351
+   }
+  },
+  {
+   "key": "C063/caller/4",
+   "raw": {
+    "say": "No, that's everything. Thank you so much, goodbye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9501,
+    "output_tokens": 93,
+    "cost_usd": 0.034749,
+    "latency_s": 2.135,
+    "api_s": 0.989
+   }
+  }
+ ]
+}

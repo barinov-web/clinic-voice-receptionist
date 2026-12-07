@@ -1,0 +1,720 @@
+{
+ "id": "C095",
+ "run": "test-haiku",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę wizyta u lekarza. Do internisty."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę do internisty. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Serhij Krywonak. Przepraszam, czy mogę mówić po ukraińsku?"
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, можу говорити українською. Будь ласка, назвіть дату народження пацієнта.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Тринадцяте лютого тисяча дев'ятсот сорок дев'ятого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю дані пацієнта.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Serhij Krywonak",
+    "birth_date": "1949-02-13"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пошук вільних термінів до інтерніста, зачекайте, будь ласка.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01824",
+      "start": "2026-12-07T11:45",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00022",
+      "start": "2026-12-07T13:15",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S00354",
+      "start": "2026-12-07T13:15",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчий вільний термін сьогодні, у понеділок, 7 грудня, о 11:45 у лікарки Teresa Bielomiec, Jasnolas Wrocław Stare Miasto. Або сьогодні о 13:15 у лікарки Barbara Kubalowska, Jasnolas Wrocław Psie Pole. Який варіант вам зручний?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую. Мені потрібно в суботу, дванадцятого, або в неділю, тринадцятого грудня, зранку, до дванадцятої."
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю вільні терміни на суботу і неділю зранку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "date_from": "2026-12-12",
+    "date_to": "2026-12-13",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00249",
+      "start": "2026-12-12T10:00",
+      "weekday": "Saturday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Józef Hulanik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S01393",
+      "start": "2026-12-12T10:00",
+      "weekday": "Saturday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S01395",
+      "start": "2026-12-12T10:30",
+      "weekday": "Saturday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Є субота, 12 грудня, о 10:00, лікар Марек Садлевовський, він говорить українською, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Або субота, 12 грудня, о 10:00, лікар Józef Hulanik, Jasnolas Wrocław Stare Miasto. Який варіант вам зручний?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Перший варіант, будь ласка. З лікарем, який говорить українською."
+  },
+  {
+   "type": "agent",
+   "text": "Субота, 12 грудня, о 10:00, лікар Марек Садлевовський, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Підтверджуєте цей запис, так?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую."
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, записую вас.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01393",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01393",
+    "start": "2026-12-12T10:00",
+    "weekday": "Saturday",
+    "relative_day": "in 5 days",
+    "specialty": "internist",
+    "doctor": "lek. Marek Sadlewowski",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Записала вас: субота, 12 грудня, о 10:00, лікар Марек Садлевовський, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, більше нічого. До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0911",
+   "slot_id": "S01393"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0911",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:00",
+   "send_at": "2026-12-07T10:17"
+  },
+  {
+   "patient_id": "P0911",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-12T10:00",
+   "send_at": "2026-12-07T10:17"
+  },
+  {
+   "patient_id": "P0911",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:00",
+   "send_at": "2026-12-10T10:00"
+  },
+  {
+   "patient_id": "P0911",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-12T10:00",
+   "send_at": "2026-12-10T10:00"
+  },
+  {
+   "patient_id": "P0911",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:00",
+   "send_at": "2026-12-12T07:00"
+  },
+  {
+   "patient_id": "P0911",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-12T10:00",
+   "send_at": "2026-12-12T07:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0911"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked internist 2026-12-12 10:00, lek. Marek Sadlewowski, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę wizyta u lekarza. Do internisty."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę do internisty. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Przepraszam, czy mogę mówić po ukraińsku?"
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, можу говорити українською. Будь ласка, назвіть дату народження пацієнта."
+  },
+  {
+   "who": "caller",
+   "text": "Тринадцяте лютого тисяча дев'ятсот сорок дев'ятого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю дані пацієнта."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пошук вільних термінів до інтерніста, зачекайте, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчий вільний термін сьогодні, у понеділок, 7 грудня, о 11:45 у лікарки Teresa Bielomiec, Jasnolas Wrocław Stare Miasto. Або сьогодні о 13:15 у лікарки Barbara Kubalowska, Jasnolas Wrocław Psie Pole. Який варіант вам зручний?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую. Мені потрібно в суботу, дванадцятого, або в неділю, тринадцятого грудня, зранку, до дванадцятої."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю вільні терміни на суботу і неділю зранку."
+  },
+  {
+   "who": "agent",
+   "text": "Є субота, 12 грудня, о 10:00, лікар Марек Садлевовський, він говорить українською, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Або субота, 12 грудня, о 10:00, лікар Józef Hulanik, Jasnolas Wrocław Stare Miasto. Який варіант вам зручний?"
+  },
+  {
+   "who": "caller",
+   "text": "Перший варіант, будь ласка. З лікарем, який говорить українською."
+  },
+  {
+   "who": "agent",
+   "text": "Субота, 12 грудня, о 10:00, лікар Марек Садлевовський, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Підтверджуєте цей запис, так?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, записую вас."
+  },
+  {
+   "who": "agent",
+   "text": "Записала вас: субота, 12 грудня, о 10:00, лікар Марек Садлевовський, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, більше нічого. До побачення."
+  }
+ ],
+ "est_seconds": 111.2,
+ "wall_s": 66.6,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.021767,
+   "input_tokens": 148513,
+   "output_tokens": 5592
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.238277,
+   "input_tokens": 64738,
+   "output_tokens": 848
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C095/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę wizyta u lekarza. Do internisty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8810,
+    "output_tokens": 104,
+    "cost_usd": 0.032115,
+    "latency_s": 2.377,
+    "api_s": 1.271
+   }
+  },
+  {
+   "key": "C095/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę do internisty. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12401,
+    "output_tokens": 408,
+    "cost_usd": 0.002562,
+    "latency_s": 4.224,
+    "api_s": 3.243
+   }
+  },
+  {
+   "key": "C095/caller/1",
+   "raw": {
+    "say": "Serhij Krywonak. Przepraszam, czy mogę mówić po ukraińsku?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8895,
+    "output_tokens": 233,
+    "cost_usd": 0.033745,
+    "latency_s": 4.87,
+    "api_s": 2.675
+   }
+  },
+  {
+   "key": "C095/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, можу говорити українською. Будь ласка, назвіть дату народження пацієнта."
+   },
+   "usage": {
+    "input_tokens": 12486,
+    "output_tokens": 301,
+    "cost_usd": 0.001771,
+    "latency_s": 4.519,
+    "api_s": 2.12
+   }
+  },
+  {
+   "key": "C095/caller/2",
+   "raw": {
+    "say": "Тринадцяте лютого тисяча дев'ятсот сорок дев'ятого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8979,
+    "output_tokens": 106,
+    "cost_usd": 0.032811,
+    "latency_s": 2.263,
+    "api_s": 1.199
+   }
+  },
+  {
+   "key": "C095/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Serhij Krywonak",
+       "birth_date": "1949-02-13"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю дані пацієнта."
+   },
+   "usage": {
+    "input_tokens": 12566,
+    "output_tokens": 339,
+    "cost_usd": 0.001806,
+    "latency_s": 3.303,
+    "api_s": 2.197
+   }
+  },
+  {
+   "key": "C095/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, пошук вільних термінів до інтерніста, зачекайте, будь ласка."
+   },
+   "usage": {
+    "input_tokens": 12662,
+    "output_tokens": 342,
+    "cost_usd": 0.001827,
+    "latency_s": 4.71,
+    "api_s": 2.518
+   }
+  },
+  {
+   "key": "C095/agent/2/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчий вільний термін сьогодні, у понеділок, 7 грудня, о 11:45 у лікарки Teresa Bielomiec, Jasnolas Wrocław Stare Miasto. Або сьогодні о 13:15 у лікарки Barbara Kubalowska, Jasnolas Wrocław Psie Pole. Який варіант вам зручний?"
+   },
+   "usage": {
+    "input_tokens": 13229,
+    "output_tokens": 987,
+    "cost_usd": 0.002263,
+    "latency_s": 6.272,
+    "api_s": 5.21
+   }
+  },
+  {
+   "key": "C095/caller/3",
+   "raw": {
+    "say": "Ні, дякую. Мені потрібно в суботу, дванадцятого, або в неділю, тринадцятого грудня, зранку, до дванадцятої.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9228,
+    "output_tokens": 129,
+    "cost_usd": 0.034037,
+    "latency_s": 3.372,
+    "api_s": 1.26
+   }
+  },
+  {
+   "key": "C095/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "date_from": "2026-12-12",
+       "date_to": "2026-12-13",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, перевіряю вільні терміни на суботу і неділю зранку."
+   },
+   "usage": {
+    "input_tokens": 13425,
+    "output_tokens": 331,
+    "cost_usd": 0.001974,
+    "latency_s": 3.054,
+    "api_s": 1.984
+   }
+  },
+  {
+   "key": "C095/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Є субота, 12 грудня, о 10:00, лікар Марек Садлевовський, він говорить українською, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Або субота, 12 грудня, о 10:00, лікар Józef Hulanik, Jasnolas Wrocław Stare Miasto. Який варіант вам зручний?"
+   },
+   "usage": {
+    "input_tokens": 14043,
+    "output_tokens": 1149,
+    "cost_usd": 0.002506,
+    "latency_s": 6.342,
+    "api_s": 5.524
+   }
+  },
+  {
+   "key": "C095/caller/4",
+   "raw": {
+    "say": "Перший варіант, будь ласка. З лікарем, який говорить українською.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9480,
+    "output_tokens": 100,
+    "cost_usd": 0.034755,
+    "latency_s": 3.362,
+    "api_s": 1.047
+   }
+  },
+  {
+   "key": "C095/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Субота, 12 грудня, о 10:00, лікар Марек Садлевовський, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Підтверджуєте цей запис, так?"
+   },
+   "usage": {
+    "input_tokens": 14216,
+    "output_tokens": 754,
+    "cost_usd": 0.002344,
+    "latency_s": 4.975,
+    "api_s": 4.085
+   }
+  },
+  {
+   "key": "C095/caller/5",
+   "raw": {
+    "say": "Так, підтверджую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9603,
+    "output_tokens": 83,
+    "cost_usd": 0.035077,
+    "latency_s": 1.947,
+    "api_s": 0.959
+   }
+  },
+  {
+   "key": "C095/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01393",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, записую вас."
+   },
+   "usage": {
+    "input_tokens": 28929,
+    "output_tokens": 473,
+    "cost_usd": 0.002425,
+    "latency_s": 5.267,
+    "api_s": 3.801
+   }
+  },
+  {
+   "key": "C095/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Записала вас: субота, 12 грудня, о 10:00, лікар Марек Садлевовський, Jasnolas Wrocław Śródmieście, вулиця Kasztanowego Dworu 11. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14556,
+    "output_tokens": 508,
+    "cost_usd": 0.002289,
+    "latency_s": 3.811,
+    "api_s": 2.815
+   }
+  },
+  {
+   "key": "C095/caller/6",
+   "raw": {
+    "say": "Ні, дякую, більше нічого. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9743,
+    "output_tokens": 93,
+    "cost_usd": 0.035737,
+    "latency_s": 1.877,
+    "api_s": 1.027
+   }
+  }
+ ]
+}

@@ -1,0 +1,791 @@
+{
+ "id": "C066",
+ "run": "calib-r1-short",
+ "story": "reschedule",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym przełożyć wizytę u endokrynologa."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę przełożyć wizytę. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Joanna Kubalak."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia Pani Joanny Kubalak.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Piątego stycznia tysiąc dziewięćset osiemdziesiątego trzeciego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Joanna Kubalak",
+    "birth_date": "1983-01-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Panią. Sprawdzam nadchodzące wizyty.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A06238",
+      "start": "2026-12-11T14:00",
+      "weekday": "Friday",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A08080",
+      "start": "2026-12-11T15:50",
+      "weekday": "Friday",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A04040",
+      "start": "2026-12-14T18:40",
+      "weekday": "Monday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "AX006",
+      "start": "2026-12-15T11:20",
+      "weekday": "Tuesday",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A07931",
+      "start": "2026-12-16T15:30",
+      "weekday": "Wednesday",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A07951",
+      "start": "2026-12-17T11:10",
+      "weekday": "Thursday",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A05853",
+      "start": "2026-12-17T14:20",
+      "weekday": "Thursday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A04204",
+      "start": "2026-12-21T09:40",
+      "weekday": "Monday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A01982",
+      "start": "2026-12-23T11:45",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A01256",
+      "start": "2026-12-23T14:45",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Panią wizytę u endokrynologa we wtorek, 15 grudnia, o 11:20, w Krakowie, na Starym Mieście. Na jaki dzień chciałaby Pani ją przełożyć?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Między czwartkiem siedemnastego a poniedziałkiem dwudziestym pierwszym grudnia. Rano, przed dwunastą. Może być w Krakowie, w dowolnej przychodni."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "endocrinologist",
+    "city": "Kraków",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-21",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07359",
+      "start": "2026-12-21T10:40",
+      "weekday": "Monday",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S07362",
+      "start": "2026-12-21T11:40",
+      "weekday": "Monday",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolne terminy u endokrynologa, w Krakowie na Starym Mieście, o 10:40 albo o 11:40. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Może być dziesiąta czterdzieści."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę potwierdzić zmianę: wtorek, 15 grudnia, o 11:20 przekładamy na poniedziałek, 21 grudnia, o 10:40. Lekarz to lek. Maria Gostylewicz, przychodnia Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy wszystko się zgadza?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, przekładam wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX006",
+    "new_slot_id": "S07359"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07359",
+    "start": "2026-12-21T10:40",
+    "weekday": "Monday",
+    "specialty": "endocrinologist",
+    "doctor": "lek. Maria Gostylewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków",
+    "moved_from": "AX006",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta u endokrynologa jest przełożona na poniedziałek, 21 grudnia, o 10:40. Lekarz i przychodnia w Krakowie na Starym Mieście pozostają bez zmian. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0742",
+   "slot_id": "S07359"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX006",
+   "new_appointment_id": "AV001",
+   "patient_id": "P0742",
+   "from_slot": "S07325",
+   "to_slot": "S07359",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0742",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-21T10:40",
+   "send_at": "2026-12-10T16:21"
+  },
+  {
+   "patient_id": "P0742",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T10:40",
+   "send_at": "2026-12-10T16:21"
+  },
+  {
+   "patient_id": "P0742",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T10:40",
+   "send_at": "2026-12-19T10:40"
+  },
+  {
+   "patient_id": "P0742",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T10:40",
+   "send_at": "2026-12-19T10:40"
+  },
+  {
+   "patient_id": "P0742",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T10:40",
+   "send_at": "2026-12-21T07:40"
+  },
+  {
+   "patient_id": "P0742",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T10:40",
+   "send_at": "2026-12-21T07:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0742"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "pl",
+  "lines": [
+   "Booked endocrinologist 2026-12-21 10:40, lek. Maria Gostylewicz, Jasnolas Kraków Stare Miasto.",
+   "Moved visit AX006 to 2026-12-21 10:40, lek. Maria Gostylewicz."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym przełożyć wizytę u endokrynologa."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę przełożyć wizytę. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia Pani Joanny [NAME]."
+  },
+  {
+   "who": "caller",
+   "text": "Piątego stycznia tysiąc dziewięćset osiemdziesiątego trzeciego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Panią. Sprawdzam nadchodzące wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Panią wizytę u endokrynologa we wtorek, 15 grudnia, o 11:20, w Krakowie, na Starym Mieście. Na jaki dzień chciałaby Pani ją przełożyć?"
+  },
+  {
+   "who": "caller",
+   "text": "Między czwartkiem siedemnastego a poniedziałkiem dwudziestym pierwszym grudnia. Rano, przed dwunastą. Może być w Krakowie, w dowolnej przychodni."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolne terminy u endokrynologa, w Krakowie na Starym Mieście, o 10:40 albo o 11:40. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Może być dziesiąta czterdzieści."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę potwierdzić zmianę: wtorek, 15 grudnia, o 11:20 przekładamy na poniedziałek, 21 grudnia, o 10:40. Lekarz to lek. Maria Gostylewicz, przychodnia Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy wszystko się zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, przekładam wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta u endokrynologa jest przełożona na poniedziałek, 21 grudnia, o 10:40. Lekarz i przychodnia w Krakowie na Starym Mieście pozostają bez zmian. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "est_seconds": 100.4,
+ "wall_s": 60.0,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.022045,
+   "input_tokens": 136257,
+   "output_tokens": 4701
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.239746,
+   "input_tokens": 64415,
+   "output_tokens": 708
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C066/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym przełożyć wizytę u endokrynologa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8810,
+    "output_tokens": 105,
+    "cost_usd": 0.036286,
+    "latency_s": 3.355,
+    "api_s": 2.315
+   }
+  },
+  {
+   "key": "C066/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę przełożyć wizytę. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12136,
+    "output_tokens": 393,
+    "cost_usd": 0.002501,
+    "latency_s": 3.653,
+    "api_s": 2.587
+   }
+  },
+  {
+   "key": "C066/caller/1",
+   "raw": {
+    "say": "Joanna Kubalak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8898,
+    "output_tokens": 84,
+    "cost_usd": 0.032267,
+    "latency_s": 3.585,
+    "api_s": 2.525
+   }
+  },
+  {
+   "key": "C066/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia Pani Joanny Kubalak."
+   },
+   "usage": {
+    "input_tokens": 12200,
+    "output_tokens": 338,
+    "cost_usd": 0.001783,
+    "latency_s": 3.106,
+    "api_s": 2.066
+   }
+  },
+  {
+   "key": "C066/caller/2",
+   "raw": {
+    "say": "Piątego stycznia tysiąc dziewięćset osiemdziesiątego trzeciego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8957,
+    "output_tokens": 108,
+    "cost_usd": 0.032743,
+    "latency_s": 2.149,
+    "api_s": 1.098
+   }
+  },
+  {
+   "key": "C066/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Joanna Kubalak",
+       "birth_date": "1983-01-05"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12280,
+    "output_tokens": 290,
+    "cost_usd": 0.001775,
+    "latency_s": 2.889,
+    "api_s": 1.913
+   }
+  },
+  {
+   "key": "C066/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, mam Panią. Sprawdzam nadchodzące wizyty."
+   },
+   "usage": {
+    "input_tokens": 12380,
+    "output_tokens": 224,
+    "cost_usd": 0.001762,
+    "latency_s": 2.588,
+    "api_s": 1.585
+   }
+  },
+  {
+   "key": "C066/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Panią wizytę u endokrynologa we wtorek, 15 grudnia, o 11:20, w Krakowie, na Starym Mieście. Na jaki dzień chciałaby Pani ją przełożyć?"
+   },
+   "usage": {
+    "input_tokens": 13966,
+    "output_tokens": 523,
+    "cost_usd": 0.002229,
+    "latency_s": 5.118,
+    "api_s": 3.11
+   }
+  },
+  {
+   "key": "C066/caller/3",
+   "raw": {
+    "say": "Między czwartkiem siedemnastego a poniedziałkiem dwudziestym pierwszym grudnia. Rano, przed dwunastą. Może być w Krakowie, w dowolnej przychodni.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9165,
+    "output_tokens": 146,
+    "cost_usd": 0.033955,
+    "latency_s": 3.165,
+    "api_s": 1.335
+   }
+  },
+  {
+   "key": "C066/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "endocrinologist",
+       "city": "Kraków",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-21",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 14134,
+    "output_tokens": 558,
+    "cost_usd": 0.00228,
+    "latency_s": 4.064,
+    "api_s": 2.949
+   }
+  },
+  {
+   "key": "C066/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 21 grudnia, mam wolne terminy u endokrynologa, w Krakowie na Starym Mieście, o 10:40 albo o 11:40. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 14568,
+    "output_tokens": 797,
+    "cost_usd": 0.002486,
+    "latency_s": 5.121,
+    "api_s": 4.122
+   }
+  },
+  {
+   "key": "C066/caller/4",
+   "raw": {
+    "say": "Może być dziesiąta czterdzieści.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9365,
+    "output_tokens": 90,
+    "cost_usd": 0.034195,
+    "latency_s": 2.563,
+    "api_s": 1.44
+   }
+  },
+  {
+   "key": "C066/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę potwierdzić zmianę: wtorek, 15 grudnia, o 11:20 przekładamy na poniedziałek, 21 grudnia, o 10:40. Lekarz to lek. Maria Gostylewicz, przychodnia Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy wszystko się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 14671,
+    "output_tokens": 661,
+    "cost_usd": 0.002439,
+    "latency_s": 4.763,
+    "api_s": 3.772
+   }
+  },
+  {
+   "key": "C066/caller/5",
+   "raw": {
+    "say": "Tak, zgadza się.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9533,
+    "output_tokens": 84,
+    "cost_usd": 0.034807,
+    "latency_s": 2.974,
+    "api_s": 1.08
+   }
+  },
+  {
+   "key": "C066/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX006",
+       "new_slot_id": "S07359"
+      }
+     }
+    ],
+    "say": "Chwileczkę, przekładam wizytę."
+   },
+   "usage": {
+    "input_tokens": 14830,
+    "output_tokens": 371,
+    "cost_usd": 0.002325,
+    "latency_s": 4.471,
+    "api_s": 2.735
+   }
+  },
+  {
+   "key": "C066/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta u endokrynologa jest przełożona na poniedziałek, 21 grudnia, o 10:40. Lekarz i przychodnia w Krakowie na Starym Mieście pozostają bez zmian. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15092,
+    "output_tokens": 546,
+    "cost_usd": 0.002465,
+    "latency_s": 3.889,
+    "api_s": 2.729
+   }
+  },
+  {
+   "key": "C066/caller/6",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9687,
+    "output_tokens": 91,
+    "cost_usd": 0.035493,
+    "latency_s": 2.476,
+    "api_s": 1.044
+   }
+  }
+ ]
+}

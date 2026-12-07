@@ -1,0 +1,749 @@
+{
+ "id": "C008",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хотел бы записаться к неврологу во Вроцлаве."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, запишу вас к неврологу во Вроцлаве. Скажите, запись для вас или для ребёнка?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Для меня, для взрослого."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, подберу время к неврологу. Скажите, пожалуйста, ваши имя и фамилию.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мykoła Łuhowynec."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Назовите, пожалуйста, вашу дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Четвёртое июля тысяча девятьсот семьдесят восьмого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Mykoła Łuhowynec",
+    "birth_date": "1978-07-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, вы найдены. Сейчас проверю свободное время у невролога.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07625",
+      "start": "2026-12-09T09:20",
+      "weekday": "Wednesday",
+      "relative_day": "tomorrow",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07641",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S07656",
+      "start": "2026-12-10T18:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшее время к неврологу: завтра, среда, 9 декабря, в 9:20, клиника Jasnolas Вроцлав Кшыки, врач Joanna Hajdowska, она говорит по-польски. Подойдёт вам это время?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Нет, это время не подходит. Мне нужно с четверга, десятого декабря, по понедельник, четырнадцатое декабря. В любое время дня."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, проверяю свободное время с четверга по понедельник.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07641",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S07656",
+      "start": "2026-12-10T18:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S07526",
+      "start": "2026-12-11T17:20",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшее время: четверг, 10 декабря, в 13:40, клиника на Фабричной, врач Joanna Hajdowska. Или в тот же день в 18:40. Какое время вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Подойдёт четверг, десятого декабря, в тринадцать сорок. Записывайте, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Проверьте, пожалуйста: четверг, 10 декабря, в 13:40, невролог Joanna Hajdowska, клиника Jasnolas Вроцлав Фабричная. Подтверждаете запись?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, оформляю запись.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07641",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07641",
+    "start": "2026-12-10T13:40",
+    "weekday": "Thursday",
+    "relative_day": "in 2 days",
+    "specialty": "neurologist",
+    "doctor": "lek. Joanna Hajdowska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запись оформлена: четверг, 10 декабря, в 13:40, невролог Joanna Hajdowska, клиника Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Нужно ещё что-нибудь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0423",
+   "slot_id": "S07641"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0423",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T13:40",
+   "send_at": "2026-12-08T15:32"
+  },
+  {
+   "patient_id": "P0423",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-10T13:40",
+   "send_at": "2026-12-08T15:32"
+  },
+  {
+   "patient_id": "P0423",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-10T13:40",
+   "send_at": "2026-12-10T10:40"
+  },
+  {
+   "patient_id": "P0423",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-10T13:40",
+   "send_at": "2026-12-10T10:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0423"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked neurologist 2026-12-10 13:40, lek. Joanna Hajdowska, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хотел бы записаться к неврологу во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, запишу вас к неврологу во Вроцлаве. Скажите, запись для вас или для ребёнка?"
+  },
+  {
+   "who": "caller",
+   "text": "Для меня, для взрослого."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, подберу время к неврологу. Скажите, пожалуйста, ваши имя и фамилию."
+  },
+  {
+   "who": "caller",
+   "text": "Мykoła [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Назовите, пожалуйста, вашу дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Четвёртое июля тысяча девятьсот семьдесят восьмого года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, вы найдены. Сейчас проверю свободное время у невролога."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшее время к неврологу: завтра, среда, 9 декабря, в 9:20, клиника Jasnolas Вроцлав Кшыки, врач Joanna Hajdowska, она говорит по-польски. Подойдёт вам это время?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, это время не подходит. Мне нужно с четверга, десятого декабря, по понедельник, четырнадцатое декабря. В любое время дня."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, проверяю свободное время с четверга по понедельник."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшее время: четверг, 10 декабря, в 13:40, клиника на Фабричной, врач Joanna Hajdowska. Или в тот же день в 18:40. Какое время вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Подойдёт четверг, десятого декабря, в тринадцать сорок. Записывайте, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Проверьте, пожалуйста: четверг, 10 декабря, в 13:40, невролог Joanna Hajdowska, клиника Jasnolas Вроцлав Фабричная. Подтверждаете запись?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, оформляю запись."
+  },
+  {
+   "who": "agent",
+   "text": "Запись оформлена: четверг, 10 декабря, в 13:40, невролог Joanna Hajdowska, клиника Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Нужно ещё что-нибудь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "est_seconds": 106.0,
+ "wall_s": 66.8,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.023471,
+   "input_tokens": 146381,
+   "output_tokens": 6131
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.268708,
+   "input_tokens": 73341,
+   "output_tokens": 804
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C008/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хотел бы записаться к неврологу во Вроцлаве.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8790,
+    "output_tokens": 106,
+    "cost_usd": 0.032133,
+    "latency_s": 2.439,
+    "api_s": 1.323
+   }
+  },
+  {
+   "key": "C008/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, запишу вас к неврологу во Вроцлаве. Скажите, запись для вас или для ребёнка?"
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 412,
+    "cost_usd": 0.002562,
+    "latency_s": 3.782,
+    "api_s": 2.834
+   }
+  },
+  {
+   "key": "C008/caller/1",
+   "raw": {
+    "say": "Для меня, для взрослого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8881,
+    "output_tokens": 85,
+    "cost_usd": 0.032287,
+    "latency_s": 2.086,
+    "api_s": 1.079
+   }
+  },
+  {
+   "key": "C008/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, подберу время к неврологу. Скажите, пожалуйста, ваши имя и фамилию."
+   },
+   "usage": {
+    "input_tokens": 12461,
+    "output_tokens": 439,
+    "cost_usd": 0.001837,
+    "latency_s": 3.821,
+    "api_s": 2.827
+   }
+  },
+  {
+   "key": "C008/caller/2",
+   "raw": {
+    "say": "Мykoła Łuhowynec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8947,
+    "output_tokens": 87,
+    "cost_usd": 0.032571,
+    "latency_s": 2.38,
+    "api_s": 1.261
+   }
+  },
+  {
+   "key": "C008/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Назовите, пожалуйста, вашу дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12526,
+    "output_tokens": 341,
+    "cost_usd": 0.001801,
+    "latency_s": 3.311,
+    "api_s": 2.168
+   }
+  },
+  {
+   "key": "C008/caller/3",
+   "raw": {
+    "say": "Четвёртое июля тысяча девятьсот семьдесят восьмого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9003,
+    "output_tokens": 102,
+    "cost_usd": 0.032945,
+    "latency_s": 2.121,
+    "api_s": 1.065
+   }
+  },
+  {
+   "key": "C008/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Mykoła Łuhowynec",
+       "birth_date": "1978-07-04"
+      }
+     }
+    ],
+    "say": "Одну секунду, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12594,
+    "output_tokens": 312,
+    "cost_usd": 0.0018,
+    "latency_s": 3.068,
+    "api_s": 1.948
+   }
+  },
+  {
+   "key": "C008/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Спасибо, вы найдены. Сейчас проверю свободное время у невролога."
+   },
+   "usage": {
+    "input_tokens": 12687,
+    "output_tokens": 367,
+    "cost_usd": 0.001846,
+    "latency_s": 3.265,
+    "api_s": 2.183
+   }
+  },
+  {
+   "key": "C008/agent/3/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшее время к неврологу: завтра, среда, 9 декабря, в 9:20, клиника Jasnolas Вроцлав Кшыки, врач Joanna Hajdowska, она говорит по-польски. Подойдёт вам это время?"
+   },
+   "usage": {
+    "input_tokens": 13290,
+    "output_tokens": 1449,
+    "cost_usd": 0.002508,
+    "latency_s": 8.293,
+    "api_s": 7.465
+   }
+  },
+  {
+   "key": "C008/caller/4",
+   "raw": {
+    "say": "Нет, это время не подходит. Мне нужно с четверга, десятого декабря, по понедельник, четырнадцатое декабря. В любое время дня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9197,
+    "output_tokens": 127,
+    "cost_usd": 0.033971,
+    "latency_s": 2.457,
+    "api_s": 1.407
+   }
+  },
+  {
+   "key": "C008/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Хорошо, проверяю свободное время с четверга по понедельник."
+   },
+   "usage": {
+    "input_tokens": 13443,
+    "output_tokens": 281,
+    "cost_usd": 0.001954,
+    "latency_s": 2.889,
+    "api_s": 1.916
+   }
+  },
+  {
+   "key": "C008/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшее время: четверг, 10 декабря, в 13:40, клиника на Фабричной, врач Joanna Hajdowska. Или в тот же день в 18:40. Какое время вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 14046,
+    "output_tokens": 734,
+    "cost_usd": 0.002301,
+    "latency_s": 5.19,
+    "api_s": 4.073
+   }
+  },
+  {
+   "key": "C008/caller/5",
+   "raw": {
+    "say": "Подойдёт четверг, десятого декабря, в тринадцать сорок. Записывайте, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9372,
+    "output_tokens": 114,
+    "cost_usd": 0.034541,
+    "latency_s": 2.561,
+    "api_s": 1.138
+   }
+  },
+  {
+   "key": "C008/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Проверьте, пожалуйста: четверг, 10 декабря, в 13:40, невролог Joanna Hajdowska, клиника Jasnolas Вроцлав Фабричная. Подтверждаете запись?"
+   },
+   "usage": {
+    "input_tokens": 14170,
+    "output_tokens": 847,
+    "cost_usd": 0.002383,
+    "latency_s": 6.554,
+    "api_s": 4.564
+   }
+  },
+  {
+   "key": "C008/caller/6",
+   "raw": {
+    "say": "Да, подтверждаю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9503,
+    "output_tokens": 84,
+    "cost_usd": 0.034765,
+    "latency_s": 2.924,
+    "api_s": 1.839
+   }
+  },
+  {
+   "key": "C008/agent/6/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07641",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну секунду, оформляю запись."
+   },
+   "usage": {
+    "input_tokens": 14268,
+    "output_tokens": 264,
+    "cost_usd": 0.002111,
+    "latency_s": 2.965,
+    "api_s": 1.866
+   }
+  },
+  {
+   "key": "C008/agent/6/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Запись оформлена: четверг, 10 декабря, в 13:40, невролог Joanna Hajdowska, клиника Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Нужно ещё что-нибудь?"
+   },
+   "usage": {
+    "input_tokens": 14502,
+    "output_tokens": 685,
+    "cost_usd": 0.002368,
+    "latency_s": 4.632,
+    "api_s": 3.62
+   }
+  },
+  {
+   "key": "C008/caller/7",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Спасибо, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9648,
+    "output_tokens": 99,
+    "cost_usd": 0.035495,
+    "latency_s": 2.042,
+    "api_s": 1.0
+   }
+  }
+ ]
+}

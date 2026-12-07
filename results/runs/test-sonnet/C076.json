@@ -1,0 +1,547 @@
+{
+ "id": "C076",
+ "run": "test-sonnet",
+ "story": "no_slot_waitlist",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello. I'd like to book a dermatologist in Kraków, please."
+  },
+  {
+   "type": "agent",
+   "text": "Of course. May I have your full name and date of birth?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Thomas Wexley. Born second of August, nineteen eighty-nine."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, please.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Thomas Wexley",
+    "birth_date": "1989-08-02"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05429",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05695",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05561",
+      "start": "2026-12-16T16:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 6 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The nearest are Tuesday, December 15, at 9:20 with Dr Magdalena Łozinik at Stare Miasto, or at 13:00 with Dr Rafał Nowielec at Podgórze. Which suits you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Those don't work for me. I need Sunday the thirteenth or Monday the fourteenth of December, in the morning, before noon. Is anything available then?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "I'm sorry, there's nothing free on Sunday or Monday morning. Would you like me to put you on the waiting list for those mornings?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please put me on the waiting list for those mornings."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, please.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "You're on the waiting list for Sunday and Monday mornings. You'll get an SMS when a slot frees up. Anything else?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0847",
+   "specialty": "dermatologist"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0847",
+   "specialty": "dermatologist",
+   "city": "Kraków",
+   "date_from": "2026-12-13",
+   "date_to": "2026-12-14",
+   "time_from": "00:00",
+   "time_to": "12:00",
+   "created_at": "2026-12-10T18:59",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0847"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "en",
+  "lines": [
+   "Waiting list: dermatologist, Kraków, 2026-12-13 to 2026-12-14."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello. I'd like to book a dermatologist in Kraków, please."
+  },
+  {
+   "who": "agent",
+   "text": "Of course. May I have your full name and date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Born second of August, nineteen eighty-nine."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, please."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "The nearest are Tuesday, December 15, at 9:20 with Dr Magdalena Łozinik at Stare Miasto, or at 13:00 with Dr Rafał Nowielec at Podgórze. Which suits you?"
+  },
+  {
+   "who": "caller",
+   "text": "Those don't work for me. I need Sunday the thirteenth or Monday the fourteenth of December, in the morning, before noon. Is anything available then?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, there's nothing free on Sunday or Monday morning. Would you like me to put you on the waiting list for those mornings?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please put me on the waiting list for those mornings."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, please."
+  },
+  {
+   "who": "agent",
+   "text": "You're on the waiting list for Sunday and Monday mornings. You'll get an SMS when a slot frees up. Anything else?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "est_seconds": 84.4,
+ "wall_s": 45.7,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.311366,
+   "input_tokens": 130011,
+   "output_tokens": 1986
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.134409,
+   "input_tokens": 44926,
+   "output_tokens": 504
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C076/caller/0",
+   "raw": {
+    "say": "Hello. I'd like to book a dermatologist in Kraków, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8775,
+    "output_tokens": 98,
+    "cost_usd": 0.001861,
+    "latency_s": 2.443,
+    "api_s": 1.144
+   }
+  },
+  {
+   "key": "C076/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course. May I have your full name and date of birth?"
+   },
+   "usage": {
+    "input_tokens": 12342,
+    "output_tokens": 218,
+    "cost_usd": 0.049032,
+    "latency_s": 4.172,
+    "api_s": 2.187
+   }
+  },
+  {
+   "key": "C076/caller/1",
+   "raw": {
+    "say": "Thomas Wexley. Born second of August, nineteen eighty-nine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8831,
+    "output_tokens": 100,
+    "cost_usd": 0.032295,
+    "latency_s": 2.913,
+    "api_s": 1.172
+   }
+  },
+  {
+   "key": "C076/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Thomas Wexley",
+       "birth_date": "1989-08-02"
+      }
+     }
+    ],
+    "say": "One moment, please."
+   },
+   "usage": {
+    "input_tokens": 12397,
+    "output_tokens": 146,
+    "cost_usd": 0.033178,
+    "latency_s": 2.632,
+    "api_s": 1.335
+   }
+  },
+  {
+   "key": "C076/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 25132,
+    "output_tokens": 351,
+    "cost_usd": 0.0375,
+    "latency_s": 4.48,
+    "api_s": 2.777
+   }
+  },
+  {
+   "key": "C076/agent/1/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The nearest are Tuesday, December 15, at 9:20 with Dr Magdalena Łozinik at Stare Miasto, or at 13:00 with Dr Rafał Nowielec at Podgórze. Which suits you?"
+   },
+   "usage": {
+    "input_tokens": 13075,
+    "output_tokens": 313,
+    "cost_usd": 0.03756,
+    "latency_s": 3.792,
+    "api_s": 2.445
+   }
+  },
+  {
+   "key": "C076/caller/2",
+   "raw": {
+    "say": "Those don't work for me. I need Sunday the thirteenth or Monday the fourteenth of December, in the morning, before noon. Is anything available then?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8988,
+    "output_tokens": 123,
+    "cost_usd": 0.033153,
+    "latency_s": 3.876,
+    "api_s": 1.356
+   }
+  },
+  {
+   "key": "C076/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 13214,
+    "output_tokens": 184,
+    "cost_usd": 0.036826,
+    "latency_s": 4.201,
+    "api_s": 2.494
+   }
+  },
+  {
+   "key": "C076/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I'm sorry, there's nothing free on Sunday or Monday morning. Would you like me to put you on the waiting list for those mornings?"
+   },
+   "usage": {
+    "input_tokens": 13325,
+    "output_tokens": 182,
+    "cost_usd": 0.03725,
+    "latency_s": 2.663,
+    "api_s": 1.491
+   }
+  },
+  {
+   "key": "C076/caller/3",
+   "raw": {
+    "say": "Yes, please put me on the waiting list for those mornings.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9119,
+    "output_tokens": 93,
+    "cost_usd": 0.033377,
+    "latency_s": 3.577,
+    "api_s": 1.154
+   }
+  },
+  {
+   "key": "C076/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "One moment, please."
+   },
+   "usage": {
+    "input_tokens": 26979,
+    "output_tokens": 453,
+    "cost_usd": 0.042312,
+    "latency_s": 5.115,
+    "api_s": 3.855
+   }
+  },
+  {
+   "key": "C076/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "You're on the waiting list for Sunday and Monday mornings. You'll get an SMS when a slot frees up. Anything else?"
+   },
+   "usage": {
+    "input_tokens": 13547,
+    "output_tokens": 139,
+    "cost_usd": 0.037708,
+    "latency_s": 3.549,
+    "api_s": 1.786
+   }
+  },
+  {
+   "key": "C076/caller/4",
+   "raw": {
+    "say": "No, that's all. Thank you, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9213,
+    "output_tokens": 90,
+    "cost_usd": 0.033723,
+    "latency_s": 2.295,
+    "api_s": 1.037
+   }
+  }
+ ]
+}

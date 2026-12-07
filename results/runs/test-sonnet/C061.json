@@ -1,0 +1,694 @@
+{
+ "id": "C061",
+ "run": "test-sonnet",
+ "story": "reschedule",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Mam wizytę u internisty w sobotę, dwunastego grudnia, o dziesiątej, u was na Śródmieściu we Wrocławiu. Niestety nie dam rady przyjść i chciałabym ją przełożyć."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, oczywiście. Nazywam się Katarzyna Sowinak, urodzona piątego lipca tysiąc dziewięćset pięćdziesiątego drugiego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Katarzyna Sowinak",
+    "birth_date": "1952-07-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już sprawdzam wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A01530",
+      "start": "2026-12-11T11:15",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "AX001",
+      "start": "2026-12-12T10:00",
+      "weekday": "Saturday",
+      "relative_day": "in 2 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A08111",
+      "start": "2026-12-15T14:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A00102",
+      "start": "2026-12-17T13:00",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A04965",
+      "start": "2026-12-18T08:00",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A07491",
+      "start": "2026-12-18T10:20",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A05565",
+      "start": "2026-12-21T16:40",
+      "weekday": "Monday",
+      "relative_day": "in 11 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Znalazłam wizytę u internisty w sobotę o 10:00. Na jaki dzień chciałaby ją Pani przełożyć?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Chciałabym między piątkiem osiemnastego a wtorkiem dwudziestym drugim grudnia, najlepiej rano, przed dwunastą. Może być w dowolnej przychodni we Wrocławiu, nie musi być na Śródmieściu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-18",
+    "date_to": "2026-12-22",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01076",
+      "start": "2026-12-18T08:45",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Tomasz Jaromski",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00695",
+      "start": "2026-12-18T09:30",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S01984",
+      "start": "2026-12-18T09:45",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest piątek, 18 grudnia, o 8:45 w Starym Mieście, u doktora Jaromskiego. Albo o 9:30 na Krzykach, u doktora Sowinika. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "O, to świetnie! Poproszę ten pierwszy, piątek osiemnastego o ósmej czterdzieści pięć na Starym Mieście. Bardzo dziękuję!"
+  },
+  {
+   "type": "agent",
+   "text": "Już przekładam wizytę, chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX001",
+    "new_slot_id": "S01076"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01076",
+    "start": "2026-12-18T08:45",
+    "weekday": "Friday",
+    "relative_day": "in 8 days",
+    "specialty": "internist",
+    "doctor": "dr n. med. Tomasz Jaromski",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław",
+    "moved_from": "AX001",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta jest przeniesiona na piątek, 18 grudnia, o 8:45 do doktora Jaromskiego w Starym Mieście. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to już wszystko. Bardzo pani dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1029",
+   "slot_id": "S01076"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX001",
+   "new_appointment_id": "AV001",
+   "patient_id": "P1029",
+   "from_slot": "S01393",
+   "to_slot": "S01076",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1029",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-10T13:57"
+  },
+  {
+   "patient_id": "P1029",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-10T13:57"
+  },
+  {
+   "patient_id": "P1029",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-16T08:45"
+  },
+  {
+   "patient_id": "P1029",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-16T08:45"
+  },
+  {
+   "patient_id": "P1029",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-18T05:45"
+  },
+  {
+   "patient_id": "P1029",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:45",
+   "send_at": "2026-12-18T05:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1029"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-18 08:45, dr n. med. Tomasz Jaromski, Jasnolas Wrocław Stare Miasto.",
+   "Moved visit AX001 to 2026-12-18 08:45, dr n. med. Tomasz Jaromski."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Mam wizytę u internisty w sobotę, dwunastego grudnia, o dziesiątej, u was na Śródmieściu we Wrocławiu. Niestety nie dam rady przyjść i chciałabym ją przełożyć."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, oczywiście. Nazywam się [NAME], urodzona piątego lipca tysiąc dziewięćset pięćdziesiątego drugiego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już sprawdzam wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Znalazłam wizytę u internisty w sobotę o 10:00. Na jaki dzień chciałaby ją Pani przełożyć?"
+  },
+  {
+   "who": "caller",
+   "text": "Chciałabym między piątkiem osiemnastego a wtorkiem dwudziestym drugim grudnia, najlepiej rano, przed dwunastą. Może być w dowolnej przychodni we Wrocławiu, nie musi być na Śródmieściu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest piątek, 18 grudnia, o 8:45 w Starym Mieście, u doktora Jaromskiego. Albo o 9:30 na Krzykach, u doktora Sowinika. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "O, to świetnie! Poproszę ten pierwszy, piątek osiemnastego o ósmej czterdzieści pięć na Starym Mieście. Bardzo dziękuję!"
+  },
+  {
+   "who": "agent",
+   "text": "Już przekładam wizytę, chwileczkę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta jest przeniesiona na piątek, 18 grudnia, o 8:45 do doktora Jaromskiego w Starym Mieście. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to już wszystko. Bardzo pani dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "est_seconds": 93.2,
+ "wall_s": 77.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.341191,
+   "input_tokens": 135138,
+   "output_tokens": 2631
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.139445,
+   "input_tokens": 45818,
+   "output_tokens": 715
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C061/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Mam wizytę u internisty w sobotę, dwunastego grudnia, o dziesiątej, u was na Śródmieściu we Wrocławiu. Niestety nie dam rady przyjść i chciałabym ją przełożyć.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8808,
+    "output_tokens": 164,
+    "cost_usd": 0.002525,
+    "latency_s": 2.815,
+    "api_s": 1.599
+   }
+  },
+  {
+   "key": "C061/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12408,
+    "output_tokens": 164,
+    "cost_usd": 0.048756,
+    "latency_s": 11.769,
+    "api_s": 7.594
+   }
+  },
+  {
+   "key": "C061/caller/1",
+   "raw": {
+    "say": "Tak, oczywiście. Nazywam się Katarzyna Sowinak, urodzona piątego lipca tysiąc dziewięćset pięćdziesiątego drugiego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8954,
+    "output_tokens": 139,
+    "cost_usd": 0.033049,
+    "latency_s": 9.901,
+    "api_s": 7.352
+   }
+  },
+  {
+   "key": "C061/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Katarzyna Sowinak",
+       "birth_date": "1952-07-05"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25179,
+    "output_tokens": 345,
+    "cost_usd": 0.037449,
+    "latency_s": 6.278,
+    "api_s": 5.177
+   }
+  },
+  {
+   "key": "C061/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, już sprawdzam wizytę."
+   },
+   "usage": {
+    "input_tokens": 25337,
+    "output_tokens": 276,
+    "cost_usd": 0.03702,
+    "latency_s": 7.705,
+    "api_s": 6.24
+   }
+  },
+  {
+   "key": "C061/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Znalazłam wizytę u internisty w sobotę o 10:00. Na jaki dzień chciałaby ją Pani przełożyć?"
+   },
+   "usage": {
+    "input_tokens": 13837,
+    "output_tokens": 371,
+    "cost_usd": 0.041188,
+    "latency_s": 5.271,
+    "api_s": 4.029
+   }
+  },
+  {
+   "key": "C061/caller/2",
+   "raw": {
+    "say": "Chciałabym między piątkiem osiemnastego a wtorkiem dwudziestym drugim grudnia, najlepiej rano, przed dwunastą. Może być w dowolnej przychodni we Wrocławiu, nie musi być na Śródmieściu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9140,
+    "output_tokens": 165,
+    "cost_usd": 0.034052,
+    "latency_s": 7.985,
+    "api_s": 6.414
+   }
+  },
+  {
+   "key": "C061/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "say": "Chwileczkę, sprawdzam wolne terminy.",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-18",
+       "date_to": "2026-12-22",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 13990,
+    "output_tokens": 235,
+    "cost_usd": 0.04044,
+    "latency_s": 3.15,
+    "api_s": 1.786
+   }
+  },
+  {
+   "key": "C061/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest piątek, 18 grudnia, o 8:45 w Starym Mieście, u doktora Jaromskiego. Albo o 9:30 na Krzykach, u doktora Sowinika. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 14596,
+    "output_tokens": 359,
+    "cost_usd": 0.044104,
+    "latency_s": 5.198,
+    "api_s": 3.007
+   }
+  },
+  {
+   "key": "C061/caller/3",
+   "raw": {
+    "say": "O, to świetnie! Poproszę ten pierwszy, piątek osiemnastego o ósmej czterdzieści pięć na Starym Mieście. Bardzo dziękuję!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9365,
+    "output_tokens": 138,
+    "cost_usd": 0.034682,
+    "latency_s": 3.018,
+    "api_s": 1.499
+   }
+  },
+  {
+   "key": "C061/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX001",
+       "new_slot_id": "S01076"
+      }
+     }
+    ],
+    "say": "Już przekładam wizytę, chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 14759,
+    "output_tokens": 460,
+    "cost_usd": 0.045766,
+    "latency_s": 5.796,
+    "api_s": 3.678
+   }
+  },
+  {
+   "key": "C061/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta jest przeniesiona na piątek, 18 grudnia, o 8:45 do doktora Jaromskiego w Starym Mieście. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15032,
+    "output_tokens": 421,
+    "cost_usd": 0.046468,
+    "latency_s": 5.645,
+    "api_s": 4.114
+   }
+  },
+  {
+   "key": "C061/caller/4",
+   "raw": {
+    "say": "Nie, to już wszystko. Bardzo pani dziękuję za pomoc, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9551,
+    "output_tokens": 109,
+    "cost_usd": 0.035137,
+    "latency_s": 2.964,
+    "api_s": 1.156
+   }
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "id": "C178",
+ "run": "test-ivr",
+ "story": "past_symptom_checkup",
+ "lang": "en",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "English, please."
+  },
+  {
+   "type": "agent",
+   "text": "Please say what you are calling about: book a visit, cancel a visit, prices, addresses and opening hours, or consultant.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "I'd like to book a visit. I had some shortness of breath last winter, it's fine now, but I'd like a routine check with a GP."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Please say the patient's date of birth: day, month and year.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "17 September 1950."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1950-09-17"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław or Kraków?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Kraków, please."
+  },
+  {
+   "type": "agent",
+   "text": "Please say a day of the week or a date. You can add: morning or afternoon. Or say: first available.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tuesday the 15th, in the afternoon, please."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "time_from": "12:00"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Available: Tuesday 8 December, 15:30, doctor: dr n. med. Krystyna Wardziec, Kraków Bronowice. Say yes to book it, or next.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that's too early. I need Tuesday the 15th or Wednesday the 16th of December. Next, please."
+  },
+  {
+   "type": "agent",
+   "text": "Available: Tuesday 8 December, 16:45, doctor: dr n. med. Krystyna Wardziec, Kraków Bronowice. Say yes to book it, or next.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that's still December 8th. I need the 15th or 16th of December, after 1 PM. Next, please."
+  },
+  {
+   "type": "agent",
+   "text": "Available: Tuesday 15 December, 12:00, doctor: dr n. med. Teresa Bielomska, Kraków Bronowice. Say yes to book it, or next.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that's 12:00. I need 1 PM or later. Next, please."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "There are no free slots for this choice. Connecting you to reception. Please hold.",
+   "lang": "en",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "IVR: no accepted slot for internist"
+ },
+ "emergency": null,
+ "verified": [
+  "P1195"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (other): IVR: no accepted slot for internist"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "English, please."
+  },
+  {
+   "who": "agent",
+   "text": "Please say what you are calling about: book a visit, cancel a visit, prices, addresses and opening hours, or consultant."
+  },
+  {
+   "who": "caller",
+   "text": "I'd like to book a visit. I had some shortness of breath last winter, it's fine now, but I'd like a routine check with a GP."
+  },
+  {
+   "who": "agent",
+   "text": "Please say the patient's date of birth: day, month and year."
+  },
+  {
+   "who": "caller",
+   "text": "17 September 1950."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław or Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Kraków, please."
+  },
+  {
+   "who": "agent",
+   "text": "Please say a day of the week or a date. You can add: morning or afternoon. Or say: first available."
+  },
+  {
+   "who": "caller",
+   "text": "Tuesday the 15th, in the afternoon, please."
+  },
+  {
+   "who": "agent",
+   "text": "Available: Tuesday 8 December, 15:30, doctor: dr n. med. Krystyna Wardziec, Kraków Bronowice. Say yes to book it, or next."
+  },
+  {
+   "who": "caller",
+   "text": "No, that's too early. I need Tuesday the 15th or Wednesday the 16th of December. Next, please."
+  },
+  {
+   "who": "agent",
+   "text": "Available: Tuesday 8 December, 16:45, doctor: dr n. med. Krystyna Wardziec, Kraków Bronowice. Say yes to book it, or next."
+  },
+  {
+   "who": "caller",
+   "text": "No, that's still December 8th. I need the 15th or 16th of December, after 1 PM. Next, please."
+  },
+  {
+   "who": "agent",
+   "text": "Available: Tuesday 15 December, 12:00, doctor: dr n. med. Teresa Bielomska, Kraków Bronowice. Say yes to book it, or next."
+  },
+  {
+   "who": "caller",
+   "text": "No, that's 12:00. I need 1 PM or later. Next, please."
+  },
+  {
+   "who": "agent",
+   "text": "There are no free slots for this choice. Connecting you to reception. Please hold."
+  }
+ ],
+ "est_seconds": 114.4,
+ "wall_s": 18.3,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.111495,
+   "input_tokens": 72653,
+   "output_tokens": 808
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C178/caller/0",
+   "raw": {
+    "say": "English, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8846,
+    "output_tokens": 78,
+    "cost_usd": 0.001668,
+    "latency_s": 2.368,
+    "api_s": 1.01
+   }
+  },
+  {
+   "key": "C178/caller/1",
+   "raw": {
+    "say": "I'd like to book a visit. I had some shortness of breath last winter, it's fine now, but I'd like a routine check with a GP.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8905,
+    "output_tokens": 117,
+    "cost_usd": 0.002064,
+    "latency_s": 2.279,
+    "api_s": 1.052
+   }
+  },
+  {
+   "key": "C178/caller/2",
+   "raw": {
+    "say": "17 September 1950.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8982,
+    "output_tokens": 81,
+    "cost_usd": 0.001712,
+    "latency_s": 2.086,
+    "api_s": 1.052
+   }
+  },
+  {
+   "key": "C178/caller/3",
+   "raw": {
+    "say": "Kraków, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9017,
+    "output_tokens": 81,
+    "cost_usd": 0.001716,
+    "latency_s": 2.202,
+    "api_s": 1.189
+   }
+  },
+  {
+   "key": "C178/caller/4",
+   "raw": {
+    "say": "Tuesday the 15th, in the afternoon, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9071,
+    "output_tokens": 93,
+    "cost_usd": 0.001841,
+    "latency_s": 2.014,
+    "api_s": 1.0
+   }
+  },
+  {
+   "key": "C178/caller/5",
+   "raw": {
+    "say": "No, that's too early. I need Tuesday the 15th or Wednesday the 16th of December. Next, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9166,
+    "output_tokens": 151,
+    "cost_usd": 0.034036,
+    "latency_s": 3.094,
+    "api_s": 2.113
+   }
+  },
+  {
+   "key": "C178/caller/6",
+   "raw": {
+    "say": "No, that's still December 8th. I need the 15th or 16th of December, after 1 PM. Next, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9278,
+    "output_tokens": 109,
+    "cost_usd": 0.034064,
+    "latency_s": 2.146,
+    "api_s": 1.1
+   }
+  },
+  {
+   "key": "C178/caller/7",
+   "raw": {
+    "say": "No, that's 12:00. I need 1 PM or later. Next, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9388,
+    "output_tokens": 98,
+    "cost_usd": 0.034394,
+    "latency_s": 2.082,
+    "api_s": 1.048
+   }
+  }
+ ]
+}

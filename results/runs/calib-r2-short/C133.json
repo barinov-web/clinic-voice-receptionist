@@ -1,0 +1,115 @@
+{
+ "id": "C133",
+ "run": "calib-r2-short",
+ "story": "vendor_call",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym rozmawiać z kierownikiem przychodni. Oferuję nowe oprogramowanie do rejestracji pacjentów."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję za telefon. Ta linia jest przeznaczona dla pacjentów, więc nie mogę przekazać kontaktu ani połączyć z kierownictwem. Do widzenia.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym rozmawiać z kierownikiem przychodni. Oferuję nowe oprogramowanie do rejestracji pacjentów."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję za telefon. Ta linia jest przeznaczona dla pacjentów, więc nie mogę przekazać kontaktu ani połączyć z kierownictwem. Do widzenia."
+  }
+ ],
+ "est_seconds": 25.6,
+ "wall_s": 7.1,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002539,
+   "input_tokens": 12180,
+   "output_tokens": 451
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002205,
+   "input_tokens": 8709,
+   "output_tokens": 133
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C133/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym rozmawiać z kierownikiem przychodni. Oferuję nowe oprogramowanie do rejestracji pacjentów.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8709,
+    "output_tokens": 133,
+    "cost_usd": 0.002205,
+    "latency_s": 3.209,
+    "api_s": 2.015
+   }
+  },
+  {
+   "key": "C133/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Dziękuję za telefon. Ta linia jest przeznaczona dla pacjentów, więc nie mogę przekazać kontaktu ani połączyć z kierownictwem. Do widzenia."
+   },
+   "usage": {
+    "input_tokens": 12180,
+    "output_tokens": 451,
+    "cost_usd": 0.002539,
+    "latency_s": 3.896,
+    "api_s": 2.915
+   }
+  }
+ ]
+}

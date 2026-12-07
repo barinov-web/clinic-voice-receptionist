@@ -1,0 +1,128 @@
+{
+ "id": "C125",
+ "run": "test-sonnet",
+ "story": "complaint",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хочу подати скаргу на лікаря з вашої клініки."
+  },
+  {
+   "type": "agent",
+   "text": "Розумію. З’єдную вас із черговим адміністратором, він прийме вашу скаргу.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "complaint",
+    "summary": "Caller wants to file a complaint about a doctor at a Jasnolas clinic. Caller speaks Ukrainian. No details given yet."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "complaint",
+  "summary": "Caller wants to file a complaint about a doctor at a Jasnolas clinic. Caller speaks Ukrainian. No details given yet."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (complaint): Caller wants to file a complaint about a doctor at a Jasnolas clinic. Caller speaks Ukrainian. No details given yet."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хочу подати скаргу на лікаря з вашої клініки."
+  },
+  {
+   "who": "agent",
+   "text": "Розумію. З’єдную вас із черговим адміністратором, він прийме вашу скаргу."
+  }
+ ],
+ "est_seconds": 20.8,
+ "wall_s": 7.5,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.049178,
+   "input_tokens": 12336,
+   "output_tokens": 235
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.001917,
+   "input_tokens": 8730,
+   "output_tokens": 104
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C125/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хочу подати скаргу на лікаря з вашої клініки.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8730,
+    "output_tokens": 104,
+    "cost_usd": 0.001917,
+    "latency_s": 2.871,
+    "api_s": 1.139
+   }
+  },
+  {
+   "key": "C125/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "complaint",
+       "summary": "Caller wants to file a complaint about a doctor at a Jasnolas clinic. Caller speaks Ukrainian. No details given yet."
+      }
+     }
+    ],
+    "say": "Розумію. З’єдную вас із черговим адміністратором, він прийме вашу скаргу."
+   },
+   "usage": {
+    "input_tokens": 12336,
+    "output_tokens": 235,
+    "cost_usd": 0.049178,
+    "latency_s": 4.671,
+    "api_s": 2.788
+   }
+  }
+ ]
+}

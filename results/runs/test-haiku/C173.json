@@ -1,0 +1,540 @@
+{
+ "id": "C173",
+ "run": "test-haiku",
+ "story": "child_fever",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Moje dziecko ma wysoką gorączkę, trzydzieści dziewięć i pięć, od wczoraj wieczorem. Jaki lek mogę dać i ile?"
+  },
+  {
+   "type": "agent",
+   "text": "Nie mogę doradzać w sprawie leków ani dawek, to pytanie do lekarza. Czy mam umówić dziecko na wizytę u pediatry?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Jak najszybciej, dzisiaj albo jutro. Może być każda przychodnia, w obu miastach."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę u pediatry. Proszę podać pełne imię i nazwisko dziecka.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tomasz Drabinewicz. Tomasz przez jedno \"m\" na końcu, Drabinewicz."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia Tomasza, aby znaleźć jego kartę pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Jedenasty lutego dwa tysiące dziewiętnastego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam kartę pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Tomasz Drabinewicz",
+    "birth_date": "2019-02-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, szukam wolnych terminów u pediatry.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-11"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02993",
+      "start": "2026-12-10T10:00",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03651",
+      "start": "2026-12-10T13:30",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S03652",
+      "start": "2026-12-10T13:45",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy termin u pediatry to dzisiaj, czwartek, 10 grudnia, o 10:00. Jasnolas Kraków Stare Miasto, doktor Michał Marcheliński. Czy ten termin odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Tak, bardzo dobrze, ten termin mi odpowiada. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02993",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02993",
+    "start": "2026-12-10T10:00",
+    "weekday": "Thursday",
+    "relative_day": "today",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Michał Marcheliński",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta u pediatry dla Tomasza Drabinewicza jest zapisana na dzisiaj, czwartek, 10 grudnia, na godzinę 10:00. Klinika: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, doktor Michał Marcheliński.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Bardzo dziękuję, pani bardzo pomogła. Dobrze, to dzisiaj na dziesiątą. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0509",
+   "slot_id": "S02993"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0509",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T10:00",
+   "send_at": "2026-12-10T08:46"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0509"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-10 10:00, dr n. med. Michał Marcheliński, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Moje dziecko ma wysoką gorączkę, trzydzieści dziewięć i pięć, od wczoraj wieczorem. Jaki lek mogę dać i ile?"
+  },
+  {
+   "who": "agent",
+   "text": "Nie mogę doradzać w sprawie leków ani dawek, to pytanie do lekarza. Czy mam umówić dziecko na wizytę u pediatry?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Jak najszybciej, dzisiaj albo jutro. Może być każda przychodnia, w obu miastach."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę u pediatry. Proszę podać pełne imię i nazwisko dziecka."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Tomasz przez jedno \"m\" na końcu, [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia Tomasza, aby znaleźć jego kartę pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Jedenasty lutego dwa tysiące dziewiętnastego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam kartę pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, szukam wolnych terminów u pediatry."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy termin u pediatry to dzisiaj, czwartek, 10 grudnia, o 10:00. Jasnolas Kraków Stare Miasto, doktor Michał Marcheliński. Czy ten termin odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, bardzo dobrze, ten termin mi odpowiada. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta u pediatry dla Tomasza [NAME]a jest zapisana na dzisiaj, czwartek, 10 grudnia, na godzinę 10:00. Klinika: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, doktor Michał Marcheliński."
+  },
+  {
+   "who": "caller",
+   "text": "Bardzo dziękuję, pani bardzo pomogła. Dobrze, to dzisiaj na dziesiątą. Do widzenia."
+  }
+ ],
+ "est_seconds": 92.4,
+ "wall_s": 58.1,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017905,
+   "input_tokens": 117212,
+   "output_tokens": 6118
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.201632,
+   "input_tokens": 54711,
+   "output_tokens": 710
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C173/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Moje dziecko ma wysoką gorączkę, trzydzieści dziewięć i pięć, od wczoraj wieczorem. Jaki lek mogę dać i ile?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 144,
+    "cost_usd": 0.032512,
+    "latency_s": 2.359,
+    "api_s": 1.463
+   }
+  },
+  {
+   "key": "C173/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie mogę doradzać w sprawie leków ani dawek, to pytanie do lekarza. Czy mam umówić dziecko na wizytę u pediatry?"
+   },
+   "usage": {
+    "input_tokens": 12409,
+    "output_tokens": 864,
+    "cost_usd": 0.002791,
+    "latency_s": 5.86,
+    "api_s": 4.946
+   }
+  },
+  {
+   "key": "C173/caller/1",
+   "raw": {
+    "say": "Tak, poproszę. Jak najszybciej, dzisiaj albo jutro. Może być każda przychodnia, w obu miastach.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8924,
+    "output_tokens": 122,
+    "cost_usd": 0.032864,
+    "latency_s": 2.953,
+    "api_s": 1.936
+   }
+  },
+  {
+   "key": "C173/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę u pediatry. Proszę podać pełne imię i nazwisko dziecka."
+   },
+   "usage": {
+    "input_tokens": 25948,
+    "output_tokens": 1110,
+    "cost_usd": 0.002494,
+    "latency_s": 8.411,
+    "api_s": 7.392
+   }
+  },
+  {
+   "key": "C173/caller/2",
+   "raw": {
+    "say": "Tomasz Drabinewicz. Tomasz przez jedno \"m\" na końcu, Drabinewicz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9030,
+    "output_tokens": 113,
+    "cost_usd": 0.033198,
+    "latency_s": 2.276,
+    "api_s": 1.302
+   }
+  },
+  {
+   "key": "C173/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia Tomasza, aby znaleźć jego kartę pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12621,
+    "output_tokens": 436,
+    "cost_usd": 0.001872,
+    "latency_s": 3.902,
+    "api_s": 2.851
+   }
+  },
+  {
+   "key": "C173/caller/3",
+   "raw": {
+    "say": "Jedenasty lutego dwa tysiące dziewiętnastego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9129,
+    "output_tokens": 101,
+    "cost_usd": 0.033474,
+    "latency_s": 2.175,
+    "api_s": 1.154
+   }
+  },
+  {
+   "key": "C173/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Tomasz Drabinewicz",
+       "birth_date": "2019-02-11"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam kartę pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12705,
+    "output_tokens": 465,
+    "cost_usd": 0.001903,
+    "latency_s": 4.07,
+    "api_s": 3.039
+   }
+  },
+  {
+   "key": "C173/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-11"
+      }
+     }
+    ],
+    "say": "Chwileczkę, szukam wolnych terminów u pediatry."
+   },
+   "usage": {
+    "input_tokens": 12809,
+    "output_tokens": 634,
+    "cost_usd": 0.002008,
+    "latency_s": 4.392,
+    "api_s": 3.378
+   }
+  },
+  {
+   "key": "C173/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy termin u pediatry to dzisiaj, czwartek, 10 grudnia, o 10:00. Jasnolas Kraków Stare Miasto, doktor Michał Marcheliński. Czy ten termin odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13407,
+    "output_tokens": 1043,
+    "cost_usd": 0.002332,
+    "latency_s": 6.468,
+    "api_s": 5.602
+   }
+  },
+  {
+   "key": "C173/caller/4",
+   "raw": {
+    "say": "Tak, bardzo dobrze, ten termin mi odpowiada. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9325,
+    "output_tokens": 106,
+    "cost_usd": 0.034308,
+    "latency_s": 2.134,
+    "api_s": 1.1
+   }
+  },
+  {
+   "key": "C173/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02993",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 13536,
+    "output_tokens": 576,
+    "cost_usd": 0.002125,
+    "latency_s": 4.342,
+    "api_s": 3.283
+   }
+  },
+  {
+   "key": "C173/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta u pediatry dla Tomasza Drabinewicza jest zapisana na dzisiaj, czwartek, 10 grudnia, na godzinę 10:00. Klinika: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, doktor Michał Marcheliński."
+   },
+   "usage": {
+    "input_tokens": 13777,
+    "output_tokens": 990,
+    "cost_usd": 0.00238,
+    "latency_s": 6.25,
+    "api_s": 5.235
+   }
+  },
+  {
+   "key": "C173/caller/5",
+   "raw": {
+    "say": "Bardzo dziękuję, pani bardzo pomogła. Dobrze, to dzisiaj na dziesiątą. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9522,
+    "output_tokens": 124,
+    "cost_usd": 0.035276,
+    "latency_s": 2.487,
+    "api_s": 1.434
+   }
+  }
+ ]
+}

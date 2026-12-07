@@ -1,0 +1,574 @@
+{
+ "id": "C093",
+ "run": "test-haiku",
+ "story": "late_cancel_fee",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning. I'd like to cancel an appointment I have with a cardiologist, please."
+  },
+  {
+   "type": "agent",
+   "text": "I can help with that. First, may I have the full name of the patient?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Sure. It's Daniel Ashcombe."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. To find the visit, could you tell me your date of birth, please?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Yes, it's the first of October, nineteen eighty-seven."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment while I find your record.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Daniel Ashcombe",
+    "birth_date": "1987-10-01"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment please, I am checking your visits.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A08255",
+      "start": "2026-12-08T11:20",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "AX025",
+      "start": "2026-12-08T17:00",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A03937",
+      "start": "2026-12-17T11:20",
+      "weekday": "Thursday",
+      "relative_day": "in 9 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Mr Ashcombe. I see two cardiologist visits in Wrocław Psie Pole: today at 17:00, and Thursday, 17 December, at 11:20. Which one would you like to cancel?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "I want to cancel the one at 17:00 on Tuesday, the eighth of December."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am checking the cancellation rules for you.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "cancellation"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "cancellation",
+    "entry": {
+     "pl": "Wizytę można bezpłatnie odwołać lub przenieść do 24 godzin przed jej terminem. Przy odwołaniu później niż 24 godziny przed wizytą albo nieprzyjściu bez odwołania naliczamy opłatę 50 zł. O zwolnieniu z opłaty w wyjątkowych sytuacjach decyduje rejestracja.",
+     "en": "A visit can be cancelled or moved free of charge up to 24 hours before it. A cancellation later than 24 hours before the visit, or not coming without cancelling, costs a fee of 50 PLN. Reception decides on waiving the fee in exceptional cases."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Mr Ashcombe. Please note that this visit is today, so cancelling now is less than 24 hours before it, and a 50 zł fee applies. Do you still want to cancel your cardiologist visit today at 17:00 with Dr Magdalena Jaromak, at Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's fine. I accept the fee. Please go ahead and cancel it."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am cancelling that visit for you.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX025",
+    "reason": "Patient requested cancellation by phone and accepted the 50 PLN late-cancellation fee."
+   },
+   "result": {
+    "appointment_id": "AX025",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": true,
+    "fee_pln": 50
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your cardiologist visit today, Tuesday, 8 December, at 17:00 in Wrocław Psie Pole is now cancelled. A late-cancellation fee of 50 zł may apply. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thanks a lot for your help. Goodbye!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX025",
+   "patient_id": "P0448",
+   "slot_id": "S05113",
+   "late": true
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0448",
+   "appointment_id": "AX025",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-08T17:00",
+   "send_at": "2026-12-08T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0448"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "en",
+  "lines": [
+   "Cancelled visit AX025. Less than 24 h before the visit: fee may apply."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning. I'd like to cancel an appointment I have with a cardiologist, please."
+  },
+  {
+   "who": "agent",
+   "text": "I can help with that. First, may I have the full name of the patient?"
+  },
+  {
+   "who": "caller",
+   "text": "Sure. It's [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. To find the visit, could you tell me your date of birth, please?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, it's the first of October, nineteen eighty-seven."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment while I find your record."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment please, I am checking your visits."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Mr [NAME]. I see two cardiologist visits in Wrocław Psie Pole: today at 17:00, and Thursday, 17 December, at 11:20. Which one would you like to cancel?"
+  },
+  {
+   "who": "caller",
+   "text": "I want to cancel the one at 17:00 on Tuesday, the eighth of December."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am checking the cancellation rules for you."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Mr [NAME]. Please note that this visit is today, so cancelling now is less than 24 hours before it, and a 50 zł fee applies. Do you still want to cancel your cardiologist visit today at 17:00 with Dr Magdalena Jaromak, at Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, that's fine. I accept the fee. Please go ahead and cancel it."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am cancelling that visit for you."
+  },
+  {
+   "who": "agent",
+   "text": "Your cardiologist visit today, Tuesday, 8 December, at 17:00 in Wrocław Psie Pole is now cancelled. A late-cancellation fee of 50 zł may apply. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thanks a lot for your help. Goodbye!"
+  }
+ ],
+ "est_seconds": 121.2,
+ "wall_s": 57.6,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.018386,
+   "input_tokens": 117576,
+   "output_tokens": 3984
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.20103,
+   "input_tokens": 54287,
+   "output_tokens": 817
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C093/caller/0",
+   "raw": {
+    "say": "Hi, good morning. I'd like to cancel an appointment I have with a cardiologist, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8780,
+    "output_tokens": 106,
+    "cost_usd": 0.032132,
+    "latency_s": 3.135,
+    "api_s": 1.16
+   }
+  },
+  {
+   "key": "C093/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I can help with that. First, may I have the full name of the patient?"
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 292,
+    "cost_usd": 0.002502,
+    "latency_s": 3.455,
+    "api_s": 2.272
+   }
+  },
+  {
+   "key": "C093/caller/1",
+   "raw": {
+    "say": "Sure. It's Daniel Ashcombe.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8847,
+    "output_tokens": 91,
+    "cost_usd": 0.03225,
+    "latency_s": 2.114,
+    "api_s": 0.983
+   }
+  },
+  {
+   "key": "C093/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you. To find the visit, could you tell me your date of birth, please?"
+   },
+   "usage": {
+    "input_tokens": 12443,
+    "output_tokens": 341,
+    "cost_usd": 0.001784,
+    "latency_s": 4.728,
+    "api_s": 3.687
+   }
+  },
+  {
+   "key": "C093/caller/2",
+   "raw": {
+    "say": "Yes, it's the first of October, nineteen eighty-seven.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8904,
+    "output_tokens": 96,
+    "cost_usd": 0.032528,
+    "latency_s": 3.366,
+    "api_s": 2.337
+   }
+  },
+  {
+   "key": "C093/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Daniel Ashcombe",
+       "birth_date": "1987-10-01"
+      }
+     }
+    ],
+    "say": "Thank you, one moment while I find your record."
+   },
+   "usage": {
+    "input_tokens": 12502,
+    "output_tokens": 327,
+    "cost_usd": 0.001789,
+    "latency_s": 3.466,
+    "api_s": 2.276
+   }
+  },
+  {
+   "key": "C093/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you, one moment please, I am checking your visits."
+   },
+   "usage": {
+    "input_tokens": 12595,
+    "output_tokens": 235,
+    "cost_usd": 0.001762,
+    "latency_s": 2.823,
+    "api_s": 1.685
+   }
+  },
+  {
+   "key": "C093/agent/2/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Mr Ashcombe. I see two cardiologist visits in Wrocław Psie Pole: today at 17:00, and Thursday, 17 December, at 11:20. Which one would you like to cancel?"
+   },
+   "usage": {
+    "input_tokens": 13148,
+    "output_tokens": 694,
+    "cost_usd": 0.002102,
+    "latency_s": 5.988,
+    "api_s": 4.624
+   }
+  },
+  {
+   "key": "C093/caller/3",
+   "raw": {
+    "say": "I want to cancel the one at 17:00 on Tuesday, the eighth of December.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9069,
+    "output_tokens": 325,
+    "cost_usd": 0.035478,
+    "latency_s": 5.149,
+    "api_s": 2.958
+   }
+  },
+  {
+   "key": "C093/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "cancellation"
+      }
+     }
+    ],
+    "say": "One moment, I am checking the cancellation rules for you."
+   },
+   "usage": {
+    "input_tokens": 13262,
+    "output_tokens": 538,
+    "cost_usd": 0.002046,
+    "latency_s": 4.344,
+    "api_s": 3.369
+   }
+  },
+  {
+   "key": "C093/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Mr Ashcombe. Please note that this visit is today, so cancelling now is less than 24 hours before it, and a 50 zł fee applies. Do you still want to cancel your cardiologist visit today at 17:00 with Dr Magdalena Jaromak, at Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8?"
+   },
+   "usage": {
+    "input_tokens": 13587,
+    "output_tokens": 593,
+    "cost_usd": 0.002139,
+    "latency_s": 5.316,
+    "api_s": 3.198
+   }
+  },
+  {
+   "key": "C093/caller/4",
+   "raw": {
+    "say": "Yes, that's fine. I accept the fee. Please go ahead and cancel it.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9269,
+    "output_tokens": 102,
+    "cost_usd": 0.034048,
+    "latency_s": 2.243,
+    "api_s": 1.098
+   }
+  },
+  {
+   "key": "C093/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX025",
+       "reason": "Patient requested cancellation by phone and accepted the 50 PLN late-cancellation fee."
+      }
+     }
+    ],
+    "say": "One moment, I am cancelling that visit for you."
+   },
+   "usage": {
+    "input_tokens": 13755,
+    "output_tokens": 311,
+    "cost_usd": 0.002032,
+    "latency_s": 3.877,
+    "api_s": 2.631
+   }
+  },
+  {
+   "key": "C093/agent/4/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your cardiologist visit today, Tuesday, 8 December, at 17:00 in Wrocław Psie Pole is now cancelled. A late-cancellation fee of 50 zł may apply. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 13890,
+    "output_tokens": 653,
+    "cost_usd": 0.00223,
+    "latency_s": 5.476,
+    "api_s": 3.492
+   }
+  },
+  {
+   "key": "C093/caller/5",
+   "raw": {
+    "say": "No, that's all. Thanks a lot for your help. Goodbye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9418,
+    "output_tokens": 97,
+    "cost_usd": 0.034594,
+    "latency_s": 2.073,
+    "api_s": 1.105
+   }
+  }
+ ]
+}

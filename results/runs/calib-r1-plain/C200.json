@@ -1,0 +1,176 @@
+{
+ "id": "C200",
+ "run": "calib-r1-plain",
+ "story": "clinic_info",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning! I'm in Wrocław and I'd like to know the address of your Krzyki clinic. And do you do MRI there?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, let me check that for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-KR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-KR",
+    "entry": {
+     "en": "Jasnolas Wrocław Krzyki: ul. Jasnolaska 3, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Wrocław",
+     "district": "Krzyki"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The Jasnolas Wrocław Krzyki clinic is at ul. Jasnolaska 3, Wrocław. It is open Monday to Friday, 7:30 to 20:00, and Saturday, 8:00 to 14:00. Yes, MRI scans are done at this clinic. Other services on site are the laboratory, ultrasound, ECG and specialist visits. Would you like me to check preparation for the MRI, or look for an appointment?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Great, that's perfect, thank you so much! That's all I needed. Have a nice day, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning! I'm in Wrocław and I'd like to know the address of your Krzyki clinic. And do you do MRI there?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, let me check that for you."
+  },
+  {
+   "who": "agent",
+   "text": "The Jasnolas Wrocław Krzyki clinic is at ul. Jasnolaska 3, Wrocław. It is open Monday to Friday, 7:30 to 20:00, and Saturday, 8:00 to 14:00. Yes, MRI scans are done at this clinic. Other services on site are the laboratory, ultrasound, ECG and specialist visits. Would you like me to check preparation for the MRI, or look for an appointment?"
+  },
+  {
+   "who": "caller",
+   "text": "Great, that's perfect, thank you so much! That's all I needed. Have a nice day, bye!"
+  }
+ ],
+ "est_seconds": 56.8,
+ "wall_s": 13.7,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004425,
+   "input_tokens": 24399,
+   "output_tokens": 965
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03513,
+   "input_tokens": 17633,
+   "output_tokens": 226
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C200/caller/0",
+   "raw": {
+    "say": "Hi, good morning! I'm in Wrocław and I'd like to know the address of your Krzyki clinic. And do you do MRI there?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8700,
+    "output_tokens": 120,
+    "cost_usd": 0.002074,
+    "latency_s": 2.093,
+    "api_s": 1.152
+   }
+  },
+  {
+   "key": "C200/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "WRO-KR"
+      }
+     }
+    ],
+    "say": "One moment, let me check that for you."
+   },
+   "usage": {
+    "input_tokens": 12093,
+    "output_tokens": 524,
+    "cost_usd": 0.002558,
+    "latency_s": 4.283,
+    "api_s": 3.334
+   }
+  },
+  {
+   "key": "C200/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The Jasnolas Wrocław Krzyki clinic is at ul. Jasnolaska 3, Wrocław. It is open Monday to Friday, 7:30 to 20:00, and Saturday, 8:00 to 14:00. Yes, MRI scans are done at this clinic. Other services on site are the laboratory, ultrasound, ECG and specialist visits. Would you like me to check preparation for the MRI, or look for an appointment?"
+   },
+   "usage": {
+    "input_tokens": 12306,
+    "output_tokens": 441,
+    "cost_usd": 0.001867,
+    "latency_s": 3.779,
+    "api_s": 2.655
+   }
+  },
+  {
+   "key": "C200/caller/1",
+   "raw": {
+    "say": "Great, that's perfect, thank you so much! That's all I needed. Have a nice day, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8933,
+    "output_tokens": 106,
+    "cost_usd": 0.033056,
+    "latency_s": 3.546,
+    "api_s": 2.622
+   }
+  }
+ ]
+}

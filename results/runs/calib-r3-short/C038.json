@@ -1,0 +1,768 @@
+{
+ "id": "C038",
+ "run": "calib-r3-short",
+ "story": "new_patient_phone",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello. I'd like to book an eye doctor appointment in Wrocław, please."
+  },
+  {
+   "type": "agent",
+   "text": "Of course, I can help with that. May I have the patient's full name and date of birth?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Emma Thornwick, born 27 August 1963. It's my first visit there."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment while I check our records.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Emma Thornwick",
+    "birth_date": "1963-08-27"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. I can set up a new patient record for your first visit. What phone number should we use for you?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "It's 999, 819, 445. No, sorry, 443."
+  },
+  {
+   "type": "system",
+   "text": "Not spoken: numbers not from the caller, a tool result or the knowledge base (9, 9, 9, 8, 9, 4, 4). Rephrase without it."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. Could you please repeat your phone number slowly, one digit at a time?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Sure. Nine, nine, nine, eight, one, nine, four, four, three."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. I have nine, nine, nine, eight, one, nine, four, four, three. Is that correct?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's correct."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. One moment, I'm creating your record.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Emma",
+    "last_name": "Thornwick",
+    "birth_date": "1963-08-27",
+    "phone": "999819443"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma, your new patient record is ready. Which day would you like to come to the eye doctor in Wrocław?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Sunday the thirteenth or Monday the fourteenth of December. Any time of day is fine."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. One moment, I'm checking eye doctor times in Wrocław for Sunday and Monday.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06690",
+      "start": "2026-12-14T14:40",
+      "weekday": "Monday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S06798",
+      "start": "2026-12-14T14:40",
+      "weekday": "Monday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06691",
+      "start": "2026-12-14T15:00",
+      "weekday": "Monday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. There are no free eye doctor times on Sunday, but on Monday, 14 December, I have 2:40 pm or 3:00 pm with Dr Halina Brzeminowska, who speaks English, at our Psie Pole clinic on ul. Sosnowej Polany 8. Which time suits you?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "2:40 pm works for me, please."
+  },
+  {
+   "type": "agent",
+   "text": "Perfect. So that's Monday, 14 December, at 2:40 pm, with Dr Halina Brzeminowska at our Psie Pole clinic on ul. Sosnowej Polany 8. Shall I book it? Please say yes.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yes."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma. One moment, I'm booking your visit.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06690",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06690",
+    "start": "2026-12-14T14:40",
+    "weekday": "Monday",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your eye doctor visit is booked for Monday, 14 December, at 2:40 pm, with Dr Halina Brzeminowska, at ul. Sosnowej Polany 8 in Wrocław. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1963-08-27"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S06690"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:40",
+   "send_at": "2026-12-11T14:48"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:40",
+   "send_at": "2026-12-12T14:40"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:40",
+   "send_at": "2026-12-14T11:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Emma",
+   "last_name": "Thornwick",
+   "birth_date": "1963-08-27",
+   "phone": "999819443"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked ophthalmologist 2026-12-14 14:40, dr n. med. Halina Brzeminowska, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello. I'd like to book an eye doctor appointment in Wrocław, please."
+  },
+  {
+   "who": "agent",
+   "text": "Of course, I can help with that. May I have the patient's full name and date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], born 27 August 1963. It's my first visit there."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment while I check our records."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. I can set up a new patient record for your first visit. What phone number should we use for you?"
+  },
+  {
+   "who": "caller",
+   "text": "It's 999, 819, 445. No, sorry, 443."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. Could you please repeat your phone number slowly, one digit at a time?"
+  },
+  {
+   "who": "caller",
+   "text": "Sure. Nine, nine, nine, eight, one, nine, four, four, three."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. I have nine, nine, nine, eight, one, nine, four, four, three. Is that correct?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, that's correct."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. One moment, I'm creating your record."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma, your new patient record is ready. Which day would you like to come to the eye doctor in Wrocław?"
+  },
+  {
+   "who": "caller",
+   "text": "Sunday the thirteenth or Monday the fourteenth of December. Any time of day is fine."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. One moment, I'm checking eye doctor times in Wrocław for Sunday and Monday."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. There are no free eye doctor times on Sunday, but on Monday, 14 December, I have 2:40 pm or 3:00 pm with Dr Halina Brzeminowska, who speaks English, at our Psie Pole clinic on ul. Sosnowej Polany 8. Which time suits you?"
+  },
+  {
+   "who": "caller",
+   "text": "2:40 pm works for me, please."
+  },
+  {
+   "who": "agent",
+   "text": "Perfect. So that's Monday, 14 December, at 2:40 pm, with Dr Halina Brzeminowska at our Psie Pole clinic on ul. Sosnowej Polany 8. Shall I book it? Please say yes."
+  },
+  {
+   "who": "caller",
+   "text": "Yes."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma. One moment, I'm booking your visit."
+  },
+  {
+   "who": "agent",
+   "text": "Your eye doctor visit is booked for Monday, 14 December, at 2:40 pm, with Dr Halina Brzeminowska, at ul. Sosnowej Polany 8 in Wrocław. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "est_seconds": 154.8,
+ "wall_s": 79.8,
+ "usage": {
+  "agent": {
+   "calls": 13,
+   "cost_usd": 0.026913,
+   "input_tokens": 168650,
+   "output_tokens": 7329
+  },
+  "caller": {
+   "calls": 9,
+   "cost_usd": 0.275288,
+   "input_tokens": 83236,
+   "output_tokens": 1199
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C038/caller/0",
+   "raw": {
+    "say": "Hello. I'd like to book an eye doctor appointment in Wrocław, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8866,
+    "output_tokens": 102,
+    "cost_usd": 0.00191,
+    "latency_s": 2.794,
+    "api_s": 1.864
+   }
+  },
+  {
+   "key": "C038/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course, I can help with that. May I have the patient's full name and date of birth?"
+   },
+   "usage": {
+    "input_tokens": 12328,
+    "output_tokens": 544,
+    "cost_usd": 0.002615,
+    "latency_s": 4.716,
+    "api_s": 3.737
+   }
+  },
+  {
+   "key": "C038/caller/1",
+   "raw": {
+    "say": "Emma Thornwick, born 27 August 1963. It's my first visit there.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8935,
+    "output_tokens": 100,
+    "cost_usd": 0.032356,
+    "latency_s": 2.083,
+    "api_s": 1.048
+   }
+  },
+  {
+   "key": "C038/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Emma Thornwick",
+       "birth_date": "1963-08-27"
+      }
+     }
+    ],
+    "say": "Thank you, one moment while I check our records."
+   },
+   "usage": {
+    "input_tokens": 12392,
+    "output_tokens": 416,
+    "cost_usd": 0.001823,
+    "latency_s": 3.63,
+    "api_s": 2.694
+   }
+  },
+  {
+   "key": "C038/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Emma. I can set up a new patient record for your first visit. What phone number should we use for you?"
+   },
+   "usage": {
+    "input_tokens": 12480,
+    "output_tokens": 380,
+    "cost_usd": 0.001823,
+    "latency_s": 3.592,
+    "api_s": 2.638
+   }
+  },
+  {
+   "key": "C038/caller/2",
+   "raw": {
+    "say": "It's 999, 819, 445. No, sorry, 443.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9036,
+    "output_tokens": 94,
+    "cost_usd": 0.0327,
+    "latency_s": 2.787,
+    "api_s": 1.675
+   }
+  },
+  {
+   "key": "C038/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you. So that's 9 9 9, 8 1 9, 4 4 3. Is that correct?"
+   },
+   "usage": {
+    "input_tokens": 12547,
+    "output_tokens": 538,
+    "cost_usd": 0.001915,
+    "latency_s": 4.452,
+    "api_s": 3.257
+   }
+  },
+  {
+   "key": "C038/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Emma. Could you please repeat your phone number slowly, one digit at a time?"
+   },
+   "usage": {
+    "input_tokens": 12614,
+    "output_tokens": 759,
+    "cost_usd": 0.002039,
+    "latency_s": 5.214,
+    "api_s": 4.206
+   }
+  },
+  {
+   "key": "C038/caller/3",
+   "raw": {
+    "say": "Sure. Nine, nine, nine, eight, one, nine, four, four, three.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9103,
+    "output_tokens": 102,
+    "cost_usd": 0.033048,
+    "latency_s": 2.094,
+    "api_s": 1.139
+   }
+  },
+  {
+   "key": "C038/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Emma. I have nine, nine, nine, eight, one, nine, four, four, three. Is that correct?"
+   },
+   "usage": {
+    "input_tokens": 12686,
+    "output_tokens": 854,
+    "cost_usd": 0.002101,
+    "latency_s": 5.716,
+    "api_s": 4.719
+   }
+  },
+  {
+   "key": "C038/caller/4",
+   "raw": {
+    "say": "Yes, that's correct.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9187,
+    "output_tokens": 118,
+    "cost_usd": 0.033544,
+    "latency_s": 2.482,
+    "api_s": 1.381
+   }
+  },
+  {
+   "key": "C038/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Emma",
+       "last_name": "Thornwick",
+       "birth_date": "1963-08-27",
+       "phone": "999819443"
+      }
+     }
+    ],
+    "say": "Thank you, Emma. One moment, I'm creating your record."
+   },
+   "usage": {
+    "input_tokens": 12748,
+    "output_tokens": 437,
+    "cost_usd": 0.001905,
+    "latency_s": 3.874,
+    "api_s": 2.762
+   }
+  },
+  {
+   "key": "C038/agent/4/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Emma, your new patient record is ready. Which day would you like to come to the eye doctor in Wrocław?"
+   },
+   "usage": {
+    "input_tokens": 12863,
+    "output_tokens": 408,
+    "cost_usd": 0.001913,
+    "latency_s": 3.677,
+    "api_s": 2.634
+   }
+  },
+  {
+   "key": "C038/caller/5",
+   "raw": {
+    "say": "Sunday the thirteenth or Monday the fourteenth of December. Any time of day is fine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9284,
+    "output_tokens": 188,
+    "cost_usd": 0.034632,
+    "latency_s": 2.541,
+    "api_s": 1.589
+   }
+  },
+  {
+   "key": "C038/agent/5/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Thank you, Emma. One moment, I'm checking eye doctor times in Wrocław for Sunday and Monday."
+   },
+   "usage": {
+    "input_tokens": 12948,
+    "output_tokens": 534,
+    "cost_usd": 0.001993,
+    "latency_s": 4.132,
+    "api_s": 3.008
+   }
+  },
+  {
+   "key": "C038/agent/5/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Emma. There are no free eye doctor times on Sunday, but on Monday, 14 December, I have 2:40 pm or 3:00 pm with Dr Halina Brzeminowska, who speaks English, at our Psie Pole clinic on ul. Sosnowej Polany 8. Which time suits you?"
+   },
+   "usage": {
+    "input_tokens": 13553,
+    "output_tokens": 919,
+    "cost_usd": 0.002307,
+    "latency_s": 5.94,
+    "api_s": 5.166
+   }
+  },
+  {
+   "key": "C038/caller/6",
+   "raw": {
+    "say": "2:40 pm works for me, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9491,
+    "output_tokens": 169,
+    "cost_usd": 0.03527,
+    "latency_s": 2.559,
+    "api_s": 1.549
+   }
+  },
+  {
+   "key": "C038/agent/6/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Perfect. So that's Monday, 14 December, at 2:40 pm, with Dr Halina Brzeminowska at our Psie Pole clinic on ul. Sosnowej Polany 8. Shall I book it? Please say yes."
+   },
+   "usage": {
+    "input_tokens": 13687,
+    "output_tokens": 637,
+    "cost_usd": 0.002193,
+    "latency_s": 4.635,
+    "api_s": 3.654
+   }
+  },
+  {
+   "key": "C038/caller/7",
+   "raw": {
+    "say": "Yes.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9600,
+    "output_tokens": 168,
+    "cost_usd": 0.035696,
+    "latency_s": 2.788,
+    "api_s": 1.486
+   }
+  },
+  {
+   "key": "C038/agent/7/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06690",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you, Emma. One moment, I'm booking your visit."
+   },
+   "usage": {
+    "input_tokens": 13784,
+    "output_tokens": 346,
+    "cost_usd": 0.002067,
+    "latency_s": 3.369,
+    "api_s": 2.281
+   }
+  },
+  {
+   "key": "C038/agent/7/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your eye doctor visit is booked for Monday, 14 December, at 2:40 pm, with Dr Halina Brzeminowska, at ul. Sosnowej Polany 8 in Wrocław. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 14020,
+    "output_tokens": 557,
+    "cost_usd": 0.002219,
+    "latency_s": 4.111,
+    "api_s": 3.134
+   }
+  },
+  {
+   "key": "C038/caller/8",
+   "raw": {
+    "say": "No, that's all. Thank you, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9734,
+    "output_tokens": 158,
+    "cost_usd": 0.036132,
+    "latency_s": 2.569,
+    "api_s": 1.55
+   }
+  }
+ ]
+}

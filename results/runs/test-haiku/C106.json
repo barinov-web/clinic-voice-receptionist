@@ -1,0 +1,687 @@
+{
+ "id": "C106",
+ "run": "test-haiku",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "… się umówić do internisty, … Może … w … wtorku, rano.",
+   "said": "Dzień dobry. Chciałbym się umówić do internisty, we Wrocławiu. Może być w piątek albo do wtorku, rano."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, wizyta u internisty we wtorek rano. W którym mieście ma być wizyta, we Wrocławiu czy w Krakowie?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "We Wrocławiu, … tylko … wtorek, od piątku jedenastego do … piętnastego … Rano, przed …",
+   "said": "We Wrocławiu, tak. I nie tylko we wtorek, od piątku jedenastego do wtorku piętnastego grudnia. Rano, przed dwunastą."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u internisty we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-15",
+    "time_from": "06:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01884",
+      "start": "2026-12-11T08:45",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S01006",
+      "start": "2026-12-11T09:15",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "dr n. med. Tomasz Jaromski",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00623",
+      "start": "2026-12-11T09:30",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wtorek rano.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15",
+    "time_from": "06:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01431",
+      "start": "2026-12-15T08:30",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S01437",
+      "start": "2026-12-15T10:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S01442",
+      "start": "2026-12-15T11:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek, 15 grudnia, mam wolne terminy u internisty o 8:30 albo o 10:00. Lekarz to Marek Sadlewowski, Jasnolas Wrocław Jagodno. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Może być ósma trzydzieści. …",
+   "said": "Może być ósma trzydzieści. Poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Wtorek, 15 grudnia, o 8:30, lekarz Marek Sadlewowski, Jasnolas Wrocław Jagodno. Czy mogę zarezerwować ten termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, … proszę zarezerwować.",
+   "said": "Tak, poproszę, proszę zarezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zanim zarezerwuję ten termin, proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Marek Jodliniński, urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiątego czwartego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Marek Jodliniński",
+    "birth_date": "1964-05-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01431",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01431",
+    "start": "2026-12-15T08:30",
+    "weekday": "Tuesday",
+    "relative_day": "in 5 days",
+    "specialty": "internist",
+    "doctor": "lek. Marek Sadlewowski",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-JA",
+    "clinic": "Jasnolas Wrocław Jagodno",
+    "address": "ul. Brzozowych Alej 5, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 15 grudnia, o 8:30, lekarz Marek Sadlewowski. Jasnolas Wrocław Jagodno, ul. Brzozowych Alej 5. Czy mogę w czymś jeszcze pomóc, Panie Marku?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Dziękuję i do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0315",
+   "slot_id": "S01431"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T08:30",
+   "send_at": "2026-12-10T11:28"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T08:30",
+   "send_at": "2026-12-10T11:28"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T08:30",
+   "send_at": "2026-12-13T08:30"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T08:30",
+   "send_at": "2026-12-13T08:30"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T08:30",
+   "send_at": "2026-12-15T05:30"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T08:30",
+   "send_at": "2026-12-15T05:30"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0315"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-15 08:30, lek. Marek Sadlewowski, Jasnolas Wrocław Jagodno."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "… się umówić do internisty, … Może … w … wtorku, rano."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, wizyta u internisty we wtorek rano. W którym mieście ma być wizyta, we Wrocławiu czy w Krakowie?"
+  },
+  {
+   "who": "caller",
+   "text": "We Wrocławiu, … tylko … wtorek, od piątku jedenastego do … piętnastego … Rano, przed …"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u internisty we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wtorek rano."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek, 15 grudnia, mam wolne terminy u internisty o 8:30 albo o 10:00. Lekarz to Marek Sadlewowski, Jasnolas Wrocław Jagodno. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Może być ósma trzydzieści. …"
+  },
+  {
+   "who": "agent",
+   "text": "Wtorek, 15 grudnia, o 8:30, lekarz Marek Sadlewowski, Jasnolas Wrocław Jagodno. Czy mogę zarezerwować ten termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, … proszę zarezerwować."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zanim zarezerwuję ten termin, proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiątego czwartego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 15 grudnia, o 8:30, lekarz Marek Sadlewowski. Jasnolas Wrocław Jagodno, ul. Brzozowych Alej 5. Czy mogę w czymś jeszcze pomóc, Panie Marku?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Dziękuję i do widzenia."
+  }
+ ],
+ "est_seconds": 91.2,
+ "wall_s": 54.9,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020033,
+   "input_tokens": 121847,
+   "output_tokens": 5501
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.202244,
+   "input_tokens": 54943,
+   "output_tokens": 676
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C106/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do internisty, we Wrocławiu. Może być w piątek albo do wtorku, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8780,
+    "output_tokens": 124,
+    "cost_usd": 0.032312,
+    "latency_s": 2.251,
+    "api_s": 1.278
+   }
+  },
+  {
+   "key": "C106/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, wizyta u internisty we wtorek rano. W którym mieście ma być wizyta, we Wrocławiu czy w Krakowie?"
+   },
+   "usage": {
+    "input_tokens": 12363,
+    "output_tokens": 546,
+    "cost_usd": 0.002623,
+    "latency_s": 4.412,
+    "api_s": 3.63
+   }
+  },
+  {
+   "key": "C106/caller/1",
+   "raw": {
+    "say": "We Wrocławiu, tak. I nie tylko we wtorek, od piątku jedenastego do wtorku piętnastego grudnia. Rano, przed dwunastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8900,
+    "output_tokens": 134,
+    "cost_usd": 0.032892,
+    "latency_s": 2.382,
+    "api_s": 1.265
+   }
+  },
+  {
+   "key": "C106/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-15",
+       "time_from": "06:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u internisty we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12473,
+    "output_tokens": 694,
+    "cost_usd": 0.001971,
+    "latency_s": 4.702,
+    "api_s": 3.613
+   }
+  },
+  {
+   "key": "C106/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15",
+       "time_from": "06:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wtorek rano."
+   },
+   "usage": {
+    "input_tokens": 13091,
+    "output_tokens": 767,
+    "cost_usd": 0.002131,
+    "latency_s": 5.296,
+    "api_s": 4.289
+   }
+  },
+  {
+   "key": "C106/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek, 15 grudnia, mam wolne terminy u internisty o 8:30 albo o 10:00. Lekarz to Marek Sadlewowski, Jasnolas Wrocław Jagodno. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13702,
+    "output_tokens": 846,
+    "cost_usd": 0.002293,
+    "latency_s": 5.548,
+    "api_s": 4.485
+   }
+  },
+  {
+   "key": "C106/caller/2",
+   "raw": {
+    "say": "Może być ósma trzydzieści. Poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9135,
+    "output_tokens": 97,
+    "cost_usd": 0.033462,
+    "latency_s": 2.054,
+    "api_s": 1.07
+   }
+  },
+  {
+   "key": "C106/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wtorek, 15 grudnia, o 8:30, lekarz Marek Sadlewowski, Jasnolas Wrocław Jagodno. Czy mogę zarezerwować ten termin?"
+   },
+   "usage": {
+    "input_tokens": 13812,
+    "output_tokens": 770,
+    "cost_usd": 0.002277,
+    "latency_s": 5.528,
+    "api_s": 4.499
+   }
+  },
+  {
+   "key": "C106/caller/3",
+   "raw": {
+    "say": "Tak, poproszę, proszę zarezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9243,
+    "output_tokens": 93,
+    "cost_usd": 0.033854,
+    "latency_s": 2.018,
+    "api_s": 1.084
+   }
+  },
+  {
+   "key": "C106/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zanim zarezerwuję ten termin, proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13909,
+    "output_tokens": 482,
+    "cost_usd": 0.002152,
+    "latency_s": 3.797,
+    "api_s": 2.833
+   }
+  },
+  {
+   "key": "C106/caller/4",
+   "raw": {
+    "say": "Marek Jodliniński, urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiątego czwartego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9326,
+    "output_tokens": 125,
+    "cost_usd": 0.034506,
+    "latency_s": 2.351,
+    "api_s": 1.273
+   }
+  },
+  {
+   "key": "C106/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Marek Jodliniński",
+       "birth_date": "1964-05-22"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 14021,
+    "output_tokens": 290,
+    "cost_usd": 0.002079,
+    "latency_s": 3.071,
+    "api_s": 1.958
+   }
+  },
+  {
+   "key": "C106/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01431",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 14121,
+    "output_tokens": 404,
+    "cost_usd": 0.002156,
+    "latency_s": 3.809,
+    "api_s": 2.839
+   }
+  },
+  {
+   "key": "C106/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: wtorek, 15 grudnia, o 8:30, lekarz Marek Sadlewowski. Jasnolas Wrocław Jagodno, ul. Brzozowych Alej 5. Czy mogę w czymś jeszcze pomóc, Panie Marku?"
+   },
+   "usage": {
+    "input_tokens": 14355,
+    "output_tokens": 702,
+    "cost_usd": 0.002351,
+    "latency_s": 5.004,
+    "api_s": 3.991
+   }
+  },
+  {
+   "key": "C106/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Dziękuję i do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9559,
+    "output_tokens": 103,
+    "cost_usd": 0.035218,
+    "latency_s": 2.678,
+    "api_s": 1.607
+   }
+  }
+ ]
+}

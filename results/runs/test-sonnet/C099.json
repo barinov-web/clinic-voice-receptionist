@@ -1,0 +1,703 @@
+{
+ "id": "C099",
+ "run": "test-sonnet",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę... wizyta u ortopedy. W Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam... czy mogę mówić po angielsku? Mój polski jest słaby."
+  },
+  {
+   "type": "agent",
+   "text": "Of course, we can speak English. Please tell me the patient's full name and date of birth.",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Thank you. My name is Laura Ellisford. My date of birth is the twentieth of September, nineteen forty-five."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Laura Ellisford",
+    "birth_date": "1945-09-20"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm looking for orthopaedist appointments.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06145",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S06146",
+      "start": "2026-12-14T08:20",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S06149",
+      "start": "2026-12-14T09:20",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking for an English-speaking doctor.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 2
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23",
+    "doctor_language": "en"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "There's no English-speaking orthopaedist available now. The nearest Polish-speaking one is Monday, December 14, at 8:00 in Jagodno. Would that suit you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 3
+  },
+  {
+   "type": "caller",
+   "text": "Thank you, but December fourteenth is too early for me. I need a morning appointment between Friday the eighteenth and Tuesday the twenty-second of December. Is there anything then, with a Polish-speaking doctor?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-18",
+    "date_to": "2026-12-22",
+    "time_from": "07:00",
+    "time_to": "12:00",
+    "doctor_language": "pl"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06041",
+      "start": "2026-12-18T09:20",
+      "weekday": "Friday",
+      "relative_day": "in 7 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S06044",
+      "start": "2026-12-18T10:20",
+      "weekday": "Friday",
+      "relative_day": "in 7 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S06204",
+      "start": "2026-12-21T09:40",
+      "weekday": "Monday",
+      "relative_day": "in 10 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The nearest are Friday, December 18, at 9:20 or 10:20, with Dr. Agnieszka Pękalak in Śródmieście. Would one of those suit you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Yes, the nine twenty on Friday the eighteenth is good. Thank you."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm booking it.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06041",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06041",
+    "start": "2026-12-18T09:20",
+    "weekday": "Friday",
+    "relative_day": "in 7 days",
+    "specialty": "orthopedist",
+    "doctor": "lek. Agnieszka Pękalak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "You're booked: Friday, December 18, at 9:20, with Dr. Agnieszka Pękalak in Śródmieście, ul. Kasztanowego Dworu 11. Is there anything else I can help with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's everything. Thank you very much. Goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0922",
+   "slot_id": "S06041"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0922",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T09:20",
+   "send_at": "2026-12-11T14:41"
+  },
+  {
+   "patient_id": "P0922",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T09:20",
+   "send_at": "2026-12-16T09:20"
+  },
+  {
+   "patient_id": "P0922",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T09:20",
+   "send_at": "2026-12-18T06:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0922"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked orthopedist 2026-12-18 09:20, lek. Agnieszka Pękalak, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę... wizyta u ortopedy. W Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam... czy mogę mówić po angielsku? Mój polski jest słaby."
+  },
+  {
+   "who": "agent",
+   "text": "Of course, we can speak English. Please tell me the patient's full name and date of birth."
+  },
+  {
+   "who": "caller",
+   "text": "Thank you. My name is [NAME]. My date of birth is the twentieth of September, nineteen forty-five."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm looking for orthopaedist appointments."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking for an English-speaking doctor."
+  },
+  {
+   "who": "agent",
+   "text": "There's no English-speaking orthopaedist available now. The nearest Polish-speaking one is Monday, December 14, at 8:00 in Jagodno. Would that suit you?"
+  },
+  {
+   "who": "caller",
+   "text": "Thank you, but December fourteenth is too early for me. I need a morning appointment between Friday the eighteenth and Tuesday the twenty-second of December. Is there anything then, with a Polish-speaking doctor?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "The nearest are Friday, December 18, at 9:20 or 10:20, with Dr. Agnieszka Pękalak in Śródmieście. Would one of those suit you?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, the nine twenty on Friday the eighteenth is good. Thank you."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm booking it."
+  },
+  {
+   "who": "agent",
+   "text": "You're booked: Friday, December 18, at 9:20, with Dr. Agnieszka Pękalak in Śródmieście, ul. Kasztanowego Dworu 11. Is there anything else I can help with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's everything. Thank you very much. Goodbye."
+  }
+ ],
+ "est_seconds": 109.6,
+ "wall_s": 60.9,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.397226,
+   "input_tokens": 159611,
+   "output_tokens": 2603
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.170218,
+   "input_tokens": 54591,
+   "output_tokens": 671
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C099/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę... wizyta u ortopedy. W Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8796,
+    "output_tokens": 110,
+    "cost_usd": 0.001983,
+    "latency_s": 3.151,
+    "api_s": 1.151
+   }
+  },
+  {
+   "key": "C099/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12341,
+    "output_tokens": 332,
+    "cost_usd": 0.050168,
+    "latency_s": 4.228,
+    "api_s": 2.869
+   }
+  },
+  {
+   "key": "C099/caller/1",
+   "raw": {
+    "say": "Przepraszam... czy mogę mówić po angielsku? Mój polski jest słaby.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8887,
+    "output_tokens": 106,
+    "cost_usd": 0.032497,
+    "latency_s": 3.085,
+    "api_s": 1.355
+   }
+  },
+  {
+   "key": "C099/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course, we can speak English. Please tell me the patient's full name and date of birth."
+   },
+   "usage": {
+    "input_tokens": 12426,
+    "output_tokens": 124,
+    "cost_usd": 0.033121,
+    "latency_s": 2.407,
+    "api_s": 1.251
+   }
+  },
+  {
+   "key": "C099/caller/2",
+   "raw": {
+    "say": "Thank you. My name is Laura Ellisford. My date of birth is the twentieth of September, nineteen forty-five.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8962,
+    "output_tokens": 114,
+    "cost_usd": 0.032877,
+    "latency_s": 3.525,
+    "api_s": 1.151
+   }
+  },
+  {
+   "key": "C099/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Laura Ellisford",
+       "birth_date": "1945-09-20"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 12506,
+    "output_tokens": 150,
+    "cost_usd": 0.033701,
+    "latency_s": 3.939,
+    "api_s": 2.065
+   }
+  },
+  {
+   "key": "C099/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "One moment, I'm looking for orthopaedist appointments."
+   },
+   "usage": {
+    "input_tokens": 25426,
+    "output_tokens": 419,
+    "cost_usd": 0.038962,
+    "latency_s": 5.569,
+    "api_s": 4.279
+   }
+  },
+  {
+   "key": "C099/agent/2/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23",
+       "doctor_language": "en"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking for an English-speaking doctor."
+   },
+   "usage": {
+    "input_tokens": 13189,
+    "output_tokens": 379,
+    "cost_usd": 0.038723,
+    "latency_s": 4.761,
+    "api_s": 2.881
+   }
+  },
+  {
+   "key": "C099/agent/2/3",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "There's no English-speaking orthopaedist available now. The nearest Polish-speaking one is Monday, December 14, at 8:00 in Jagodno. Would that suit you?"
+   },
+   "usage": {
+    "input_tokens": 13301,
+    "output_tokens": 277,
+    "cost_usd": 0.038151,
+    "latency_s": 4.926,
+    "api_s": 2.162
+   }
+  },
+  {
+   "key": "C099/caller/3",
+   "raw": {
+    "say": "Thank you, but December fourteenth is too early for me. I need a morning appointment between Friday the eighteenth and Tuesday the twenty-second of December. Is there anything then, with a Polish-speaking doctor?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9159,
+    "output_tokens": 145,
+    "cost_usd": 0.033975,
+    "latency_s": 2.924,
+    "api_s": 1.635
+   }
+  },
+  {
+   "key": "C099/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-18",
+       "date_to": "2026-12-22",
+       "time_from": "07:00",
+       "time_to": "12:00",
+       "doctor_language": "pl"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 13443,
+    "output_tokens": 195,
+    "cost_usd": 0.037899,
+    "latency_s": 4.119,
+    "api_s": 1.403
+   }
+  },
+  {
+   "key": "C099/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The nearest are Friday, December 18, at 9:20 or 10:20, with Dr. Agnieszka Pękalak in Śródmieście. Would one of those suit you?"
+   },
+   "usage": {
+    "input_tokens": 14060,
+    "output_tokens": 155,
+    "cost_usd": 0.039967,
+    "latency_s": 3.351,
+    "api_s": 1.256
+   }
+  },
+  {
+   "key": "C099/caller/4",
+   "raw": {
+    "say": "Yes, the nine twenty on Friday the eighteenth is good. Thank you.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9325,
+    "output_tokens": 102,
+    "cost_usd": 0.034209,
+    "latency_s": 2.428,
+    "api_s": 1.182
+   }
+  },
+  {
+   "key": "C099/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06041",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "One moment, I'm booking it."
+   },
+   "usage": {
+    "input_tokens": 28531,
+    "output_tokens": 321,
+    "cost_usd": 0.044295,
+    "latency_s": 4.507,
+    "api_s": 2.911
+   }
+  },
+  {
+   "key": "C099/agent/4/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "You're booked: Friday, December 18, at 9:20, with Dr. Agnieszka Pękalak in Śródmieście, ul. Kasztanowego Dworu 11. Is there anything else I can help with?"
+   },
+   "usage": {
+    "input_tokens": 14388,
+    "output_tokens": 251,
+    "cost_usd": 0.042239,
+    "latency_s": 4.143,
+    "api_s": 2.032
+   }
+  },
+  {
+   "key": "C099/caller/5",
+   "raw": {
+    "say": "No, that's everything. Thank you very much. Goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9462,
+    "output_tokens": 94,
+    "cost_usd": 0.034677,
+    "latency_s": 3.765,
+    "api_s": 1.166
+   }
+  }
+ ]
+}

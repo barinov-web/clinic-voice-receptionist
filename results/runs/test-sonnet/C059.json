@@ -1,0 +1,546 @@
+{
+ "id": "C059",
+ "run": "test-sonnet",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapisać dziecko do pediatry, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, dziecko nazywa się Józef Kraminczyk. Urodził się trzeciego października dwa tysiące dwudziestego trzeciego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Józef Kraminczyk",
+    "birth_date": "2023-10-03"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już szukam terminu u pediatry w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02993",
+      "start": "2026-12-10T10:00",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02530",
+      "start": "2026-12-11T13:15",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02532",
+      "start": "2026-12-11T13:45",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest dziś o 10:00 u doktora Marchelińskiego, albo jutro o 13:15 u doktor Czerlińskiej, na Starym Mieście. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale ja chciałbym w piątek, jedenastego grudnia, po godzinie trzynastej. Czy jest taki termin?"
+  },
+  {
+   "type": "agent",
+   "text": "Tak, jutro, w piątek 11 grudnia, jest o 13:15 albo o 13:45 u doktor Czerlińskiej. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "To proszę ten pierwszy, o trzynastej piętnaście. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Potwierdzam: jutro, piątek 11 grudnia, o 13:15, doktor Czerlińska, Kraków Stare Miasto. Czy zapisać Józefa?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę, proszę zapisać Józefa."
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02530",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02530",
+    "start": "2026-12-11T13:15",
+    "weekday": "Friday",
+    "relative_day": "tomorrow",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Natalia Czerlińska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Józef jest zapisany na jutro, piątek 11 grudnia, o 13:15 do doktor Czerlińskiej, Kraków Stare Miasto. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0199",
+   "slot_id": "S02530"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0199",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-10T08:11"
+  },
+  {
+   "patient_id": "P0199",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-11T10:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0199"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-11 13:15, dr n. med. Natalia Czerlińska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapisać dziecko do pediatry, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, dziecko nazywa się [NAME]. Urodził się trzeciego października dwa tysiące dwudziestego trzeciego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już szukam terminu u pediatry w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest dziś o 10:00 u doktora Marchelińskiego, albo jutro o 13:15 u doktor Czerlińskiej, na Starym Mieście. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale ja chciałbym w piątek, jedenastego grudnia, po godzinie trzynastej. Czy jest taki termin?"
+  },
+  {
+   "who": "agent",
+   "text": "Tak, jutro, w piątek 11 grudnia, jest o 13:15 albo o 13:45 u doktor Czerlińskiej. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "To proszę ten pierwszy, o trzynastej piętnaście. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Potwierdzam: jutro, piątek 11 grudnia, o 13:15, doktor Czerlińska, Kraków Stare Miasto. Czy zapisać Józefa?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę, proszę zapisać Józefa."
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Józef jest zapisany na jutro, piątek 11 grudnia, o 13:15 do doktor Czerlińskiej, Kraków Stare Miasto. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 85.2,
+ "wall_s": 57.0,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.310432,
+   "input_tokens": 104472,
+   "output_tokens": 2015
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.1709,
+   "input_tokens": 54620,
+   "output_tokens": 664
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C059/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapisać dziecko do pediatry, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8769,
+    "output_tokens": 109,
+    "cost_usd": 0.001971,
+    "latency_s": 3.183,
+    "api_s": 1.945
+   }
+  },
+  {
+   "key": "C059/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12353,
+    "output_tokens": 137,
+    "cost_usd": 0.048266,
+    "latency_s": 3.764,
+    "api_s": 1.876
+   }
+  },
+  {
+   "key": "C059/caller/1",
+   "raw": {
+    "say": "Tak, dziecko nazywa się Józef Kraminczyk. Urodził się trzeciego października dwa tysiące dwudziestego trzeciego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8859,
+    "output_tokens": 128,
+    "cost_usd": 0.032711,
+    "latency_s": 3.255,
+    "api_s": 1.426
+   }
+  },
+  {
+   "key": "C059/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Józef Kraminczyk",
+       "birth_date": "2023-10-03"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12459,
+    "output_tokens": 243,
+    "cost_usd": 0.034396,
+    "latency_s": 4.297,
+    "api_s": 1.836
+   }
+  },
+  {
+   "key": "C059/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Dziękuję, już szukam terminu u pediatry w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12553,
+    "output_tokens": 360,
+    "cost_usd": 0.035942,
+    "latency_s": 6.188,
+    "api_s": 2.281
+   }
+  },
+  {
+   "key": "C059/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest dziś o 10:00 u doktora Marchelińskiego, albo jutro o 13:15 u doktor Czerlińskiej, na Starym Mieście. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13166,
+    "output_tokens": 251,
+    "cost_usd": 0.037304,
+    "latency_s": 3.991,
+    "api_s": 2.093
+   }
+  },
+  {
+   "key": "C059/caller/2",
+   "raw": {
+    "say": "Przepraszam, ale ja chciałbym w piątek, jedenastego grudnia, po godzinie trzynastej. Czy jest taki termin?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9064,
+    "output_tokens": 126,
+    "cost_usd": 0.033511,
+    "latency_s": 3.323,
+    "api_s": 1.305
+   }
+  },
+  {
+   "key": "C059/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Tak, jutro, w piątek 11 grudnia, jest o 13:15 albo o 13:45 u doktor Czerlińskiej. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13303,
+    "output_tokens": 328,
+    "cost_usd": 0.038622,
+    "latency_s": 8.433,
+    "api_s": 7.448
+   }
+  },
+  {
+   "key": "C059/caller/3",
+   "raw": {
+    "say": "To proszę ten pierwszy, o trzynastej piętnaście. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9190,
+    "output_tokens": 105,
+    "cost_usd": 0.033805,
+    "latency_s": 2.955,
+    "api_s": 1.24
+   }
+  },
+  {
+   "key": "C059/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Potwierdzam: jutro, piątek 11 grudnia, o 13:15, doktor Czerlińska, Kraków Stare Miasto. Czy zapisać Józefa?"
+   },
+   "usage": {
+    "input_tokens": 13405,
+    "output_tokens": 375,
+    "cost_usd": 0.0395,
+    "latency_s": 6.552,
+    "api_s": 5.428
+   }
+  },
+  {
+   "key": "C059/caller/4",
+   "raw": {
+    "say": "Tak, poproszę, proszę zapisać Józefa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9300,
+    "output_tokens": 95,
+    "cost_usd": 0.034145,
+    "latency_s": 2.874,
+    "api_s": 1.829
+   }
+  },
+  {
+   "key": "C059/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02530",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 13502,
+    "output_tokens": 141,
+    "cost_usd": 0.037548,
+    "latency_s": 2.655,
+    "api_s": 1.236
+   }
+  },
+  {
+   "key": "C059/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Józef jest zapisany na jutro, piątek 11 grudnia, o 13:15 do doktor Czerlińskiej, Kraków Stare Miasto. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13731,
+    "output_tokens": 180,
+    "cost_usd": 0.038854,
+    "latency_s": 2.871,
+    "api_s": 1.537
+   }
+  },
+  {
+   "key": "C059/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9438,
+    "output_tokens": 101,
+    "cost_usd": 0.034757,
+    "latency_s": 2.627,
+    "api_s": 1.103
+   }
+  }
+ ]
+}

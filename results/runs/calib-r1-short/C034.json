@@ -1,0 +1,749 @@
+{
+ "id": "C034",
+ "run": "calib-r1-short",
+ "story": "new_patient_phone",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте! Я хотел бы записаться к терапевту, в Кракове. Я у вас ещё не был, это первый визит. Если можно, во вторник или в среду, утром."
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, проверяю свободное время у терапевта.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-09",
+    "time_from": "08:00",
+    "time_to": "12:00",
+    "doctor_language": "ru"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Утром во вторник и в среду свободных терапевтов в Кракове нет. Посмотрю другие дни и время.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-16",
+    "doctor_language": "ru"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, ищу другие свободные даты у терапевта в Кракове.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02289",
+      "start": "2026-12-08T08:00",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S00570",
+      "start": "2026-12-08T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S01146",
+      "start": "2026-12-08T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Teresa Bielomska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Во вторник, 8 декабря, есть два утренних варианта. В 8:00 доктор Йоанна Здробец, клиника на Бронице, говорит по-польски. В 8:15 доктор Дамиан Совиник, клиника Старе Място, говорит по-украински и по-английски. Какой вариант вам удобнее?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Хорошо, давайте на восемь часов, к доктору Здробец, на Бронице. Мне подходит."
+  },
+  {
+   "type": "agent",
+   "text": "Отлично, вторник, 8 декабря, в 8:00, доктор Здробец, Бронице. Скажите, пожалуйста, ваши имя и фамилию?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Меня зовут Сергей Перевалюк. Serhij Perewaluk, если по-польски."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Пожалуйста, назовите вашу дату рождения.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Четвёртого июля тысяча девятьсот восемьдесят третьего года. То есть 4 июля 1983."
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, проверяю данные в системе.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Serhij Perewaluk",
+    "birth_date": "1983-07-04"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, Сергей. Для первого визита мне нужен ваш номер телефона. Какой номер мне записать?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, конечно. Девять девять девять, один два семь, шесть семь пять... нет, простите, шесть семь три."
+  },
+  {
+   "type": "agent",
+   "text": "Повторю номер по цифрам: девять, девять, девять, один, два, семь, шесть, семь, три. Номер верный?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, всё верно, номер правильный."
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, оформляю вашу карту пациента.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Serhij",
+    "last_name": "Perewaluk",
+    "birth_date": "1983-07-04",
+    "phone": "999127673"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, записываю вас на приём.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02289",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02289",
+    "start": "2026-12-08T08:00",
+    "weekday": "Tuesday",
+    "specialty": "internist",
+    "doctor": "lek. Joanna Zdrobiec",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-BR",
+    "clinic": "Jasnolas Kraków Bronowice",
+    "address": "ul. Akacjowego Brzegu 16, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Вы записаны к терапевту: вторник, 8 декабря, в 8:00, доктор Йоанна Здробец, клиника Jasnolas Краков Бронице, улица Акацьего Бжегу, 16. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, спасибо, это всё. Dziękuję, до свидания!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1983-07-04"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S02289"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-08T08:00",
+   "send_at": "2026-12-07T08:24"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-08T08:00",
+   "send_at": "2026-12-08T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Serhij",
+   "last_name": "Perewaluk",
+   "birth_date": "1983-07-04",
+   "phone": "999127673"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked internist 2026-12-08 08:00, lek. Joanna Zdrobiec, Jasnolas Kraków Bronowice."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте! Я хотел бы записаться к терапевту, в Кракове. Я у вас ещё не был, это первый визит. Если можно, во вторник или в среду, утром."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, проверяю свободное время у терапевта."
+  },
+  {
+   "who": "agent",
+   "text": "Утром во вторник и в среду свободных терапевтов в Кракове нет. Посмотрю другие дни и время."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, ищу другие свободные даты у терапевта в Кракове."
+  },
+  {
+   "who": "agent",
+   "text": "Во вторник, 8 декабря, есть два утренних варианта. В 8:00 доктор Йоанна Здробец, клиника на Бронице, говорит по-польски. В 8:15 доктор Дамиан Совиник, клиника Старе Място, говорит по-украински и по-английски. Какой вариант вам удобнее?"
+  },
+  {
+   "who": "caller",
+   "text": "Хорошо, давайте на восемь часов, к доктору Здробец, на Бронице. Мне подходит."
+  },
+  {
+   "who": "agent",
+   "text": "Отлично, вторник, 8 декабря, в 8:00, доктор Здробец, Бронице. Скажите, пожалуйста, ваши имя и фамилию?"
+  },
+  {
+   "who": "caller",
+   "text": "Меня зовут Сергей Перевалюк. [NAME], если по-польски."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Пожалуйста, назовите вашу дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Четвёртого июля тысяча девятьсот восемьдесят третьего года. То есть 4 июля 1983."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, проверяю данные в системе."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, Сергей. Для первого визита мне нужен ваш номер телефона. Какой номер мне записать?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, конечно. Девять девять девять, один два семь, шесть семь пять... нет, простите, шесть семь три."
+  },
+  {
+   "who": "agent",
+   "text": "Повторю номер по цифрам: девять, девять, девять, один, два, семь, шесть, семь, три. Номер верный?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, всё верно, номер правильный."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, оформляю вашу карту пациента."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, записываю вас на приём."
+  },
+  {
+   "who": "agent",
+   "text": "Вы записаны к терапевту: вторник, 8 декабря, в 8:00, доктор Йоанна Здробец, клиника Jasnolas Краков Бронице, улица Акацьего Бжегу, 16. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, спасибо, это всё. Dziękuję, до свидания!"
+  }
+ ],
+ "est_seconds": 122.0,
+ "wall_s": 80.4,
+ "usage": {
+  "agent": {
+   "calls": 12,
+   "cost_usd": 0.026593,
+   "input_tokens": 158106,
+   "output_tokens": 8471
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.243724,
+   "input_tokens": 65684,
+   "output_tokens": 774
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C034/caller/0",
+   "raw": {
+    "say": "Здравствуйте! Я хотел бы записаться к терапевту, в Кракове. Я у вас ещё не был, это первый визит. Если можно, во вторник или в среду, утром.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8885,
+    "output_tokens": 138,
+    "cost_usd": 0.036916,
+    "latency_s": 4.325,
+    "api_s": 3.343
+   }
+  },
+  {
+   "key": "C034/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-09",
+       "time_from": "08:00",
+       "time_to": "12:00",
+       "doctor_language": "ru"
+      }
+     }
+    ],
+    "say": "Минуточку, проверяю свободное время у терапевта."
+   },
+   "usage": {
+    "input_tokens": 12195,
+    "output_tokens": 572,
+    "cost_usd": 0.002602,
+    "latency_s": 4.444,
+    "api_s": 3.441
+   }
+  },
+  {
+   "key": "C034/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-16",
+       "doctor_language": "ru"
+      }
+     }
+    ],
+    "say": "Утром во вторник и в среду свободных терапевтов в Кракове нет. Посмотрю другие дни и время."
+   },
+   "usage": {
+    "input_tokens": 12324,
+    "output_tokens": 446,
+    "cost_usd": 0.001857,
+    "latency_s": 3.726,
+    "api_s": 2.705
+   }
+  },
+  {
+   "key": "C034/agent/0/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Минуточку, ищу другие свободные даты у терапевта в Кракове."
+   },
+   "usage": {
+    "input_tokens": 12453,
+    "output_tokens": 767,
+    "cost_usd": 0.002043,
+    "latency_s": 5.154,
+    "api_s": 4.202
+   }
+  },
+  {
+   "key": "C034/agent/0/3",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Во вторник, 8 декабря, есть два утренних варианта. В 8:00 доктор Йоанна Здробец, клиника на Бронице, говорит по-польски. В 8:15 доктор Дамиан Совиник, клиника Старе Място, говорит по-украински и по-английски. Какой вариант вам удобнее?"
+   },
+   "usage": {
+    "input_tokens": 13013,
+    "output_tokens": 1156,
+    "cost_usd": 0.00235,
+    "latency_s": 8.423,
+    "api_s": 7.44
+   }
+  },
+  {
+   "key": "C034/caller/1",
+   "raw": {
+    "say": "Хорошо, давайте на восемь часов, к доктору Здробец, на Бронице. Мне подходит.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9198,
+    "output_tokens": 112,
+    "cost_usd": 0.033454,
+    "latency_s": 2.338,
+    "api_s": 1.333
+   }
+  },
+  {
+   "key": "C034/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Отлично, вторник, 8 декабря, в 8:00, доктор Здробец, Бронице. Скажите, пожалуйста, ваши имя и фамилию?"
+   },
+   "usage": {
+    "input_tokens": 13177,
+    "output_tokens": 614,
+    "cost_usd": 0.002111,
+    "latency_s": 4.437,
+    "api_s": 3.443
+   }
+  },
+  {
+   "key": "C034/caller/2",
+   "raw": {
+    "say": "Меня зовут Сергей Перевалюк. Serhij Perewaluk, если по-польски.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9310,
+    "output_tokens": 108,
+    "cost_usd": 0.033862,
+    "latency_s": 3.131,
+    "api_s": 2.04
+   }
+  },
+  {
+   "key": "C034/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Пожалуйста, назовите вашу дату рождения."
+   },
+   "usage": {
+    "input_tokens": 13282,
+    "output_tokens": 368,
+    "cost_usd": 0.002009,
+    "latency_s": 3.496,
+    "api_s": 2.403
+   }
+  },
+  {
+   "key": "C034/caller/3",
+   "raw": {
+    "say": "Четвёртого июля тысяча девятьсот восемьдесят третьего года. То есть 4 июля 1983.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9386,
+    "output_tokens": 114,
+    "cost_usd": 0.034226,
+    "latency_s": 2.04,
+    "api_s": 1.14
+   }
+  },
+  {
+   "key": "C034/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Serhij Perewaluk",
+       "birth_date": "1983-07-04"
+      }
+     }
+    ],
+    "say": "Минуточку, проверяю данные в системе."
+   },
+   "usage": {
+    "input_tokens": 13361,
+    "output_tokens": 559,
+    "cost_usd": 0.002121,
+    "latency_s": 4.238,
+    "api_s": 3.316
+   }
+  },
+  {
+   "key": "C034/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, Сергей. Для первого визита мне нужен ваш номер телефона. Какой номер мне записать?"
+   },
+   "usage": {
+    "input_tokens": 13453,
+    "output_tokens": 468,
+    "cost_usd": 0.002094,
+    "latency_s": 4.619,
+    "api_s": 3.374
+   }
+  },
+  {
+   "key": "C034/caller/4",
+   "raw": {
+    "say": "Да, конечно. Девять девять девять, один два семь, шесть семь пять... нет, простите, шесть семь три.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9510,
+    "output_tokens": 115,
+    "cost_usd": 0.034732,
+    "latency_s": 2.475,
+    "api_s": 1.378
+   }
+  },
+  {
+   "key": "C034/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Повторю номер по цифрам: девять, девять, девять, один, два, семь, шесть, семь, три. Номер верный?"
+   },
+   "usage": {
+    "input_tokens": 13548,
+    "output_tokens": 982,
+    "cost_usd": 0.00237,
+    "latency_s": 6.161,
+    "api_s": 5.272
+   }
+  },
+  {
+   "key": "C034/caller/5",
+   "raw": {
+    "say": "Да, всё верно, номер правильный.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9610,
+    "output_tokens": 88,
+    "cost_usd": 0.034862,
+    "latency_s": 2.234,
+    "api_s": 1.144
+   }
+  },
+  {
+   "key": "C034/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Serhij",
+       "last_name": "Perewaluk",
+       "birth_date": "1983-07-04",
+       "phone": "999127673"
+      }
+     }
+    ],
+    "say": "Минуточку, оформляю вашу карту пациента."
+   },
+   "usage": {
+    "input_tokens": 13618,
+    "output_tokens": 769,
+    "cost_usd": 0.002277,
+    "latency_s": 5.117,
+    "api_s": 4.21
+   }
+  },
+  {
+   "key": "C034/agent/5/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02289",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Минуточку, записываю вас на приём."
+   },
+   "usage": {
+    "input_tokens": 13733,
+    "output_tokens": 715,
+    "cost_usd": 0.002273,
+    "latency_s": 4.987,
+    "api_s": 3.931
+   }
+  },
+  {
+   "key": "C034/agent/5/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Вы записаны к терапевту: вторник, 8 декабря, в 8:00, доктор Йоанна Здробец, клиника Jasnolas Краков Бронице, улица Акацьего Бжегу, 16. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 13949,
+    "output_tokens": 1055,
+    "cost_usd": 0.002486,
+    "latency_s": 6.616,
+    "api_s": 5.65
+   }
+  },
+  {
+   "key": "C034/caller/6",
+   "raw": {
+    "say": "Нет, спасибо, это всё. Dziękuję, до свидания!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9785,
+    "output_tokens": 99,
+    "cost_usd": 0.035672,
+    "latency_s": 2.424,
+    "api_s": 1.204
+   }
+  }
+ ]
+}

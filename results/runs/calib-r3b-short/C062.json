@@ -1,0 +1,652 @@
+{
+ "id": "C062",
+ "run": "calib-r3b-short",
+ "story": "reschedule",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Я хотів би перенести візит до кардіолога. Він у мене в понеділок, чотирнадцятого грудня, о дванадцятій двадцять."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, допоможу перенести візит. Назвіть, будь ласка, повне ім'я та дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, звичайно. Мене звати Дмитро Кривонак. Народився п'ятого лютого тисяча дев'ятсот шістдесят сьомого року."
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, перевіряю дані.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Дмитро Кривонак",
+    "birth_date": "1967-02-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, знайшла вас. Одну хвилинку, перевіряю ваші візити.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A00205",
+      "start": "2026-12-12T09:15",
+      "weekday": "Saturday",
+      "relative_day": "in 2 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Józef Hulanik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "AX002",
+      "start": "2026-12-14T12:20",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A01907",
+      "start": "2026-12-15T10:45",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A00258",
+      "start": "2026-12-18T18:30",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Józef Hulanik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, я знайшла ваш візит до кардіолога. На який день і час ви хотіли б перенести його?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Я хотів би перенести на вівторок п'ятнадцятого або середу шістнадцятого грудня, в будь-який час. І можна в будь-якій клініці у Вроцлаві."
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, шукаю вільні місця.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05162",
+      "start": "2026-12-15T15:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S05163",
+      "start": "2026-12-15T15:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі вільні місця: вівторок, 15 грудня, о 15:20 або о 15:40, лікарка Магдалена Яромак, Вроцлав, Псє Поле. Який час вам зручніший?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Добре, мені підходить вівторок, п'ятнадцятого, о пятнадцятій двадцять. Дякую."
+  },
+  {
+   "type": "agent",
+   "text": "Перенести ваш візит до кардіолога з понеділка, 14 грудня, о 12:20, на вівторок, 15 грудня, о 15:20. Лікарка Магдалена Яромак, клініка Jasnolas Вроцлав Псє Поле, вулиця Соснowej Polany 8. Підтверджуєте перенесення?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую. Дякую!"
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, переношу ваш візит.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX002",
+    "new_slot_id": "S05162"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05162",
+    "start": "2026-12-15T15:20",
+    "weekday": "Tuesday",
+    "relative_day": "in 5 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Magdalena Jaromak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław",
+    "moved_from": "AX002",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, ваш візит до кардіолога перенесено на вівторок, 15 грудня, о 15:20, до лікарки Магдалени Яромак. Клініка Jasnolas Вроцлав Псє Поле, вулиця Sosnowej Polany 8. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше нічого. Дуже дякую, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1183",
+   "slot_id": "S05162"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX002",
+   "new_appointment_id": "AV001",
+   "patient_id": "P1183",
+   "from_slot": "S05150",
+   "to_slot": "S05162",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1183",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-10T17:01"
+  },
+  {
+   "patient_id": "P1183",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-13T15:20"
+  },
+  {
+   "patient_id": "P1183",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T15:20",
+   "send_at": "2026-12-15T12:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1183"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "uk",
+  "lines": [
+   "Booked cardiologist 2026-12-15 15:20, lek. Magdalena Jaromak, Jasnolas Wrocław Psie Pole.",
+   "Moved visit AX002 to 2026-12-15 15:20, lek. Magdalena Jaromak."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Я хотів би перенести візит до кардіолога. Він у мене в понеділок, чотирнадцятого грудня, о дванадцятій двадцять."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, допоможу перенести візит. Назвіть, будь ласка, повне ім'я та дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Так, звичайно. Мене звати Дмитро Кривонак. Народився п'ятого лютого тисяча дев'ятсот шістдесят сьомого року."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, перевіряю дані."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, знайшла вас. Одну хвилинку, перевіряю ваші візити."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, я знайшла ваш візит до кардіолога. На який день і час ви хотіли б перенести його?"
+  },
+  {
+   "who": "caller",
+   "text": "Я хотів би перенести на вівторок п'ятнадцятого або середу шістнадцятого грудня, в будь-який час. І можна в будь-якій клініці у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, шукаю вільні місця."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі вільні місця: вівторок, 15 грудня, о 15:20 або о 15:40, лікарка Магдалена Яромак, Вроцлав, Псє Поле. Який час вам зручніший?"
+  },
+  {
+   "who": "caller",
+   "text": "Добре, мені підходить вівторок, п'ятнадцятого, о пятнадцятій двадцять. Дякую."
+  },
+  {
+   "who": "agent",
+   "text": "Перенести ваш візит до кардіолога з понеділка, 14 грудня, о 12:20, на вівторок, 15 грудня, о 15:20. Лікарка Магдалена Яромак, клініка Jasnolas Вроцлав Псє Поле, вулиця Соснowej Polany 8. Підтверджуєте перенесення?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую. Дякую!"
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, переношу ваш візит."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, ваш візит до кардіолога перенесено на вівторок, 15 грудня, о 15:20, до лікарки Магдалени Яромак. Клініка Jasnolas Вроцлав Псє Поле, вулиця Sosnowej Polany 8. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше нічого. Дуже дякую, до побачення!"
+  }
+ ],
+ "est_seconds": 105.2,
+ "wall_s": 55.8,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.019684,
+   "input_tokens": 120744,
+   "output_tokens": 5246
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.172821,
+   "input_tokens": 55282,
+   "output_tokens": 704
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C062/caller/0",
+   "raw": {
+    "say": "Добрий день! Я хотів би перенести візит до кардіолога. Він у мене в понеділок, чотирнадцятого грудня, о дванадцятій двадцять.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8817,
+    "output_tokens": 133,
+    "cost_usd": 0.002216,
+    "latency_s": 2.446,
+    "api_s": 1.369
+   }
+  },
+  {
+   "key": "C062/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, допоможу перенести візит. Назвіть, будь ласка, повне ім'я та дату народження."
+   },
+   "usage": {
+    "input_tokens": 12398,
+    "output_tokens": 462,
+    "cost_usd": 0.002588,
+    "latency_s": 5.002,
+    "api_s": 3.931
+   }
+  },
+  {
+   "key": "C062/caller/1",
+   "raw": {
+    "say": "Так, звичайно. Мене звати Дмитро Кривонак. Народився п'ятого лютого тисяча дев'ятсот шістдесят сьомого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8932,
+    "output_tokens": 131,
+    "cost_usd": 0.032845,
+    "latency_s": 2.393,
+    "api_s": 1.387
+   }
+  },
+  {
+   "key": "C062/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Дмитро Кривонак",
+       "birth_date": "1967-02-05"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, перевіряю дані."
+   },
+   "usage": {
+    "input_tokens": 12508,
+    "output_tokens": 409,
+    "cost_usd": 0.001836,
+    "latency_s": 3.507,
+    "api_s": 2.493
+   }
+  },
+  {
+   "key": "C062/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Дякую, знайшла вас. Одну хвилинку, перевіряю ваші візити."
+   },
+   "usage": {
+    "input_tokens": 12604,
+    "output_tokens": 378,
+    "cost_usd": 0.001839,
+    "latency_s": 3.781,
+    "api_s": 2.764
+   }
+  },
+  {
+   "key": "C062/agent/1/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, я знайшла ваш візит до кардіолога. На який день і час ви хотіли б перенести його?"
+   },
+   "usage": {
+    "input_tokens": 13331,
+    "output_tokens": 585,
+    "cost_usd": 0.002088,
+    "latency_s": 4.566,
+    "api_s": 3.544
+   }
+  },
+  {
+   "key": "C062/caller/2",
+   "raw": {
+    "say": "Я хотів би перенести на вівторок п'ятнадцятого або середу шістнадцятого грудня, в будь-який час. І можна в будь-якій клініці у Вроцлаві.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9115,
+    "output_tokens": 139,
+    "cost_usd": 0.033657,
+    "latency_s": 2.365,
+    "api_s": 1.429
+   }
+  },
+  {
+   "key": "C062/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, шукаю вільні місця."
+   },
+   "usage": {
+    "input_tokens": 13448,
+    "output_tokens": 578,
+    "cost_usd": 0.002108,
+    "latency_s": 4.553,
+    "api_s": 3.486
+   }
+  },
+  {
+   "key": "C062/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі вільні місця: вівторок, 15 грудня, о 15:20 або о 15:40, лікарка Магдалена Яромак, Вроцлав, Псє Поле. Який час вам зручніший?"
+   },
+   "usage": {
+    "input_tokens": 13876,
+    "output_tokens": 1048,
+    "cost_usd": 0.002429,
+    "latency_s": 6.304,
+    "api_s": 5.422
+   }
+  },
+  {
+   "key": "C062/caller/3",
+   "raw": {
+    "say": "Добре, мені підходить вівторок, п'ятнадцятого, о пятнадцятій двадцять. Дякую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9300,
+    "output_tokens": 116,
+    "cost_usd": 0.034167,
+    "latency_s": 2.246,
+    "api_s": 1.271
+   }
+  },
+  {
+   "key": "C062/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перенести ваш візит до кардіолога з понеділка, 14 грудня, о 12:20, на вівторок, 15 грудня, о 15:20. Лікарка Магдалена Яромак, клініка Jasnolas Вроцлав Псє Поле, вулиця Соснowej Polany 8. Підтверджуєте перенесення?"
+   },
+   "usage": {
+    "input_tokens": 14005,
+    "output_tokens": 840,
+    "cost_usd": 0.00235,
+    "latency_s": 5.68,
+    "api_s": 4.627
+   }
+  },
+  {
+   "key": "C062/caller/4",
+   "raw": {
+    "say": "Так, підтверджую. Дякую!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9476,
+    "output_tokens": 88,
+    "cost_usd": 0.034591,
+    "latency_s": 3.175,
+    "api_s": 1.978
+   }
+  },
+  {
+   "key": "C062/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX002",
+       "new_slot_id": "S05162"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, переношу ваш візит."
+   },
+   "usage": {
+    "input_tokens": 14150,
+    "output_tokens": 436,
+    "cost_usd": 0.002177,
+    "latency_s": 3.576,
+    "api_s": 2.594
+   }
+  },
+  {
+   "key": "C062/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, ваш візит до кардіолога перенесено на вівторок, 15 грудня, о 15:20, до лікарки Магдалени Яромак. Клініка Jasnolas Вроцлав Псє Поле, вулиця Sosnowej Polany 8. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14424,
+    "output_tokens": 510,
+    "cost_usd": 0.002269,
+    "latency_s": 4.114,
+    "api_s": 3.128
+   }
+  },
+  {
+   "key": "C062/caller/5",
+   "raw": {
+    "say": "Ні, більше нічого. Дуже дякую, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9642,
+    "output_tokens": 97,
+    "cost_usd": 0.035345,
+    "latency_s": 2.115,
+    "api_s": 1.076
+   }
+  }
+ ]
+}

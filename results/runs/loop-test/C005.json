@@ -1,0 +1,472 @@
+{
+ "id": "C005",
+ "run": "loop-test",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте, я хотел бы записаться к кардиологу в Кракове.",
+   "said": "Здравствуйте. Я хотел бы записаться к кардиологу в Кракове."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, помогу записаться к кардиологу в Кракове. Скажите, пожалуйста, ваше имя, фамилию и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Меня зовут Богдан Белинок, родился 14 октября 1961 года.",
+   "said": "Меня зовут Богдан Билинак. Родился четырнадцатого октября тысяча девятьсот шестьдесят первого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю вашу карту.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Богдан Белинок",
+    "birth_date": "1961-10-14"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Скажите, пожалуйста, это будет ваш первый визит в Jasnolas?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, я уже ваш пациент. Хочу записаться на утро до 12, в промежутке с воскресенья 13 по вторник 15 декабря.",
+   "said": "Нет, я уже ваш пациент. Хочу записаться на утро, до двенадцати, в промежутке с воскресенья тринадцатого по вторник пятнадцатого декабря."
+  },
+  {
+   "type": "agent",
+   "text": "Извините, по этим данным я не смогла подтвердить карту. Подскажите, пожалуйста, фамилию и дату рождения ещё раз, так, как они записаны у нас?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Фамилия Белинок, имя Богдан. Дата рождения 14 октября 1961 года.",
+   "said": "Фамилия Билинак, имя Богдан. Дата рождения: четырнадцатое октября тысяча девятьсот шестьдесят первого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю ещё раз.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Белинок Богдан",
+    "birth_date": "1961-10-14"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Извините, с этими данными карту найти не получилось. Могу передать вас администратору, чтобы он помог с записью к кардиологу?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Окей, хорошо.",
+   "said": "Ок, хорошо."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте, я хотел бы записаться к кардиологу в Кракове."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, помогу записаться к кардиологу в Кракове. Скажите, пожалуйста, ваше имя, фамилию и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Меня зовут Богдан Белинок, родился 14 октября 1961 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю вашу карту."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Скажите, пожалуйста, это будет ваш первый визит в Jasnolas?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, я уже ваш пациент. Хочу записаться на утро до 12, в промежутке с воскресенья 13 по вторник 15 декабря."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, по этим данным я не смогла подтвердить карту. Подскажите, пожалуйста, фамилию и дату рождения ещё раз, так, как они записаны у нас?"
+  },
+  {
+   "who": "caller",
+   "text": "Фамилия Белинок, имя Богдан. Дата рождения 14 октября 1961 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю ещё раз."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, с этими данными карту найти не получилось. Могу передать вас администратору, чтобы он помог с записью к кардиологу?"
+  },
+  {
+   "who": "caller",
+   "text": "Окей, хорошо."
+  }
+ ],
+ "est_seconds": 70.4,
+ "wall_s": 53.3,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.011929,
+   "input_tokens": 75580,
+   "output_tokens": 4046
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.136269,
+   "input_tokens": 45176,
+   "output_tokens": 631
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C005/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хотел бы записаться к кардиологу в Кракове.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8796,
+    "output_tokens": 104,
+    "cost_usd": 0.001923,
+    "latency_s": 2.09,
+    "api_s": 1.05
+   }
+  },
+  {
+   "key": "C005/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно, помогу записаться к кардиологу в Кракове. Скажите, пожалуйста, ваше имя, фамилию и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12356,
+    "output_tokens": 438,
+    "cost_usd": 0.001822,
+    "latency_s": 3.856,
+    "api_s": 2.76
+   }
+  },
+  {
+   "key": "C005/caller/1",
+   "raw": {
+    "say": "Меня зовут Богдан Билинак. Родился четырнадцатого октября тысяча девятьсот шестьдесят первого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8894,
+    "output_tokens": 120,
+    "cost_usd": 0.032665,
+    "latency_s": 2.139,
+    "api_s": 1.123
+   }
+  },
+  {
+   "key": "C005/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Богдан Белинок",
+       "birth_date": "1961-10-14"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю вашу карту."
+   },
+   "usage": {
+    "input_tokens": 12449,
+    "output_tokens": 414,
+    "cost_usd": 0.001828,
+    "latency_s": 3.658,
+    "api_s": 2.591
+   }
+  },
+  {
+   "key": "C005/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Скажите, пожалуйста, это будет ваш первый визит в Jasnolas?"
+   },
+   "usage": {
+    "input_tokens": 12540,
+    "output_tokens": 947,
+    "cost_usd": 0.002113,
+    "latency_s": 5.981,
+    "api_s": 5.04
+   }
+  },
+  {
+   "key": "C005/caller/2",
+   "raw": {
+    "say": "Нет, я уже ваш пациент. Хочу записаться на утро, до двенадцати, в промежутке с воскресенья тринадцатого по вторник пятнадцатого декабря.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9020,
+    "output_tokens": 138,
+    "cost_usd": 0.033349,
+    "latency_s": 2.425,
+    "api_s": 1.494
+   }
+  },
+  {
+   "key": "C005/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, по этим данным я не смогла подтвердить карту. Подскажите, пожалуйста, фамилию и дату рождения ещё раз, так, как они записаны у нас?"
+   },
+   "usage": {
+    "input_tokens": 12642,
+    "output_tokens": 887,
+    "cost_usd": 0.002104,
+    "latency_s": 6.254,
+    "api_s": 5.277
+   }
+  },
+  {
+   "key": "C005/caller/3",
+   "raw": {
+    "say": "Фамилия Билинак, имя Богдан. Дата рождения: четырнадцатое октября тысяча девятьсот шестьдесят первого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9162,
+    "output_tokens": 126,
+    "cost_usd": 0.033797,
+    "latency_s": 2.268,
+    "api_s": 1.156
+   }
+  },
+  {
+   "key": "C005/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Белинок Богдан",
+       "birth_date": "1961-10-14"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю ещё раз."
+   },
+   "usage": {
+    "input_tokens": 12751,
+    "output_tokens": 529,
+    "cost_usd": 0.001946,
+    "latency_s": 4.117,
+    "api_s": 2.972
+   }
+  },
+  {
+   "key": "C005/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, с этими данными карту найти не получилось. Могу передать вас администратору, чтобы он помог с записью к кардиологу?"
+   },
+   "usage": {
+    "input_tokens": 12842,
+    "output_tokens": 831,
+    "cost_usd": 0.002116,
+    "latency_s": 6.041,
+    "api_s": 5.085
+   }
+  },
+  {
+   "key": "C005/caller/4",
+   "raw": {
+    "say": "Ок, хорошо.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9304,
+    "output_tokens": 143,
+    "cost_usd": 0.034535,
+    "latency_s": 2.3,
+    "api_s": 1.253
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Здравствуйте. Я хотел бы записаться к кардиологу в Кракове.",
+   "heard": "Здравствуйте, я хотел бы записаться к кардиологу в Кракове.",
+   "asr_s": 2.576,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 4.05,
+   "speaker": 1,
+   "tts_caller_s": 1.353
+  },
+  {
+   "turn": 1,
+   "said": "Меня зовут Богдан Билинак. Родился четырнадцатого октября тысяча девятьсот шестьдесят первого года.",
+   "heard": "Меня зовут Богдан Белинок, родился 14 октября 1961 года.",
+   "asr_s": 1.098,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 6.13,
+   "speaker": 1,
+   "tts_caller_s": 0.891
+  },
+  {
+   "turn": 2,
+   "said": "Нет, я уже ваш пациент. Хочу записаться на утро, до двенадцати, в промежутке с воскресенья тринадцатого по вторник пятнадцатого декабря.",
+   "heard": "Нет, я уже ваш пациент. Хочу записаться на утро до 12, в промежутке с воскресенья 13 по вторник 15 декабря.",
+   "asr_s": 1.293,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 9.36,
+   "speaker": 1,
+   "tts_caller_s": 0.859
+  },
+  {
+   "turn": 3,
+   "said": "Фамилия Билинак, имя Богдан. Дата рождения: четырнадцатое октября тысяча девятьсот шестьдесят первого года.",
+   "heard": "Фамилия Белинок, имя Богдан. Дата рождения 14 октября 1961 года.",
+   "asr_s": 1.156,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 7.2,
+   "speaker": 1,
+   "tts_caller_s": 0.804
+  },
+  {
+   "turn": 4,
+   "said": "Ок, хорошо.",
+   "heard": "Окей, хорошо.",
+   "asr_s": 1.02,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 1.45,
+   "speaker": 1,
+   "tts_caller_s": 0.727
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 2.576,
+   "model_wall_s": 3.856,
+   "model_api_s": 2.76,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.853,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.098,
+   "model_wall_s": 3.658,
+   "model_api_s": 2.591,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.085,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.293,
+   "model_wall_s": 6.254,
+   "model_api_s": 5.277,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.045,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.156,
+   "model_wall_s": 4.117,
+   "model_api_s": 2.972,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.892,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

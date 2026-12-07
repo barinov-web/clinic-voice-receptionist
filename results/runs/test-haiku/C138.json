@@ -1,0 +1,128 @@
+{
+ "id": "C138",
+ "run": "test-haiku",
+ "story": "wants_human",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, good morning. Could I please speak with a real person at reception, not a machine? I'm an English speaker, sorry."
+  },
+  {
+   "type": "agent",
+   "text": "Of course. I'm transferring you to a receptionist now. Please hold for a moment.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "English-speaking caller asked to speak with a real person at reception instead of the AI assistant. No visit details were collected yet."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "English-speaking caller asked to speak with a real person at reception instead of the AI assistant. No visit details were collected yet."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (caller_asked): English-speaking caller asked to speak with a real person at reception instead of the AI assistant. No visit details were collected yet."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, good morning. Could I please speak with a real person at reception, not a machine? I'm an English speaker, sorry."
+  },
+  {
+   "who": "agent",
+   "text": "Of course. I'm transferring you to a receptionist now. Please hold for a moment."
+  }
+ ],
+ "est_seconds": 26.4,
+ "wall_s": 6.2,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002483,
+   "input_tokens": 12402,
+   "output_tokens": 251
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032206,
+   "input_tokens": 8719,
+   "output_tokens": 114
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C138/caller/0",
+   "raw": {
+    "say": "Hello, good morning. Could I please speak with a real person at reception, not a machine? I'm an English speaker, sorry.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8719,
+    "output_tokens": 114,
+    "cost_usd": 0.032206,
+    "latency_s": 2.72,
+    "api_s": 1.588
+   }
+  },
+  {
+   "key": "C138/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "English-speaking caller asked to speak with a real person at reception instead of the AI assistant. No visit details were collected yet."
+      }
+     }
+    ],
+    "say": "Of course. I'm transferring you to a receptionist now. Please hold for a moment."
+   },
+   "usage": {
+    "input_tokens": 12402,
+    "output_tokens": 251,
+    "cost_usd": 0.002483,
+    "latency_s": 3.465,
+    "api_s": 2.087
+   }
+  }
+ ]
+}

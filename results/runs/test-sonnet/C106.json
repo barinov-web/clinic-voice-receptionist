@@ -1,0 +1,618 @@
+{
+ "id": "C106",
+ "run": "test-sonnet",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "… się umówić do internisty … Może … w … albo … wtorku piętnastego …",
+   "said": "Dzień dobry. Chciałbym się umówić do internisty we Wrocławiu. Może być w piątek, jedenastego, albo do wtorku piętnastego grudnia, rano, przed dwunastą."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, internista, wtorek 15 grudnia. W jakim mieście: Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Wrocław, … Ale nie tylko … od piątku jedenastego do … piętnastego, rano.",
+   "said": "Wrocław, Wrocław. Ale nie tylko wtorek, może być od piątku jedenastego do wtorku piętnastego, rano."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-15",
+    "time_from": "07:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01884",
+      "start": "2026-12-11T08:45",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S01006",
+      "start": "2026-12-11T09:15",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "dr n. med. Tomasz Jaromski",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00623",
+      "start": "2026-12-11T09:30",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to jutro, piątek 11 grudnia, o 8:45 lub o 9:15, oba w Stare Miasto. Który pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ta … ósma … pięć, może być. Piątek, jedenasty.",
+   "said": "Ta pierwsza, ósma czterdzieści pięć, może być. Piątek, jedenasty."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, piątek o 8:45. Proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "… Jodliniński. … tysiąc … czwartego.",
+   "said": "Marek Jodliniński. Urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiątego czwartego."
+  },
+  {
+   "type": "agent",
+   "text": "Nie dosłyszałam całości. Proszę powtórzyć imię i pełną datę urodzenia: dzień, miesiąc, rok.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Marek. Marek Jodliniński. Urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiąty czwarty. Dwudziesty drugi, piąty, sześćdziesiąt cztery."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Marek Jodliniński",
+    "birth_date": "1964-05-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Marku. Jutro, piątek 11 grudnia, o 8:45, lekarz Teresa Bielomiec, Stare Miasto. Czy zapisać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01884",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01884",
+    "start": "2026-12-11T08:45",
+    "weekday": "Friday",
+    "relative_day": "tomorrow",
+    "specialty": "internist",
+    "doctor": "lek. Teresa Bielomiec",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Panie Marku. Jest Pan zapisany na jutro, piątek 11 grudnia, o 8:45, do lekarz Teresy Bielomiec, w Stare Miasto. Czy mogę pomóc w czymś jeszcze?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0315",
+   "slot_id": "S01884"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:45",
+   "send_at": "2026-12-10T11:28"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T08:45",
+   "send_at": "2026-12-10T11:28"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:45",
+   "send_at": "2026-12-11T05:45"
+  },
+  {
+   "patient_id": "P0315",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T08:45",
+   "send_at": "2026-12-11T05:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0315"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-11 08:45, lek. Teresa Bielomiec, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "… się umówić do internisty … Może … w … albo … wtorku piętnastego …"
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, internista, wtorek 15 grudnia. W jakim mieście: Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Wrocław, … Ale nie tylko … od piątku jedenastego do … piętnastego, rano."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to jutro, piątek 11 grudnia, o 8:45 lub o 9:15, oba w Stare Miasto. Który pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Ta … ósma … pięć, może być. Piątek, jedenasty."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, piątek o 8:45. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "… [NAME]. … tysiąc … czwartego."
+  },
+  {
+   "who": "agent",
+   "text": "Nie dosłyszałam całości. Proszę powtórzyć imię i pełną datę urodzenia: dzień, miesiąc, rok."
+  },
+  {
+   "who": "caller",
+   "text": "Marek. [NAME]. Urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiąty czwarty. Dwudziesty drugi, piąty, sześćdziesiąt cztery."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Marku. Jutro, piątek 11 grudnia, o 8:45, lekarz Teresa Bielomiec, Stare Miasto. Czy zapisać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Panie Marku. Jest Pan zapisany na jutro, piątek 11 grudnia, o 8:45, do lekarz Teresy Bielomiec, w Stare Miasto. Czy mogę pomóc w czymś jeszcze?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 91.6,
+ "wall_s": 60.1,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.354924,
+   "input_tokens": 130959,
+   "output_tokens": 2506
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.206946,
+   "input_tokens": 64248,
+   "output_tokens": 848
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C106/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do internisty we Wrocławiu. Może być w piątek, jedenastego, albo do wtorku piętnastego grudnia, rano, przed dwunastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8780,
+    "output_tokens": 147,
+    "cost_usd": 0.002352,
+    "latency_s": 3.894,
+    "api_s": 1.391
+   }
+  },
+  {
+   "key": "C106/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, internista, wtorek 15 grudnia. W jakim mieście: Wrocław czy Kraków?"
+   },
+   "usage": {
+    "input_tokens": 12346,
+    "output_tokens": 328,
+    "cost_usd": 0.050148,
+    "latency_s": 4.477,
+    "api_s": 3.3
+   }
+  },
+  {
+   "key": "C106/caller/1",
+   "raw": {
+    "say": "Wrocław, Wrocław. Ale nie tylko wtorek, może być od piątku jedenastego do wtorku piętnastego, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8910,
+    "output_tokens": 124,
+    "cost_usd": 0.032832,
+    "latency_s": 2.927,
+    "api_s": 1.254
+   }
+  },
+  {
+   "key": "C106/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-15",
+       "time_from": "07:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25127,
+    "output_tokens": 477,
+    "cost_usd": 0.038912,
+    "latency_s": 6.002,
+    "api_s": 3.91
+   }
+  },
+  {
+   "key": "C106/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to jutro, piątek 11 grudnia, o 8:45 lub o 9:15, oba w Stare Miasto. Który pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13036,
+    "output_tokens": 307,
+    "cost_usd": 0.037344,
+    "latency_s": 5.046,
+    "api_s": 2.385
+   }
+  },
+  {
+   "key": "C106/caller/2",
+   "raw": {
+    "say": "Ta pierwsza, ósma czterdzieści pięć, może być. Piątek, jedenasty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9059,
+    "output_tokens": 110,
+    "cost_usd": 0.033288,
+    "latency_s": 3.427,
+    "api_s": 1.261
+   }
+  },
+  {
+   "key": "C106/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, piątek o 8:45. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13132,
+    "output_tokens": 309,
+    "cost_usd": 0.037748,
+    "latency_s": 4.843,
+    "api_s": 2.442
+   }
+  },
+  {
+   "key": "C106/caller/3",
+   "raw": {
+    "say": "Marek Jodliniński. Urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiątego czwartego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9154,
+    "output_tokens": 126,
+    "cost_usd": 0.033828,
+    "latency_s": 2.566,
+    "api_s": 1.235
+   }
+  },
+  {
+   "key": "C106/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie dosłyszałam całości. Proszę powtórzyć imię i pełną datę urodzenia: dzień, miesiąc, rok."
+   },
+   "usage": {
+    "input_tokens": 13208,
+    "output_tokens": 275,
+    "cost_usd": 0.037712,
+    "latency_s": 4.176,
+    "api_s": 2.446
+   }
+  },
+  {
+   "key": "C106/caller/4",
+   "raw": {
+    "say": "Marek. Marek Jodliniński. Urodzony dwudziestego drugiego maja tysiąc dziewięćset sześćdziesiąty czwarty. Dwudziesty drugi, piąty, sześćdziesiąt cztery.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9272,
+    "output_tokens": 158,
+    "cost_usd": 0.03462,
+    "latency_s": 2.995,
+    "api_s": 1.315
+   }
+  },
+  {
+   "key": "C106/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Marek Jodliniński",
+       "birth_date": "1964-05-22"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 13355,
+    "output_tokens": 157,
+    "cost_usd": 0.03712,
+    "latency_s": 3.254,
+    "api_s": 1.982
+   }
+  },
+  {
+   "key": "C106/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Marku. Jutro, piątek 11 grudnia, o 8:45, lekarz Teresa Bielomiec, Stare Miasto. Czy zapisać?"
+   },
+   "usage": {
+    "input_tokens": 13448,
+    "output_tokens": 318,
+    "cost_usd": 0.039102,
+    "latency_s": 4.699,
+    "api_s": 2.553
+   }
+  },
+  {
+   "key": "C106/caller/5",
+   "raw": {
+    "say": "Tak, proszę zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9465,
+    "output_tokens": 86,
+    "cost_usd": 0.034672,
+    "latency_s": 2.162,
+    "api_s": 1.041
+   }
+  },
+  {
+   "key": "C106/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01884",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję."
+   },
+   "usage": {
+    "input_tokens": 13540,
+    "output_tokens": 147,
+    "cost_usd": 0.03776,
+    "latency_s": 3.867,
+    "api_s": 1.756
+   }
+  },
+  {
+   "key": "C106/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Panie Marku. Jest Pan zapisany na jutro, piątek 11 grudnia, o 8:45, do lekarz Teresy Bielomiec, w Stare Miasto. Czy mogę pomóc w czymś jeszcze?"
+   },
+   "usage": {
+    "input_tokens": 13767,
+    "output_tokens": 188,
+    "cost_usd": 0.039078,
+    "latency_s": 3.066,
+    "api_s": 1.46
+   }
+  },
+  {
+   "key": "C106/caller/6",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9608,
+    "output_tokens": 97,
+    "cost_usd": 0.035354,
+    "latency_s": 2.677,
+    "api_s": 1.456
+   }
+  }
+ ]
+}

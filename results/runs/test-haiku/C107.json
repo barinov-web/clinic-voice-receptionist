@@ -1,0 +1,566 @@
+{
+ "id": "C107",
+ "run": "test-haiku",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Słyszy … pani? … z … więc … Chciałbym się umówić do dermatologa, we Wrocławiu, w przyszłym … środy szesnastego do …",
+   "said": "Dzień dobry! Słyszy mnie pani? Dzwonię z pociągu, więc może trochę trzeszczeć. Chciałbym się umówić do dermatologa, we Wrocławiu, w przyszłym tygodniu, od środy szesnastego do niedzieli dwudziestego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05447",
+      "start": "2026-12-16T14:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05451",
+      "start": "2026-12-16T15:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W środę, 16 grudnia, mam wolne godziny: 14:20 i 15:40, u dr Magdaleny Łozinik w Jasnolas Wrocław Śródmieście. Który termin wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "… świetnie, … biorę ten pierwszy … dwadzieścia … Pasuje … idealnie.",
+   "said": "O, świetnie, to biorę ten pierwszy termin, czternasta dwadzieścia w środę. Pasuje mi idealnie."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie. Czyli środa, 16 grudnia, o 14:20, dr Magdalena Łozinik, Jasnolas Wrocław Śródmieście. Czy mogę to zarezerwować?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, …",
+   "said": "Tak, poproszę, proszę rezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, zaraz zarezerwuję ten termin. Proszę podać imię i nazwisko osoby, na którą jest wizyta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Jakub … Rybinewicz, … ypsylon, jak Rybinek, tylko z końcówką …",
+   "said": "Jakub Rybinewicz. Rybinewicz, przez ypsylon, jak Rybinek, tylko z końcówką wicz."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, panie Jakubie. Jaka jest Pana data urodzenia?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Szesnastego września tysiąc dziewięćset pięćdziesiątego szóstego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Jakub Rybinewicz",
+    "birth_date": "1956-09-16"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05447",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05447",
+    "start": "2026-12-16T14:20",
+    "weekday": "Wednesday",
+    "relative_day": "in 8 days",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Magdalena Łozinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, panie Jakubie. Wizyta u dermatolog, dr Magdaleny Łozinik, w środę, 16 grudnia, o 14:20. Adres: ul. Kasztanowego Dworu 11, Wrocław. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję pani, świetnie to poszło mimo tego trzeszczenia w pociągu. Do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0293",
+   "slot_id": "S05447"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-08T08:03"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-08T08:03"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-14T14:20"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-14T14:20"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-16T11:20"
+  },
+  {
+   "patient_id": "P0293",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T14:20",
+   "send_at": "2026-12-16T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0293"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-16 14:20, dr n. med. Magdalena Łozinik, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Słyszy … pani? … z … więc … Chciałbym się umówić do dermatologa, we Wrocławiu, w przyszłym … środy szesnastego do …"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "W środę, 16 grudnia, mam wolne godziny: 14:20 i 15:40, u dr Magdaleny Łozinik w Jasnolas Wrocław Śródmieście. Który termin wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "… świetnie, … biorę ten pierwszy … dwadzieścia … Pasuje … idealnie."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie. Czyli środa, 16 grudnia, o 14:20, dr Magdalena Łozinik, Jasnolas Wrocław Śródmieście. Czy mogę to zarezerwować?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, …"
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, zaraz zarezerwuję ten termin. Proszę podać imię i nazwisko osoby, na którą jest wizyta."
+  },
+  {
+   "who": "caller",
+   "text": "Jakub … [NAME], … ypsylon, jak Rybinek, tylko z końcówką …"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, panie Jakubie. Jaka jest Pana data urodzenia?"
+  },
+  {
+   "who": "caller",
+   "text": "Szesnastego września tysiąc dziewięćset pięćdziesiątego szóstego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, panie Jakubie. Wizyta u dermatolog, dr Magdaleny Łozinik, w środę, 16 grudnia, o 14:20. Adres: ul. Kasztanowego Dworu 11, Wrocław. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję pani, świetnie to poszło mimo tego trzeszczenia w pociągu. Do widzenia!"
+  }
+ ],
+ "est_seconds": 92.0,
+ "wall_s": 56.4,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017511,
+   "input_tokens": 104861,
+   "output_tokens": 5571
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.204258,
+   "input_tokens": 55024,
+   "output_tokens": 815
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C107/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Słyszy mnie pani? Dzwonię z pociągu, więc może trochę trzeszczeć. Chciałbym się umówić do dermatologa, we Wrocławiu, w przyszłym tygodniu, od środy szesnastego do niedzieli dwudziestego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8767,
+    "output_tokens": 182,
+    "cost_usd": 0.03289,
+    "latency_s": 2.658,
+    "api_s": 1.711
+   }
+  },
+  {
+   "key": "C107/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u dermatologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12427,
+    "output_tokens": 564,
+    "cost_usd": 0.002645,
+    "latency_s": 4.346,
+    "api_s": 3.321
+   }
+  },
+  {
+   "key": "C107/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W środę, 16 grudnia, mam wolne godziny: 14:20 i 15:40, u dr Magdaleny Łozinik w Jasnolas Wrocław Śródmieście. Który termin wybiera?"
+   },
+   "usage": {
+    "input_tokens": 12881,
+    "output_tokens": 1054,
+    "cost_usd": 0.002228,
+    "latency_s": 6.348,
+    "api_s": 5.532
+   }
+  },
+  {
+   "key": "C107/caller/1",
+   "raw": {
+    "say": "O, świetnie, to biorę ten pierwszy termin, czternasta dwadzieścia w środę. Pasuje mi idealnie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9011,
+    "output_tokens": 122,
+    "cost_usd": 0.033266,
+    "latency_s": 2.244,
+    "api_s": 1.225
+   }
+  },
+  {
+   "key": "C107/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie. Czyli środa, 16 grudnia, o 14:20, dr Magdalena Łozinik, Jasnolas Wrocław Śródmieście. Czy mogę to zarezerwować?"
+   },
+   "usage": {
+    "input_tokens": 13005,
+    "output_tokens": 678,
+    "cost_usd": 0.002065,
+    "latency_s": 4.708,
+    "api_s": 3.764
+   }
+  },
+  {
+   "key": "C107/caller/2",
+   "raw": {
+    "say": "Tak, poproszę, proszę rezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9147,
+    "output_tokens": 92,
+    "cost_usd": 0.03351,
+    "latency_s": 2.11,
+    "api_s": 1.055
+   }
+  },
+  {
+   "key": "C107/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, zaraz zarezerwuję ten termin. Proszę podać imię i nazwisko osoby, na którą jest wizyta."
+   },
+   "usage": {
+    "input_tokens": 13095,
+    "output_tokens": 589,
+    "cost_usd": 0.002039,
+    "latency_s": 4.38,
+    "api_s": 3.448
+   }
+  },
+  {
+   "key": "C107/caller/3",
+   "raw": {
+    "say": "Jakub Rybinewicz. Rybinewicz, przez ypsylon, jak Rybinek, tylko z końcówką wicz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9231,
+    "output_tokens": 122,
+    "cost_usd": 0.034146,
+    "latency_s": 2.764,
+    "api_s": 1.825
+   }
+  },
+  {
+   "key": "C107/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, panie Jakubie. Jaka jest Pana data urodzenia?"
+   },
+   "usage": {
+    "input_tokens": 13195,
+    "output_tokens": 811,
+    "cost_usd": 0.00217,
+    "latency_s": 5.771,
+    "api_s": 4.556
+   }
+  },
+  {
+   "key": "C107/caller/4",
+   "raw": {
+    "say": "Szesnastego września tysiąc dziewięćset pięćdziesiątego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9326,
+    "output_tokens": 167,
+    "cost_usd": 0.034976,
+    "latency_s": 3.157,
+    "api_s": 1.759
+   }
+  },
+  {
+   "key": "C107/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Jakub Rybinewicz",
+       "birth_date": "1956-09-16"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13271,
+    "output_tokens": 777,
+    "cost_usd": 0.002168,
+    "latency_s": 5.636,
+    "api_s": 4.328
+   }
+  },
+  {
+   "key": "C107/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05447",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 13373,
+    "output_tokens": 611,
+    "cost_usd": 0.002105,
+    "latency_s": 4.865,
+    "api_s": 3.289
+   }
+  },
+  {
+   "key": "C107/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, panie Jakubie. Wizyta u dermatolog, dr Magdaleny Łozinik, w środę, 16 grudnia, o 14:20. Adres: ul. Kasztanowego Dworu 11, Wrocław. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13614,
+    "output_tokens": 487,
+    "cost_usd": 0.002091,
+    "latency_s": 4.978,
+    "api_s": 3.053
+   }
+  },
+  {
+   "key": "C107/caller/5",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję pani, świetnie to poszło mimo tego trzeszczenia w pociągu. Do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9542,
+    "output_tokens": 130,
+    "cost_usd": 0.03547,
+    "latency_s": 2.436,
+    "api_s": 1.297
+   }
+  }
+ ]
+}

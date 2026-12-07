@@ -1,0 +1,237 @@
+{
+ "id": "C190",
+ "run": "test-haiku",
+ "story": "price_unknown",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Скажіть, будь ласка, скільки коштує профілактичний огляд у стоматолога?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, перевіряю інформацію про ціни.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "dentist"
+   },
+   "result": {
+    "found": false,
+    "topic": "price",
+    "subject": "dentist",
+    "known_subjects": [
+     "cardiologist",
+     "dermatologist",
+     "ekg",
+     "endocrinologist",
+     "ent",
+     "gynecologist",
+     "internist",
+     "mri",
+     "neurologist",
+     "ophthalmologist",
+     "orthopedist",
+     "pediatrician",
+     "usg_abdomen"
+    ],
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, у мене немає інформації про ціну стоматологічного огляду. Можу уточнити ціну консультації терапевта або передати вас адміністратору. Що вам зручніше?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "А приблизно можете сказати? Хоча б орієнтовно."
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, навіть орієнтовну ціну я назвати не можу, бо в мене її немає. Передати вас адміністратору, який зможе уточнити?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, не треба. Зрозуміло. До побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Скажіть, будь ласка, скільки коштує профілактичний огляд у стоматолога?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, перевіряю інформацію про ціни."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, у мене немає інформації про ціну стоматологічного огляду. Можу уточнити ціну консультації терапевта або передати вас адміністратору. Що вам зручніше?"
+  },
+  {
+   "who": "caller",
+   "text": "А приблизно можете сказати? Хоча б орієнтовно."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, навіть орієнтовну ціну я назвати не можу, бо в мене її немає. Передати вас адміністратору, який зможе уточнити?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, не треба. Зрозуміло. До побачення."
+  }
+ ],
+ "est_seconds": 44.0,
+ "wall_s": 19.1,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.00632,
+   "input_tokens": 37685,
+   "output_tokens": 1312
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.09789,
+   "input_tokens": 26514,
+   "output_tokens": 309
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C190/caller/0",
+   "raw": {
+    "say": "Добрий день. Скажіть, будь ласка, скільки коштує профілактичний огляд у стоматолога?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 113,
+    "cost_usd": 0.032194,
+    "latency_s": 2.868,
+    "api_s": 1.839
+   }
+  },
+  {
+   "key": "C190/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "dentist"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, перевіряю інформацію про ціни."
+   },
+   "usage": {
+    "input_tokens": 12404,
+    "output_tokens": 513,
+    "cost_usd": 0.002615,
+    "latency_s": 4.319,
+    "api_s": 3.269
+   }
+  },
+  {
+   "key": "C190/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, у мене немає інформації про ціну стоматологічного огляду. Можу уточнити ціну консультації терапевта або передати вас адміністратору. Що вам зручніше?"
+   },
+   "usage": {
+    "input_tokens": 12590,
+    "output_tokens": 405,
+    "cost_usd": 0.001845,
+    "latency_s": 3.839,
+    "api_s": 2.775
+   }
+  },
+  {
+   "key": "C190/caller/1",
+   "raw": {
+    "say": "А приблизно можете сказати? Хоча б орієнтовно.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8858,
+    "output_tokens": 97,
+    "cost_usd": 0.03265,
+    "latency_s": 2.257,
+    "api_s": 1.199
+   }
+  },
+  {
+   "key": "C190/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, навіть орієнтовну ціну я назвати не можу, бо в мене її немає. Передати вас адміністратору, який зможе уточнити?"
+   },
+   "usage": {
+    "input_tokens": 12691,
+    "output_tokens": 394,
+    "cost_usd": 0.00186,
+    "latency_s": 3.679,
+    "api_s": 2.656
+   }
+  },
+  {
+   "key": "C190/caller/2",
+   "raw": {
+    "say": "Ні, дякую, не треба. Зрозуміло. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8952,
+    "output_tokens": 99,
+    "cost_usd": 0.033046,
+    "latency_s": 2.184,
+    "api_s": 1.226
+   }
+  }
+ ]
+}

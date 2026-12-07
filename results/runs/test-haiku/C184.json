@@ -1,0 +1,179 @@
+{
+ "id": "C184",
+ "run": "test-haiku",
+ "story": "price_known",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje USG jamy brzusznej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam cenę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "usg_abdomen"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "usg_abdomen",
+    "entry": {
+     "pl": "USG jamy brzusznej: 220 zł",
+     "en": "abdominal ultrasound: 220 PLN",
+     "price_pln": 220
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "USG jamy brzusznej kosztuje 220 zł. Czy mam sprawdzić dostępny termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To mi wystarczy. Dziękuję, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje USG jamy brzusznej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam cenę."
+  },
+  {
+   "who": "agent",
+   "text": "USG jamy brzusznej kosztuje 220 zł. Czy mam sprawdzić dostępny termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To mi wystarczy. Dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 26.4,
+ "wall_s": 13.8,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004342,
+   "input_tokens": 24918,
+   "output_tokens": 705
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.06478,
+   "input_tokens": 17513,
+   "output_tokens": 217
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C184/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, ile kosztuje USG jamy brzusznej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8696,
+    "output_tokens": 111,
+    "cost_usd": 0.032173,
+    "latency_s": 4.815,
+    "api_s": 3.672
+   }
+  },
+  {
+   "key": "C184/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "usg_abdomen"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam cenę."
+   },
+   "usage": {
+    "input_tokens": 12382,
+    "output_tokens": 250,
+    "cost_usd": 0.002479,
+    "latency_s": 3.078,
+    "api_s": 1.905
+   }
+  },
+  {
+   "key": "C184/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "USG jamy brzusznej kosztuje 220 zł. Czy mam sprawdzić dostępny termin?"
+   },
+   "usage": {
+    "input_tokens": 12536,
+    "output_tokens": 455,
+    "cost_usd": 0.001863,
+    "latency_s": 3.899,
+    "api_s": 2.878
+   }
+  },
+  {
+   "key": "C184/caller/1",
+   "raw": {
+    "say": "Nie, dziękuję. To mi wystarczy. Dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8817,
+    "output_tokens": 106,
+    "cost_usd": 0.032607,
+    "latency_s": 2.018,
+    "api_s": 1.036
+   }
+  }
+ ]
+}

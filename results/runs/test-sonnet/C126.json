@@ -1,0 +1,128 @@
+{
+ "id": "C126",
+ "run": "test-sonnet",
+ "story": "complaint",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello. I'd like to file a complaint about a doctor at your clinic."
+  },
+  {
+   "type": "agent",
+   "text": "I'm sorry to hear that. I'll transfer you to a receptionist who can take your complaint.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "complaint",
+    "summary": "Caller wants to file a complaint about a doctor at the clinic. Caller speaks English. No details given yet."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "complaint",
+  "summary": "Caller wants to file a complaint about a doctor at the clinic. Caller speaks English. No details given yet."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (complaint): Caller wants to file a complaint about a doctor at the clinic. Caller speaks English. No details given yet."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello. I'd like to file a complaint about a doctor at your clinic."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry to hear that. I'll transfer you to a receptionist who can take your complaint."
+  }
+ ],
+ "est_seconds": 24.0,
+ "wall_s": 6.7,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.049234,
+   "input_tokens": 12375,
+   "output_tokens": 225
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.001867,
+   "input_tokens": 8728,
+   "output_tokens": 99
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C126/caller/0",
+   "raw": {
+    "say": "Hello. I'd like to file a complaint about a doctor at your clinic.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8728,
+    "output_tokens": 99,
+    "cost_usd": 0.001867,
+    "latency_s": 3.188,
+    "api_s": 1.122
+   }
+  },
+  {
+   "key": "C126/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "complaint",
+       "summary": "Caller wants to file a complaint about a doctor at the clinic. Caller speaks English. No details given yet."
+      }
+     }
+    ],
+    "say": "I'm sorry to hear that. I'll transfer you to a receptionist who can take your complaint."
+   },
+   "usage": {
+    "input_tokens": 12375,
+    "output_tokens": 225,
+    "cost_usd": 0.049234,
+    "latency_s": 3.471,
+    "api_s": 2.005
+   }
+  }
+ ]
+}

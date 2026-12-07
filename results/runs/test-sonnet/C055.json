@@ -1,0 +1,695 @@
+{
+ "id": "C055",
+ "run": "test-sonnet",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u pediatry dla dziecka, we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Monika Wardziec, siódmego stycznia dwa tysiące piętnastego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Monika Wardziec",
+    "birth_date": "2015-01-07"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Wrocław",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S03651",
+      "start": "2026-12-10T13:30",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S03652",
+      "start": "2026-12-10T13:45",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S03653",
+      "start": "2026-12-10T14:00",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to jutro, czwartek 10 grudnia, o 13:30 lub o 13:45, u doktora Jakuba Sadlewskiego, w Stare Miasto. Który pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to za wcześnie. Potrzebuję w czwartek siedemnastego albo w piątek osiemnastego grudnia, po trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-17",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02817",
+      "start": "2026-12-17T13:00",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "pediatrician",
+      "doctor": "lek. Józef Wiecmarewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S02819",
+      "start": "2026-12-17T13:30",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "pediatrician",
+      "doctor": "lek. Józef Wiecmarewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S02821",
+      "start": "2026-12-17T14:00",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "pediatrician",
+      "doctor": "lek. Józef Wiecmarewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Wrocław",
+    "date_from": "2026-12-18",
+    "date_to": "2026-12-18",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02862",
+      "start": "2026-12-18T13:15",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "pediatrician",
+      "doctor": "lek. Józef Wiecmarewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S03766",
+      "start": "2026-12-18T13:15",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S03962",
+      "start": "2026-12-18T13:15",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Agnieszka Drabinowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W czwartek, 17 grudnia, mam 13:00 lub 13:30, u lekarz Józefa Wiecmarewicza, w Stare Miasto. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Trzynasta pasuje. Poproszę na trzynastą."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02817",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02817",
+    "start": "2026-12-17T13:00",
+    "weekday": "Thursday",
+    "relative_day": "in 8 days",
+    "specialty": "pediatrician",
+    "doctor": "lek. Józef Wiecmarewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Monika ma wizytę w czwartek, 17 grudnia, o 13:00 u lekarza Józefa Wiecmarewicza, przy ulicy Zielonych Klonów 14. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0219",
+   "slot_id": "S02817"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0219",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:00",
+   "send_at": "2026-12-09T12:13"
+  },
+  {
+   "patient_id": "P0219",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-17T13:00",
+   "send_at": "2026-12-09T12:13"
+  },
+  {
+   "patient_id": "P0219",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:00",
+   "send_at": "2026-12-15T13:00"
+  },
+  {
+   "patient_id": "P0219",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-17T13:00",
+   "send_at": "2026-12-15T13:00"
+  },
+  {
+   "patient_id": "P0219",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:00",
+   "send_at": "2026-12-17T10:00"
+  },
+  {
+   "patient_id": "P0219",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-17T13:00",
+   "send_at": "2026-12-17T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0219"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-17 13:00, lek. Józef Wiecmarewicz, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u pediatry dla dziecka, we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], siódmego stycznia dwa tysiące piętnastego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to jutro, czwartek 10 grudnia, o 13:30 lub o 13:45, u doktora Jakuba Sadlewskiego, w Stare Miasto. Który pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to za wcześnie. Potrzebuję w czwartek siedemnastego albo w piątek osiemnastego grudnia, po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "W czwartek, 17 grudnia, mam 13:00 lub 13:30, u lekarz Józefa Wiecmarewicza, w Stare Miasto. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Trzynasta pasuje. Poproszę na trzynastą."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Monika ma wizytę w czwartek, 17 grudnia, o 13:00 u lekarza Józefa Wiecmarewicza, przy ulicy Zielonych Klonów 14. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "est_seconds": 72.0,
+ "wall_s": 65.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.3334,
+   "input_tokens": 134146,
+   "output_tokens": 2518
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.136125,
+   "input_tokens": 45275,
+   "output_tokens": 536
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C055/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u pediatry dla dziecka, we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8775,
+    "output_tokens": 116,
+    "cost_usd": 0.002041,
+    "latency_s": 5.442,
+    "api_s": 1.202
+   }
+  },
+  {
+   "key": "C055/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12372,
+    "output_tokens": 137,
+    "cost_usd": 0.048342,
+    "latency_s": 4.87,
+    "api_s": 2.101
+   }
+  },
+  {
+   "key": "C055/caller/1",
+   "raw": {
+    "say": "Monika Wardziec, siódmego stycznia dwa tysiące piętnastego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8872,
+    "output_tokens": 104,
+    "cost_usd": 0.032499,
+    "latency_s": 3.873,
+    "api_s": 1.253
+   }
+  },
+  {
+   "key": "C055/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Monika Wardziec",
+       "birth_date": "2015-01-07"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25032,
+    "output_tokens": 298,
+    "cost_usd": 0.036624,
+    "latency_s": 4.303,
+    "api_s": 2.593
+   }
+  },
+  {
+   "key": "C055/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Wrocław",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy."
+   },
+   "usage": {
+    "input_tokens": 12546,
+    "output_tokens": 179,
+    "cost_usd": 0.034057,
+    "latency_s": 5.518,
+    "api_s": 1.478
+   }
+  },
+  {
+   "key": "C055/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to jutro, czwartek 10 grudnia, o 13:30 lub o 13:45, u doktora Jakuba Sadlewskiego, w Stare Miasto. Który pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13158,
+    "output_tokens": 172,
+    "cost_usd": 0.036435,
+    "latency_s": 3.618,
+    "api_s": 1.77
+   }
+  },
+  {
+   "key": "C055/caller/2",
+   "raw": {
+    "say": "Nie, to za wcześnie. Potrzebuję w czwartek siedemnastego albo w piątek osiemnastego grudnia, po trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9050,
+    "output_tokens": 128,
+    "cost_usd": 0.033451,
+    "latency_s": 5.944,
+    "api_s": 3.325
+   }
+  },
+  {
+   "key": "C055/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-17",
+       "time_from": "13:00"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Wrocław",
+       "date_from": "2026-12-18",
+       "date_to": "2026-12-18",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 27136,
+    "output_tokens": 677,
+    "cost_usd": 0.045535,
+    "latency_s": 5.979,
+    "api_s": 4.375
+   }
+  },
+  {
+   "key": "C055/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W czwartek, 17 grudnia, mam 13:00 lub 13:30, u lekarz Józefa Wiecmarewicza, w Stare Miasto. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 14489,
+    "output_tokens": 228,
+    "cost_usd": 0.042319,
+    "latency_s": 4.859,
+    "api_s": 1.862
+   }
+  },
+  {
+   "key": "C055/caller/3",
+   "raw": {
+    "say": "Trzynasta pasuje. Poproszę na trzynastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9211,
+    "output_tokens": 97,
+    "cost_usd": 0.033785,
+    "latency_s": 2.99,
+    "api_s": 1.207
+   }
+  },
+  {
+   "key": "C055/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02817",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję."
+   },
+   "usage": {
+    "input_tokens": 14590,
+    "output_tokens": 447,
+    "cost_usd": 0.044913,
+    "latency_s": 6.813,
+    "api_s": 3.593
+   }
+  },
+  {
+   "key": "C055/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Monika ma wizytę w czwartek, 17 grudnia, o 13:00 u lekarza Józefa Wiecmarewicza, przy ulicy Zielonych Klonów 14. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14823,
+    "output_tokens": 380,
+    "cost_usd": 0.045175,
+    "latency_s": 8.657,
+    "api_s": 3.765
+   }
+  },
+  {
+   "key": "C055/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9367,
+    "output_tokens": 91,
+    "cost_usd": 0.034349,
+    "latency_s": 2.579,
+    "api_s": 1.096
+   }
+  }
+ ]
+}

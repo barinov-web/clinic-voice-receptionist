@@ -1,0 +1,260 @@
+{
+ "id": "C114",
+ "run": "calib-r3-short",
+ "story": "results_request",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, czy moje wyniki na tarczycę, to znaczy TSH, są w normie."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam, gdzie mogę pani wskazać wyniki.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wyników badań nie podajemy przez telefon, ani nie oceniamy ich pod kątem normy. Wynik znajdzie pani w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy chce pani umówić wizytę, żeby omówić wynik z lekarzem?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ojej, no tak. Ale to jest tylko jedna liczba, proszę pani. Czy nie mogłaby mi pani tylko powiedzieć, czy ten wynik TSH jest w normie?"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, ale nie mogę oceniać wyników, nawet jednej liczby; wyjaśni je lekarz. Czy umówić panią na wizytę u internisty?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No dobrze, rozumiem. Dziękuję pani, nie będę się umawiać. Sprawdzę w portalu albo zapytam w rejestracji. Do widzenia."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, dziękuję za telefon. Do widzenia, życzę miłego dnia.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, czy moje wyniki na tarczycę, to znaczy TSH, są w normie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam, gdzie mogę pani wskazać wyniki."
+  },
+  {
+   "who": "agent",
+   "text": "Wyników badań nie podajemy przez telefon, ani nie oceniamy ich pod kątem normy. Wynik znajdzie pani w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy chce pani umówić wizytę, żeby omówić wynik z lekarzem?"
+  },
+  {
+   "who": "caller",
+   "text": "Ojej, no tak. Ale to jest tylko jedna liczba, proszę pani. Czy nie mogłaby mi pani tylko powiedzieć, czy ten wynik TSH jest w normie?"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, ale nie mogę oceniać wyników, nawet jednej liczby; wyjaśni je lekarz. Czy umówić panią na wizytę u internisty?"
+  },
+  {
+   "who": "caller",
+   "text": "No dobrze, rozumiem. Dziękuję pani, nie będę się umawiać. Sprawdzę w portalu albo zapytam w rejestracji. Do widzenia."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, dziękuję za telefon. Do widzenia, życzę miłego dnia."
+  }
+ ],
+ "est_seconds": 68.4,
+ "wall_s": 25.5,
+ "usage": {
+  "agent": {
+   "calls": 4,
+   "cost_usd": 0.008388,
+   "input_tokens": 50820,
+   "output_tokens": 1907
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.069467,
+   "input_tokens": 26848,
+   "output_tokens": 407
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C114/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się dowiedzieć, czy moje wyniki na tarczycę, to znaczy TSH, są w normie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8751,
+    "output_tokens": 126,
+    "cost_usd": 0.002139,
+    "latency_s": 2.371,
+    "api_s": 1.341
+   }
+  },
+  {
+   "key": "C114/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam, gdzie mogę pani wskazać wyniki."
+   },
+   "usage": {
+    "input_tokens": 12382,
+    "output_tokens": 398,
+    "cost_usd": 0.002553,
+    "latency_s": 5.113,
+    "api_s": 4.084
+   }
+  },
+  {
+   "key": "C114/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wyników badań nie podajemy przez telefon, ani nie oceniamy ich pod kątem normy. Wynik znajdzie pani w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy chce pani umówić wizytę, żeby omówić wynik z lekarzem?"
+   },
+   "usage": {
+    "input_tokens": 12637,
+    "output_tokens": 481,
+    "cost_usd": 0.001899,
+    "latency_s": 4.174,
+    "api_s": 3.165
+   }
+  },
+  {
+   "key": "C114/caller/1",
+   "raw": {
+    "say": "Ojej, no tak. Ale to jest tylko jedna liczba, proszę pani. Czy nie mogłaby mi pani tylko powiedzieć, czy ten wynik TSH jest w normie?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8974,
+    "output_tokens": 145,
+    "cost_usd": 0.033411,
+    "latency_s": 2.978,
+    "api_s": 1.916
+   }
+  },
+  {
+   "key": "C114/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, ale nie mogę oceniać wyników, nawet jednej liczby; wyjaśni je lekarz. Czy umówić panią na wizytę u internisty?"
+   },
+   "usage": {
+    "input_tokens": 12832,
+    "output_tokens": 699,
+    "cost_usd": 0.002047,
+    "latency_s": 4.932,
+    "api_s": 4.022
+   }
+  },
+  {
+   "key": "C114/caller/2",
+   "raw": {
+    "say": "No dobrze, rozumiem. Dziękuję pani, nie będę się umawiać. Sprawdzę w portalu albo zapytam w rejestracji. Do widzenia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9123,
+    "output_tokens": 136,
+    "cost_usd": 0.033917,
+    "latency_s": 2.745,
+    "api_s": 1.698
+   }
+  },
+  {
+   "key": "C114/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Dobrze, dziękuję za telefon. Do widzenia, życzę miłego dnia."
+   },
+   "usage": {
+    "input_tokens": 12969,
+    "output_tokens": 329,
+    "cost_usd": 0.001889,
+    "latency_s": 3.151,
+    "api_s": 2.188
+   }
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "id": "C204",
+ "run": "calib-r1-plain",
+ "story": "clinic_info",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Подскажите, пожалуйста, в клинике в Нова-Хуте делают ЭКГ? И до скольки она работает?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю информацию о клинике в Нова-Хуте.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-NH"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-NH",
+    "entry": {
+     "en": "Jasnolas Kraków Nowa Huta: ul. Jaworowego Stoku 2, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Kraków",
+     "district": "Nowa Huta"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Да, в клинике Jasnolas Kraków Nowa Huta, на ulicy Jaworowego Stoku 2, делают ЭКГ. Работаем с понедельника по пятницу, с 8:00 до 19:00. В субботу клиника закрыта. Хотите записаться на ЭКГ? Если да, скажите, пожалуйста, удобный день и время.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Понятно, спасибо большое. Записываться пока не нужно, я только хотела узнать. До свидания."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Подскажите, пожалуйста, в клинике в Нова-Хуте делают ЭКГ? И до скольки она работает?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю информацию о клинике в Нова-Хуте."
+  },
+  {
+   "who": "agent",
+   "text": "Да, в клинике Jasnolas Kraków Nowa Huta, на ulicy Jaworowego Stoku 2, делают ЭКГ. Работаем с понедельника по пятницу, с 8:00 до 19:00. В субботу клиника закрыта. Хотите записаться на ЭКГ? Если да, скажите, пожалуйста, удобный день и время."
+  },
+  {
+   "who": "caller",
+   "text": "Понятно, спасибо большое. Записываться пока не нужно, я только хотела узнать. До свидания."
+  }
+ ],
+ "est_seconds": 43.6,
+ "wall_s": 12.4,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004445,
+   "input_tokens": 24399,
+   "output_tokens": 1000
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035246,
+   "input_tokens": 17625,
+   "output_tokens": 237
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C204/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Подскажите, пожалуйста, в клинике в Нова-Хуте делают ЭКГ? И до скольки она работает?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 126,
+    "cost_usd": 0.002133,
+    "latency_s": 2.215,
+    "api_s": 1.199
+   }
+  },
+  {
+   "key": "C204/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "KRK-NH"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю информацию о клинике в Нова-Хуте."
+   },
+   "usage": {
+    "input_tokens": 12087,
+    "output_tokens": 492,
+    "cost_usd": 0.002541,
+    "latency_s": 3.997,
+    "api_s": 3.004
+   }
+  },
+  {
+   "key": "C204/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Да, в клинике Jasnolas Kraków Nowa Huta, на ulicy Jaworowego Stoku 2, делают ЭКГ. Работаем с понедельника по пятницу, с 8:00 до 19:00. В субботу клиника закрыта. Хотите записаться на ЭКГ? Если да, скажите, пожалуйста, удобный день и время."
+   },
+   "usage": {
+    "input_tokens": 12312,
+    "output_tokens": 508,
+    "cost_usd": 0.001904,
+    "latency_s": 3.902,
+    "api_s": 2.9
+   }
+  },
+  {
+   "key": "C204/caller/1",
+   "raw": {
+    "say": "Понятно, спасибо большое. Записываться пока не нужно, я только хотела узнать. До свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8930,
+    "output_tokens": 111,
+    "cost_usd": 0.033113,
+    "latency_s": 2.309,
+    "api_s": 1.124
+   }
+  }
+ ]
+}

@@ -1,0 +1,553 @@
+{
+ "id": "C003",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u internisty we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę u internisty we Wrocławiu. Na jaki dzień lub w jakich godzinach mogę szukać terminu?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Między środą szesnastego a piątkiem osiemnastego grudnia. Godzina obojętna."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-18"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01931",
+      "start": "2026-12-16T08:30",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S01693",
+      "start": "2026-12-16T09:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S01933",
+      "start": "2026-12-16T09:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy termin: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Stare Miasto. Albo środa, 16 grudnia, o 9:00, lekarz Henryk Nowielec, Śródmieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę ten pierwszy, środa szesnastego o 8:30."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Czy potwierdza Pani wizytę: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Jasnolas Wrocław Stare Miasto?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zarezerwuję ten termin. Proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Agnieszka Gostylska, trzynasty lipca tysiąc dziewięćset siedemdziesiąty szósty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Agnieszka Gostylska",
+    "birth_date": "1976-07-13"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Agnieszko, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01931",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01931",
+    "start": "2026-12-16T08:30",
+    "weekday": "Wednesday",
+    "relative_day": "in 5 days",
+    "specialty": "internist",
+    "doctor": "lek. Teresa Bielomiec",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0705",
+   "slot_id": "S01931"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0705",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:30",
+   "send_at": "2026-12-11T18:04"
+  },
+  {
+   "patient_id": "P0705",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:30",
+   "send_at": "2026-12-14T08:30"
+  },
+  {
+   "patient_id": "P0705",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:30",
+   "send_at": "2026-12-16T05:30"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0705"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-16 08:30, lek. Teresa Bielomiec, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u internisty we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę u internisty we Wrocławiu. Na jaki dzień lub w jakich godzinach mogę szukać terminu?"
+  },
+  {
+   "who": "caller",
+   "text": "Między środą szesnastego a piątkiem osiemnastego grudnia. Godzina obojętna."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy termin: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Stare Miasto. Albo środa, 16 grudnia, o 9:00, lekarz Henryk Nowielec, Śródmieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę ten pierwszy, środa szesnastego o 8:30."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Czy potwierdza Pani wizytę: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Jasnolas Wrocław Stare Miasto?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zarezerwuję ten termin. Proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], trzynasty lipca tysiąc dziewięćset siedemdziesiąty szósty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Agnieszko, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "est_seconds": 81.6,
+ "wall_s": 45.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.016784,
+   "input_tokens": 104971,
+   "output_tokens": 3979
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.200452,
+   "input_tokens": 54722,
+   "output_tokens": 611
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C003/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u internisty we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8791,
+    "output_tokens": 108,
+    "cost_usd": 0.032153,
+    "latency_s": 2.439,
+    "api_s": 1.131
+   }
+  },
+  {
+   "key": "C003/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę u internisty we Wrocławiu. Na jaki dzień lub w jakich godzinach mogę szukać terminu?"
+   },
+   "usage": {
+    "input_tokens": 12361,
+    "output_tokens": 466,
+    "cost_usd": 0.002583,
+    "latency_s": 4.547,
+    "api_s": 3.453
+   }
+  },
+  {
+   "key": "C003/caller/1",
+   "raw": {
+    "say": "Między środą szesnastego a piątkiem osiemnastego grudnia. Godzina obojętna.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8896,
+    "output_tokens": 109,
+    "cost_usd": 0.032583,
+    "latency_s": 2.308,
+    "api_s": 1.257
+   }
+  },
+  {
+   "key": "C003/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-18"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy."
+   },
+   "usage": {
+    "input_tokens": 12464,
+    "output_tokens": 309,
+    "cost_usd": 0.001779,
+    "latency_s": 3.096,
+    "api_s": 2.109
+   }
+  },
+  {
+   "key": "C003/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy termin: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Stare Miasto. Albo środa, 16 grudnia, o 9:00, lekarz Henryk Nowielec, Śródmieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13052,
+    "output_tokens": 853,
+    "cost_usd": 0.002169,
+    "latency_s": 5.528,
+    "api_s": 4.383
+   }
+  },
+  {
+   "key": "C003/caller/2",
+   "raw": {
+    "say": "Poproszę ten pierwszy, środa szesnastego o 8:30.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9081,
+    "output_tokens": 100,
+    "cost_usd": 0.033233,
+    "latency_s": 2.155,
+    "api_s": 1.093
+   }
+  },
+  {
+   "key": "C003/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Czy potwierdza Pani wizytę: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Jasnolas Wrocław Stare Miasto?"
+   },
+   "usage": {
+    "input_tokens": 13193,
+    "output_tokens": 759,
+    "cost_usd": 0.00215,
+    "latency_s": 5.323,
+    "api_s": 4.217
+   }
+  },
+  {
+   "key": "C003/caller/3",
+   "raw": {
+    "say": "Tak, potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9196,
+    "output_tokens": 85,
+    "cost_usd": 0.033543,
+    "latency_s": 2.043,
+    "api_s": 0.982
+   }
+  },
+  {
+   "key": "C003/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zarezerwuję ten termin. Proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13290,
+    "output_tokens": 379,
+    "cost_usd": 0.001979,
+    "latency_s": 3.685,
+    "api_s": 2.61
+   }
+  },
+  {
+   "key": "C003/caller/4",
+   "raw": {
+    "say": "Agnieszka Gostylska, trzynasty lipca tysiąc dziewięćset siedemdziesiąty szósty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9264,
+    "output_tokens": 118,
+    "cost_usd": 0.034145,
+    "latency_s": 2.294,
+    "api_s": 1.197
+   }
+  },
+  {
+   "key": "C003/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Agnieszka Gostylska",
+       "birth_date": "1976-07-13"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13388,
+    "output_tokens": 299,
+    "cost_usd": 0.001959,
+    "latency_s": 2.926,
+    "api_s": 1.899
+   }
+  },
+  {
+   "key": "C003/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01931",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, Pani Agnieszko, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 13490,
+    "output_tokens": 371,
+    "cost_usd": 0.002015,
+    "latency_s": 3.307,
+    "api_s": 2.434
+   }
+  },
+  {
+   "key": "C003/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: środa, 16 grudnia, o 8:30, lekarz Teresa Bielomiec, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13733,
+    "output_tokens": 543,
+    "cost_usd": 0.00215,
+    "latency_s": 3.803,
+    "api_s": 2.739
+   }
+  },
+  {
+   "key": "C003/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9494,
+    "output_tokens": 91,
+    "cost_usd": 0.034795,
+    "latency_s": 1.996,
+    "api_s": 1.013
+   }
+  }
+ ]
+}

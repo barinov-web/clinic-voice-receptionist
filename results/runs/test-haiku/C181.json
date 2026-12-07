@@ -1,0 +1,179 @@
+{
+ "id": "C181",
+ "run": "test-haiku",
+ "story": "price_known",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałem zapytać, ile kosztuje wizyta u kardiologa w państwa przychodni."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam cenę wizyty u kardiologa.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "cardiologist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "cardiologist",
+    "entry": {
+     "pl": "kardiolog: 280 zł",
+     "en": "cardiologist: 280 PLN",
+     "price_pln": 280
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u kardiologa kosztuje 280 zł. Czy mogę pomóc umówić termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dwieście osiemdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiać. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałem zapytać, ile kosztuje wizyta u kardiologa w państwa przychodni."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam cenę wizyty u kardiologa."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u kardiologa kosztuje 280 zł. Czy mogę pomóc umówić termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Dwieście osiemdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiać. Do widzenia."
+  }
+ ],
+ "est_seconds": 31.6,
+ "wall_s": 11.7,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004347,
+   "input_tokens": 24969,
+   "output_tokens": 703
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.065154,
+   "input_tokens": 17525,
+   "output_tokens": 248
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C181/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałem zapytać, ile kosztuje wizyta u kardiologa w państwa przychodni.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8694,
+    "output_tokens": 118,
+    "cost_usd": 0.032243,
+    "latency_s": 2.284,
+    "api_s": 1.244
+   }
+  },
+  {
+   "key": "C181/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "cardiologist"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam cenę wizyty u kardiologa."
+   },
+   "usage": {
+    "input_tokens": 12409,
+    "output_tokens": 256,
+    "cost_usd": 0.002487,
+    "latency_s": 3.309,
+    "api_s": 2.181
+   }
+  },
+  {
+   "key": "C181/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u kardiologa kosztuje 280 zł. Czy mogę pomóc umówić termin?"
+   },
+   "usage": {
+    "input_tokens": 12560,
+    "output_tokens": 447,
+    "cost_usd": 0.00186,
+    "latency_s": 3.947,
+    "api_s": 2.964
+   }
+  },
+  {
+   "key": "C181/caller/1",
+   "raw": {
+    "say": "Dwieście osiemdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiać. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8831,
+    "output_tokens": 130,
+    "cost_usd": 0.032911,
+    "latency_s": 2.136,
+    "api_s": 1.201
+   }
+  }
+ ]
+}

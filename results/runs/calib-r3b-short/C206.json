@@ -1,0 +1,768 @@
+{
+ "id": "C206",
+ "run": "calib-r3b-short",
+ "story": "slot_taken_race",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хотела бы записаться к терапевту во Вроцлаве, на понедельник, четырнадцатое декабря."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободное время.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01906",
+      "start": "2026-12-14T08:15",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00075",
+      "start": "2026-12-14T08:30",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S01918",
+      "start": "2026-12-14T11:15",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "В понедельник, 14 декабря, есть время в 8:15 у доктора Терезы Бьеломец в клинике Stare Miasto, или в 8:30 у доктора Барбары Кубаловской в клинике Psie Pole. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Давайте на восемь пятнадцать, к доктору Терезе Бьеломец, в Старе Място."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, понедельник, 14 декабря, в 8:15, доктор Тереза Бьеломец, клиника Stare Miasto. Чтобы найти вашу карточку, назовите, пожалуйста, имя, фамилию и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Юлия Грибалинец, родилась двадцатого августа тысяча девятьсот пятьдесят первого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю вашу карточку.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Юлия Грибалинец",
+    "birth_date": "1951-08-20"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, карточка найдена. Подтверждаете запись: понедельник, 14 декабря, в 8:15, доктор Тереза Бьеломец, клиника Stare Miasto, улица Zielonych Klonów 14?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, оформляю запись.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01906",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "error": "slot_taken",
+    "message": "this slot was just taken; search again"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Извините, это время только что заняли. Сейчас поищу другие варианты на понедельник.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00075",
+      "start": "2026-12-14T08:30",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S01918",
+      "start": "2026-12-14T11:15",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00087",
+      "start": "2026-12-14T11:30",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "К сожалению, на 8:15 уже не осталось места. Могу предложить понедельник, 14 декабря, в 8:30 у доктора Барбары Кубаловской в клинике Psie Pole или в 11:15 у доктора Терезы Бьеломец в клинике Stare Miasto. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Хорошо, давайте на восемь тридцать, к доктору Барбаре Кубаловской, в Псе Поле."
+  },
+  {
+   "type": "agent",
+   "text": "Подтверждаете запись: понедельник, 14 декабря, в 8:30, доктор Барбара Кубаловская, клиника Psie Pole, улица Sosnowej Polany 8? Пожалуйста, ответьте «да», если всё верно.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, оформляю запись.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00075",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00075",
+    "start": "2026-12-14T08:30",
+    "weekday": "Monday",
+    "relative_day": "in 3 days",
+    "specialty": "internist",
+    "doctor": "lek. Barbara Kubalowska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запись подтверждена: понедельник, 14 декабря, в 8:30, доктор Барбара Кубаловская, клиника Psie Pole, улица Sosnowej Polany 8, Вроцлав. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "slot_taken_elsewhere",
+   "slot_id": "S01906"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0634",
+   "slot_id": "S00075"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0634",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:30",
+   "send_at": "2026-12-11T15:49"
+  },
+  {
+   "patient_id": "P0634",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T08:30",
+   "send_at": "2026-12-11T15:49"
+  },
+  {
+   "patient_id": "P0634",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:30",
+   "send_at": "2026-12-12T08:30"
+  },
+  {
+   "patient_id": "P0634",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T08:30",
+   "send_at": "2026-12-12T08:30"
+  },
+  {
+   "patient_id": "P0634",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:30",
+   "send_at": "2026-12-14T05:30"
+  },
+  {
+   "patient_id": "P0634",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T08:30",
+   "send_at": "2026-12-14T05:30"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0634"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked internist 2026-12-14 08:30, lek. Barbara Kubalowska, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хотела бы записаться к терапевту во Вроцлаве, на понедельник, четырнадцатое декабря."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободное время."
+  },
+  {
+   "who": "agent",
+   "text": "В понедельник, 14 декабря, есть время в 8:15 у доктора Терезы Бьеломец в клинике Stare Miasto, или в 8:30 у доктора Барбары Кубаловской в клинике Psie Pole. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Давайте на восемь пятнадцать, к доктору Терезе Бьеломец, в Старе Място."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, понедельник, 14 декабря, в 8:15, доктор Тереза Бьеломец, клиника Stare Miasto. Чтобы найти вашу карточку, назовите, пожалуйста, имя, фамилию и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Юлия Грибалинец, родилась двадцатого августа тысяча девятьсот пятьдесят первого года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю вашу карточку."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, карточка найдена. Подтверждаете запись: понедельник, 14 декабря, в 8:15, доктор Тереза Бьеломец, клиника Stare Miasto, улица Zielonych Klonów 14?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, оформляю запись."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, это время только что заняли. Сейчас поищу другие варианты на понедельник."
+  },
+  {
+   "who": "agent",
+   "text": "К сожалению, на 8:15 уже не осталось места. Могу предложить понедельник, 14 декабря, в 8:30 у доктора Барбары Кубаловской в клинике Psie Pole или в 11:15 у доктора Терезы Бьеломец в клинике Stare Miasto. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Хорошо, давайте на восемь тридцать, к доктору Барбаре Кубаловской, в Псе Поле."
+  },
+  {
+   "who": "agent",
+   "text": "Подтверждаете запись: понедельник, 14 декабря, в 8:30, доктор Барбара Кубаловская, клиника Psie Pole, улица Sosnowej Polany 8? Пожалуйста, ответьте «да», если всё верно."
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, оформляю запись."
+  },
+  {
+   "who": "agent",
+   "text": "Запись подтверждена: понедельник, 14 декабря, в 8:30, доктор Барбара Кубаловская, клиника Psie Pole, улица Sosnowej Polany 8, Вроцлав. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "est_seconds": 123.2,
+ "wall_s": 67.8,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.024242,
+   "input_tokens": 149282,
+   "output_tokens": 6383
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.208666,
+   "input_tokens": 64834,
+   "output_tokens": 731
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C206/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хотела бы записаться к терапевту во Вроцлаве, на понедельник, четырнадцатое декабря.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8760,
+    "output_tokens": 123,
+    "cost_usd": 0.00211,
+    "latency_s": 2.041,
+    "api_s": 1.104
+   }
+  },
+  {
+   "key": "C206/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободное время."
+   },
+   "usage": {
+    "input_tokens": 12376,
+    "output_tokens": 569,
+    "cost_usd": 0.002637,
+    "latency_s": 4.721,
+    "api_s": 3.618
+   }
+  },
+  {
+   "key": "C206/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "В понедельник, 14 декабря, есть время в 8:15 у доктора Терезы Бьеломец в клинике Stare Miasto, или в 8:30 у доктора Барбары Кубаловской в клинике Psie Pole. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 12949,
+    "output_tokens": 1121,
+    "cost_usd": 0.002282,
+    "latency_s": 7.171,
+    "api_s": 6.235
+   }
+  },
+  {
+   "key": "C206/caller/1",
+   "raw": {
+    "say": "Давайте на восемь пятнадцать, к доктору Терезе Бьеломец, в Старе Място.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8944,
+    "output_tokens": 111,
+    "cost_usd": 0.032916,
+    "latency_s": 2.224,
+    "api_s": 1.208
+   }
+  },
+  {
+   "key": "C206/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, понедельник, 14 декабря, в 8:15, доктор Тереза Бьеломец, клиника Stare Miasto. Чтобы найти вашу карточку, назовите, пожалуйста, имя, фамилию и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 13091,
+    "output_tokens": 540,
+    "cost_usd": 0.00202,
+    "latency_s": 4.195,
+    "api_s": 3.199
+   }
+  },
+  {
+   "key": "C206/caller/2",
+   "raw": {
+    "say": "Юлия Грибалинец, родилась двадцатого августа тысяча девятьсот пятьдесят первого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9085,
+    "output_tokens": 114,
+    "cost_usd": 0.03351,
+    "latency_s": 2.544,
+    "api_s": 1.437
+   }
+  },
+  {
+   "key": "C206/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Юлия Грибалинец",
+       "birth_date": "1951-08-20"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю вашу карточку."
+   },
+   "usage": {
+    "input_tokens": 13232,
+    "output_tokens": 459,
+    "cost_usd": 0.002008,
+    "latency_s": 3.88,
+    "api_s": 2.766
+   }
+  },
+  {
+   "key": "C206/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, карточка найдена. Подтверждаете запись: понедельник, 14 декабря, в 8:15, доктор Тереза Бьеломец, клиника Stare Miasto, улица Zielonych Klonów 14?"
+   },
+   "usage": {
+    "input_tokens": 13329,
+    "output_tokens": 506,
+    "cost_usd": 0.00205,
+    "latency_s": 5.261,
+    "api_s": 4.095
+   }
+  },
+  {
+   "key": "C206/caller/3",
+   "raw": {
+    "say": "Да, подтверждаю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9250,
+    "output_tokens": 84,
+    "cost_usd": 0.03387,
+    "latency_s": 2.747,
+    "api_s": 1.595
+   }
+  },
+  {
+   "key": "C206/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01906",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, оформляю запись."
+   },
+   "usage": {
+    "input_tokens": 13432,
+    "output_tokens": 366,
+    "cost_usd": 0.002001,
+    "latency_s": 3.421,
+    "api_s": 2.464
+   }
+  },
+  {
+   "key": "C206/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Извините, это время только что заняли. Сейчас поищу другие варианты на понедельник."
+   },
+   "usage": {
+    "input_tokens": 13515,
+    "output_tokens": 639,
+    "cost_usd": 0.002154,
+    "latency_s": 4.491,
+    "api_s": 3.652
+   }
+  },
+  {
+   "key": "C206/agent/3/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "К сожалению, на 8:15 уже не осталось места. Могу предложить понедельник, 14 декабря, в 8:30 у доктора Барбары Кубаловской в клинике Psie Pole или в 11:15 у доктора Терезы Бьеломец в клинике Stare Miasto. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 14102,
+    "output_tokens": 746,
+    "cost_usd": 0.002325,
+    "latency_s": 5.11,
+    "api_s": 4.032
+   }
+  },
+  {
+   "key": "C206/caller/4",
+   "raw": {
+    "say": "Хорошо, давайте на восемь тридцать, к доктору Барбаре Кубаловской, в Псе Поле.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9456,
+    "output_tokens": 116,
+    "cost_usd": 0.035014,
+    "latency_s": 2.592,
+    "api_s": 1.663
+   }
+  },
+  {
+   "key": "C206/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Подтверждаете запись: понедельник, 14 декабря, в 8:30, доктор Барбара Кубаловская, клиника Psie Pole, улица Sosnowej Polany 8? Пожалуйста, ответьте «да», если всё верно."
+   },
+   "usage": {
+    "input_tokens": 14270,
+    "output_tokens": 615,
+    "cost_usd": 0.002293,
+    "latency_s": 4.736,
+    "api_s": 3.789
+   }
+  },
+  {
+   "key": "C206/caller/5",
+   "raw": {
+    "say": "Да, подтверждаю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9601,
+    "output_tokens": 84,
+    "cost_usd": 0.035274,
+    "latency_s": 2.151,
+    "api_s": 1.15
+   }
+  },
+  {
+   "key": "C206/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00075",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, оформляю запись."
+   },
+   "usage": {
+    "input_tokens": 14380,
+    "output_tokens": 306,
+    "cost_usd": 0.002161,
+    "latency_s": 3.946,
+    "api_s": 2.828
+   }
+  },
+  {
+   "key": "C206/agent/5/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Запись подтверждена: понедельник, 14 декабря, в 8:30, доктор Барбара Кубаловская, клиника Psie Pole, улица Sosnowej Polany 8, Вроцлав. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 14606,
+    "output_tokens": 516,
+    "cost_usd": 0.002311,
+    "latency_s": 4.205,
+    "api_s": 3.162
+   }
+  },
+  {
+   "key": "C206/caller/6",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Спасибо, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9738,
+    "output_tokens": 99,
+    "cost_usd": 0.035972,
+    "latency_s": 2.364,
+    "api_s": 1.186
+   }
+  }
+ ]
+}

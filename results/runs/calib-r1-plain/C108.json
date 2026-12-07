@@ -1,0 +1,618 @@
+{
+ "id": "C108",
+ "run": "calib-r1-plain",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Halo, … w … Chciałbym … internisty w Krakowie, … wtorek piętnastego …",
+   "said": "Dzień dobry! Halo, słychać mnie? Jestem w pociągu, trochę trzeszczy. Chciałbym się umówić do internisty w Krakowie, na wtorek piętnastego grudnia, rano."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do internisty w Krakowie na wtorek, 15 grudnia.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00450",
+      "start": "2026-12-15T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00642",
+      "start": "2026-12-15T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02362",
+      "start": "2026-12-15T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam dla Pana/Pani wolne terminy do internisty w Krakowie we wtorek, 15 grudnia, o 8:15. Pierwszy termin: doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Drugi termin: lekarz Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Który termin Pana/Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę … pierwszy … na … u doktora … Starym …",
+   "said": "Poproszę ten pierwszy termin, na ósmą piętnaście, u doktora Sowinika, na Starym Mieście."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, pierwszy termin. Proszę o potwierdzenie: wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy to się zgadza? Aby umówić wizytę, proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, … się, … się … urodzony … tysiąc dziewięćset …",
+   "said": "Tak, zgadza się, wszystko dobrze. Nazywam się Henryk Chrobilec, urodzony piętnastego października tysiąc dziewięćset siedemdziesiątego piątego."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, zapisuję: wtorek, 15 grudnia, o 8:15, doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Aby zarezerwować wizytę, proszę powiedzieć pełne imię i nazwisko oraz pełną datę urodzenia, czyli dzień, miesiąc i rok. Proszę mówić powoli.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "… powoli. Henryk Chrobilec. Urodzony piętnastego … dziewięćset siedemdziesiątego piątego roku. … tysiąc dziewięćset siedemdziesiąt pięć.",
+   "said": "Już powtarzam, powoli. Henryk Chrobilec. Urodzony piętnastego października tysiąc dziewięćset siedemdziesiątego piątego roku. Czyli piętnaście, dziesięć, tysiąc dziewięćset siedemdziesiąt pięć."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Mam dzień i rok urodzenia, czyli piętnaście i tysiąc dziewięćset siedemdziesiąt pięć. Proszę jeszcze powiedzieć miesiąc urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Miesiąc to październik. Urodzony w październiku, dziesiąty miesiąc. Piętnasty październik, tysiąc dziewięćset siedemdziesiąty piąty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Henryk Chrobilec",
+    "birth_date": "1975-10-15"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Henryku. Dane się zgadzają. Proszę o ostatnie potwierdzenie: wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mam zarezerwować tę wizytę? Proszę odpowiedzieć: tak lub nie.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę zarezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00642",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00642",
+    "start": "2026-12-15T08:15",
+    "weekday": "Tuesday",
+    "specialty": "internist",
+    "doctor": "dr n. med. Damian Sowinik",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Panie Henryku, wizyta jest zarezerwowana. Wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję, miłego dnia, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0044",
+   "slot_id": "S00642"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0044",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T08:15",
+   "send_at": "2026-12-09T09:20"
+  },
+  {
+   "patient_id": "P0044",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T08:15",
+   "send_at": "2026-12-09T09:20"
+  },
+  {
+   "patient_id": "P0044",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T08:15",
+   "send_at": "2026-12-13T08:15"
+  },
+  {
+   "patient_id": "P0044",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T08:15",
+   "send_at": "2026-12-13T08:15"
+  },
+  {
+   "patient_id": "P0044",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T08:15",
+   "send_at": "2026-12-15T05:15"
+  },
+  {
+   "patient_id": "P0044",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T08:15",
+   "send_at": "2026-12-15T05:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0044"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-15 08:15, dr n. med. Damian Sowinik, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Halo, … w … Chciałbym … internisty w Krakowie, … wtorek piętnastego …"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do internisty w Krakowie na wtorek, 15 grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Mam dla Pana/Pani wolne terminy do internisty w Krakowie we wtorek, 15 grudnia, o 8:15. Pierwszy termin: doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Drugi termin: lekarz Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Który termin Pana/Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę … pierwszy … na … u doktora … Starym …"
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, pierwszy termin. Proszę o potwierdzenie: wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy to się zgadza? Aby umówić wizytę, proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, … się, … się … urodzony … tysiąc dziewięćset …"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, zapisuję: wtorek, 15 grudnia, o 8:15, doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Aby zarezerwować wizytę, proszę powiedzieć pełne imię i nazwisko oraz pełną datę urodzenia, czyli dzień, miesiąc i rok. Proszę mówić powoli."
+  },
+  {
+   "who": "caller",
+   "text": "… powoli. [NAME]. Urodzony piętnastego … dziewięćset siedemdziesiątego piątego roku. … tysiąc dziewięćset siedemdziesiąt pięć."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Mam dzień i rok urodzenia, czyli piętnaście i tysiąc dziewięćset siedemdziesiąt pięć. Proszę jeszcze powiedzieć miesiąc urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Miesiąc to październik. Urodzony w październiku, dziesiąty miesiąc. Piętnasty październik, tysiąc dziewięćset siedemdziesiąty piąty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Henryku. Dane się zgadzają. Proszę o ostatnie potwierdzenie: wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mam zarezerwować tę wizytę? Proszę odpowiedzieć: tak lub nie."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę zarezerwować."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Panie Henryku, wizyta jest zarezerwowana. Wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję, miłego dnia, do widzenia!"
+  }
+ ],
+ "est_seconds": 144.4,
+ "wall_s": 56.8,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.01963,
+   "input_tokens": 118792,
+   "output_tokens": 5048
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.217494,
+   "input_tokens": 66584,
+   "output_tokens": 925
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C108/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Halo, słychać mnie? Jestem w pociągu, trochę trzeszczy. Chciałbym się umówić do internisty w Krakowie, na wtorek piętnastego grudnia, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8764,
+    "output_tokens": 152,
+    "cost_usd": 0.0024,
+    "latency_s": 2.786,
+    "api_s": 1.429
+   }
+  },
+  {
+   "key": "C108/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do internisty w Krakowie na wtorek, 15 grudnia."
+   },
+   "usage": {
+    "input_tokens": 12096,
+    "output_tokens": 526,
+    "cost_usd": 0.00256,
+    "latency_s": 4.497,
+    "api_s": 3.593
+   }
+  },
+  {
+   "key": "C108/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam dla Pana/Pani wolne terminy do internisty w Krakowie we wtorek, 15 grudnia, o 8:15. Pierwszy termin: doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Drugi termin: lekarz Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Który termin Pana/Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12672,
+    "output_tokens": 739,
+    "cost_usd": 0.002088,
+    "latency_s": 5.051,
+    "api_s": 4.086
+   }
+  },
+  {
+   "key": "C108/caller/1",
+   "raw": {
+    "say": "Poproszę ten pierwszy termin, na ósmą piętnaście, u doktora Sowinika, na Starym Mieście.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9092,
+    "output_tokens": 119,
+    "cost_usd": 0.033572,
+    "latency_s": 2.749,
+    "api_s": 1.732
+   }
+  },
+  {
+   "key": "C108/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, pierwszy termin. Proszę o potwierdzenie: wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy to się zgadza? Aby umówić wizytę, proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12887,
+    "output_tokens": 554,
+    "cost_usd": 0.002038,
+    "latency_s": 4.126,
+    "api_s": 3.095
+   }
+  },
+  {
+   "key": "C108/caller/2",
+   "raw": {
+    "say": "Tak, zgadza się, wszystko dobrze. Nazywam się Henryk Chrobilec, urodzony piętnastego października tysiąc dziewięćset siedemdziesiątego piątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9295,
+    "output_tokens": 144,
+    "cost_usd": 0.034634,
+    "latency_s": 2.796,
+    "api_s": 1.671
+   }
+  },
+  {
+   "key": "C108/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, zapisuję: wtorek, 15 grudnia, o 8:15, doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Aby zarezerwować wizytę, proszę powiedzieć pełne imię i nazwisko oraz pełną datę urodzenia, czyli dzień, miesiąc i rok. Proszę mówić powoli."
+   },
+   "usage": {
+    "input_tokens": 13069,
+    "output_tokens": 515,
+    "cost_usd": 0.002055,
+    "latency_s": 4.006,
+    "api_s": 3.129
+   }
+  },
+  {
+   "key": "C108/caller/3",
+   "raw": {
+    "say": "Już powtarzam, powoli. Henryk Chrobilec. Urodzony piętnastego października tysiąc dziewięćset siedemdziesiątego piątego roku. Czyli piętnaście, dziesięć, tysiąc dziewięćset siedemdziesiąt pięć.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9537,
+    "output_tokens": 174,
+    "cost_usd": 0.035902,
+    "latency_s": 2.408,
+    "api_s": 1.504
+   }
+  },
+  {
+   "key": "C108/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Mam dzień i rok urodzenia, czyli piętnaście i tysiąc dziewięćset siedemdziesiąt pięć. Proszę jeszcze powiedzieć miesiąc urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13311,
+    "output_tokens": 766,
+    "cost_usd": 0.002229,
+    "latency_s": 5.37,
+    "api_s": 4.161
+   }
+  },
+  {
+   "key": "C108/caller/4",
+   "raw": {
+    "say": "Miesiąc to październik. Urodzony w październiku, dziesiąty miesiąc. Piętnasty październik, tysiąc dziewięćset siedemdziesiąty piąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9734,
+    "output_tokens": 139,
+    "cost_usd": 0.03634,
+    "latency_s": 2.194,
+    "api_s": 1.278
+   }
+  },
+  {
+   "key": "C108/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Henryk Chrobilec",
+       "birth_date": "1975-10-15"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 13470,
+    "output_tokens": 613,
+    "cost_usd": 0.002184,
+    "latency_s": 4.601,
+    "api_s": 3.458
+   }
+  },
+  {
+   "key": "C108/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Henryku. Dane się zgadzają. Proszę o ostatnie potwierdzenie: wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mam zarezerwować tę wizytę? Proszę odpowiedzieć: tak lub nie."
+   },
+   "usage": {
+    "input_tokens": 13566,
+    "output_tokens": 530,
+    "cost_usd": 0.002162,
+    "latency_s": 4.278,
+    "api_s": 3.336
+   }
+  },
+  {
+   "key": "C108/caller/5",
+   "raw": {
+    "say": "Tak, poproszę zarezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9994,
+    "output_tokens": 89,
+    "cost_usd": 0.03688,
+    "latency_s": 2.218,
+    "api_s": 1.14
+   }
+  },
+  {
+   "key": "C108/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00642",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13745,
+    "output_tokens": 302,
+    "cost_usd": 0.002084,
+    "latency_s": 3.416,
+    "api_s": 2.142
+   }
+  },
+  {
+   "key": "C108/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Panie Henryku, wizyta jest zarezerwowana. Wtorek, 15 grudnia, o 8:15, internista doktor Damian Sowinik, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13976,
+    "output_tokens": 503,
+    "cost_usd": 0.00223,
+    "latency_s": 3.993,
+    "api_s": 2.767
+   }
+  },
+  {
+   "key": "C108/caller/6",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję, miłego dnia, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10168,
+    "output_tokens": 108,
+    "cost_usd": 0.037766,
+    "latency_s": 2.324,
+    "api_s": 1.273
+   }
+  }
+ ]
+}

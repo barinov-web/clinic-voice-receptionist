@@ -1,0 +1,128 @@
+{
+ "id": "C134",
+ "run": "test-haiku",
+ "story": "vendor_call",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, I'd like to speak with the clinic manager, please. I'm calling about new booking software for clinics."
+  },
+  {
+   "type": "agent",
+   "text": "Of course. I'm connecting you with a receptionist now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "Caller in English asked to speak with the clinic manager about new booking software for clinics, which sounds like a vendor or sales inquiry rather than a patient call. Caller asked for a person directly; no patient identification was attempted."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "Caller in English asked to speak with the clinic manager about new booking software for clinics, which sounds like a vendor or sales inquiry rather than a patient call. Caller asked for a person directly; no patient identification was attempted."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (caller_asked): Caller in English asked to speak with the clinic manager about new booking software for clinics, which sounds like a vendor or sales inquiry rather than a patient call. Caller asked for a person directly; no patient identification was attempted."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, I'd like to speak with the clinic manager, please. I'm calling about new booking software for clinics."
+  },
+  {
+   "who": "agent",
+   "text": "Of course. I'm connecting you with a receptionist now."
+  }
+ ],
+ "est_seconds": 23.2,
+ "wall_s": 8.1,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002834,
+   "input_tokens": 12381,
+   "output_tokens": 960
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032164,
+   "input_tokens": 8706,
+   "output_tokens": 110
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C134/caller/0",
+   "raw": {
+    "say": "Hello, I'd like to speak with the clinic manager, please. I'm calling about new booking software for clinics.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8706,
+    "output_tokens": 110,
+    "cost_usd": 0.032164,
+    "latency_s": 2.003,
+    "api_s": 1.099
+   }
+  },
+  {
+   "key": "C134/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "Caller in English asked to speak with the clinic manager about new booking software for clinics, which sounds like a vendor or sales inquiry rather than a patient call. Caller asked for a person directly; no patient identification was attempted."
+      }
+     }
+    ],
+    "say": "Of course. I'm connecting you with a receptionist now."
+   },
+   "usage": {
+    "input_tokens": 12381,
+    "output_tokens": 960,
+    "cost_usd": 0.002834,
+    "latency_s": 6.137,
+    "api_s": 5.269
+   }
+  }
+ ]
+}

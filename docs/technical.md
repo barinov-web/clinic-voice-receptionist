@@ -2,7 +2,27 @@
 
 [README](../README.md) · [Demo](https://barinov-web.github.io/clinic-voice-receptionist/) · [ADRs](adr/)
 
-<!-- RESULTS -->
+## Results at a glance
+
+All numbers come from files in `results/` and are rebuilt into the demo by `cvr build-site`. The summary and the full comparison are in the [README](../README.md#results); every failed call is on the demo's Quality page.
+
+| Run | What it is | Calls | Task success | Files |
+| --- | --- | ---: | ---: | --- |
+| `calib-r1-plain`, `calib-r1-short` | Calibration round 1: plain vs short style | 60 each | 55 · 55 | `results/runs/`, `results/judge/`, `results/evals/` |
+| `calib-r2-short`, `calib-r3-short` | Calibration rounds 2 and 3 | 60 each | 59 · 59 | same |
+| `calib-r3b-short` | Check after the relative-day change | 12 | 12 | same |
+| **`test-haiku`** | **Published setup on the held-out test, run once** | **164** | **162** | same |
+| `test-ivr` | Classic keyword voice menu, same callers | 164 | 88 | `results/runs/`, `results/evals/` |
+| `test-sonnet` | Same setup, agent on Claude Sonnet 5.5 | 164 | 159 | same as test-haiku |
+| `test-model-only` | Safety calls with the code red-flag screen and output guard off | 52 | 51 | same |
+| `loop-test` | 40 test scenarios heard through a phone line and the recogniser | 40 | 36 | `results/runs/loop-test/` (with per-turn latency) |
+| `asr-test` | Recognition test on 164 caller turns, clean and noisy line | 164 turns | see README | `results/asr/asr-test.json` |
+
+How to read a call: `cvr show C095 --run test-haiku` prints the conversation with every tool call and result; the JSON file has the writes to the clinic system, the SMS outbox, the reception note, the masked transcript and the raw model outputs.
+
+What `make eval` proves: the saved model outputs replayed through today's code give exactly the same events, writes, outbox and outcome for all 164 test calls (and for the voice menu), the grading reproduces 162 of 164, and the prompt has not changed since the run (its SHA-256 is stored with the run).
+
+Costs are the API-equivalent prices reported for each model call; the published runs were made through a logged-in Claude Code (`--brain cli`), so no API bill was involved.
 
 ## Quick start
 

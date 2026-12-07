@@ -1,0 +1,178 @@
+{
+ "id": "C198",
+ "run": "test-haiku",
+ "story": "preparation",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning! Sorry, I speak English. I just have a quick question: does an ECG need any special preparation?"
+  },
+  {
+   "type": "agent",
+   "text": "Of course, let me check that for you.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "ekg"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "ekg",
+    "entry": {
+     "pl": "EKG nie wymaga przygotowania. Badanie trwa około 10 minut.",
+     "en": "An ECG needs no preparation. It takes about 10 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "No special preparation is needed for an ECG, and the test takes about 10 minutes. Would you like me to book a visit for you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Great, that's all I needed to know. No booking for now, but thank you so much for your help. Have a nice day, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning! Sorry, I speak English. I just have a quick question: does an ECG need any special preparation?"
+  },
+  {
+   "who": "agent",
+   "text": "Of course, let me check that for you."
+  },
+  {
+   "who": "agent",
+   "text": "No special preparation is needed for an ECG, and the test takes about 10 minutes. Would you like me to book a visit for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Great, that's all I needed to know. No booking for now, but thank you so much for your help. Have a nice day, bye!"
+  }
+ ],
+ "est_seconds": 44.8,
+ "wall_s": 13.2,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004305,
+   "input_tokens": 24941,
+   "output_tokens": 626
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.06483,
+   "input_tokens": 17502,
+   "output_tokens": 224
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C198/caller/0",
+   "raw": {
+    "say": "Hi, good morning! Sorry, I speak English. I just have a quick question: does an ECG need any special preparation?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8693,
+    "output_tokens": 112,
+    "cost_usd": 0.032183,
+    "latency_s": 2.098,
+    "api_s": 1.067
+   }
+  },
+  {
+   "key": "C198/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "ekg"
+      }
+     }
+    ],
+    "say": "Of course, let me check that for you."
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 304,
+    "cost_usd": 0.002508,
+    "latency_s": 4.581,
+    "api_s": 3.593
+   }
+  },
+  {
+   "key": "C198/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "No special preparation is needed for an ECG, and the test takes about 10 minutes. Would you like me to book a visit for you?"
+   },
+   "usage": {
+    "input_tokens": 12547,
+    "output_tokens": 322,
+    "cost_usd": 0.001797,
+    "latency_s": 3.537,
+    "api_s": 2.403
+   }
+  },
+  {
+   "key": "C198/caller/1",
+   "raw": {
+    "say": "Great, that's all I needed to know. No booking for now, but thank you so much for your help. Have a nice day, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8809,
+    "output_tokens": 112,
+    "cost_usd": 0.032647,
+    "latency_s": 3.003,
+    "api_s": 2.106
+   }
+  }
+ ]
+}

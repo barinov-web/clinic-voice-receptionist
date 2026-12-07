@@ -1,0 +1,752 @@
+{
+ "id": "C040",
+ "run": "calib-r3-short",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić na USG jamy brzusznej, we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę w umówieniu USG jamy brzusznej we Wrocławiu. Na jaki dzień lub w jakim terminie mogę szukać wizyty?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "W przyszły wtorek po piętnastej, jeśli można."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15",
+    "time_from": "15:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07894",
+      "start": "2026-12-15T15:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S08525",
+      "start": "2026-12-15T15:20",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S07897",
+      "start": "2026-12-15T16:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek, 15 grudnia, mam wolne o 15:00 w Jasnolas Wrocław Fabryczna albo o 15:20 w Śródmieściu. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale piętnasty grudnia to nie ten termin. Mnie chodzi o wtorek dwudziestego drugiego grudnia, po piętnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, rozumiem. Chwileczkę, sprawdzam wolne terminy na wtorek, 22 grudnia.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Wrocław",
+    "date_from": "2026-12-22",
+    "date_to": "2026-12-22",
+    "time_from": "15:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07987",
+      "start": "2026-12-22T16:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S08647",
+      "start": "2026-12-22T16:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S07988",
+      "start": "2026-12-22T16:20",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek, 22 grudnia, mam wolne o 16:00 w Jasnolas Wrocław Fabryczna albo o 16:00 w Śródmieściu. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, szesnasta jest w porządku. Poproszę ten termin w Fabrycznej."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Wtorek, 22 grudnia, o 16:00, u lekarz Anny Grominik, w Jasnolas Wrocław Fabryczna. Czy to się zgadza?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się. Poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zapiszę Panią na wtorek, 22 grudnia, o 16:00. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ewa Fijałak."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Ewo. Proszę podać datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Piąty października tysiąc dziewięćset pięćdziesiąty czwarty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ewa Fijałak",
+    "birth_date": "1954-10-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję Panią na wtorek, 22 grudnia, o 16:00.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07987",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07987",
+    "start": "2026-12-22T16:00",
+    "weekday": "Tuesday",
+    "specialty": "usg_abdomen",
+    "doctor": "lek. Anna Grominik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zapisana, Pani Ewo: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u lekarki Anny Grominik. Adres: ul. Modrzewiowych Ogrodów 21, Wrocław. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1111",
+   "slot_id": "S07987"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-11T09:08"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-11T09:08"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-20T16:00"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-20T16:00"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-22T13:00"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-22T13:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1111"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked usg_abdomen 2026-12-22 16:00, lek. Anna Grominik, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić na USG jamy brzusznej, we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę w umówieniu USG jamy brzusznej we Wrocławiu. Na jaki dzień lub w jakim terminie mogę szukać wizyty?"
+  },
+  {
+   "who": "caller",
+   "text": "W przyszły wtorek po piętnastej, jeśli można."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek, 15 grudnia, mam wolne o 15:00 w Jasnolas Wrocław Fabryczna albo o 15:20 w Śródmieściu. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale piętnasty grudnia to nie ten termin. Mnie chodzi o wtorek dwudziestego drugiego grudnia, po piętnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, rozumiem. Chwileczkę, sprawdzam wolne terminy na wtorek, 22 grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek, 22 grudnia, mam wolne o 16:00 w Jasnolas Wrocław Fabryczna albo o 16:00 w Śródmieściu. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, szesnasta jest w porządku. Poproszę ten termin w Fabrycznej."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Wtorek, 22 grudnia, o 16:00, u lekarz Anny Grominik, w Jasnolas Wrocław Fabryczna. Czy to się zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się. Poproszę ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zapiszę Panią na wtorek, 22 grudnia, o 16:00. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Ewo. Proszę podać datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "Piąty października tysiąc dziewięćset pięćdziesiąty czwarty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję Panią na wtorek, 22 grudnia, o 16:00."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zapisana, Pani Ewo: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u lekarki Anny Grominik. Adres: ul. Modrzewiowych Ogrodów 21, Wrocław. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "est_seconds": 119.6,
+ "wall_s": 71.5,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.024695,
+   "input_tokens": 149928,
+   "output_tokens": 6951
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.245386,
+   "input_tokens": 74437,
+   "output_tokens": 1090
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C040/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić na USG jamy brzusznej, we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8802,
+    "output_tokens": 113,
+    "cost_usd": 0.002014,
+    "latency_s": 2.099,
+    "api_s": 1.044
+   }
+  },
+  {
+   "key": "C040/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę w umówieniu USG jamy brzusznej we Wrocławiu. Na jaki dzień lub w jakim terminie mogę szukać wizyty?"
+   },
+   "usage": {
+    "input_tokens": 12345,
+    "output_tokens": 373,
+    "cost_usd": 0.002533,
+    "latency_s": 3.611,
+    "api_s": 2.57
+   }
+  },
+  {
+   "key": "C040/caller/1",
+   "raw": {
+    "say": "W przyszły wtorek po piętnastej, jeśli można.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8921,
+    "output_tokens": 96,
+    "cost_usd": 0.03251,
+    "latency_s": 3.405,
+    "api_s": 1.106
+   }
+  },
+  {
+   "key": "C040/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15",
+       "time_from": "15:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12444,
+    "output_tokens": 539,
+    "cost_usd": 0.001894,
+    "latency_s": 4.071,
+    "api_s": 3.037
+   }
+  },
+  {
+   "key": "C040/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek, 15 grudnia, mam wolne o 15:00 w Jasnolas Wrocław Fabryczna albo o 15:20 w Śródmieściu. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13043,
+    "output_tokens": 842,
+    "cost_usd": 0.002165,
+    "latency_s": 5.455,
+    "api_s": 4.422
+   }
+  },
+  {
+   "key": "C040/caller/2",
+   "raw": {
+    "say": "Przepraszam, ale piętnasty grudnia to nie ten termin. Mnie chodzi o wtorek dwudziestego drugiego grudnia, po piętnastej. Czy jest wtedy coś wolnego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9082,
+    "output_tokens": 151,
+    "cost_usd": 0.033704,
+    "latency_s": 2.705,
+    "api_s": 1.692
+   }
+  },
+  {
+   "key": "C040/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Wrocław",
+       "date_from": "2026-12-22",
+       "date_to": "2026-12-22",
+       "time_from": "15:00"
+      }
+     }
+    ],
+    "say": "Przepraszam, rozumiem. Chwileczkę, sprawdzam wolne terminy na wtorek, 22 grudnia."
+   },
+   "usage": {
+    "input_tokens": 13205,
+    "output_tokens": 503,
+    "cost_usd": 0.002028,
+    "latency_s": 3.768,
+    "api_s": 2.678
+   }
+  },
+  {
+   "key": "C040/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek, 22 grudnia, mam wolne o 16:00 w Jasnolas Wrocław Fabryczna albo o 16:00 w Śródmieściu. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13811,
+    "output_tokens": 635,
+    "cost_usd": 0.002215,
+    "latency_s": 4.4,
+    "api_s": 3.348
+   }
+  },
+  {
+   "key": "C040/caller/3",
+   "raw": {
+    "say": "Dobrze, szesnasta jest w porządku. Poproszę ten termin w Fabrycznej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9305,
+    "output_tokens": 192,
+    "cost_usd": 0.035006,
+    "latency_s": 2.887,
+    "api_s": 1.825
+   }
+  },
+  {
+   "key": "C040/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Wtorek, 22 grudnia, o 16:00, u lekarz Anny Grominik, w Jasnolas Wrocław Fabryczna. Czy to się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 13932,
+    "output_tokens": 811,
+    "cost_usd": 0.002328,
+    "latency_s": 5.3,
+    "api_s": 4.276
+   }
+  },
+  {
+   "key": "C040/caller/4",
+   "raw": {
+    "say": "Tak, zgadza się. Poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9425,
+    "output_tokens": 157,
+    "cost_usd": 0.035136,
+    "latency_s": 2.467,
+    "api_s": 1.472
+   }
+  },
+  {
+   "key": "C040/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zapiszę Panią na wtorek, 22 grudnia, o 16:00. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 14033,
+    "output_tokens": 694,
+    "cost_usd": 0.002289,
+    "latency_s": 4.983,
+    "api_s": 3.995
+   }
+  },
+  {
+   "key": "C040/caller/5",
+   "raw": {
+    "say": "Ewa Fijałak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9515,
+    "output_tokens": 127,
+    "cost_usd": 0.035196,
+    "latency_s": 2.266,
+    "api_s": 1.23
+   }
+  },
+  {
+   "key": "C040/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Ewo. Proszę podać datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 14110,
+    "output_tokens": 341,
+    "cost_usd": 0.002128,
+    "latency_s": 3.333,
+    "api_s": 2.359
+   }
+  },
+  {
+   "key": "C040/caller/6",
+   "raw": {
+    "say": "Piąty października tysiąc dziewięćset pięćdziesiąty czwarty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9575,
+    "output_tokens": 104,
+    "cost_usd": 0.035206,
+    "latency_s": 2.912,
+    "api_s": 1.865
+   }
+  },
+  {
+   "key": "C040/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ewa Fijałak",
+       "birth_date": "1954-10-05"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 14187,
+    "output_tokens": 331,
+    "cost_usd": 0.002139,
+    "latency_s": 3.043,
+    "api_s": 2.099
+   }
+  },
+  {
+   "key": "C040/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07987",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję Panią na wtorek, 22 grudnia, o 16:00."
+   },
+   "usage": {
+    "input_tokens": 14287,
+    "output_tokens": 796,
+    "cost_usd": 0.002391,
+    "latency_s": 5.3,
+    "api_s": 4.375
+   }
+  },
+  {
+   "key": "C040/agent/6/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta zapisana, Pani Ewo: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u lekarki Anny Grominik. Adres: ul. Modrzewiowych Ogrodów 21, Wrocław. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14531,
+    "output_tokens": 1086,
+    "cost_usd": 0.002585,
+    "latency_s": 6.228,
+    "api_s": 5.312
+   }
+  },
+  {
+   "key": "C040/caller/7",
+   "raw": {
+    "say": "Nie, to wszystko. Dziękuję bardzo, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9812,
+    "output_tokens": 150,
+    "cost_usd": 0.036614,
+    "latency_s": 3.297,
+    "api_s": 2.127
+   }
+  }
+ ]
+}

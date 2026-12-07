@@ -1,0 +1,649 @@
+{
+ "id": "C025",
+ "run": "test-sonnet",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u laryngologa we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Monika Ulaniec, dziewiątego kwietnia tysiąc dziewięćset pięćdziesiąty pierwszy."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Monika Ulaniec",
+    "birth_date": "1951-04-09"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już szukam terminów.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07047",
+      "start": "2026-12-15T08:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07048",
+      "start": "2026-12-15T09:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07049",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to wtorek, 15 grudnia, o 8:40 lub o 9:00, u lekarza Piotra Brzemińskiego, w Jasnolas Wrocław Stare Miasto, ulica Zielonych Klonów 14. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Niestety, wtorek mi nie pasuje. Potrzebuję czwartku siedemnastego albo piątku osiemnastego grudnia. Może być o dowolnej porze."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam czwartek i piątek.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-18"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07210",
+      "start": "2026-12-17T09:00",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07215",
+      "start": "2026-12-17T10:40",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07218",
+      "start": "2026-12-17T11:40",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W czwartek, 17 grudnia, mam o 9:00 lub o 10:40, u doktor Krystyny Leszmarskiej, w Stare Miasto. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę dziewiątą."
+  },
+  {
+   "type": "agent",
+   "text": "Czyli czwartek, 17 grudnia, o 9:00, doktor Krystyna Leszmarska, Stare Miasto. Czy zapisać Panią na ten termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07210",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07210",
+    "start": "2026-12-17T09:00",
+    "weekday": "Thursday",
+    "relative_day": "in 7 days",
+    "specialty": "ent",
+    "doctor": "dr n. med. Krystyna Leszmarska",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Zapisałam Panią na czwartek, 17 grudnia, na 9:00, do doktor Krystyny Leszmarskiej, w Stare Miasto. Czy mogę pomóc w czymś jeszcze?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0572",
+   "slot_id": "S07210"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0572",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T09:00",
+   "send_at": "2026-12-10T18:00"
+  },
+  {
+   "patient_id": "P0572",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T09:00",
+   "send_at": "2026-12-15T09:00"
+  },
+  {
+   "patient_id": "P0572",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T09:00",
+   "send_at": "2026-12-17T06:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0572"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ent 2026-12-17 09:00, dr n. med. Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u laryngologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], dziewiątego kwietnia tysiąc dziewięćset pięćdziesiąty pierwszy."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już szukam terminów."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to wtorek, 15 grudnia, o 8:40 lub o 9:00, u lekarza Piotra Brzemińskiego, w Jasnolas Wrocław Stare Miasto, ulica Zielonych Klonów 14. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Niestety, wtorek mi nie pasuje. Potrzebuję czwartku siedemnastego albo piątku osiemnastego grudnia. Może być o dowolnej porze."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam czwartek i piątek."
+  },
+  {
+   "who": "agent",
+   "text": "W czwartek, 17 grudnia, mam o 9:00 lub o 10:40, u doktor Krystyny Leszmarskiej, w Stare Miasto. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę dziewiątą."
+  },
+  {
+   "who": "agent",
+   "text": "Czyli czwartek, 17 grudnia, o 9:00, doktor Krystyna Leszmarska, Stare Miasto. Czy zapisać Panią na ten termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Zapisałam Panią na czwartek, 17 grudnia, na 9:00, do doktor Krystyny Leszmarskiej, w Stare Miasto. Czy mogę pomóc w czymś jeszcze?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 84.8,
+ "wall_s": 83.4,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.359855,
+   "input_tokens": 146167,
+   "output_tokens": 2110
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.171338,
+   "input_tokens": 54950,
+   "output_tokens": 637
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C025/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u laryngologa we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8795,
+    "output_tokens": 110,
+    "cost_usd": 0.001983,
+    "latency_s": 7.496,
+    "api_s": 4.616
+   }
+  },
+  {
+   "key": "C025/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12354,
+    "output_tokens": 235,
+    "cost_usd": 0.04925,
+    "latency_s": 6.488,
+    "api_s": 2.284
+   }
+  },
+  {
+   "key": "C025/caller/1",
+   "raw": {
+    "say": "Monika Ulaniec, dziewiątego kwietnia tysiąc dziewięćset pięćdziesiąty pierwszy.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8885,
+    "output_tokens": 121,
+    "cost_usd": 0.032643,
+    "latency_s": 3.968,
+    "api_s": 1.347
+   }
+  },
+  {
+   "key": "C025/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Monika Ulaniec",
+       "birth_date": "1951-04-09"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25029,
+    "output_tokens": 331,
+    "cost_usd": 0.036997,
+    "latency_s": 6.9,
+    "api_s": 3.354
+   }
+  },
+  {
+   "key": "C025/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Dziękuję, już szukam terminów."
+   },
+   "usage": {
+    "input_tokens": 12545,
+    "output_tokens": 216,
+    "cost_usd": 0.03447,
+    "latency_s": 8.454,
+    "api_s": 5.121
+   }
+  },
+  {
+   "key": "C025/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to wtorek, 15 grudnia, o 8:40 lub o 9:00, u lekarza Piotra Brzemińskiego, w Jasnolas Wrocław Stare Miasto, ulica Zielonych Klonów 14. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13124,
+    "output_tokens": 201,
+    "cost_usd": 0.036636,
+    "latency_s": 4.238,
+    "api_s": 1.708
+   }
+  },
+  {
+   "key": "C025/caller/2",
+   "raw": {
+    "say": "Niestety, wtorek mi nie pasuje. Potrzebuję czwartku siedemnastego albo piątku osiemnastego grudnia. Może być o dowolnej porze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9103,
+    "output_tokens": 137,
+    "cost_usd": 0.033675,
+    "latency_s": 7.076,
+    "api_s": 5.046
+   }
+  },
+  {
+   "key": "C025/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-18"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam czwartek i piątek."
+   },
+   "usage": {
+    "input_tokens": 26776,
+    "output_tokens": 341,
+    "cost_usd": 0.040766,
+    "latency_s": 6.629,
+    "api_s": 5.556
+   }
+  },
+  {
+   "key": "C025/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W czwartek, 17 grudnia, mam o 9:00 lub o 10:40, u doktor Krystyny Leszmarskiej, w Stare Miasto. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13911,
+    "output_tokens": 168,
+    "cost_usd": 0.039454,
+    "latency_s": 3.234,
+    "api_s": 1.636
+   }
+  },
+  {
+   "key": "C025/caller/3",
+   "raw": {
+    "say": "Poproszę dziewiątą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9286,
+    "output_tokens": 86,
+    "cost_usd": 0.033897,
+    "latency_s": 6.69,
+    "api_s": 3.78
+   }
+  },
+  {
+   "key": "C025/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czyli czwartek, 17 grudnia, o 9:00, doktor Krystyna Leszmarska, Stare Miasto. Czy zapisać Panią na ten termin?"
+   },
+   "usage": {
+    "input_tokens": 14006,
+    "output_tokens": 297,
+    "cost_usd": 0.041124,
+    "latency_s": 5.108,
+    "api_s": 2.838
+   }
+  },
+  {
+   "key": "C025/caller/4",
+   "raw": {
+    "say": "Tak, proszę zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9376,
+    "output_tokens": 86,
+    "cost_usd": 0.034257,
+    "latency_s": 3.909,
+    "api_s": 1.048
+   }
+  },
+  {
+   "key": "C025/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07210",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję."
+   },
+   "usage": {
+    "input_tokens": 14093,
+    "output_tokens": 147,
+    "cost_usd": 0.039972,
+    "latency_s": 2.795,
+    "api_s": 1.158
+   }
+  },
+  {
+   "key": "C025/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Zapisałam Panią na czwartek, 17 grudnia, na 9:00, do doktor Krystyny Leszmarskiej, w Stare Miasto. Czy mogę pomóc w czymś jeszcze?"
+   },
+   "usage": {
+    "input_tokens": 14329,
+    "output_tokens": 174,
+    "cost_usd": 0.041186,
+    "latency_s": 7.458,
+    "api_s": 4.791
+   }
+  },
+  {
+   "key": "C025/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9505,
+    "output_tokens": 97,
+    "cost_usd": 0.034883,
+    "latency_s": 2.91,
+    "api_s": 1.166
+   }
+  }
+ ]
+}

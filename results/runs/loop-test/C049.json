@@ -1,0 +1,763 @@
+{
+ "id": "C049",
+ "run": "loop-test",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się zapisać do laryngologa, tutaj w Krakowie. Najlepiej w przyszły poniedziałek po 16.00.",
+   "said": "Dzień dobry. Chciałabym się zapisać do laryngologa, tutaj w Krakowie. Najlepiej w przyszły poniedziałek po szesnastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u laryngologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14",
+    "time_from": "16:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06932",
+      "start": "2026-12-14T17:20",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06933",
+      "start": "2026-12-14T17:40",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolny termin u laryngologa w poniedziałek, 14 grudnia, o 17:20, u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mam go zarezerwować?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale 14 grudnia to nie ten dzień. Mnie chodzi o następny poniedziałek, 21 grudnia, po 16. Czy jest wtedy coś bolnego?",
+   "said": "Przepraszam, ale czternasty grudnia to nie ten dzień. Mnie chodzi o następny poniedziałek, dwudziesty pierwszy grudnia, po szesnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za pomyłkę. Chwileczkę, sprawdzam terminy na poniedziałek, 21 grudnia, po 16:00.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Kraków",
+    "date_from": "2026-12-21",
+    "date_to": "2026-12-21",
+    "time_from": "16:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06964",
+      "start": "2026-12-21T16:00",
+      "weekday": "Monday",
+      "relative_day": "in 12 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 21 grudnia, o 16:00 jest wolny termin u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mam go zarezerwować?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. 16 poniedziałek, 21 grudnia, bardzo mi pasuje. Proszę zarezerwować.",
+   "said": "Tak, poproszę. Szesnasta w poniedziałek, dwudziestego pierwszego grudnia, bardzo mi pasuje. Proszę zarezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, poniedziałek, 21 grudnia, o 16:00, u doktora Tomasza Kwielinca. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Małgorzata Sowinewicz",
+   "said": "Małgorzata Sowinewicz."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Małgorzato. Proszę podać datę urodzenia pacjentki, żeby sprawdzić kartotekę.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "17 kwietnia 1939 roku.",
+   "said": "Siedemnasty kwietnia, tysiąc dziewięćset trzydziestego dziewiątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam kartotekę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Małgorzata Sowinewicz",
+    "birth_date": "1939-04-17"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06964",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06964",
+    "start": "2026-12-21T16:00",
+    "weekday": "Monday",
+    "relative_day": "in 12 days",
+    "specialty": "ent",
+    "doctor": "dr n. med. Tomasz Kwielinec",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana: poniedziałek, 21 grudnia, o 16:00, u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo, to wszystko, do widzenia.",
+   "said": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0077",
+   "slot_id": "S06964"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0077",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:00",
+   "send_at": "2026-12-09T12:48"
+  },
+  {
+   "patient_id": "P0077",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:00",
+   "send_at": "2026-12-09T12:48"
+  },
+  {
+   "patient_id": "P0077",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:00",
+   "send_at": "2026-12-19T16:00"
+  },
+  {
+   "patient_id": "P0077",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:00",
+   "send_at": "2026-12-19T16:00"
+  },
+  {
+   "patient_id": "P0077",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:00",
+   "send_at": "2026-12-21T13:00"
+  },
+  {
+   "patient_id": "P0077",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:00",
+   "send_at": "2026-12-21T13:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0077"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ent 2026-12-21 16:00, dr n. med. Tomasz Kwielinec, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się zapisać do laryngologa, tutaj w Krakowie. Najlepiej w przyszły poniedziałek po 16.00."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u laryngologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolny termin u laryngologa w poniedziałek, 14 grudnia, o 17:20, u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mam go zarezerwować?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale 14 grudnia to nie ten dzień. Mnie chodzi o następny poniedziałek, 21 grudnia, po 16. Czy jest wtedy coś bolnego?"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za pomyłkę. Chwileczkę, sprawdzam terminy na poniedziałek, 21 grudnia, po 16:00."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 21 grudnia, o 16:00 jest wolny termin u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mam go zarezerwować?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. 16 poniedziałek, 21 grudnia, bardzo mi pasuje. Proszę zarezerwować."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, poniedziałek, 21 grudnia, o 16:00, u doktora Tomasza Kwielinca. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Małgorzato. Proszę podać datę urodzenia pacjentki, żeby sprawdzić kartotekę."
+  },
+  {
+   "who": "caller",
+   "text": "17 kwietnia 1939 roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam kartotekę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana: poniedziałek, 21 grudnia, o 16:00, u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo, to wszystko, do widzenia."
+  }
+ ],
+ "est_seconds": 96.0,
+ "wall_s": 84.7,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.019197,
+   "input_tokens": 120057,
+   "output_tokens": 6084
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.174638,
+   "input_tokens": 55650,
+   "output_tokens": 729
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C049/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się zapisać do laryngologa, tutaj w Krakowie. Najlepiej w przyszły poniedziałek po szesnastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8813,
+    "output_tokens": 135,
+    "cost_usd": 0.002235,
+    "latency_s": 2.209,
+    "api_s": 1.169
+   }
+  },
+  {
+   "key": "C049/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14",
+       "time_from": "16:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u laryngologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12411,
+    "output_tokens": 709,
+    "cost_usd": 0.001964,
+    "latency_s": 4.877,
+    "api_s": 3.87
+   }
+  },
+  {
+   "key": "C049/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolny termin u laryngologa w poniedziałek, 14 grudnia, o 17:20, u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mam go zarezerwować?"
+   },
+   "usage": {
+    "input_tokens": 12863,
+    "output_tokens": 1039,
+    "cost_usd": 0.002219,
+    "latency_s": 6.169,
+    "api_s": 5.231
+   }
+  },
+  {
+   "key": "C049/caller/1",
+   "raw": {
+    "say": "Przepraszam, ale czternasty grudnia to nie ten dzień. Mnie chodzi o następny poniedziałek, dwudziesty pierwszy grudnia, po szesnastej. Czy jest wtedy coś wolnego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9018,
+    "output_tokens": 157,
+    "cost_usd": 0.033465,
+    "latency_s": 2.617,
+    "api_s": 1.589
+   }
+  },
+  {
+   "key": "C049/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Kraków",
+       "date_from": "2026-12-21",
+       "date_to": "2026-12-21",
+       "time_from": "16:00"
+      }
+     }
+    ],
+    "say": "Przepraszam za pomyłkę. Chwileczkę, sprawdzam terminy na poniedziałek, 21 grudnia, po 16:00."
+   },
+   "usage": {
+    "input_tokens": 13031,
+    "output_tokens": 481,
+    "cost_usd": 0.001974,
+    "latency_s": 3.892,
+    "api_s": 2.747
+   }
+  },
+  {
+   "key": "C049/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 21 grudnia, o 16:00 jest wolny termin u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mam go zarezerwować?"
+   },
+   "usage": {
+    "input_tokens": 13337,
+    "output_tokens": 714,
+    "cost_usd": 0.002152,
+    "latency_s": 5.267,
+    "api_s": 3.904
+   }
+  },
+  {
+   "key": "C049/caller/2",
+   "raw": {
+    "say": "Tak, poproszę. Szesnasta w poniedziałek, dwudziestego pierwszego grudnia, bardzo mi pasuje. Proszę zarezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9258,
+    "output_tokens": 135,
+    "cost_usd": 0.034205,
+    "latency_s": 2.949,
+    "api_s": 1.354
+   }
+  },
+  {
+   "key": "C049/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, poniedziałek, 21 grudnia, o 16:00, u doktora Tomasza Kwielinca. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13476,
+    "output_tokens": 776,
+    "cost_usd": 0.00221,
+    "latency_s": 5.537,
+    "api_s": 4.21
+   }
+  },
+  {
+   "key": "C049/caller/3",
+   "raw": {
+    "say": "Małgorzata Sowinewicz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9398,
+    "output_tokens": 88,
+    "cost_usd": 0.034295,
+    "latency_s": 2.334,
+    "api_s": 1.088
+   }
+  },
+  {
+   "key": "C049/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Małgorzato. Proszę podać datę urodzenia pacjentki, żeby sprawdzić kartotekę."
+   },
+   "usage": {
+    "input_tokens": 13565,
+    "output_tokens": 441,
+    "cost_usd": 0.002061,
+    "latency_s": 4.522,
+    "api_s": 2.855
+   }
+  },
+  {
+   "key": "C049/caller/4",
+   "raw": {
+    "say": "Siedemnasty kwietnia, tysiąc dziewięćset trzydziestego dziewiątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9479,
+    "output_tokens": 113,
+    "cost_usd": 0.034869,
+    "latency_s": 2.473,
+    "api_s": 1.084
+   }
+  },
+  {
+   "key": "C049/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Małgorzata Sowinewicz",
+       "birth_date": "1939-04-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam kartotekę."
+   },
+   "usage": {
+    "input_tokens": 13644,
+    "output_tokens": 355,
+    "cost_usd": 0.002033,
+    "latency_s": 4.497,
+    "api_s": 2.184
+   }
+  },
+  {
+   "key": "C049/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06964",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13746,
+    "output_tokens": 636,
+    "cost_usd": 0.002194,
+    "latency_s": 6.745,
+    "api_s": 4.714
+   }
+  },
+  {
+   "key": "C049/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta zarezerwowana: poniedziałek, 21 grudnia, o 16:00, u doktora Tomasza Kwielinca, w Jasnolas Kraków Stare Miasto. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13984,
+    "output_tokens": 933,
+    "cost_usd": 0.00239,
+    "latency_s": 6.015,
+    "api_s": 4.549
+   }
+  },
+  {
+   "key": "C049/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9684,
+    "output_tokens": 101,
+    "cost_usd": 0.035569,
+    "latency_s": 2.859,
+    "api_s": 1.635
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Chciałabym się zapisać do laryngologa, tutaj w Krakowie. Najlepiej w przyszły poniedziałek po szesnastej.",
+   "heard": "Dzień dobry. Chciałabym się zapisać do laryngologa, tutaj w Krakowie. Najlepiej w przyszły poniedziałek po 16.00.",
+   "asr_s": 1.209,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 7.83,
+   "speaker": 1,
+   "tts_caller_s": 0.596
+  },
+  {
+   "turn": 1,
+   "said": "Przepraszam, ale czternasty grudnia to nie ten dzień. Mnie chodzi o następny poniedziałek, dwudziesty pierwszy grudnia, po szesnastej. Czy jest wtedy coś wolnego?",
+   "heard": "Przepraszam, ale 14 grudnia to nie ten dzień. Mnie chodzi o następny poniedziałek, 21 grudnia, po 16. Czy jest wtedy coś bolnego?",
+   "asr_s": 1.243,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 10.56,
+   "speaker": 1,
+   "tts_caller_s": 0.816
+  },
+  {
+   "turn": 2,
+   "said": "Tak, poproszę. Szesnasta w poniedziałek, dwudziestego pierwszego grudnia, bardzo mi pasuje. Proszę zarezerwować.",
+   "heard": "Tak, poproszę. 16 poniedziałek, 21 grudnia, bardzo mi pasuje. Proszę zarezerwować.",
+   "asr_s": 3.345,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 8.33,
+   "speaker": 1,
+   "tts_caller_s": 1.048
+  },
+  {
+   "turn": 3,
+   "said": "Małgorzata Sowinewicz.",
+   "heard": "Małgorzata Sowinewicz",
+   "asr_s": 1.8,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 1.8,
+   "speaker": 1,
+   "tts_caller_s": 1.595
+  },
+  {
+   "turn": 4,
+   "said": "Siedemnasty kwietnia, tysiąc dziewięćset trzydziestego dziewiątego roku.",
+   "heard": "17 kwietnia 1939 roku.",
+   "asr_s": 2.626,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.6,
+   "speaker": 1,
+   "tts_caller_s": 1.938
+  },
+  {
+   "turn": 5,
+   "said": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+   "heard": "Nie, dziękuję bardzo, to wszystko, do widzenia.",
+   "asr_s": 2.421,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.94,
+   "speaker": 1,
+   "tts_caller_s": 2.489
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.209,
+   "model_wall_s": 4.877,
+   "model_api_s": 3.87,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.135,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.243,
+   "model_wall_s": 3.892,
+   "model_api_s": 2.747,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.367,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 3.345,
+   "model_wall_s": 5.537,
+   "model_api_s": 4.21,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.86,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.8,
+   "model_wall_s": 4.522,
+   "model_api_s": 2.855,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.917,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 2.626,
+   "model_wall_s": 4.497,
+   "model_api_s": 2.184,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.104,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

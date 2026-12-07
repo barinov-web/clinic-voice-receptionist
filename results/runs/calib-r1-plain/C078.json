@@ -1,0 +1,489 @@
+{
+ "id": "C078",
+ "run": "calib-r1-plain",
+ "story": "no_slot_waitlist",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałabym się umówić na rezonans magnetyczny, we Wrocławiu. Najlepiej w środę, szesnastego grudnia, rano."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na rezonans magnetyczny we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam inne terminy.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S10678",
+      "start": "2026-12-11T08:00",
+      "weekday": "Friday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S10693",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S10696",
+      "start": "2026-12-14T10:00",
+      "weekday": "Monday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Niestety, w środę, 16 grudnia, rano nie ma wolnych terminów na rezonans magnetyczny we Wrocławiu. Mam dwa inne terminy w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, u lekarza Grzegorza Wilmarca. Pierwszy: piątek, 11 grudnia, o 8:00. Drugi: poniedziałek, 14 grudnia, o 8:00. Który termin Pani lub Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Oj, niestety nie, ja mogę tylko w środę, szesnastego grudnia, rano, bo w inne dni jestem w pracy. Piątek i poniedziałek mi nie pasują. Czy jest może lista oczekujących, gdyby ktoś zrezygnował z tego terminu?"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem. Mogę zapisać na listę oczekujących na rezonans magnetyczny we Wrocławiu, w środę rano. Gdy ktoś zrezygnuje z terminu, dostanie Pan lub Pani SMS. Najpierw muszę potwierdzić dane pacjenta. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, bardzo proszę, zapiszcie mnie. Nazywam się Ewa Ulanik, urodzona dwudziestego szóstego lipca tysiąc dziewięćset czterdziestego drugiego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ewa Ulanik",
+    "birth_date": "1942-07-26"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję Panią na listę oczekujących.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Ewo. Zapisałam Panią na listę oczekujących na rezonans magnetyczny we Wrocławiu, na środę, 16 grudnia, rano. Gdy zwolni się termin, dostanie Pani SMS. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko, bardzo dziękuję za pomoc. Do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0624",
+   "specialty": "mri"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0624",
+   "specialty": "mri",
+   "city": "Wrocław",
+   "date_from": "2026-12-16",
+   "date_to": "2026-12-16",
+   "time_from": "08:00",
+   "time_to": "12:00",
+   "created_at": "2026-12-10T11:52",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0624"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "pl",
+  "lines": [
+   "Waiting list: mri, Wrocław, 2026-12-16 to 2026-12-16."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałabym się umówić na rezonans magnetyczny, we Wrocławiu. Najlepiej w środę, szesnastego grudnia, rano."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na rezonans magnetyczny we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam inne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety, w środę, 16 grudnia, rano nie ma wolnych terminów na rezonans magnetyczny we Wrocławiu. Mam dwa inne terminy w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, u lekarza Grzegorza Wilmarca. Pierwszy: piątek, 11 grudnia, o 8:00. Drugi: poniedziałek, 14 grudnia, o 8:00. Który termin Pani lub Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Oj, niestety nie, ja mogę tylko w środę, szesnastego grudnia, rano, bo w inne dni jestem w pracy. Piątek i poniedziałek mi nie pasują. Czy jest może lista oczekujących, gdyby ktoś zrezygnował z tego terminu?"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem. Mogę zapisać na listę oczekujących na rezonans magnetyczny we Wrocławiu, w środę rano. Gdy ktoś zrezygnuje z terminu, dostanie Pan lub Pani SMS. Najpierw muszę potwierdzić dane pacjenta. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, bardzo proszę, zapiszcie mnie. Nazywam się [NAME], urodzona dwudziestego szóstego lipca tysiąc dziewięćset czterdziestego drugiego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję Panią na listę oczekujących."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Ewo. Zapisałam Panią na listę oczekujących na rezonans magnetyczny we Wrocławiu, na środę, 16 grudnia, rano. Gdy zwolni się termin, dostanie Pani SMS. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko, bardzo dziękuję za pomoc. Do widzenia!"
+  }
+ ],
+ "est_seconds": 106.0,
+ "wall_s": 39.6,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015162,
+   "input_tokens": 90477,
+   "output_tokens": 4145
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.106976,
+   "input_tokens": 36869,
+   "output_tokens": 571
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C078/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałabym się umówić na rezonans magnetyczny, we Wrocławiu. Najlepiej w środę, szesnastego grudnia, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8769,
+    "output_tokens": 136,
+    "cost_usd": 0.002241,
+    "latency_s": 2.224,
+    "api_s": 1.203
+   }
+  },
+  {
+   "key": "C078/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy na rezonans magnetyczny we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12103,
+    "output_tokens": 531,
+    "cost_usd": 0.002564,
+    "latency_s": 4.387,
+    "api_s": 3.348
+   }
+  },
+  {
+   "key": "C078/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam inne terminy."
+   },
+   "usage": {
+    "input_tokens": 12242,
+    "output_tokens": 378,
+    "cost_usd": 0.001823,
+    "latency_s": 3.363,
+    "api_s": 2.336
+   }
+  },
+  {
+   "key": "C078/agent/0/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety, w środę, 16 grudnia, rano nie ma wolnych terminów na rezonans magnetyczny we Wrocławiu. Mam dwa inne terminy w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, u lekarza Grzegorza Wilmarca. Pierwszy: piątek, 11 grudnia, o 8:00. Drugi: poniedziałek, 14 grudnia, o 8:00. Który termin Pani lub Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12784,
+    "output_tokens": 776,
+    "cost_usd": 0.002131,
+    "latency_s": 4.77,
+    "api_s": 3.834
+   }
+  },
+  {
+   "key": "C078/caller/1",
+   "raw": {
+    "say": "Oj, niestety nie, ja mogę tylko w środę, szesnastego grudnia, rano, bo w inne dni jestem w pracy. Piątek i poniedziałek mi nie pasują. Czy jest może lista oczekujących, gdyby ktoś zrezygnował z tego terminu?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9108,
+    "output_tokens": 178,
+    "cost_usd": 0.034207,
+    "latency_s": 2.703,
+    "api_s": 1.688
+   }
+  },
+  {
+   "key": "C078/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem. Mogę zapisać na listę oczekujących na rezonans magnetyczny we Wrocławiu, w środę rano. Gdy ktoś zrezygnuje z terminu, dostanie Pan lub Pani SMS. Najpierw muszę potwierdzić dane pacjenta. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13080,
+    "output_tokens": 675,
+    "cost_usd": 0.00214,
+    "latency_s": 4.779,
+    "api_s": 3.711
+   }
+  },
+  {
+   "key": "C078/caller/2",
+   "raw": {
+    "say": "Tak, bardzo proszę, zapiszcie mnie. Nazywam się Ewa Ulanik, urodzona dwudziestego szóstego lipca tysiąc dziewięćset czterdziestego drugiego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9360,
+    "output_tokens": 151,
+    "cost_usd": 0.034945,
+    "latency_s": 2.491,
+    "api_s": 1.449
+   }
+  },
+  {
+   "key": "C078/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ewa Ulanik",
+       "birth_date": "1942-07-26"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13302,
+    "output_tokens": 334,
+    "cost_usd": 0.002013,
+    "latency_s": 3.143,
+    "api_s": 2.083
+   }
+  },
+  {
+   "key": "C078/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję Panią na listę oczekujących."
+   },
+   "usage": {
+    "input_tokens": 13402,
+    "output_tokens": 701,
+    "cost_usd": 0.002217,
+    "latency_s": 4.642,
+    "api_s": 3.598
+   }
+  },
+  {
+   "key": "C078/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Ewo. Zapisałam Panią na listę oczekujących na rezonans magnetyczny we Wrocławiu, na środę, 16 grudnia, rano. Gdy zwolni się termin, dostanie Pani SMS. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13564,
+    "output_tokens": 750,
+    "cost_usd": 0.002274,
+    "latency_s": 4.862,
+    "api_s": 3.806
+   }
+  },
+  {
+   "key": "C078/caller/3",
+   "raw": {
+    "say": "Nie, to wszystko, bardzo dziękuję za pomoc. Do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9632,
+    "output_tokens": 106,
+    "cost_usd": 0.035583,
+    "latency_s": 2.204,
+    "api_s": 1.117
+   }
+  }
+ ]
+}

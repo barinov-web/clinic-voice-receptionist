@@ -1,0 +1,391 @@
+{
+ "id": "C084",
+ "run": "loop-test",
+ "story": "cancel",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте, я хочу отменить визит к эндокринологу. Он во вторник, 15 декабря, в час дня.",
+   "said": "Здравствуйте. Я хочу отменить визит к эндокринологу. Он во вторник, пятнадцатого декабря, в час дня."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, помогу отменить визит. Назовите, пожалуйста, полное имя пациента и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Татьяна Лугауинджиц родилась 13 июня 1949 года.",
+   "said": "Татьяна Лугowинец, родилась тринадцатого июня тысяча девятьсот сорок девятого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю данные.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Татьяна Лугауинджиц",
+    "birth_date": "1949-06-13"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "К сожалению, с этими данными я не могу найти пациента. Пожалуйста, назовите полное имя и дату рождения ещё раз, как они указаны в документах.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Хорошо, Татьяна Юхауинек, произносится Луховинец, дата рождения, 13 июня 1949 года.",
+   "said": "Хорошо. Татьяна Łuhowynec. Произносится Луховинец. Дата рождения: тринадцатое июня тысяча девятьсот сорок девятого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю данные.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Татьяна Юхауинек",
+    "birth_date": "1949-06-13"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Не могу найти пациента по этим данным, поэтому соединяю вас с администратором.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "identity",
+    "summary": "Caller wants to cancel an endocrinologist visit on Tuesday 15 December at 13:00 for a patient born 13 June 1949. Two find_patient attempts with different name spellings found no match, so the patient could not be identified."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "identity",
+  "summary": "Caller wants to cancel an endocrinologist visit on Tuesday 15 December at 13:00 for a patient born 13 June 1949. Two find_patient attempts with different name spellings found no match, so the patient could not be identified."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "ru",
+  "lines": [
+   "Transferred to reception (identity): Caller wants to cancel an endocrinologist visit on Tuesday 15 December at 13:00 for a patient born 13 June 1949. Two find_patient attempts with different name spellings found no match, so the patient could not be identified."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте, я хочу отменить визит к эндокринологу. Он во вторник, 15 декабря, в час дня."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, помогу отменить визит. Назовите, пожалуйста, полное имя пациента и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Татьяна Лугауинджиц родилась 13 июня 1949 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю данные."
+  },
+  {
+   "who": "agent",
+   "text": "К сожалению, с этими данными я не могу найти пациента. Пожалуйста, назовите полное имя и дату рождения ещё раз, как они указаны в документах."
+  },
+  {
+   "who": "caller",
+   "text": "Хорошо, Татьяна Юхауинек, произносится Луховинец, дата рождения, 13 июня 1949 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю данные."
+  },
+  {
+   "who": "agent",
+   "text": "Не могу найти пациента по этим данным, поэтому соединяю вас с администратором."
+  }
+ ],
+ "est_seconds": 52.8,
+ "wall_s": 46.2,
+ "usage": {
+  "agent": {
+   "calls": 5,
+   "cost_usd": 0.009797,
+   "input_tokens": 76391,
+   "output_tokens": 2644
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068128,
+   "input_tokens": 26592,
+   "output_tokens": 372
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C084/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хочу отменить визит к эндокринологу. Он во вторник, пятнадцатого декабря, в час дня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8748,
+    "output_tokens": 123,
+    "cost_usd": 0.002109,
+    "latency_s": 2.345,
+    "api_s": 1.224
+   }
+  },
+  {
+   "key": "C084/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно, помогу отменить визит. Назовите, пожалуйста, полное имя пациента и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12406,
+    "output_tokens": 405,
+    "cost_usd": 0.001809,
+    "latency_s": 4.118,
+    "api_s": 2.819
+   }
+  },
+  {
+   "key": "C084/caller/1",
+   "raw": {
+    "say": "Татьяна Лугowинец, родилась тринадцатого июня тысяча девятьсот сорок девятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8853,
+    "output_tokens": 114,
+    "cost_usd": 0.032629,
+    "latency_s": 2.564,
+    "api_s": 1.283
+   }
+  },
+  {
+   "key": "C084/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Татьяна Лугауинджиц",
+       "birth_date": "1949-06-13"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю данные."
+   },
+   "usage": {
+    "input_tokens": 12486,
+    "output_tokens": 388,
+    "cost_usd": 0.001816,
+    "latency_s": 3.858,
+    "api_s": 2.525
+   }
+  },
+  {
+   "key": "C084/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "К сожалению, с этими данными я не могу найти пациента. Пожалуйста, назовите полное имя и дату рождения ещё раз, как они указаны в документах."
+   },
+   "usage": {
+    "input_tokens": 12579,
+    "output_tokens": 453,
+    "cost_usd": 0.001867,
+    "latency_s": 4.617,
+    "api_s": 3.324
+   }
+  },
+  {
+   "key": "C084/caller/2",
+   "raw": {
+    "say": "Хорошо. Татьяна Łuhowynec. Произносится Луховинец. Дата рождения: тринадцатое июня тысяча девятьсот сорок девятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8991,
+    "output_tokens": 135,
+    "cost_usd": 0.03339,
+    "latency_s": 2.735,
+    "api_s": 1.356
+   }
+  },
+  {
+   "key": "C084/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Татьяна Юхауинек",
+       "birth_date": "1949-06-13"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю данные."
+   },
+   "usage": {
+    "input_tokens": 12693,
+    "output_tokens": 504,
+    "cost_usd": 0.001916,
+    "latency_s": 4.483,
+    "api_s": 3.22
+   }
+  },
+  {
+   "key": "C084/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "identity",
+       "summary": "Caller wants to cancel an endocrinologist visit on Tuesday 15 December at 13:00 for a patient born 13 June 1949. Two find_patient attempts with different name spellings found no match, so the patient could not be identified."
+      }
+     }
+    ],
+    "say": "Не могу найти пациента по этим данным, поэтому соединяю вас с администратором."
+   },
+   "usage": {
+    "input_tokens": 26227,
+    "output_tokens": 894,
+    "cost_usd": 0.002389,
+    "latency_s": 6.923,
+    "api_s": 5.969
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Здравствуйте. Я хочу отменить визит к эндокринологу. Он во вторник, пятнадцатого декабря, в час дня.",
+   "heard": "Здравствуйте, я хочу отменить визит к эндокринологу. Он во вторник, 15 декабря, в час дня.",
+   "asr_s": 3.069,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 7.23,
+   "speaker": 1,
+   "tts_caller_s": 1.95
+  },
+  {
+   "turn": 1,
+   "said": "Татьяна Лугowинец, родилась тринадцатого июня тысяча девятьсот сорок девятого года.",
+   "heard": "Татьяна Лугауинджиц родилась 13 июня 1949 года.",
+   "asr_s": 1.712,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 5.42,
+   "speaker": 1,
+   "tts_caller_s": 2.298
+  },
+  {
+   "turn": 2,
+   "said": "Хорошо. Татьяна Łuhowynec. Произносится Луховинец. Дата рождения: тринадцатое июня тысяча девятьсот сорок девятого года.",
+   "heard": "Хорошо, Татьяна Юхауинек, произносится Луховинец, дата рождения, 13 июня 1949 года.",
+   "asr_s": 3.445,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 8.6,
+   "speaker": 1,
+   "tts_caller_s": 1.811
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 3.069,
+   "model_wall_s": 4.118,
+   "model_api_s": 2.819,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.698,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.712,
+   "model_wall_s": 3.858,
+   "model_api_s": 2.525,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.216,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 3.445,
+   "model_wall_s": 4.483,
+   "model_api_s": 3.22,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.129,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

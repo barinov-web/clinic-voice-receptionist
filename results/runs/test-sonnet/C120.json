@@ -1,0 +1,128 @@
+{
+ "id": "C120",
+ "run": "test-sonnet",
+ "story": "prescription",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Potrzebuję przedłużyć receptę na lek na tarczycę. Mogłaby pani wystawić ją teraz? Dzwonię z pracy, mam tylko chwilę."
+  },
+  {
+   "type": "agent",
+   "text": "Recepty nie wystawiam, przełączam Panią do recepcji, która pomoże w tej sprawie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller asks to renew a prescription for a thyroid medication and wants it issued now. Caller is at work and has little time. Not identified yet."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller asks to renew a prescription for a thyroid medication and wants it issued now. Caller is at work and has little time. Not identified yet."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (prescription): Caller asks to renew a prescription for a thyroid medication and wants it issued now. Caller is at work and has little time. Not identified yet."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Potrzebuję przedłużyć receptę na lek na tarczycę. Mogłaby pani wystawić ją teraz? Dzwonię z pracy, mam tylko chwilę."
+  },
+  {
+   "who": "agent",
+   "text": "Recepty nie wystawiam, przełączam Panią do recepcji, która pomoże w tej sprawie."
+  }
+ ],
+ "est_seconds": 25.2,
+ "wall_s": 8.5,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.049808,
+   "input_tokens": 12391,
+   "output_tokens": 276
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002347,
+   "input_tokens": 8735,
+   "output_tokens": 147
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C120/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Potrzebuję przedłużyć receptę na lek na tarczycę. Mogłaby pani wystawić ją teraz? Dzwonię z pracy, mam tylko chwilę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8735,
+    "output_tokens": 147,
+    "cost_usd": 0.002347,
+    "latency_s": 4.004,
+    "api_s": 2.169
+   }
+  },
+  {
+   "key": "C120/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "say": "Recepty nie wystawiam, przełączam Panią do recepcji, która pomoże w tej sprawie.",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller asks to renew a prescription for a thyroid medication and wants it issued now. Caller is at work and has little time. Not identified yet."
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 12391,
+    "output_tokens": 276,
+    "cost_usd": 0.049808,
+    "latency_s": 4.52,
+    "api_s": 3.048
+   }
+  }
+ ]
+}

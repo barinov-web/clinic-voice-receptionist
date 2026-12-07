@@ -1,0 +1,607 @@
+{
+ "id": "C105",
+ "run": "test-haiku",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Dzwonię z … przepraszam, jak będzie … umówić do … Krakowie, na … niedzielę albo poniedziałek czternastego grudnia. … być o każdej porze.",
+   "said": "Dzień dobry! Dzwonię z pociągu, więc przepraszam, jak będzie trzeszczeć. Chciałbym się umówić do internisty w Krakowie, na sobotę dwunastego, niedzielę albo poniedziałek czternastego grudnia. Może być o każdej porze."
+  },
+  {
+   "type": "agent",
+   "text": "Dzień dobry, pomogę znaleźć termin w Krakowie na niedzielę albo poniedziałek, 14 grudnia. Do jakiego specjalisty ma być wizyta?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "… internisty, do lekarza rodzinnego, … I jeszcze raz, … może być … dwunastego, … poniedziałek czternastego grudnia. … jedno …",
+   "said": "Do internisty, do lekarza rodzinnego, internisty. I jeszcze raz, bo trzeszczy: może być sobota dwunastego, niedziela trzynastego albo poniedziałek czternastego grudnia. Wszystko jedno które."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u internisty w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01665",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01668",
+      "start": "2026-12-14T08:45",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01669",
+      "start": "2026-12-14T09:00",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00 lub o 8:45. Miejsce to Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ten pierwszy, na ósmą, w poniedziałek czternastego. Super, dziękuję, pasuje."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, poniedziałek, 14 grudnia, o 8:00, u lekarza Henryka Nowielca, Jasnolas Kraków Nowa Huta. Proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Łukasz Pasturak, … września … dziewięćset …",
+   "said": "Łukasz Pasturak, urodzony czternastego września tysiąc dziewięćset czterdziestego drugiego."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Łukaszu. Proszę podać pełną datę urodzenia: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Czternasty wrzesień, tysiąc dziewięćset czterdziesty drugi. Czyli czternastego dziewiątego, czterdzieści dwa."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Łukasz Pasturak",
+    "birth_date": "1942-09-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Pana dane. Czy potwierdza Pan wizytę u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00, w Jasnolas Kraków Nowa Huta?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam. Poniedziałek czternastego o ósmej, u doktora Nowielca. Dziękuję bardzo."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01665",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01665",
+    "start": "2026-12-14T08:00",
+    "weekday": "Monday",
+    "relative_day": "in 4 days",
+    "specialty": "internist",
+    "doctor": "lek. Henryk Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Panie Łukaszu. Wizyta u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00, w Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, miłego dnia. Do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0532",
+   "slot_id": "S01665"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0532",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-10T17:55"
+  },
+  {
+   "patient_id": "P0532",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-12T08:00"
+  },
+  {
+   "patient_id": "P0532",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-14T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0532"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-14 08:00, lek. Henryk Nowielec, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Dzwonię z … przepraszam, jak będzie … umówić do … Krakowie, na … niedzielę albo poniedziałek czternastego grudnia. … być o każdej porze."
+  },
+  {
+   "who": "agent",
+   "text": "Dzień dobry, pomogę znaleźć termin w Krakowie na niedzielę albo poniedziałek, 14 grudnia. Do jakiego specjalisty ma być wizyta?"
+  },
+  {
+   "who": "caller",
+   "text": "… internisty, do lekarza rodzinnego, … I jeszcze raz, … może być … dwunastego, … poniedziałek czternastego grudnia. … jedno …"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u internisty w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00 lub o 8:45. Miejsce to Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Ten pierwszy, na ósmą, w poniedziałek czternastego. Super, dziękuję, pasuje."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, poniedziałek, 14 grudnia, o 8:00, u lekarza Henryka Nowielca, Jasnolas Kraków Nowa Huta. Proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], … września … dziewięćset …"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Łukaszu. Proszę podać pełną datę urodzenia: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Czternasty wrzesień, tysiąc dziewięćset czterdziesty drugi. Czyli czternastego dziewiątego, czterdzieści dwa."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Pana dane. Czy potwierdza Pan wizytę u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00, w Jasnolas Kraków Nowa Huta?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam. Poniedziałek czternastego o ósmej, u doktora Nowielca. Dziękuję bardzo."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Panie Łukaszu. Wizyta u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00, w Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, miłego dnia. Do widzenia!"
+  }
+ ],
+ "est_seconds": 122.4,
+ "wall_s": 61.2,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020001,
+   "input_tokens": 132911,
+   "output_tokens": 5781
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.24234,
+   "input_tokens": 65213,
+   "output_tokens": 939
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C105/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Dzwonię z pociągu, więc przepraszam, jak będzie trzeszczeć. Chciałbym się umówić do internisty w Krakowie, na sobotę dwunastego, niedzielę albo poniedziałek czternastego grudnia. Może być o każdej porze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8764,
+    "output_tokens": 179,
+    "cost_usd": 0.03286,
+    "latency_s": 2.947,
+    "api_s": 1.879
+   }
+  },
+  {
+   "key": "C105/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dzień dobry, pomogę znaleźć termin w Krakowie na niedzielę albo poniedziałek, 14 grudnia. Do jakiego specjalisty ma być wizyta?"
+   },
+   "usage": {
+    "input_tokens": 12411,
+    "output_tokens": 550,
+    "cost_usd": 0.002635,
+    "latency_s": 4.75,
+    "api_s": 3.69
+   }
+  },
+  {
+   "key": "C105/caller/1",
+   "raw": {
+    "say": "Do internisty, do lekarza rodzinnego, internisty. I jeszcze raz, bo trzeszczy: może być sobota dwunastego, niedziela trzynastego albo poniedziałek czternastego grudnia. Wszystko jedno które.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8952,
+    "output_tokens": 161,
+    "cost_usd": 0.033432,
+    "latency_s": 2.562,
+    "api_s": 1.493
+   }
+  },
+  {
+   "key": "C105/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u internisty w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 25663,
+    "output_tokens": 769,
+    "cost_usd": 0.002262,
+    "latency_s": 5.483,
+    "api_s": 4.563
+   }
+  },
+  {
+   "key": "C105/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00 lub o 8:45. Miejsce to Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13140,
+    "output_tokens": 914,
+    "cost_usd": 0.002214,
+    "latency_s": 5.857,
+    "api_s": 4.822
+   }
+  },
+  {
+   "key": "C105/caller/2",
+   "raw": {
+    "say": "Ten pierwszy, na ósmą, w poniedziałek czternastego. Super, dziękuję, pasuje.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9204,
+    "output_tokens": 115,
+    "cost_usd": 0.03398,
+    "latency_s": 2.396,
+    "api_s": 1.229
+   }
+  },
+  {
+   "key": "C105/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, poniedziałek, 14 grudnia, o 8:00, u lekarza Henryka Nowielca, Jasnolas Kraków Nowa Huta. Proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13301,
+    "output_tokens": 781,
+    "cost_usd": 0.00218,
+    "latency_s": 5.495,
+    "api_s": 4.5
+   }
+  },
+  {
+   "key": "C105/caller/3",
+   "raw": {
+    "say": "Łukasz Pasturak, urodzony czternastego września tysiąc dziewięćset czterdziestego drugiego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9344,
+    "output_tokens": 116,
+    "cost_usd": 0.03455,
+    "latency_s": 2.524,
+    "api_s": 1.176
+   }
+  },
+  {
+   "key": "C105/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Łukaszu. Proszę podać pełną datę urodzenia: dzień, miesiąc i rok."
+   },
+   "usage": {
+    "input_tokens": 13418,
+    "output_tokens": 428,
+    "cost_usd": 0.002027,
+    "latency_s": 3.927,
+    "api_s": 2.96
+   }
+  },
+  {
+   "key": "C105/caller/4",
+   "raw": {
+    "say": "Czternasty wrzesień, tysiąc dziewięćset czterdziesty drugi. Czyli czternastego dziewiątego, czterdzieści dwa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9449,
+    "output_tokens": 131,
+    "cost_usd": 0.03512,
+    "latency_s": 2.364,
+    "api_s": 1.382
+   }
+  },
+  {
+   "key": "C105/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Łukasz Pasturak",
+       "birth_date": "1942-09-14"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13535,
+    "output_tokens": 519,
+    "cost_usd": 0.002096,
+    "latency_s": 3.744,
+    "api_s": 2.816
+   }
+  },
+  {
+   "key": "C105/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Pana dane. Czy potwierdza Pan wizytę u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00, w Jasnolas Kraków Nowa Huta?"
+   },
+   "usage": {
+    "input_tokens": 13636,
+    "output_tokens": 769,
+    "cost_usd": 0.002241,
+    "latency_s": 4.718,
+    "api_s": 3.826
+   }
+  },
+  {
+   "key": "C105/caller/5",
+   "raw": {
+    "say": "Tak, potwierdzam. Poniedziałek czternastego o ósmej, u doktora Nowielca. Dziękuję bardzo.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9645,
+    "output_tokens": 123,
+    "cost_usd": 0.035824,
+    "latency_s": 2.068,
+    "api_s": 1.075
+   }
+  },
+  {
+   "key": "C105/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01665",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 13788,
+    "output_tokens": 415,
+    "cost_usd": 0.002095,
+    "latency_s": 4.333,
+    "api_s": 3.247
+   }
+  },
+  {
+   "key": "C105/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Panie Łukaszu. Wizyta u internisty, lekarza Henryka Nowielca, w poniedziałek, 14 grudnia, o 8:00, w Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14019,
+    "output_tokens": 636,
+    "cost_usd": 0.002251,
+    "latency_s": 4.578,
+    "api_s": 3.523
+   }
+  },
+  {
+   "key": "C105/caller/6",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję za pomoc, miłego dnia. Do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9855,
+    "output_tokens": 114,
+    "cost_usd": 0.036574,
+    "latency_s": 3.424,
+    "api_s": 1.178
+   }
+  }
+ ]
+}

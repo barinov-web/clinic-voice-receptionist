@@ -1,0 +1,167 @@
+{
+ "id": "C130",
+ "run": "test-ivr",
+ "story": "abuse",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Ви що там, подохли всі? Скільки можна чекати, дебіли довбані! Йди ти до біса, тупа курво!"
+  },
+  {
+   "type": "agent",
+   "text": "Nie rozpoznałem odpowiedzi. Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Українська, блін! Скільки можна повторювати!"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Консультанта давайте! Скільки можна мене мучити!"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "З'єдную з реєстратурою. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "IVR: caller asked for a person"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (caller_asked): IVR: caller asked for a person"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Ви що там, подохли всі? Скільки можна чекати, дебіли довбані! Йди ти до біса, тупа курво!"
+  },
+  {
+   "who": "agent",
+   "text": "Nie rozpoznałem odpowiedzi. Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Українська, блін! Скільки можна повторювати!"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Консультанта давайте! Скільки можна мене мучити!"
+  },
+  {
+   "who": "agent",
+   "text": "З'єдную з реєстратурою. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 58.4,
+ "wall_s": 12.2,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.072233,
+   "input_tokens": 26754,
+   "output_tokens": 683
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C130/caller/0",
+   "raw": {
+    "say": "Ви що там, подохли всі? Скільки можна чекати, дебіли довбані! Йди ти до біса, тупа курво!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8747,
+    "output_tokens": 185,
+    "cost_usd": 0.002729,
+    "latency_s": 4.23,
+    "api_s": 3.107
+   }
+  },
+  {
+   "key": "C130/caller/1",
+   "raw": {
+    "say": "Українська, блін! Скільки можна повторювати!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8958,
+    "output_tokens": 248,
+    "cost_usd": 0.03456,
+    "latency_s": 4.015,
+    "api_s": 2.982
+   }
+  },
+  {
+   "key": "C130/caller/2",
+   "raw": {
+    "say": "Консультанта давайте! Скільки можна мене мучити!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9049,
+    "output_tokens": 250,
+    "cost_usd": 0.034944,
+    "latency_s": 3.931,
+    "api_s": 2.833
+   }
+  }
+ ]
+}

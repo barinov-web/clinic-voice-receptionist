@@ -1,0 +1,855 @@
+{
+ "id": "C036",
+ "run": "test-haiku",
+ "story": "new_patient_phone",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Я хотіла б записатися до окуліста, будь ласка, у Вроцлаві. Це буде перший візит."
+  },
+  {
+   "type": "agent",
+   "text": "Звісно, допоможу записатися до окуліста у Вроцлаві. Скажіть, будь ласка, ваше ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мене звати Юлія Грибалюк."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пані Юліє. Будь ласка, назвіть вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "П'ятнадцяте жовтня тисяча дев'ятсот вісімдесят п'ятого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, зараз перевірю дані, будь ласка, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Юлія Грибалюк",
+    "birth_date": "1985-10-15"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пані Юліє. Щоб створити новий запис, назвіть, будь ласка, ваш номер телефону.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, мій номер: дев'ятсот дев'яносто дев'ять, триста сорок вісім, п'ятсот десять. Ні, пробачте, п'ятсот вісімнадцять."
+  },
+  {
+   "type": "agent",
+   "text": "Перевірю номер: дев'ять, дев'ять, дев'ять, три, чотири, вісім, п'ять, один, вісім. Це правильно?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, усе правильно. Дякую."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, зберігаю ваші дані, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Юлія",
+    "last_name": "Грибалюк",
+    "birth_date": "1985-10-15",
+    "phone": "999348518"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, ваш запис створено. Шукаю вільні місця до окуліста у Вроцлаві.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06779",
+      "start": "2026-12-10T14:20",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06786",
+      "start": "2026-12-10T16:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06791",
+      "start": "2026-12-10T18:20",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пані Юліє, ваш запис створено. Найближчі вільні місця: четвер, 10 грудня, о 14:20 або о 16:40, клініка Jasnolas Wrocław Fabryczna. Лікарка говорить польською мовою. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. Але мені потрібен час між вівторком п'ятнадцятого та середою шістнадцятого грудня, після тринадцятої години. Чи є щось у ці дні?"
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю вільні місця після тринадцятої години.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06812",
+      "start": "2026-12-16T13:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06819",
+      "start": "2026-12-16T15:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06820",
+      "start": "2026-12-16T16:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Уточнюю: ваш профіль створено, але візит ще не записано. У середу, 16 грудня, є вільні місця о 13:20 або о 15:40, лікарка говорить польською. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Чудово, тоді середа, шістнадцятого грудня, о тринадцятій двадцять, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Чудово, пані Юліє. Отже: середа, 16 грудня, о 13:20, лікарка Agnieszka Wiecmarińska, клініка Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Записати вас на цей час? Скажіть, будь ласка, так чи ні.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, будь ласка, запишіть мене."
+  },
+  {
+   "type": "agent",
+   "text": "Записую вас, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06812",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06812",
+    "start": "2026-12-16T13:20",
+    "weekday": "Wednesday",
+    "relative_day": "in 8 days",
+    "specialty": "ophthalmologist",
+    "doctor": "lek. Agnieszka Wiecmarińska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, пані Юліє, візит записано: середа, 16 грудня, о 13:20, Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше нічого не потрібно. Дуже дякую, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1985-10-15"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S06812"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:20",
+   "send_at": "2026-12-08T10:11"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:20",
+   "send_at": "2026-12-14T13:20"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:20",
+   "send_at": "2026-12-16T10:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Юлія",
+   "last_name": "Грибалюк",
+   "birth_date": "1985-10-15",
+   "phone": "999348518"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked ophthalmologist 2026-12-16 13:20, lek. Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Я хотіла б записатися до окуліста, будь ласка, у Вроцлаві. Це буде перший візит."
+  },
+  {
+   "who": "agent",
+   "text": "Звісно, допоможу записатися до окуліста у Вроцлаві. Скажіть, будь ласка, ваше ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Мене звати [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пані Юліє. Будь ласка, назвіть вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "П'ятнадцяте жовтня тисяча дев'ятсот вісімдесят п'ятого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, зараз перевірю дані, будь ласка, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пані Юліє. Щоб створити новий запис, назвіть, будь ласка, ваш номер телефону."
+  },
+  {
+   "who": "caller",
+   "text": "Так, мій номер: дев'ятсот дев'яносто дев'ять, триста сорок вісім, п'ятсот десять. Ні, пробачте, п'ятсот вісімнадцять."
+  },
+  {
+   "who": "agent",
+   "text": "Перевірю номер: дев'ять, дев'ять, дев'ять, три, чотири, вісім, п'ять, один, вісім. Це правильно?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, усе правильно. Дякую."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, зберігаю ваші дані, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, ваш запис створено. Шукаю вільні місця до окуліста у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пані Юліє, ваш запис створено. Найближчі вільні місця: четвер, 10 грудня, о 14:20 або о 16:40, клініка Jasnolas Wrocław Fabryczna. Лікарка говорить польською мовою. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. Але мені потрібен час між вівторком п'ятнадцятого та середою шістнадцятого грудня, після тринадцятої години. Чи є щось у ці дні?"
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю вільні місця після тринадцятої години."
+  },
+  {
+   "who": "agent",
+   "text": "Уточнюю: ваш профіль створено, але візит ще не записано. У середу, 16 грудня, є вільні місця о 13:20 або о 15:40, лікарка говорить польською. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Чудово, тоді середа, шістнадцятого грудня, о тринадцятій двадцять, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Чудово, пані Юліє. Отже: середа, 16 грудня, о 13:20, лікарка Agnieszka Wiecmarińska, клініка Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Записати вас на цей час? Скажіть, будь ласка, так чи ні."
+  },
+  {
+   "who": "caller",
+   "text": "Так, будь ласка, запишіть мене."
+  },
+  {
+   "who": "agent",
+   "text": "Записую вас, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, пані Юліє, візит записано: середа, 16 грудня, о 13:20, Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше нічого не потрібно. Дуже дякую, до побачення!"
+  }
+ ],
+ "est_seconds": 141.6,
+ "wall_s": 79.7,
+ "usage": {
+  "agent": {
+   "calls": 13,
+   "cost_usd": 0.028414,
+   "input_tokens": 174911,
+   "output_tokens": 8079
+  },
+  "caller": {
+   "calls": 9,
+   "cost_usd": 0.309071,
+   "input_tokens": 84782,
+   "output_tokens": 1038
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C036/caller/0",
+   "raw": {
+    "say": "Добрий день! Я хотіла б записатися до окуліста, будь ласка, у Вроцлаві. Це буде перший візит.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8894,
+    "output_tokens": 120,
+    "cost_usd": 0.032283,
+    "latency_s": 2.401,
+    "api_s": 1.376
+   }
+  },
+  {
+   "key": "C036/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звісно, допоможу записатися до окуліста у Вроцлаві. Скажіть, будь ласка, ваше ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 12402,
+    "output_tokens": 490,
+    "cost_usd": 0.002603,
+    "latency_s": 4.705,
+    "api_s": 2.976
+   }
+  },
+  {
+   "key": "C036/caller/1",
+   "raw": {
+    "say": "Мене звати Юлія Грибалюк.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9007,
+    "output_tokens": 90,
+    "cost_usd": 0.032435,
+    "latency_s": 2.176,
+    "api_s": 1.143
+   }
+  },
+  {
+   "key": "C036/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, пані Юліє. Будь ласка, назвіть вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 12482,
+    "output_tokens": 414,
+    "cost_usd": 0.00183,
+    "latency_s": 3.45,
+    "api_s": 2.448
+   }
+  },
+  {
+   "key": "C036/caller/2",
+   "raw": {
+    "say": "П'ятнадцяте жовтня тисяча дев'ятсот вісімдесят п'ятого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9070,
+    "output_tokens": 111,
+    "cost_usd": 0.032897,
+    "latency_s": 2.714,
+    "api_s": 1.129
+   }
+  },
+  {
+   "key": "C036/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Юлія Грибалюк",
+       "birth_date": "1985-10-15"
+      }
+     }
+    ],
+    "say": "Дякую, зараз перевірю дані, будь ласка, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 12563,
+    "output_tokens": 408,
+    "cost_usd": 0.001843,
+    "latency_s": 3.884,
+    "api_s": 2.627
+   }
+  },
+  {
+   "key": "C036/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, пані Юліє. Щоб створити новий запис, назвіть, будь ласка, ваш номер телефону."
+   },
+   "usage": {
+    "input_tokens": 12666,
+    "output_tokens": 397,
+    "cost_usd": 0.001858,
+    "latency_s": 3.283,
+    "api_s": 2.402
+   }
+  },
+  {
+   "key": "C036/caller/3",
+   "raw": {
+    "say": "Так, мій номер: дев'ятсот дев'яносто дев'ять, триста сорок вісім, п'ятсот десять. Ні, пробачте, п'ятсот вісімнадцять.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9204,
+    "output_tokens": 142,
+    "cost_usd": 0.033743,
+    "latency_s": 2.437,
+    "api_s": 1.391
+   }
+  },
+  {
+   "key": "C036/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перевірю номер: дев'ять, дев'ять, дев'ять, три, чотири, вісім, п'ять, один, вісім. Це правильно?"
+   },
+   "usage": {
+    "input_tokens": 12790,
+    "output_tokens": 696,
+    "cost_usd": 0.002032,
+    "latency_s": 4.966,
+    "api_s": 3.848
+   }
+  },
+  {
+   "key": "C036/caller/4",
+   "raw": {
+    "say": "Так, усе правильно. Дякую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9341,
+    "output_tokens": 132,
+    "cost_usd": 0.034191,
+    "latency_s": 2.611,
+    "api_s": 1.352
+   }
+  },
+  {
+   "key": "C036/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Юлія",
+       "last_name": "Грибалюк",
+       "birth_date": "1985-10-15",
+       "phone": "999348518"
+      }
+     }
+    ],
+    "say": "Дякую, зберігаю ваші дані, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 12870,
+    "output_tokens": 646,
+    "cost_usd": 0.002023,
+    "latency_s": 4.825,
+    "api_s": 3.714
+   }
+  },
+  {
+   "key": "C036/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, ваш запис створено. Шукаю вільні місця до окуліста у Вроцлаві."
+   },
+   "usage": {
+    "input_tokens": 12988,
+    "output_tokens": 469,
+    "cost_usd": 0.001958,
+    "latency_s": 3.574,
+    "api_s": 2.447
+   }
+  },
+  {
+   "key": "C036/agent/4/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, пані Юліє, ваш запис створено. Найближчі вільні місця: четвер, 10 грудня, о 14:20 або о 16:40, клініка Jasnolas Wrocław Fabryczna. Лікарка говорить польською мовою. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13630,
+    "output_tokens": 1033,
+    "cost_usd": 0.002369,
+    "latency_s": 5.989,
+    "api_s": 4.942
+   }
+  },
+  {
+   "key": "C036/caller/5",
+   "raw": {
+    "say": "Дякую. Але мені потрібен час між вівторком п'ятнадцятого та середою шістнадцятого грудня, після тринадцятої години. Чи є щось у ці дні?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9551,
+    "output_tokens": 137,
+    "cost_usd": 0.035081,
+    "latency_s": 2.495,
+    "api_s": 1.436
+   }
+  },
+  {
+   "key": "C036/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю вільні місця після тринадцятої години."
+   },
+   "usage": {
+    "input_tokens": 13805,
+    "output_tokens": 389,
+    "cost_usd": 0.002082,
+    "latency_s": 3.357,
+    "api_s": 2.266
+   }
+  },
+  {
+   "key": "C036/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Уточнюю: ваш профіль створено, але візит ще не записано. У середу, 16 грудня, є вільні місця о 13:20 або о 15:40, лікарка говорить польською. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 14449,
+    "output_tokens": 730,
+    "cost_usd": 0.002381,
+    "latency_s": 4.912,
+    "api_s": 3.756
+   }
+  },
+  {
+   "key": "C036/caller/6",
+   "raw": {
+    "say": "Чудово, тоді середа, шістнадцятого грудня, о тринадцятій двадцять, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9741,
+    "output_tokens": 114,
+    "cost_usd": 0.035611,
+    "latency_s": 2.219,
+    "api_s": 1.132
+   }
+  },
+  {
+   "key": "C036/agent/6/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Чудово, пані Юліє. Отже: середа, 16 грудня, о 13:20, лікарка Agnieszka Wiecmarińska, клініка Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Записати вас на цей час? Скажіть, будь ласка, так чи ні."
+   },
+   "usage": {
+    "input_tokens": 14576,
+    "output_tokens": 1110,
+    "cost_usd": 0.002596,
+    "latency_s": 6.318,
+    "api_s": 5.53
+   }
+  },
+  {
+   "key": "C036/caller/7",
+   "raw": {
+    "say": "Так, будь ласка, запишіть мене.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9917,
+    "output_tokens": 90,
+    "cost_usd": 0.036075,
+    "latency_s": 2.218,
+    "api_s": 1.041
+   }
+  },
+  {
+   "key": "C036/agent/7/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06812",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Записую вас, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 14725,
+    "output_tokens": 412,
+    "cost_usd": 0.002277,
+    "latency_s": 3.389,
+    "api_s": 2.346
+   }
+  },
+  {
+   "key": "C036/agent/7/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, пані Юліє, візит записано: середа, 16 грудня, о 13:20, Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14965,
+    "output_tokens": 885,
+    "cost_usd": 0.002562,
+    "latency_s": 5.396,
+    "api_s": 4.328
+   }
+  },
+  {
+   "key": "C036/caller/8",
+   "raw": {
+    "say": "Ні, більше нічого не потрібно. Дуже дякую, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10057,
+    "output_tokens": 102,
+    "cost_usd": 0.036755,
+    "latency_s": 2.336,
+    "api_s": 1.1
+   }
+  }
+ ]
+}

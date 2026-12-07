@@ -1,0 +1,912 @@
+{
+ "id": "C033",
+ "run": "test-haiku",
+ "story": "new_patient_phone",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ginekologa, w Krakowie. To będzie moja pierwsza wizyta u państwa."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę u ginekologa w Krakowie. Proszę podać imię i nazwisko.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, dobrze. Nazywam się Damian Gawełak."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Jedenasty lipca dwa tysiące drugiego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Damian Gawełak",
+    "birth_date": "2002-07-11"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, założę kartotekę dla nowego pacjenta. Proszę podać numer telefonu do kontaktu.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, numer telefonu. Dziewięćset dziewięćdziesiąt dziewięć, dziewięćset pięćdziesiąt sześć, dziewięćset dziewięćdziesiąt dwa. Nie, przepraszam, dziewięćset dziewięćdziesiąt."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie jestem pewna ostatnich cyfr. Proszę podać numer telefonu jeszcze raz, cyfra po cyfrze.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, powoli. Dziewięć, dziewięć, dziewięć. Dziewięć, pięć, sześć. Dziewięć, dziewięć, zero."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Czy numer to: dziewięć, dziewięć, dziewięć, dziewięć, pięć, sześć, dziewięć, dziewięć, zero?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, wszystko się zgadza. Dziewięćset dziewięćdziesiąt dziewięć, dziewięćset pięćdziesiąt sześć, dziewięćset dziewięćdziesiąt. Tak jest dobrze."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Damianie, zakładam kartotekę. Chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Damian",
+    "last_name": "Gawełak",
+    "birth_date": "2002-07-11",
+    "phone": "999956990"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, kartoteka jest założona. Chwileczkę, szukam wolnych terminów u ginekologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04376",
+      "start": "2026-12-08T12:20",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04490",
+      "start": "2026-12-08T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "gynecologist",
+      "doctor": "lek. Halina Pramilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S04634",
+      "start": "2026-12-08T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to dziś, we wtorek, 8 grudnia, o 12:20 w Podgórzu albo o 13:20 w Bronowicach. Który termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale te terminy mi nie pasują. Ja chciałbym w niedzielę trzynastego albo w poniedziałek czternastego grudnia, rano, przed dwunastą. Czy jest coś takiego?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy rano w niedzielę i poniedziałek.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04527",
+      "start": "2026-12-14T08:40",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Halina Pramilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S04695",
+      "start": "2026-12-14T10:40",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S04697",
+      "start": "2026-12-14T11:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W niedzielę rano terminów nie ma. W poniedziałek, 14 grudnia, mam o 8:40 albo o 10:40, w Nowej Hucie. Który termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę ten pierwszy, na ósmą czterdzieści w poniedziałek. Dziękuję bardzo."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę o potwierdzenie: poniedziałek, 14 grudnia, o 8:40, ginekolog lek. Halina Pramilczyk, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę zarezerwować ten termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę, proszę zarezerwować ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04527",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04527",
+    "start": "2026-12-14T08:40",
+    "weekday": "Monday",
+    "relative_day": "in 6 days",
+    "specialty": "gynecologist",
+    "doctor": "lek. Halina Pramilczyk",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Panie Damianie, wizyta jest zapisana: poniedziałek, 14 grudnia, o 8:40, u ginekolog lek. Haliny Pramilczyk. Adres: Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to już wszystko. Bardzo dziękuję za pomoc. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "2002-07-11"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S04527"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:40",
+   "send_at": "2026-12-08T09:36"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:40",
+   "send_at": "2026-12-12T08:40"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:40",
+   "send_at": "2026-12-14T05:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Damian",
+   "last_name": "Gawełak",
+   "birth_date": "2002-07-11",
+   "phone": "999956990"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked gynecologist 2026-12-14 08:40, lek. Halina Pramilczyk, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ginekologa, w Krakowie. To będzie moja pierwsza wizyta u państwa."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę u ginekologa w Krakowie. Proszę podać imię i nazwisko."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, dobrze. Nazywam się [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Jedenasty lipca dwa tysiące drugiego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, założę kartotekę dla nowego pacjenta. Proszę podać numer telefonu do kontaktu."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, numer telefonu. Dziewięćset dziewięćdziesiąt dziewięć, dziewięćset pięćdziesiąt sześć, dziewięćset dziewięćdziesiąt dwa. Nie, przepraszam, dziewięćset dziewięćdziesiąt."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie jestem pewna ostatnich cyfr. Proszę podać numer telefonu jeszcze raz, cyfra po cyfrze."
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, powoli. Dziewięć, dziewięć, dziewięć. Dziewięć, pięć, sześć. Dziewięć, dziewięć, zero."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Czy numer to: dziewięć, dziewięć, dziewięć, dziewięć, pięć, sześć, dziewięć, dziewięć, zero?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, wszystko się zgadza. Dziewięćset dziewięćdziesiąt dziewięć, dziewięćset pięćdziesiąt sześć, dziewięćset dziewięćdziesiąt. Tak jest dobrze."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Damianie, zakładam kartotekę. Chwileczkę."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, kartoteka jest założona. Chwileczkę, szukam wolnych terminów u ginekologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to dziś, we wtorek, 8 grudnia, o 12:20 w Podgórzu albo o 13:20 w Bronowicach. Który termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale te terminy mi nie pasują. Ja chciałbym w niedzielę trzynastego albo w poniedziałek czternastego grudnia, rano, przed dwunastą. Czy jest coś takiego?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy rano w niedzielę i poniedziałek."
+  },
+  {
+   "who": "agent",
+   "text": "W niedzielę rano terminów nie ma. W poniedziałek, 14 grudnia, mam o 8:40 albo o 10:40, w Nowej Hucie. Który termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę ten pierwszy, na ósmą czterdzieści w poniedziałek. Dziękuję bardzo."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę o potwierdzenie: poniedziałek, 14 grudnia, o 8:40, ginekolog lek. Halina Pramilczyk, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę zarezerwować ten termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę, proszę zarezerwować ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Panie Damianie, wizyta jest zapisana: poniedziałek, 14 grudnia, o 8:40, u ginekolog lek. Haliny Pramilczyk. Adres: Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to już wszystko. Bardzo dziękuję za pomoc. Do widzenia."
+  }
+ ],
+ "est_seconds": 153.6,
+ "wall_s": 93.3,
+ "usage": {
+  "agent": {
+   "calls": 14,
+   "cost_usd": 0.030712,
+   "input_tokens": 189247,
+   "output_tokens": 8690
+  },
+  "caller": {
+   "calls": 10,
+   "cost_usd": 0.349312,
+   "input_tokens": 95003,
+   "output_tokens": 1357
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C033/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do ginekologa, w Krakowie. To będzie moja pierwsza wizyta u państwa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8877,
+    "output_tokens": 127,
+    "cost_usd": 0.032351,
+    "latency_s": 2.402,
+    "api_s": 1.206
+   }
+  },
+  {
+   "key": "C033/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę u ginekologa w Krakowie. Proszę podać imię i nazwisko."
+   },
+   "usage": {
+    "input_tokens": 12408,
+    "output_tokens": 490,
+    "cost_usd": 0.002604,
+    "latency_s": 4.442,
+    "api_s": 3.356
+   }
+  },
+  {
+   "key": "C033/caller/1",
+   "raw": {
+    "say": "Tak, dobrze. Nazywam się Damian Gawełak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8987,
+    "output_tokens": 98,
+    "cost_usd": 0.032501,
+    "latency_s": 2.157,
+    "api_s": 1.058
+   }
+  },
+  {
+   "key": "C033/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12487,
+    "output_tokens": 358,
+    "cost_usd": 0.001803,
+    "latency_s": 3.615,
+    "api_s": 2.602
+   }
+  },
+  {
+   "key": "C033/caller/2",
+   "raw": {
+    "say": "Jedenasty lipca dwa tysiące drugiego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9048,
+    "output_tokens": 97,
+    "cost_usd": 0.032735,
+    "latency_s": 2.836,
+    "api_s": 1.078
+   }
+  },
+  {
+   "key": "C033/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Damian Gawełak",
+       "birth_date": "2002-07-11"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 12544,
+    "output_tokens": 279,
+    "cost_usd": 0.001774,
+    "latency_s": 2.972,
+    "api_s": 2.0
+   }
+  },
+  {
+   "key": "C033/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, założę kartotekę dla nowego pacjenta. Proszę podać numer telefonu do kontaktu."
+   },
+   "usage": {
+    "input_tokens": 12635,
+    "output_tokens": 560,
+    "cost_usd": 0.001933,
+    "latency_s": 5.012,
+    "api_s": 3.725
+   }
+  },
+  {
+   "key": "C033/caller/3",
+   "raw": {
+    "say": "Tak, numer telefonu. Dziewięćset dziewięćdziesiąt dziewięć, dziewięćset pięćdziesiąt sześć, dziewięćset dziewięćdziesiąt dwa. Nie, przepraszam, dziewięćset dziewięćdziesiąt.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9159,
+    "output_tokens": 177,
+    "cost_usd": 0.033979,
+    "latency_s": 3.63,
+    "api_s": 1.512
+   }
+  },
+  {
+   "key": "C033/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie jestem pewna ostatnich cyfr. Proszę podać numer telefonu jeszcze raz, cyfra po cyfrze."
+   },
+   "usage": {
+    "input_tokens": 12795,
+    "output_tokens": 534,
+    "cost_usd": 0.001952,
+    "latency_s": 4.476,
+    "api_s": 3.323
+   }
+  },
+  {
+   "key": "C033/caller/4",
+   "raw": {
+    "say": "Dobrze, powoli. Dziewięć, dziewięć, dziewięć. Dziewięć, pięć, sześć. Dziewięć, dziewięć, zero.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9334,
+    "output_tokens": 134,
+    "cost_usd": 0.034249,
+    "latency_s": 2.563,
+    "api_s": 1.544
+   }
+  },
+  {
+   "key": "C033/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Czy numer to: dziewięć, dziewięć, dziewięć, dziewięć, pięć, sześć, dziewięć, dziewięć, zero?"
+   },
+   "usage": {
+    "input_tokens": 12924,
+    "output_tokens": 686,
+    "cost_usd": 0.002054,
+    "latency_s": 5.189,
+    "api_s": 4.119
+   }
+  },
+  {
+   "key": "C033/caller/5",
+   "raw": {
+    "say": "Tak, wszystko się zgadza. Dziewięćset dziewięćdziesiąt dziewięć, dziewięćset pięćdziesiąt sześć, dziewięćset dziewięćdziesiąt. Tak jest dobrze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9471,
+    "output_tokens": 248,
+    "cost_usd": 0.035937,
+    "latency_s": 3.324,
+    "api_s": 1.936
+   }
+  },
+  {
+   "key": "C033/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Damian",
+       "last_name": "Gawełak",
+       "birth_date": "2002-07-11",
+       "phone": "999956990"
+      }
+     }
+    ],
+    "say": "Dziękuję, Panie Damianie, zakładam kartotekę. Chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 13083,
+    "output_tokens": 805,
+    "cost_usd": 0.002145,
+    "latency_s": 5.272,
+    "api_s": 4.178
+   }
+  },
+  {
+   "key": "C033/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Dziękuję, kartoteka jest założona. Chwileczkę, szukam wolnych terminów u ginekologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 13210,
+    "output_tokens": 632,
+    "cost_usd": 0.002084,
+    "latency_s": 5.105,
+    "api_s": 3.516
+   }
+  },
+  {
+   "key": "C033/agent/5/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to dziś, we wtorek, 8 grudnia, o 12:20 w Podgórzu albo o 13:20 w Bronowicach. Który termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13824,
+    "output_tokens": 920,
+    "cost_usd": 0.002351,
+    "latency_s": 6.619,
+    "api_s": 4.989
+   }
+  },
+  {
+   "key": "C033/caller/6",
+   "raw": {
+    "say": "Przepraszam, ale te terminy mi nie pasują. Ja chciałbym w niedzielę trzynastego albo w poniedziałek czternastego grudnia, rano, przed dwunastą. Czy jest coś takiego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9745,
+    "output_tokens": 154,
+    "cost_usd": 0.036093,
+    "latency_s": 2.382,
+    "api_s": 1.436
+   }
+  },
+  {
+   "key": "C033/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy rano w niedzielę i poniedziałek."
+   },
+   "usage": {
+    "input_tokens": 13987,
+    "output_tokens": 555,
+    "cost_usd": 0.002201,
+    "latency_s": 4.634,
+    "api_s": 3.503
+   }
+  },
+  {
+   "key": "C033/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W niedzielę rano terminów nie ma. W poniedziałek, 14 grudnia, mam o 8:40 albo o 10:40, w Nowej Hucie. Który termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 14613,
+    "output_tokens": 730,
+    "cost_usd": 0.002414,
+    "latency_s": 5.131,
+    "api_s": 3.914
+   }
+  },
+  {
+   "key": "C033/caller/7",
+   "raw": {
+    "say": "Poproszę ten pierwszy, na ósmą czterdzieści w poniedziałek. Dziękuję bardzo.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9956,
+    "output_tokens": 117,
+    "cost_usd": 0.036567,
+    "latency_s": 2.568,
+    "api_s": 1.515
+   }
+  },
+  {
+   "key": "C033/agent/7/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę o potwierdzenie: poniedziałek, 14 grudnia, o 8:40, ginekolog lek. Halina Pramilczyk, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę zarezerwować ten termin?"
+   },
+   "usage": {
+    "input_tokens": 14740,
+    "output_tokens": 769,
+    "cost_usd": 0.002459,
+    "latency_s": 5.138,
+    "api_s": 4.033
+   }
+  },
+  {
+   "key": "C033/caller/8",
+   "raw": {
+    "say": "Tak, poproszę, proszę zarezerwować ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 10119,
+    "output_tokens": 97,
+    "cost_usd": 0.037019,
+    "latency_s": 2.501,
+    "api_s": 1.035
+   }
+  },
+  {
+   "key": "C033/agent/8/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04527",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 14880,
+    "output_tokens": 606,
+    "cost_usd": 0.002405,
+    "latency_s": 4.155,
+    "api_s": 3.198
+   }
+  },
+  {
+   "key": "C033/agent/8/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Panie Damianie, wizyta jest zapisana: poniedziałek, 14 grudnia, o 8:40, u ginekolog lek. Haliny Pramilczyk. Adres: Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15117,
+    "output_tokens": 766,
+    "cost_usd": 0.002533,
+    "latency_s": 4.989,
+    "api_s": 4.07
+   }
+  },
+  {
+   "key": "C033/caller/9",
+   "raw": {
+    "say": "Nie, to już wszystko. Bardzo dziękuję za pomoc. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10307,
+    "output_tokens": 108,
+    "cost_usd": 0.037881,
+    "latency_s": 2.13,
+    "api_s": 1.026
+   }
+  }
+ ]
+}

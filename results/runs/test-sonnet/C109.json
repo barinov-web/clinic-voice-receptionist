@@ -1,0 +1,226 @@
+{
+ "id": "C109",
+ "run": "test-sonnet",
+ "story": "results_request",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, dzwonię w sprawie wyników badań krwi z zeszłego tygodnia. Chciałbym wiedzieć, czy już są."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wyników nie podajemy przez telefon. Są w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem, ale mam tylko krótką przerwę w pracy. Nie dałoby się chociaż sprawdzić, czy wyniki już są gotowe? Nie muszę znać wartości."
+  },
+  {
+   "type": "agent",
+   "text": "Niestety nie mam wglądu w wyniki ani w to, czy są gotowe. Najszybciej sprawdzi Pan to w portalu Jasnolas Online. Czy połączyć z rejestracją?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, nie trzeba łączyć. Sprawdzę w portalu. Dzięki, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, dzwonię w sprawie wyników badań krwi z zeszłego tygodnia. Chciałbym wiedzieć, czy już są."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Wyników nie podajemy przez telefon. Są w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem, ale mam tylko krótką przerwę w pracy. Nie dałoby się chociaż sprawdzić, czy wyniki już są gotowe? Nie muszę znać wartości."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety nie mam wglądu w wyniki ani w to, czy są gotowe. Najszybciej sprawdzi Pan to w portalu Jasnolas Online. Czy połączyć z rejestracją?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, nie trzeba łączyć. Sprawdzę w portalu. Dzięki, do widzenia."
+  }
+ ],
+ "est_seconds": 54.4,
+ "wall_s": 23.1,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.11959,
+   "input_tokens": 37749,
+   "output_tokens": 685
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068918,
+   "input_tokens": 26661,
+   "output_tokens": 393
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C109/caller/0",
+   "raw": {
+    "say": "Dzień dobry, dzwonię w sprawie wyników badań krwi z zeszłego tygodnia. Chciałbym wiedzieć, czy już są.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8722,
+    "output_tokens": 130,
+    "cost_usd": 0.002176,
+    "latency_s": 3.383,
+    "api_s": 1.244
+   }
+  },
+  {
+   "key": "C109/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12374,
+    "output_tokens": 196,
+    "cost_usd": 0.04894,
+    "latency_s": 3.145,
+    "api_s": 1.867
+   }
+  },
+  {
+   "key": "C109/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wyników nie podajemy przez telefon. Są w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 12611,
+    "output_tokens": 168,
+    "cost_usd": 0.034254,
+    "latency_s": 4.756,
+    "api_s": 1.583
+   }
+  },
+  {
+   "key": "C109/caller/1",
+   "raw": {
+    "say": "Rozumiem, ale mam tylko krótką przerwę w pracy. Nie dałoby się chociaż sprawdzić, czy wyniki już są gotowe? Nie muszę znać wartości.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8890,
+    "output_tokens": 144,
+    "cost_usd": 0.033178,
+    "latency_s": 3.624,
+    "api_s": 2.085
+   }
+  },
+  {
+   "key": "C109/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety nie mam wglądu w wyniki ani w to, czy są gotowe. Najszybciej sprawdzi Pan to w portalu Jasnolas Online. Czy połączyć z rejestracją?"
+   },
+   "usage": {
+    "input_tokens": 12764,
+    "output_tokens": 321,
+    "cost_usd": 0.036396,
+    "latency_s": 4.959,
+    "api_s": 2.904
+   }
+  },
+  {
+   "key": "C109/caller/2",
+   "raw": {
+    "say": "Nie, dziękuję, nie trzeba łączyć. Sprawdzę w portalu. Dzięki, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9049,
+    "output_tokens": 119,
+    "cost_usd": 0.033564,
+    "latency_s": 3.198,
+    "api_s": 1.675
+   }
+  }
+ ]
+}

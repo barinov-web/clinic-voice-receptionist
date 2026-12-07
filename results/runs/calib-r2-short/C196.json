@@ -1,0 +1,175 @@
+{
+ "id": "C196",
+ "run": "calib-r2-short",
+ "story": "preparation",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Подскажите, пожалуйста, как подготовиться к сдаче анализов крови? И нужно ли для этого записываться?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну секунду, сейчас проверю информацию про подготовку к анализу крови.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "blood_test"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "blood_test",
+    "entry": {
+     "pl": "Na badania krwi proszę przyjść na czczo, 8-12 godzin bez jedzenia. Pobrania krwi bez zapisów: poniedziałek-piątek 7:30-10:30, w każdej placówce.",
+     "en": "Come fasting for blood tests, 8-12 hours without food. Blood samples are taken without an appointment: Monday to Friday 7:30-10:30, in every clinic."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Для анализа крови приходите натощак, не ешьте за 8–12 часов до взятия. Записываться не нужно: кровь берут без записи, с понедельника по пятницу, с 7:30 до 10:30, во всех наших клиниках.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Понятно, спасибо большое. Записываться не нужно, это главное. Всего доброго, до свидания."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Подскажите, пожалуйста, как подготовиться к сдаче анализов крови? И нужно ли для этого записываться?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну секунду, сейчас проверю информацию про подготовку к анализу крови."
+  },
+  {
+   "who": "agent",
+   "text": "Для анализа крови приходите натощак, не ешьте за 8–12 часов до взятия. Записываться не нужно: кровь берут без записи, с понедельника по пятницу, с 7:30 до 10:30, во всех наших клиниках."
+  },
+  {
+   "who": "caller",
+   "text": "Понятно, спасибо большое. Записываться не нужно, это главное. Всего доброго, до свидания."
+  }
+ ],
+ "est_seconds": 41.2,
+ "wall_s": 12.3,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004426,
+   "input_tokens": 24648,
+   "output_tokens": 904
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035056,
+   "input_tokens": 17582,
+   "output_tokens": 236
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C196/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Подскажите, пожалуйста, как подготовиться к сдаче анализов крови? И нужно ли для этого записываться?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8696,
+    "output_tokens": 125,
+    "cost_usd": 0.002123,
+    "latency_s": 2.24,
+    "api_s": 1.21
+   }
+  },
+  {
+   "key": "C196/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "blood_test"
+      }
+     }
+    ],
+    "say": "Одну секунду, сейчас проверю информацию про подготовку к анализу крови."
+   },
+   "usage": {
+    "input_tokens": 12196,
+    "output_tokens": 264,
+    "cost_usd": 0.002449,
+    "latency_s": 3.035,
+    "api_s": 1.981
+   }
+  },
+  {
+   "key": "C196/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Для анализа крови приходите натощак, не ешьте за 8–12 часов до взятия. Записываться не нужно: кровь берут без записи, с понедельника по пятницу, с 7:30 до 10:30, во всех наших клиниках."
+   },
+   "usage": {
+    "input_tokens": 12452,
+    "output_tokens": 640,
+    "cost_usd": 0.001977,
+    "latency_s": 4.756,
+    "api_s": 3.73
+   }
+  },
+  {
+   "key": "C196/caller/1",
+   "raw": {
+    "say": "Понятно, спасибо большое. Записываться не нужно, это главное. Всего доброго, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8886,
+    "output_tokens": 111,
+    "cost_usd": 0.032933,
+    "latency_s": 2.312,
+    "api_s": 1.201
+   }
+  }
+ ]
+}

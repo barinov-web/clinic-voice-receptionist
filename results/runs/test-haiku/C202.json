@@ -1,0 +1,227 @@
+{
+ "id": "C202",
+ "run": "test-haiku",
+ "story": "clinic_info",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, чи клініка Старе Місто працює в суботу?"
+  },
+  {
+   "type": "agent",
+   "text": "Клініка Старе Місто є у Вроцлаві та в Кракові. У якому місті вас цікавить субота?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "У Кракові, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю графік роботи краківської клініки Старе Місто.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-SM",
+    "entry": {
+     "en": "Jasnolas Kraków Stare Miasto: ul. Wrzosowego Wzgórza 7, Kraków. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Kraków",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "У краківській клініці Старе Місто в суботу працюємо з 8:00 до 14:00. Чи хочете записатися на прийом?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, записуватися не треба. Мені тільки хотілося дізнатися графік. Дякую вам, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, чи клініка Старе Місто працює в суботу?"
+  },
+  {
+   "who": "agent",
+   "text": "Клініка Старе Місто є у Вроцлаві та в Кракові. У якому місті вас цікавить субота?"
+  },
+  {
+   "who": "caller",
+   "text": "У Кракові, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю графік роботи краківської клініки Старе Місто."
+  },
+  {
+   "who": "agent",
+   "text": "У краківській клініці Старе Місто в суботу працюємо з 8:00 до 14:00. Чи хочете записатися на прийом?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, записуватися не треба. Мені тільки хотілося дізнатися графік. Дякую вам, до побачення."
+  }
+ ],
+ "est_seconds": 43.6,
+ "wall_s": 19.8,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006229,
+   "input_tokens": 37571,
+   "output_tokens": 1177
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.097557,
+   "input_tokens": 26452,
+   "output_tokens": 317
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C202/caller/0",
+   "raw": {
+    "say": "Добрий день. Підкажіть, будь ласка, чи клініка Старе Місто працює в суботу?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8718,
+    "output_tokens": 111,
+    "cost_usd": 0.032175,
+    "latency_s": 4.266,
+    "api_s": 3.203
+   }
+  },
+  {
+   "key": "C202/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Клініка Старе Місто є у Вроцлаві та в Кракові. У якому місті вас цікавить субота?"
+   },
+   "usage": {
+    "input_tokens": 12402,
+    "output_tokens": 537,
+    "cost_usd": 0.002626,
+    "latency_s": 4.751,
+    "api_s": 3.63
+   }
+  },
+  {
+   "key": "C202/caller/1",
+   "raw": {
+    "say": "У Кракові, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8811,
+    "output_tokens": 86,
+    "cost_usd": 0.032297,
+    "latency_s": 1.954,
+    "api_s": 0.965
+   }
+  },
+  {
+   "key": "C202/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "KRK-SM"
+      }
+     }
+    ],
+    "say": "Зараз перевірю графік роботи краківської клініки Старе Місто."
+   },
+   "usage": {
+    "input_tokens": 12467,
+    "output_tokens": 314,
+    "cost_usd": 0.001775,
+    "latency_s": 3.301,
+    "api_s": 2.301
+   }
+  },
+  {
+   "key": "C202/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "У краківській клініці Старе Місто в суботу працюємо з 8:00 до 14:00. Чи хочете записатися на прийом?"
+   },
+   "usage": {
+    "input_tokens": 12702,
+    "output_tokens": 326,
+    "cost_usd": 0.001828,
+    "latency_s": 3.176,
+    "api_s": 2.173
+   }
+  },
+  {
+   "key": "C202/caller/2",
+   "raw": {
+    "say": "Ні, дякую, записуватися не треба. Мені тільки хотілося дізнатися графік. Дякую вам, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8923,
+    "output_tokens": 120,
+    "cost_usd": 0.033085,
+    "latency_s": 2.324,
+    "api_s": 1.167
+   }
+  }
+ ]
+}

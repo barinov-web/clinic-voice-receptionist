@@ -1,0 +1,810 @@
+{
+ "id": "C223",
+ "run": "loop-test",
+ "story": "elderly_slow",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałabym się zapisać do okulisty w Krakowie.",
+   "said": "Dzień dobry... chciałabym się zapisać do okulisty. W Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u okulisty w Krakowie. Na który dzień albo w jakim terminie chciałaby Pani przyjść?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "YYY, między wtorkiem 15 a czwartkiem 17 grudnia, o której godzinie, to mi jedno.",
+   "said": "Yyy... między wtorkiem piętnastego a czwartkiem siedemnastego grudnia. O której godzinie, to mi jedno."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u okulisty w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-17"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S06609",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe wolne terminy to wtorek, 15 grudnia, o 14:20 albo o 17:40, w Jasnolas Kraków Podgórze, u doktora Piotra Jedlinika. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, mogłaby pani powtórzyć datę? Nie dosłyszałam.",
+   "said": "Przepraszam... mogłaby Pani powtórzyć datę? Nie dosłyszałam."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, powtórzę. Wtorek, 15 grudnia, o 14:20 albo o 17:40, u doktora Piotra Jedlinika. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Aha, to ten pierwszy, 14.20, poproszę.",
+   "said": "Aha... to ten pierwszy, czternasta dwadzieścia. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik, Jasnolas Kraków Podgórze. Czy to się Pani zgadza?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się. Dziękuję.",
+   "said": "Tak... zgadza się. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, przygotuję tę wizytę. Proszę podać imię i nazwisko pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Elżbieta Pękaliec",
+   "said": "Elżbieta Pękaliec."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Elżbieto. Proszę podać datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "4 grudnia 1946.",
+   "said": "Czwartego grudnia... tysiąc dziewięćset czterdziestego szóstego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Elżbieta Pękaliec",
+    "birth_date": "1946-12-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06599",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06599",
+    "start": "2026-12-15T14:20",
+    "weekday": "Tuesday",
+    "relative_day": "in 7 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Piotr Jedlinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc, Pani Elżbieto?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko, do widzenia.",
+   "said": "Nie, dziękuję... to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0556",
+   "slot_id": "S06599"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-08T14:06"
+  },
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-13T14:20"
+  },
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-15T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0556"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ophthalmologist 2026-12-15 14:20, dr n. med. Piotr Jedlinik, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałabym się zapisać do okulisty w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u okulisty w Krakowie. Na który dzień albo w jakim terminie chciałaby Pani przyjść?"
+  },
+  {
+   "who": "caller",
+   "text": "YYY, między wtorkiem 15 a czwartkiem 17 grudnia, o której godzinie, to mi jedno."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u okulisty w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe wolne terminy to wtorek, 15 grudnia, o 14:20 albo o 17:40, w Jasnolas Kraków Podgórze, u doktora Piotra Jedlinika. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, mogłaby pani powtórzyć datę? Nie dosłyszałam."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, powtórzę. Wtorek, 15 grudnia, o 14:20 albo o 17:40, u doktora Piotra Jedlinika. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Aha, to ten pierwszy, 14.20, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik, Jasnolas Kraków Podgórze. Czy to się Pani zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, przygotuję tę wizytę. Proszę podać imię i nazwisko pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]"
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Elżbieto. Proszę podać datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "4 grudnia 1946."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc, Pani Elżbieto?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko, do widzenia."
+  }
+ ],
+ "est_seconds": 100.4,
+ "wall_s": 92.3,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.020173,
+   "input_tokens": 131426,
+   "output_tokens": 5278
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.24064,
+   "input_tokens": 73738,
+   "output_tokens": 823
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C223/caller/0",
+   "raw": {
+    "say": "Dzień dobry... chciałabym się zapisać do okulisty. W Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8779,
+    "output_tokens": 105,
+    "cost_usd": 0.001932,
+    "latency_s": 2.556,
+    "api_s": 1.289
+   }
+  },
+  {
+   "key": "C223/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę u okulisty w Krakowie. Na który dzień albo w jakim terminie chciałaby Pani przyjść?"
+   },
+   "usage": {
+    "input_tokens": 12392,
+    "output_tokens": 656,
+    "cost_usd": 0.001931,
+    "latency_s": 6.345,
+    "api_s": 4.364
+   }
+  },
+  {
+   "key": "C223/caller/1",
+   "raw": {
+    "say": "Yyy... między wtorkiem piętnastego a czwartkiem siedemnastego grudnia. O której godzinie, to mi jedno.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8884,
+    "output_tokens": 123,
+    "cost_usd": 0.032722,
+    "latency_s": 2.621,
+    "api_s": 1.41
+   }
+  },
+  {
+   "key": "C223/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u okulisty w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12506,
+    "output_tokens": 371,
+    "cost_usd": 0.001812,
+    "latency_s": 3.349,
+    "api_s": 2.254
+   }
+  },
+  {
+   "key": "C223/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe wolne terminy to wtorek, 15 grudnia, o 14:20 albo o 17:40, w Jasnolas Kraków Podgórze, u doktora Piotra Jedlinika. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 12952,
+    "output_tokens": 727,
+    "cost_usd": 0.002079,
+    "latency_s": 5.382,
+    "api_s": 4.255
+   }
+  },
+  {
+   "key": "C223/caller/2",
+   "raw": {
+    "say": "Przepraszam... mogłaby Pani powtórzyć datę? Nie dosłyszałam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9076,
+    "output_tokens": 109,
+    "cost_usd": 0.03335,
+    "latency_s": 2.566,
+    "api_s": 1.184
+   }
+  },
+  {
+   "key": "C223/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, powtórzę. Wtorek, 15 grudnia, o 14:20 albo o 17:40, u doktora Piotra Jedlinika. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13083,
+    "output_tokens": 517,
+    "cost_usd": 0.002,
+    "latency_s": 4.307,
+    "api_s": 3.141
+   }
+  },
+  {
+   "key": "C223/caller/3",
+   "raw": {
+    "say": "Aha... to ten pierwszy, czternasta dwadzieścia. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9195,
+    "output_tokens": 105,
+    "cost_usd": 0.033786,
+    "latency_s": 2.287,
+    "api_s": 1.201
+   }
+  },
+  {
+   "key": "C223/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik, Jasnolas Kraków Podgórze. Czy to się Pani zgadza?"
+   },
+   "usage": {
+    "input_tokens": 13187,
+    "output_tokens": 728,
+    "cost_usd": 0.002126,
+    "latency_s": 5.242,
+    "api_s": 4.206
+   }
+  },
+  {
+   "key": "C223/caller/4",
+   "raw": {
+    "say": "Tak... zgadza się. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9311,
+    "output_tokens": 91,
+    "cost_usd": 0.03411,
+    "latency_s": 2.111,
+    "api_s": 1.023
+   }
+  },
+  {
+   "key": "C223/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, przygotuję tę wizytę. Proszę podać imię i nazwisko pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13286,
+    "output_tokens": 525,
+    "cost_usd": 0.002045,
+    "latency_s": 4.502,
+    "api_s": 3.263
+   }
+  },
+  {
+   "key": "C223/caller/5",
+   "raw": {
+    "say": "Elżbieta Pękaliec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9382,
+    "output_tokens": 87,
+    "cost_usd": 0.034354,
+    "latency_s": 3.67,
+    "api_s": 2.544
+   }
+  },
+  {
+   "key": "C223/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Elżbieto. Proszę podać datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13349,
+    "output_tokens": 311,
+    "cost_usd": 0.00195,
+    "latency_s": 3.441,
+    "api_s": 2.241
+   }
+  },
+  {
+   "key": "C223/caller/6",
+   "raw": {
+    "say": "Czwartego grudnia... tysiąc dziewięćset czterdziestego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9447,
+    "output_tokens": 106,
+    "cost_usd": 0.034804,
+    "latency_s": 2.312,
+    "api_s": 1.247
+   }
+  },
+  {
+   "key": "C223/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Elżbieta Pękaliec",
+       "birth_date": "1946-12-04"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13409,
+    "output_tokens": 369,
+    "cost_usd": 0.001991,
+    "latency_s": 3.406,
+    "api_s": 2.23
+   }
+  },
+  {
+   "key": "C223/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06599",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 13512,
+    "output_tokens": 522,
+    "cost_usd": 0.002088,
+    "latency_s": 4.297,
+    "api_s": 3.101
+   }
+  },
+  {
+   "key": "C223/agent/6/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc, Pani Elżbieto?"
+   },
+   "usage": {
+    "input_tokens": 13750,
+    "output_tokens": 552,
+    "cost_usd": 0.002151,
+    "latency_s": 4.401,
+    "api_s": 3.181
+   }
+  },
+  {
+   "key": "C223/caller/7",
+   "raw": {
+    "say": "Nie, dziękuję... to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9664,
+    "output_tokens": 97,
+    "cost_usd": 0.035582,
+    "latency_s": 2.239,
+    "api_s": 1.08
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry... chciałabym się zapisać do okulisty. W Krakowie.",
+   "heard": "Dzień dobry, chciałabym się zapisać do okulisty w Krakowie.",
+   "asr_s": 3.306,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.47,
+   "speaker": 1,
+   "tts_caller_s": 1.291
+  },
+  {
+   "turn": 1,
+   "said": "Yyy... między wtorkiem piętnastego a czwartkiem siedemnastego grudnia. O której godzinie, to mi jedno.",
+   "heard": "YYY, między wtorkiem 15 a czwartkiem 17 grudnia, o której godzinie, to mi jedno.",
+   "asr_s": 2.132,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 7.68,
+   "speaker": 1,
+   "tts_caller_s": 1.002
+  },
+  {
+   "turn": 2,
+   "said": "Przepraszam... mogłaby Pani powtórzyć datę? Nie dosłyszałam.",
+   "heard": "Przepraszam, mogłaby pani powtórzyć datę? Nie dosłyszałam.",
+   "asr_s": 1.949,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.47,
+   "speaker": 1,
+   "tts_caller_s": 0.955
+  },
+  {
+   "turn": 3,
+   "said": "Aha... to ten pierwszy, czternasta dwadzieścia. Poproszę.",
+   "heard": "Aha, to ten pierwszy, 14.20, poproszę.",
+   "asr_s": 2.147,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.4,
+   "speaker": 1,
+   "tts_caller_s": 0.969
+  },
+  {
+   "turn": 4,
+   "said": "Tak... zgadza się. Dziękuję.",
+   "heard": "Tak, zgadza się. Dziękuję.",
+   "asr_s": 3.555,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 2.53,
+   "speaker": 1,
+   "tts_caller_s": 0.933
+  },
+  {
+   "turn": 5,
+   "said": "Elżbieta Pękaliec.",
+   "heard": "Elżbieta Pękaliec",
+   "asr_s": 1.598,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 1.65,
+   "speaker": 1,
+   "tts_caller_s": 0.948
+  },
+  {
+   "turn": 6,
+   "said": "Czwartego grudnia... tysiąc dziewięćset czterdziestego szóstego.",
+   "heard": "4 grudnia 1946.",
+   "asr_s": 1.841,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.0,
+   "speaker": 1,
+   "tts_caller_s": 0.96
+  },
+  {
+   "turn": 7,
+   "said": "Nie, dziękuję... to wszystko. Do widzenia.",
+   "heard": "Nie, dziękuję, to wszystko, do widzenia.",
+   "asr_s": 2.089,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.51,
+   "speaker": 1,
+   "tts_caller_s": 0.983
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 3.306,
+   "model_wall_s": 6.345,
+   "model_api_s": 4.364,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.009,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 2.132,
+   "model_wall_s": 3.349,
+   "model_api_s": 2.254,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.944,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.949,
+   "model_wall_s": 4.307,
+   "model_api_s": 3.141,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.945,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 2.147,
+   "model_wall_s": 5.242,
+   "model_api_s": 4.206,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.912,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 3.555,
+   "model_wall_s": 4.502,
+   "model_api_s": 3.263,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.951,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.598,
+   "model_wall_s": 3.441,
+   "model_api_s": 2.241,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.944,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.841,
+   "model_wall_s": 3.406,
+   "model_api_s": 2.23,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.967,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

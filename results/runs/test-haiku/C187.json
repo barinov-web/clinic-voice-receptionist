@@ -1,0 +1,237 @@
+{
+ "id": "C187",
+ "run": "test-haiku",
+ "story": "price_unknown",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałam zapytać, ile u państwa kosztuje USG tarczycy?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam cennik USG tarczycy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "USG tarczycy"
+   },
+   "result": {
+    "found": false,
+    "topic": "price",
+    "subject": "USG tarczycy",
+    "known_subjects": [
+     "cardiologist",
+     "dermatologist",
+     "ekg",
+     "endocrinologist",
+     "ent",
+     "gynecologist",
+     "internist",
+     "mri",
+     "neurologist",
+     "ophthalmologist",
+     "orthopedist",
+     "pediatrician",
+     "usg_abdomen"
+    ],
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Niestety nie mam w systemie ceny USG tarczycy. Czy połączyć Panią z recepcją, która poda aktualną cenę?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Oj, szkoda. A tak mniej więcej, w przybliżeniu, nie wie pani, ile to może kosztować? Ze sto złotych, więcej, mniej?"
+  },
+  {
+   "type": "agent",
+   "text": "Nie chcę podawać przybliżonej kwoty, bo nie mam jej w systemie. Czy przełączyć Panią do recepcji, żeby podano dokładną cenę?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "No dobrze, rozumiem. W takim razie nie trzeba łączyć, zadzwonię jeszcze innym razem. Dziękuję pani bardzo, do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałam zapytać, ile u państwa kosztuje USG tarczycy?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam cennik USG tarczycy."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety nie mam w systemie ceny USG tarczycy. Czy połączyć Panią z recepcją, która poda aktualną cenę?"
+  },
+  {
+   "who": "caller",
+   "text": "Oj, szkoda. A tak mniej więcej, w przybliżeniu, nie wie pani, ile to może kosztować? Ze sto złotych, więcej, mniej?"
+  },
+  {
+   "who": "agent",
+   "text": "Nie chcę podawać przybliżonej kwoty, bo nie mam jej w systemie. Czy przełączyć Panią do recepcji, żeby podano dokładną cenę?"
+  },
+  {
+   "who": "caller",
+   "text": "No dobrze, rozumiem. W takim razie nie trzeba łączyć, zadzwonię jeszcze innym razem. Dziękuję pani bardzo, do widzenia!"
+  }
+ ],
+ "est_seconds": 51.6,
+ "wall_s": 21.8,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006567,
+   "input_tokens": 37722,
+   "output_tokens": 1791
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.098697,
+   "input_tokens": 26563,
+   "output_tokens": 383
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C187/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałam zapytać, ile u państwa kosztuje USG tarczycy?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8715,
+    "output_tokens": 111,
+    "cost_usd": 0.032175,
+    "latency_s": 2.174,
+    "api_s": 1.261
+   }
+  },
+  {
+   "key": "C187/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "USG tarczycy"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam cennik USG tarczycy."
+   },
+   "usage": {
+    "input_tokens": 12402,
+    "output_tokens": 692,
+    "cost_usd": 0.002704,
+    "latency_s": 5.174,
+    "api_s": 4.102
+   }
+  },
+  {
+   "key": "C187/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety nie mam w systemie ceny USG tarczycy. Czy połączyć Panią z recepcją, która poda aktualną cenę?"
+   },
+   "usage": {
+    "input_tokens": 12598,
+    "output_tokens": 519,
+    "cost_usd": 0.001904,
+    "latency_s": 4.232,
+    "api_s": 3.229
+   }
+  },
+  {
+   "key": "C187/caller/1",
+   "raw": {
+    "say": "Oj, szkoda. A tak mniej więcej, w przybliżeniu, nie wie pani, ile to może kosztować? Ze sto złotych, więcej, mniej?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8854,
+    "output_tokens": 135,
+    "cost_usd": 0.032971,
+    "latency_s": 3.171,
+    "api_s": 2.168
+   }
+  },
+  {
+   "key": "C187/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie chcę podawać przybliżonej kwoty, bo nie mam jej w systemie. Czy przełączyć Panią do recepcji, żeby podano dokładną cenę?"
+   },
+   "usage": {
+    "input_tokens": 12722,
+    "output_tokens": 580,
+    "cost_usd": 0.001959,
+    "latency_s": 4.381,
+    "api_s": 3.459
+   }
+  },
+  {
+   "key": "C187/caller/2",
+   "raw": {
+    "say": "No dobrze, rozumiem. W takim razie nie trzeba łączyć, zadzwonię jeszcze innym razem. Dziękuję pani bardzo, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8994,
+    "output_tokens": 137,
+    "cost_usd": 0.033551,
+    "latency_s": 2.697,
+    "api_s": 1.647
+   }
+  }
+ ]
+}

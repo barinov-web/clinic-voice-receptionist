@@ -1,0 +1,176 @@
+{
+ "id": "C182",
+ "run": "calib-r3-short",
+ "story": "price_known",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning. I'm calling to ask about the price of seeing a dermatologist at your clinic. Could you tell me how much it costs?"
+  },
+  {
+   "type": "agent",
+   "text": "Of course, let me check the dermatologist price for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "dermatologist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "dermatologist",
+    "entry": {
+     "pl": "dermatolog: 250 zł",
+     "en": "dermatologist: 250 PLN",
+     "price_pln": 250
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "A dermatologist visit costs 250 PLN. Would you like me to find an appointment for you?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Great, 250 zloty. Thanks a lot, that's all I needed. I don't want to book right now. Have a nice day, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning. I'm calling to ask about the price of seeing a dermatologist at your clinic. Could you tell me how much it costs?"
+  },
+  {
+   "who": "agent",
+   "text": "Of course, let me check the dermatologist price for you."
+  },
+  {
+   "who": "agent",
+   "text": "A dermatologist visit costs 250 PLN. Would you like me to find an appointment for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Great, 250 zloty. Thanks a lot, that's all I needed. I don't want to book right now. Have a nice day, bye!"
+  }
+ ],
+ "est_seconds": 43.2,
+ "wall_s": 10.4,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.00422,
+   "input_tokens": 24922,
+   "output_tokens": 460
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034814,
+   "input_tokens": 17512,
+   "output_tokens": 239
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C182/caller/0",
+   "raw": {
+    "say": "Hi, good morning. I'm calling to ask about the price of seeing a dermatologist at your clinic. Could you tell me how much it costs?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 121,
+    "cost_usd": 0.002083,
+    "latency_s": 2.079,
+    "api_s": 1.122
+   }
+  },
+  {
+   "key": "C182/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "dermatologist"
+      }
+     }
+    ],
+    "say": "Of course, let me check the dermatologist price for you."
+   },
+   "usage": {
+    "input_tokens": 12391,
+    "output_tokens": 211,
+    "cost_usd": 0.002461,
+    "latency_s": 3.097,
+    "api_s": 2.019
+   }
+  },
+  {
+   "key": "C182/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "A dermatologist visit costs 250 PLN. Would you like me to find an appointment for you?"
+   },
+   "usage": {
+    "input_tokens": 12531,
+    "output_tokens": 249,
+    "cost_usd": 0.001759,
+    "latency_s": 2.939,
+    "api_s": 1.868
+   }
+  },
+  {
+   "key": "C182/caller/1",
+   "raw": {
+    "say": "Great, 250 zloty. Thanks a lot, that's all I needed. I don't want to book right now. Have a nice day, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8817,
+    "output_tokens": 118,
+    "cost_usd": 0.032731,
+    "latency_s": 2.306,
+    "api_s": 1.18
+   }
+  }
+ ]
+}

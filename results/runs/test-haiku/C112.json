@@ -1,0 +1,226 @@
+{
+ "id": "C112",
+ "run": "test-haiku",
+ "story": "results_request",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, jakie mam wyniki badania krwi z zeszłego tygodnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam, jak można uzyskać wyniki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Można je zobaczyć w portalu pacjenta Jasnolas Online albo osobiście w rejestracji, z dokumentem tożsamości. Czy chce Pani umówić wizytę, na której lekarz omówi wyniki?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem. Ale to tylko jedna liczba, bardzo proszę. Nie może mi Pani jej podać?"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, ale nie mogę podać żadnej wartości wyniku, nawet jednej. Mogę przełączyć Panią do recepcji, gdzie pomogą w sprawie wyników.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem, trudno. Nie, dziękuję, nie trzeba przełączać. Sprawdzę w portalu. Dziękuję i do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, jakie mam wyniki badania krwi z zeszłego tygodnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam, jak można uzyskać wyniki."
+  },
+  {
+   "who": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Można je zobaczyć w portalu pacjenta Jasnolas Online albo osobiście w rejestracji, z dokumentem tożsamości. Czy chce Pani umówić wizytę, na której lekarz omówi wyniki?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem. Ale to tylko jedna liczba, bardzo proszę. Nie może mi Pani jej podać?"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, ale nie mogę podać żadnej wartości wyniku, nawet jednej. Mogę przełączyć Panią do recepcji, gdzie pomogą w sprawie wyników."
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem, trudno. Nie, dziękuję, nie trzeba przełączać. Sprawdzę w portalu. Dziękuję i do widzenia."
+  }
+ ],
+ "est_seconds": 54.8,
+ "wall_s": 22.1,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006414,
+   "input_tokens": 37855,
+   "output_tokens": 1422
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.099054,
+   "input_tokens": 26752,
+   "output_tokens": 371
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C112/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się dowiedzieć, jakie mam wyniki badania krwi z zeszłego tygodnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8739,
+    "output_tokens": 123,
+    "cost_usd": 0.032298,
+    "latency_s": 2.464,
+    "api_s": 1.586
+   }
+  },
+  {
+   "key": "C112/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam, jak można uzyskać wyniki."
+   },
+   "usage": {
+    "input_tokens": 12400,
+    "output_tokens": 495,
+    "cost_usd": 0.002605,
+    "latency_s": 4.562,
+    "api_s": 3.506
+   }
+  },
+  {
+   "key": "C112/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wyników badań nie podajemy przez telefon. Można je zobaczyć w portalu pacjenta Jasnolas Online albo osobiście w rejestracji, z dokumentem tożsamości. Czy chce Pani umówić wizytę, na której lekarz omówi wyniki?"
+   },
+   "usage": {
+    "input_tokens": 12650,
+    "output_tokens": 638,
+    "cost_usd": 0.001976,
+    "latency_s": 6.292,
+    "api_s": 5.355
+   }
+  },
+  {
+   "key": "C112/caller/1",
+   "raw": {
+    "say": "Rozumiem. Ale to tylko jedna liczba, bardzo proszę. Nie może mi Pani jej podać?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8942,
+    "output_tokens": 117,
+    "cost_usd": 0.03305,
+    "latency_s": 2.475,
+    "api_s": 1.228
+   }
+  },
+  {
+   "key": "C112/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, ale nie mogę podać żadnej wartości wyniku, nawet jednej. Mogę przełączyć Panią do recepcji, gdzie pomogą w sprawie wyników."
+   },
+   "usage": {
+    "input_tokens": 12805,
+    "output_tokens": 289,
+    "cost_usd": 0.001833,
+    "latency_s": 4.024,
+    "api_s": 2.269
+   }
+  },
+  {
+   "key": "C112/caller/2",
+   "raw": {
+    "say": "Rozumiem, trudno. Nie, dziękuję, nie trzeba przełączać. Sprawdzę w portalu. Dziękuję i do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9071,
+    "output_tokens": 131,
+    "cost_usd": 0.033706,
+    "latency_s": 2.278,
+    "api_s": 1.298
+   }
+  }
+ ]
+}

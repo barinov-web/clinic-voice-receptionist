@@ -98,6 +98,20 @@ def run(run_name: str, out_name: str, per_lang: int = 60, auto_detect: bool = Tr
     return summary
 
 
+def rescore(out_name: str) -> dict:
+    """Score the saved transcripts again (after a change to the scoring), without new audio."""
+    path = RESULTS_DIR / "asr" / f"{out_name}.json"
+    d = json.loads(path.read_text("utf-8"))
+    for row in d["items"]:
+        for r in row["results"].values():
+            r["word_errors"], r["words"] = audio.wer(audio.words(row["text"], row["lang"]),
+                                                    audio.words(r["hyp"], row["lang"]))
+            r["entities"] = audio.entity_checks(row["text"], r["hyp"], row["lang"], row["facts"])
+    d["summary"] = summarize(d["items"])
+    path.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    return d["summary"]
+
+
 def summarize(res: list[dict]) -> dict:
     keys = sorted({k for r in res for k in r["results"]})
     out = {}

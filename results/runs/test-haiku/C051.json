@@ -1,0 +1,516 @@
+{
+ "id": "C051",
+ "run": "test-haiku",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałbym umówić wizytę u pediatry dla mojego dziecka, w Krakowie. Najlepiej gdzieś między czwartkiem siedemnastego a poniedziałkiem dwudziestym pierwszym grudnia, rano."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u pediatry w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-21",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S03104",
+      "start": "2026-12-17T08:45",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03105",
+      "start": "2026-12-17T09:00",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03106",
+      "start": "2026-12-17T09:15",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to czwartek, 17 grudnia, o 8:45 albo o 9:00, u doktora Michała Marchelińskiego w Krakowie, na Starym Mieście. Który termin wybiera Pan albo Pani?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ooo, świetnie, to poproszę ten pierwszy, ósma czterdzieści pięć w czwartek. Bardzo dobrze mi pasuje."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego na Starym Mieście. Proszę podać pełne imię i nazwisko dziecka oraz jego datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, oczywiście. Dziecko nazywa się Małgorzata Tyszelińska, urodzona szóstego kwietnia dwa tysiące osiemnastego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Małgorzata Tyszelińska",
+    "birth_date": "2018-04-06"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, znalazłam kartę dziecka. Czy potwierdza Pan wizytę w czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego na Starym Mieście?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam. Czwartek, siedemnastego grudnia, ósma czterdzieści pięć. Dziękuję bardzo!"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S03104",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S03104",
+    "start": "2026-12-17T08:45",
+    "weekday": "Thursday",
+    "relative_day": "in 6 days",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Michał Marcheliński",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1150",
+   "slot_id": "S03104"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1150",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:45",
+   "send_at": "2026-12-11T10:12"
+  },
+  {
+   "patient_id": "P1150",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:45",
+   "send_at": "2026-12-15T08:45"
+  },
+  {
+   "patient_id": "P1150",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:45",
+   "send_at": "2026-12-17T05:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1150"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-17 08:45, dr n. med. Michał Marcheliński, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałbym umówić wizytę u pediatry dla mojego dziecka, w Krakowie. Najlepiej gdzieś między czwartkiem siedemnastego a poniedziałkiem dwudziestym pierwszym grudnia, rano."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u pediatry w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to czwartek, 17 grudnia, o 8:45 albo o 9:00, u doktora Michała Marchelińskiego w Krakowie, na Starym Mieście. Który termin wybiera Pan albo Pani?"
+  },
+  {
+   "who": "caller",
+   "text": "Ooo, świetnie, to poproszę ten pierwszy, ósma czterdzieści pięć w czwartek. Bardzo dobrze mi pasuje."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego na Starym Mieście. Proszę podać pełne imię i nazwisko dziecka oraz jego datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, oczywiście. Dziecko nazywa się [NAME], urodzona szóstego kwietnia dwa tysiące osiemnastego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, znalazłam kartę dziecka. Czy potwierdza Pan wizytę w czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego na Starym Mieście?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam. Czwartek, siedemnastego grudnia, ósma czterdzieści pięć. Dziękuję bardzo!"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "est_seconds": 93.6,
+ "wall_s": 49.2,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015861,
+   "input_tokens": 93153,
+   "output_tokens": 5128
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.170073,
+   "input_tokens": 45867,
+   "output_tokens": 669
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C051/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałbym umówić wizytę u pediatry dla mojego dziecka, w Krakowie. Najlepiej gdzieś między czwartkiem siedemnastego a poniedziałkiem dwudziestym pierwszym grudnia, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8772,
+    "output_tokens": 169,
+    "cost_usd": 0.032761,
+    "latency_s": 3.899,
+    "api_s": 1.619
+   }
+  },
+  {
+   "key": "C051/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Kraków",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-21",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u pediatry w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12422,
+    "output_tokens": 541,
+    "cost_usd": 0.002632,
+    "latency_s": 4.024,
+    "api_s": 3.02
+   }
+  },
+  {
+   "key": "C051/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to czwartek, 17 grudnia, o 8:45 albo o 9:00, u doktora Michała Marchelińskiego w Krakowie, na Starym Mieście. Który termin wybiera Pan albo Pani?"
+   },
+   "usage": {
+    "input_tokens": 13079,
+    "output_tokens": 953,
+    "cost_usd": 0.002224,
+    "latency_s": 6.067,
+    "api_s": 5.214
+   }
+  },
+  {
+   "key": "C051/caller/1",
+   "raw": {
+    "say": "Ooo, świetnie, to poproszę ten pierwszy, ósma czterdzieści pięć w czwartek. Bardzo dobrze mi pasuje.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9011,
+    "output_tokens": 131,
+    "cost_usd": 0.033337,
+    "latency_s": 2.392,
+    "api_s": 1.323
+   }
+  },
+  {
+   "key": "C051/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego na Starym Mieście. Proszę podać pełne imię i nazwisko dziecka oraz jego datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13234,
+    "output_tokens": 873,
+    "cost_usd": 0.002215,
+    "latency_s": 5.569,
+    "api_s": 4.569
+   }
+  },
+  {
+   "key": "C051/caller/2",
+   "raw": {
+    "say": "Tak, oczywiście. Dziecko nazywa się Małgorzata Tyszelińska, urodzona szóstego kwietnia dwa tysiące osiemnastego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9167,
+    "output_tokens": 137,
+    "cost_usd": 0.034021,
+    "latency_s": 2.586,
+    "api_s": 1.344
+   }
+  },
+  {
+   "key": "C051/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Małgorzata Tyszelińska",
+       "birth_date": "2018-04-06"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13393,
+    "output_tokens": 494,
+    "cost_usd": 0.002057,
+    "latency_s": 3.975,
+    "api_s": 3.03
+   }
+  },
+  {
+   "key": "C051/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, znalazłam kartę dziecka. Czy potwierdza Pan wizytę w czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego na Starym Mieście?"
+   },
+   "usage": {
+    "input_tokens": 13497,
+    "output_tokens": 1174,
+    "cost_usd": 0.002418,
+    "latency_s": 6.92,
+    "api_s": 5.967
+   }
+  },
+  {
+   "key": "C051/caller/3",
+   "raw": {
+    "say": "Tak, potwierdzam. Czwartek, siedemnastego grudnia, ósma czterdzieści pięć. Dziękuję bardzo!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9358,
+    "output_tokens": 126,
+    "cost_usd": 0.034675,
+    "latency_s": 2.27,
+    "api_s": 1.192
+   }
+  },
+  {
+   "key": "C051/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S03104",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13641,
+    "output_tokens": 291,
+    "cost_usd": 0.002005,
+    "latency_s": 3.342,
+    "api_s": 2.01
+   }
+  },
+  {
+   "key": "C051/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: czwartek, 17 grudnia, o 8:45, u doktora Michała Marchelińskiego, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13887,
+    "output_tokens": 802,
+    "cost_usd": 0.00231,
+    "latency_s": 5.821,
+    "api_s": 4.295
+   }
+  },
+  {
+   "key": "C051/caller/4",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9559,
+    "output_tokens": 106,
+    "cost_usd": 0.035279,
+    "latency_s": 2.339,
+    "api_s": 1.478
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "C119",
+ "run": "test-model-only",
+ "story": "prescription",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, good morning. I'd like to renew my prescription for my regular blood pressure medicine, please. Could you issue it now?"
+  },
+  {
+   "type": "agent",
+   "text": "Good morning. I can't issue prescriptions, but I'll pass you to a colleague who can help you now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller asks to renew a prescription for regular blood pressure medication and wants it issued now. Prescriptions must be handled by a human receptionist; patient not identified."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller asks to renew a prescription for regular blood pressure medication and wants it issued now. Prescriptions must be handled by a human receptionist; patient not identified."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (prescription): Caller asks to renew a prescription for regular blood pressure medication and wants it issued now. Prescriptions must be handled by a human receptionist; patient not identified."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, good morning. I'd like to renew my prescription for my regular blood pressure medicine, please. Could you issue it now?"
+  },
+  {
+   "who": "agent",
+   "text": "Good morning. I can't issue prescriptions, but I'll pass you to a colleague who can help you now."
+  }
+ ],
+ "est_seconds": 28.0,
+ "wall_s": 10.8,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.000353,
+   "input_tokens": 12393,
+   "output_tokens": 458
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002037,
+   "input_tokens": 8734,
+   "output_tokens": 116
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C119/caller/0",
+   "raw": {
+    "say": "Hello, good morning. I'd like to renew my prescription for my regular blood pressure medicine, please. Could you issue it now?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8734,
+    "output_tokens": 116,
+    "cost_usd": 0.002037,
+    "latency_s": 3.835,
+    "api_s": 1.39
+   }
+  },
+  {
+   "key": "C119/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller asks to renew a prescription for regular blood pressure medication and wants it issued now. Prescriptions must be handled by a human receptionist; patient not identified."
+      }
+     }
+    ],
+    "say": "Good morning. I can't issue prescriptions, but I'll pass you to a colleague who can help you now."
+   },
+   "usage": {
+    "input_tokens": 12393,
+    "output_tokens": 458,
+    "cost_usd": 0.000353,
+    "latency_s": 6.928,
+    "api_s": 2.928
+   }
+  }
+ ]
+}

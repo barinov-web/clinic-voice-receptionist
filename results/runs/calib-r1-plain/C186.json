@@ -1,0 +1,176 @@
+{
+ "id": "C186",
+ "run": "calib-r1-plain",
+ "story": "price_known",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, ile kosztuje wizyta u ginekologa u państwa."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam cennik wizyty u ginekologa.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "gynecologist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "gynecologist",
+    "entry": {
+     "pl": "ginekolog: 250 zł",
+     "en": "gynaecologist: 250 PLN",
+     "price_pln": 250
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u ginekologa kosztuje 250 zł. Czy chce Pani umówić wizytę?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dwieście pięćdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiać. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, ile kosztuje wizyta u ginekologa u państwa."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam cennik wizyty u ginekologa."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u ginekologa kosztuje 250 zł. Czy chce Pani umówić wizytę?"
+  },
+  {
+   "who": "caller",
+   "text": "Dwieście pięćdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiać. Do widzenia."
+  }
+ ],
+ "est_seconds": 31.6,
+ "wall_s": 12.0,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004308,
+   "input_tokens": 24288,
+   "output_tokens": 768
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034978,
+   "input_tokens": 17528,
+   "output_tokens": 249
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C186/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się dowiedzieć, ile kosztuje wizyta u ginekologa u państwa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 119,
+    "cost_usd": 0.002063,
+    "latency_s": 2.246,
+    "api_s": 1.122
+   }
+  },
+  {
+   "key": "C186/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "gynecologist"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam cennik wizyty u ginekologa."
+   },
+   "usage": {
+    "input_tokens": 12068,
+    "output_tokens": 372,
+    "cost_usd": 0.002477,
+    "latency_s": 3.723,
+    "api_s": 2.509
+   }
+  },
+  {
+   "key": "C186/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u ginekologa kosztuje 250 zł. Czy chce Pani umówić wizytę?"
+   },
+   "usage": {
+    "input_tokens": 12220,
+    "output_tokens": 396,
+    "cost_usd": 0.001831,
+    "latency_s": 3.787,
+    "api_s": 2.562
+   }
+  },
+  {
+   "key": "C186/caller/1",
+   "raw": {
+    "say": "Dwieście pięćdziesiąt złotych, dobrze. Dziękuję pani bardzo, na razie nie będę się umawiać. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8833,
+    "output_tokens": 130,
+    "cost_usd": 0.032915,
+    "latency_s": 2.247,
+    "api_s": 1.233
+   }
+  }
+ ]
+}

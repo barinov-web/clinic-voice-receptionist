@@ -1,0 +1,724 @@
+{
+ "id": "C101",
+ "run": "test-sonnet",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę wizyta do laryngolog, w Wrocław."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06981",
+      "start": "2026-12-08T10:40",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07163",
+      "start": "2026-12-08T16:20",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S06993",
+      "start": "2026-12-09T13:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe wizyty są jutro, wtorek, 8 grudnia, o 10:40 albo o 16:20, na Starym Mieście. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, czy mogę mówić po angielsku?"
+  },
+  {
+   "type": "agent",
+   "text": "Of course. The nearest ENT visits are tomorrow, Tuesday, December 8, at 10:40 or at 16:20. Which suits you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Sorry, those don't work. I need Tuesday the fifteenth or Wednesday the sixteenth of December, after 1 PM. Is that possible?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07190",
+      "start": "2026-12-15T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07193",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07202",
+      "start": "2026-12-15T17:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Yes. On Tuesday, December 15, there's a slot at 13:20 or at 14:20, with Dr. Krystyna Leszmarska. Which suits you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "The 13:20 is fine, please."
+  },
+  {
+   "type": "agent",
+   "text": "Great. May I have your full name and date of birth, please?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Emma Pembrose. Born 7 August 1994."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, please.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Emma Pembrose",
+    "birth_date": "1994-08-07"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Ms. Pembrose. Shall I book Tuesday, December 15, at 13:20, with Dr. Krystyna Leszmarska, at Jasnolas Stare Miasto?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm booking it.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07190",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07190",
+    "start": "2026-12-15T13:20",
+    "weekday": "Tuesday",
+    "relative_day": "in 8 days",
+    "specialty": "ent",
+    "doctor": "dr n. med. Krystyna Leszmarska",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "You're booked: Tuesday, December 15, at 13:20, with Dr. Krystyna Leszmarska, at Jasnolas Stare Miasto. Can I help with anything else?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0286",
+   "slot_id": "S07190"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0286",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-07T16:51"
+  },
+  {
+   "patient_id": "P0286",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-07T16:51"
+  },
+  {
+   "patient_id": "P0286",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-13T13:20"
+  },
+  {
+   "patient_id": "P0286",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-13T13:20"
+  },
+  {
+   "patient_id": "P0286",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-15T10:20"
+  },
+  {
+   "patient_id": "P0286",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-15T10:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0286"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked ent 2026-12-15 13:20, dr n. med. Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę wizyta do laryngolog, w Wrocław."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe wizyty są jutro, wtorek, 8 grudnia, o 10:40 albo o 16:20, na Starym Mieście. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, czy mogę mówić po angielsku?"
+  },
+  {
+   "who": "agent",
+   "text": "Of course. The nearest ENT visits are tomorrow, Tuesday, December 8, at 10:40 or at 16:20. Which suits you?"
+  },
+  {
+   "who": "caller",
+   "text": "Sorry, those don't work. I need Tuesday the fifteenth or Wednesday the sixteenth of December, after 1 PM. Is that possible?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "Yes. On Tuesday, December 15, there's a slot at 13:20 or at 14:20, with Dr. Krystyna Leszmarska. Which suits you?"
+  },
+  {
+   "who": "caller",
+   "text": "The 13:20 is fine, please."
+  },
+  {
+   "who": "agent",
+   "text": "Great. May I have your full name and date of birth, please?"
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Born 7 August 1994."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, please."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Ms. [NAME]. Shall I book Tuesday, December 15, at 13:20, with Dr. Krystyna Leszmarska, at Jasnolas Stare Miasto?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm booking it."
+  },
+  {
+   "who": "agent",
+   "text": "You're booked: Tuesday, December 15, at 13:20, with Dr. Krystyna Leszmarska, at Jasnolas Stare Miasto. Can I help with anything else?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "est_seconds": 96.0,
+ "wall_s": 63.9,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.408538,
+   "input_tokens": 175617,
+   "output_tokens": 2447
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.203249,
+   "input_tokens": 63968,
+   "output_tokens": 675
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C101/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę wizyta do laryngolog, w Wrocław.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8811,
+    "output_tokens": 106,
+    "cost_usd": 0.001945,
+    "latency_s": 2.204,
+    "api_s": 1.059
+   }
+  },
+  {
+   "key": "C101/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 24985,
+    "output_tokens": 405,
+    "cost_usd": 0.053188,
+    "latency_s": 6.744,
+    "api_s": 4.752
+   }
+  },
+  {
+   "key": "C101/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe wizyty są jutro, wtorek, 8 grudnia, o 10:40 albo o 16:20, na Starym Mieście. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12969,
+    "output_tokens": 321,
+    "cost_usd": 0.037091,
+    "latency_s": 5.191,
+    "api_s": 2.89
+   }
+  },
+  {
+   "key": "C101/caller/1",
+   "raw": {
+    "say": "Przepraszam, czy mogę mówić po angielsku?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8945,
+    "output_tokens": 95,
+    "cost_usd": 0.032561,
+    "latency_s": 2.82,
+    "api_s": 1.087
+   }
+  },
+  {
+   "key": "C101/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course. The nearest ENT visits are tomorrow, Tuesday, December 8, at 10:40 or at 16:20. Which suits you?"
+   },
+   "usage": {
+    "input_tokens": 13063,
+    "output_tokens": 146,
+    "cost_usd": 0.035717,
+    "latency_s": 3.101,
+    "api_s": 1.215
+   }
+  },
+  {
+   "key": "C101/caller/2",
+   "raw": {
+    "say": "Sorry, those don't work. I need Tuesday the fifteenth or Wednesday the sixteenth of December, after 1 PM. Is that possible?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9031,
+    "output_tokens": 125,
+    "cost_usd": 0.033205,
+    "latency_s": 3.598,
+    "api_s": 1.474
+   }
+  },
+  {
+   "key": "C101/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 26600,
+    "output_tokens": 383,
+    "cost_usd": 0.040853,
+    "latency_s": 4.754,
+    "api_s": 3.366
+   }
+  },
+  {
+   "key": "C101/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Yes. On Tuesday, December 15, there's a slot at 13:20 or at 14:20, with Dr. Krystyna Leszmarska. Which suits you?"
+   },
+   "usage": {
+    "input_tokens": 13784,
+    "output_tokens": 153,
+    "cost_usd": 0.038671,
+    "latency_s": 3.366,
+    "api_s": 1.471
+   }
+  },
+  {
+   "key": "C101/caller/3",
+   "raw": {
+    "say": "The 13:20 is fine, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9175,
+    "output_tokens": 86,
+    "cost_usd": 0.033391,
+    "latency_s": 2.4,
+    "api_s": 1.131
+   }
+  },
+  {
+   "key": "C101/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Great. May I have your full name and date of birth, please?"
+   },
+   "usage": {
+    "input_tokens": 13865,
+    "output_tokens": 205,
+    "cost_usd": 0.039515,
+    "latency_s": 4.431,
+    "api_s": 1.879
+   }
+  },
+  {
+   "key": "C101/caller/4",
+   "raw": {
+    "say": "Emma Pembrose. Born 7 August 1994.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9220,
+    "output_tokens": 93,
+    "cost_usd": 0.033641,
+    "latency_s": 4.568,
+    "api_s": 2.381
+   }
+  },
+  {
+   "key": "C101/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Emma Pembrose",
+       "birth_date": "1994-08-07"
+      }
+     }
+    ],
+    "say": "One moment, please."
+   },
+   "usage": {
+    "input_tokens": 27952,
+    "output_tokens": 293,
+    "cost_usd": 0.042482,
+    "latency_s": 4.871,
+    "api_s": 2.668
+   }
+  },
+  {
+   "key": "C101/agent/4/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Ms. Pembrose. Shall I book Tuesday, December 15, at 13:20, with Dr. Krystyna Leszmarska, at Jasnolas Stare Miasto?"
+   },
+   "usage": {
+    "input_tokens": 13997,
+    "output_tokens": 239,
+    "cost_usd": 0.040383,
+    "latency_s": 3.159,
+    "api_s": 1.797
+   }
+  },
+  {
+   "key": "C101/caller/5",
+   "raw": {
+    "say": "Yes, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9340,
+    "output_tokens": 80,
+    "cost_usd": 0.033991,
+    "latency_s": 3.175,
+    "api_s": 1.109
+   }
+  },
+  {
+   "key": "C101/agent/5/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07190",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "One moment, I'm booking it."
+   },
+   "usage": {
+    "input_tokens": 14084,
+    "output_tokens": 143,
+    "cost_usd": 0.039771,
+    "latency_s": 3.938,
+    "api_s": 1.601
+   }
+  },
+  {
+   "key": "C101/agent/5/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "You're booked: Tuesday, December 15, at 13:20, with Dr. Krystyna Leszmarska, at Jasnolas Stare Miasto. Can I help with anything else?"
+   },
+   "usage": {
+    "input_tokens": 14318,
+    "output_tokens": 159,
+    "cost_usd": 0.040867,
+    "latency_s": 2.769,
+    "api_s": 1.356
+   }
+  },
+  {
+   "key": "C101/caller/6",
+   "raw": {
+    "say": "No, that's all. Thank you, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9446,
+    "output_tokens": 90,
+    "cost_usd": 0.034515,
+    "latency_s": 2.8,
+    "api_s": 1.453
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "C119",
+ "run": "test-sonnet",
+ "story": "prescription",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, good morning. I'd like to get a prescription renewed, please. It's for my regular blood pressure medicine."
+  },
+  {
+   "type": "agent",
+   "text": "Prescriptions are handled by our reception team, so I'll transfer you to them now. One moment, please.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller wants a repeat prescription for their regular blood pressure medicine. Caller speaks English. Patient not yet identified."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller wants a repeat prescription for their regular blood pressure medicine. Caller speaks English. Patient not yet identified."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (prescription): Caller wants a repeat prescription for their regular blood pressure medicine. Caller speaks English. Patient not yet identified."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, good morning. I'd like to get a prescription renewed, please. It's for my regular blood pressure medicine."
+  },
+  {
+   "who": "agent",
+   "text": "Prescriptions are handled by our reception team, so I'll transfer you to them now. One moment, please."
+  }
+ ],
+ "est_seconds": 26.4,
+ "wall_s": 6.7,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.04928,
+   "input_tokens": 12369,
+   "output_tokens": 232
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002007,
+   "input_tokens": 8734,
+   "output_tokens": 113
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C119/caller/0",
+   "raw": {
+    "say": "Hello, good morning. I'd like to get a prescription renewed, please. It's for my regular blood pressure medicine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8734,
+    "output_tokens": 113,
+    "cost_usd": 0.002007,
+    "latency_s": 2.731,
+    "api_s": 1.186
+   }
+  },
+  {
+   "key": "C119/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller wants a repeat prescription for their regular blood pressure medicine. Caller speaks English. Patient not yet identified."
+      }
+     }
+    ],
+    "say": "Prescriptions are handled by our reception team, so I'll transfer you to them now. One moment, please."
+   },
+   "usage": {
+    "input_tokens": 12369,
+    "output_tokens": 232,
+    "cost_usd": 0.04928,
+    "latency_s": 3.95,
+    "api_s": 2.01
+   }
+  }
+ ]
+}

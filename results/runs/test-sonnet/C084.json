@@ -1,0 +1,484 @@
+{
+ "id": "C084",
+ "run": "test-sonnet",
+ "story": "cancel",
+ "lang": "ru",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к эндокринологу. Он во вторник, пятнадцатого декабря, в час дня."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно. Назовите, пожалуйста, ваше полное имя и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Татьяна Лугowинец. Родилась тринадцатого июня тысяча девятьсот сорок девятого года."
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Татьяна Луговинец",
+    "birth_date": "1949-06-13"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, сейчас найду ваш визит.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A06513",
+      "start": "2026-12-09T16:40",
+      "weekday": "Wednesday",
+      "relative_day": "tomorrow",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "AX016",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A04042",
+      "start": "2026-12-15T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A04823",
+      "start": "2026-12-18T10:00",
+      "weekday": "Friday",
+      "relative_day": "in 10 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A08152",
+      "start": "2026-12-22T08:50",
+      "weekday": "Tuesday",
+      "relative_day": "in 14 days",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A05122",
+      "start": "2026-12-22T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 14 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A07541",
+      "start": "2026-12-23T17:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 15 days",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Нашла. Отменяем визит к эндокринологу во вторник, 15 декабря, в 13:00, врач Мария Гостылевич, Краков Старе Място. Подтверждаете?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю. Отменяйте, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Минуточку, отменяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX016",
+    "reason": "Patient requested cancellation"
+   },
+   "result": {
+    "appointment_id": "AX016",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Визит к эндокринологу 15 декабря отменён, платы не будет. Чем-нибудь ещё могу помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX016",
+   "patient_id": "P0989",
+   "slot_id": "S07330",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0989",
+   "appointment_id": "AX016",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-08T11:28"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0989"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "ru",
+  "lines": [
+   "Cancelled visit AX016."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к эндокринологу. Он во вторник, пятнадцатого декабря, в час дня."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно. Назовите, пожалуйста, ваше полное имя и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Татьяна Лугowинец. Родилась тринадцатого июня тысяча девятьсот сорок девятого года."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, сейчас найду ваш визит."
+  },
+  {
+   "who": "agent",
+   "text": "Нашла. Отменяем визит к эндокринологу во вторник, 15 декабря, в 13:00, врач Мария Гостылевич, Краков Старе Място. Подтверждаете?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю. Отменяйте, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Минуточку, отменяю."
+  },
+  {
+   "who": "agent",
+   "text": "Визит к эндокринологу 15 декабря отменён, платы не будет. Чем-нибудь ещё могу помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "est_seconds": 53.2,
+ "wall_s": 41.1,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.241751,
+   "input_tokens": 104411,
+   "output_tokens": 1407
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.101398,
+   "input_tokens": 35733,
+   "output_tokens": 435
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C084/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хочу отменить визит к эндокринологу. Он во вторник, пятнадцатого декабря, в час дня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8748,
+    "output_tokens": 123,
+    "cost_usd": 0.002109,
+    "latency_s": 3.695,
+    "api_s": 1.362
+   }
+  },
+  {
+   "key": "C084/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно. Назовите, пожалуйста, ваше полное имя и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12390,
+    "output_tokens": 129,
+    "cost_usd": 0.048334,
+    "latency_s": 4.647,
+    "api_s": 2.123
+   }
+  },
+  {
+   "key": "C084/caller/1",
+   "raw": {
+    "say": "Татьяна Лугowинец. Родилась тринадцатого июня тысяча девятьсот сорок девятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8844,
+    "output_tokens": 115,
+    "cost_usd": 0.032602,
+    "latency_s": 4.878,
+    "api_s": 1.399
+   }
+  },
+  {
+   "key": "C084/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Татьяна Луговинец",
+       "birth_date": "1949-06-13"
+      }
+     }
+    ],
+    "say": "Минуточку, проверяю."
+   },
+   "usage": {
+    "input_tokens": 25076,
+    "output_tokens": 329,
+    "cost_usd": 0.036986,
+    "latency_s": 5.151,
+    "api_s": 2.979
+   }
+  },
+  {
+   "key": "C084/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Спасибо, сейчас найду ваш визит."
+   },
+   "usage": {
+    "input_tokens": 25225,
+    "output_tokens": 291,
+    "cost_usd": 0.036851,
+    "latency_s": 5.539,
+    "api_s": 3.262
+   }
+  },
+  {
+   "key": "C084/agent/1/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Нашла. Отменяем визит к эндокринологу во вторник, 15 декабря, в 13:00, врач Мария Гостылевич, Краков Старе Място. Подтверждаете?"
+   },
+   "usage": {
+    "input_tokens": 13802,
+    "output_tokens": 322,
+    "cost_usd": 0.040468,
+    "latency_s": 4.067,
+    "api_s": 2.804
+   }
+  },
+  {
+   "key": "C084/caller/2",
+   "raw": {
+    "say": "Да, подтверждаю. Отменяйте, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9018,
+    "output_tokens": 98,
+    "cost_usd": 0.033129,
+    "latency_s": 3.446,
+    "api_s": 1.113
+   }
+  },
+  {
+   "key": "C084/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX016",
+       "reason": "Patient requested cancellation"
+      }
+     }
+    ],
+    "say": "Минуточку, отменяю."
+   },
+   "usage": {
+    "input_tokens": 13905,
+    "output_tokens": 195,
+    "cost_usd": 0.03961,
+    "latency_s": 3.882,
+    "api_s": 1.696
+   }
+  },
+  {
+   "key": "C084/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Визит к эндокринологу 15 декабря отменён, платы не будет. Чем-нибудь ещё могу помочь?"
+   },
+   "usage": {
+    "input_tokens": 14013,
+    "output_tokens": 141,
+    "cost_usd": 0.039502,
+    "latency_s": 2.51,
+    "api_s": 1.254
+   }
+  },
+  {
+   "key": "C084/caller/3",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Спасибо, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9123,
+    "output_tokens": 99,
+    "cost_usd": 0.033558,
+    "latency_s": 3.276,
+    "api_s": 1.232
+   }
+  }
+ ]
+}

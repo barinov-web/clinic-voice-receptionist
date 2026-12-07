@@ -1,0 +1,179 @@
+{
+ "id": "C185",
+ "run": "test-haiku",
+ "story": "price_known",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Скажите, пожалуйста, сколько у вас стоит ЭКГ?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуточку, сейчас уточню цену ЭКГ.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "ekg"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "ekg",
+    "entry": {
+     "pl": "EKG: 80 zł",
+     "en": "ECG: 80 PLN",
+     "price_pln": 80
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "ЭКГ стоит 80 zł. Хотите записаться на исследование?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Спасибо большое, понятно. Nie, dziękuję, записываться пока не буду. Всего доброго, do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Скажите, пожалуйста, сколько у вас стоит ЭКГ?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуточку, сейчас уточню цену ЭКГ."
+  },
+  {
+   "who": "agent",
+   "text": "ЭКГ стоит 80 zł. Хотите записаться на исследование?"
+  },
+  {
+   "who": "caller",
+   "text": "Спасибо большое, понятно. Nie, dziękuję, записываться пока не буду. Всего доброго, do widzenia!"
+  }
+ ],
+ "est_seconds": 28.4,
+ "wall_s": 13.4,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004327,
+   "input_tokens": 24853,
+   "output_tokens": 693
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.064862,
+   "input_tokens": 17504,
+   "output_tokens": 228
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C185/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Скажите, пожалуйста, сколько у вас стоит ЭКГ?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 110,
+    "cost_usd": 0.032163,
+    "latency_s": 4.007,
+    "api_s": 3.018
+   }
+  },
+  {
+   "key": "C185/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "ekg"
+      }
+     }
+    ],
+    "say": "Одну минуточку, сейчас уточню цену ЭКГ."
+   },
+   "usage": {
+    "input_tokens": 12357,
+    "output_tokens": 369,
+    "cost_usd": 0.002533,
+    "latency_s": 3.774,
+    "api_s": 2.643
+   }
+  },
+  {
+   "key": "C185/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "ЭКГ стоит 80 zł. Хотите записаться на исследование?"
+   },
+   "usage": {
+    "input_tokens": 12496,
+    "output_tokens": 324,
+    "cost_usd": 0.001794,
+    "latency_s": 3.241,
+    "api_s": 2.185
+   }
+  },
+  {
+   "key": "C185/caller/1",
+   "raw": {
+    "say": "Спасибо большое, понятно. Nie, dziękuję, записываться пока не буду. Всего доброго, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8809,
+    "output_tokens": 118,
+    "cost_usd": 0.032699,
+    "latency_s": 2.335,
+    "api_s": 1.313
+   }
+  }
+ ]
+}

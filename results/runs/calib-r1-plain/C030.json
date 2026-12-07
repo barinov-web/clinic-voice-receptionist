@@ -1,0 +1,521 @@
+{
+ "id": "C030",
+ "run": "calib-r1-plain",
+ "story": "new_patient_phone",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do okulisty, we Wrocławiu. To będzie moja pierwsza wizyta u was."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do okulisty we Wrocławiu. Aby założyć kartotekę dla nowego pacjenta, proszę podać imię i nazwisko oraz datę urodzenia. Proszę też powiedzieć, w którym dniu lub o jakiej porze byłoby Pani lub Panu najwygodniej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Zofia Sowińska, czternasty maja tysiąc dziewięćset siedemdziesiąty pierwszy. Najlepiej między środą dziewiątego a niedzielą trzynastego grudnia, o dowolnej porze."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Chwileczkę, sprawdzam wolne terminy do okulisty we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Zofia Sowińska",
+    "birth_date": "1971-05-14"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-13"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06779",
+      "start": "2026-12-10T14:20",
+      "weekday": "Thursday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06786",
+      "start": "2026-12-10T16:40",
+      "weekday": "Thursday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06791",
+      "start": "2026-12-10T18:20",
+      "weekday": "Thursday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy u okulisty we Wrocławiu, w Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Są w czwartek, 10 grudnia: o 14:20 oraz o 16:40. Który termin będzie najwygodniejszy? Aby założyć kartotekę dla nowego pacjenta, proszę też podać numer telefonu.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Może być czternasta dwadzieścia. Numer telefonu to dziewięćset dziewięćdziesiąt dziewięć, siedemset osiem, pięćset dwa... nie, sorry, pięćset."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Mam numer telefonu: dziewięć, dziewięć, dziewięć, siedem, zero, osiem, pięć, zero, zero. Czy to się zgadza? Proszę też potwierdzić wizytę: czwartek, 10 grudnia, o 14:20, lekarz Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Czy mam zarezerwować tę wizytę i założyć kartotekę na nazwisko Zofia Sowińska? Proszę odpowiedzieć „tak” lub podać poprawki.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, numer się zgadza, wszystko się zgadza. Proszę zarezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zakładam kartotekę i rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Zofia",
+    "last_name": "Sowińska",
+    "birth_date": "1971-05-14",
+    "phone": "999708500"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06779",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06779",
+    "start": "2026-12-10T14:20",
+    "weekday": "Thursday",
+    "specialty": "ophthalmologist",
+    "doctor": "lek. Agnieszka Wiecmarińska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe. Założyłam kartotekę na nazwisko Zofia Sowińska i zarezerwowałam wizytę: czwartek, 10 grudnia, o 14:20, u okulisty lekarz Agnieszki Wiecmarińskiej. Miejsce: Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21, Wrocław. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1971-05-14"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S06779"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T14:20",
+   "send_at": "2026-12-08T15:06"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-10T14:20",
+   "send_at": "2026-12-10T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Zofia",
+   "last_name": "Sowińska",
+   "birth_date": "1971-05-14",
+   "phone": "999708500"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked ophthalmologist 2026-12-10 14:20, lek. Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do okulisty, we Wrocławiu. To będzie moja pierwsza wizyta u was."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do okulisty we Wrocławiu. Aby założyć kartotekę dla nowego pacjenta, proszę podać imię i nazwisko oraz datę urodzenia. Proszę też powiedzieć, w którym dniu lub o jakiej porze byłoby Pani lub Panu najwygodniej."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], czternasty maja tysiąc dziewięćset siedemdziesiąty pierwszy. Najlepiej między środą dziewiątego a niedzielą trzynastego grudnia, o dowolnej porze."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Chwileczkę, sprawdzam wolne terminy do okulisty we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy u okulisty we Wrocławiu, w Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Są w czwartek, 10 grudnia: o 14:20 oraz o 16:40. Który termin będzie najwygodniejszy? Aby założyć kartotekę dla nowego pacjenta, proszę też podać numer telefonu."
+  },
+  {
+   "who": "caller",
+   "text": "Może być czternasta dwadzieścia. Numer telefonu to dziewięćset dziewięćdziesiąt dziewięć, siedemset osiem, pięćset dwa... nie, sorry, pięćset."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Mam numer telefonu: dziewięć, dziewięć, dziewięć, siedem, zero, osiem, pięć, zero, zero. Czy to się zgadza? Proszę też potwierdzić wizytę: czwartek, 10 grudnia, o 14:20, lekarz Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Czy mam zarezerwować tę wizytę i założyć kartotekę na nazwisko [NAME]? Proszę odpowiedzieć „tak” lub podać poprawki."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, numer się zgadza, wszystko się zgadza. Proszę zarezerwować."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zakładam kartotekę i rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe. Założyłam kartotekę na nazwisko [NAME] i zarezerwowałam wizytę: czwartek, 10 grudnia, o 14:20, u okulisty lekarz Agnieszki Wiecmarińskiej. Miejsce: Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21, Wrocław. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 120.8,
+ "wall_s": 56.3,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.016093,
+   "input_tokens": 91670,
+   "output_tokens": 5569
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.141775,
+   "input_tokens": 46935,
+   "output_tokens": 634
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C030/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do okulisty, we Wrocławiu. To będzie moja pierwsza wizyta u was.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8876,
+    "output_tokens": 126,
+    "cost_usd": 0.002151,
+    "latency_s": 4.73,
+    "api_s": 3.361
+   }
+  },
+  {
+   "key": "C030/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę do okulisty we Wrocławiu. Aby założyć kartotekę dla nowego pacjenta, proszę podać imię i nazwisko oraz datę urodzenia. Proszę też powiedzieć, w którym dniu lub o jakiej porze byłoby Pani lub Panu najwygodniej."
+   },
+   "usage": {
+    "input_tokens": 12109,
+    "output_tokens": 483,
+    "cost_usd": 0.002541,
+    "latency_s": 4.1,
+    "api_s": 3.155
+   }
+  },
+  {
+   "key": "C030/caller/1",
+   "raw": {
+    "say": "Zofia Sowińska, czternasty maja tysiąc dziewięćset siedemdziesiąty pierwszy. Najlepiej między środą dziewiątego a niedzielą trzynastego grudnia, o dowolnej porze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9067,
+    "output_tokens": 156,
+    "cost_usd": 0.033405,
+    "latency_s": 2.655,
+    "api_s": 1.576
+   }
+  },
+  {
+   "key": "C030/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Zofia Sowińska",
+       "birth_date": "1971-05-14"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-13"
+      }
+     }
+    ],
+    "say": "Dziękuję. Chwileczkę, sprawdzam wolne terminy do okulisty we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12328,
+    "output_tokens": 734,
+    "cost_usd": 0.002015,
+    "latency_s": 4.854,
+    "api_s": 3.785
+   }
+  },
+  {
+   "key": "C030/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy u okulisty we Wrocławiu, w Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Są w czwartek, 10 grudnia: o 14:20 oraz o 16:40. Który termin będzie najwygodniejszy? Aby założyć kartotekę dla nowego pacjenta, proszę też podać numer telefonu."
+   },
+   "usage": {
+    "input_tokens": 13003,
+    "output_tokens": 961,
+    "cost_usd": 0.002264,
+    "latency_s": 6.074,
+    "api_s": 4.931
+   }
+  },
+  {
+   "key": "C030/caller/2",
+   "raw": {
+    "say": "Może być czternasta dwadzieścia. Numer telefonu to dziewięćset dziewięćdziesiąt dziewięć, siedemset osiem, pięćset dwa... nie, sorry, pięćset.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9361,
+    "output_tokens": 148,
+    "cost_usd": 0.034501,
+    "latency_s": 7.361,
+    "api_s": 6.451
+   }
+  },
+  {
+   "key": "C030/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Mam numer telefonu: dziewięć, dziewięć, dziewięć, siedem, zero, osiem, pięć, zero, zero. Czy to się zgadza? Proszę też potwierdzić wizytę: czwartek, 10 grudnia, o 14:20, lekarz Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Czy mam zarezerwować tę wizytę i założyć kartotekę na nazwisko Zofia Sowińska? Proszę odpowiedzieć „tak” lub podać poprawki."
+   },
+   "usage": {
+    "input_tokens": 13234,
+    "output_tokens": 1321,
+    "cost_usd": 0.00249,
+    "latency_s": 7.319,
+    "api_s": 6.317
+   }
+  },
+  {
+   "key": "C030/caller/3",
+   "raw": {
+    "say": "Tak, numer się zgadza, wszystko się zgadza. Proszę zarezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9676,
+    "output_tokens": 107,
+    "cost_usd": 0.035351,
+    "latency_s": 2.404,
+    "api_s": 1.24
+   }
+  },
+  {
+   "key": "C030/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Zofia",
+       "last_name": "Sowińska",
+       "birth_date": "1971-05-14",
+       "phone": "999708500"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zakładam kartotekę i rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13505,
+    "output_tokens": 584,
+    "cost_usd": 0.002176,
+    "latency_s": 4.584,
+    "api_s": 3.171
+   }
+  },
+  {
+   "key": "C030/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06779",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13629,
+    "output_tokens": 670,
+    "cost_usd": 0.002244,
+    "latency_s": 4.579,
+    "api_s": 3.508
+   }
+  },
+  {
+   "key": "C030/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe. Założyłam kartotekę na nazwisko Zofia Sowińska i zarezerwowałam wizytę: czwartek, 10 grudnia, o 14:20, u okulisty lekarz Agnieszki Wiecmarińskiej. Miejsce: Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21, Wrocław. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13862,
+    "output_tokens": 816,
+    "cost_usd": 0.002363,
+    "latency_s": 4.756,
+    "api_s": 3.88
+   }
+  },
+  {
+   "key": "C030/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9955,
+    "output_tokens": 97,
+    "cost_usd": 0.036367,
+    "latency_s": 2.836,
+    "api_s": 1.804
+   }
+  }
+ ]
+}

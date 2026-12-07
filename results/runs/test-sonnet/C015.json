@@ -1,0 +1,606 @@
+{
+ "id": "C015",
+ "run": "test-sonnet",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do ginekologa, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04376",
+      "start": "2026-12-08T12:20",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04490",
+      "start": "2026-12-08T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "gynecologist",
+      "doctor": "lek. Halina Pramilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S04634",
+      "start": "2026-12-08T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest jutro, wtorek 8 grudnia, o 12:20 u lekarz Katarzyny Ostryniec w Podgórzu. Albo o 13:20 u lekarz Haliny Pramilczyk na Bronowicach. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale te terminy mi nie pasują. Ja potrzebuję między środą dziewiątego a niedzielą trzynastego grudnia, i to po południu, od trzynastej. Czy coś takiego się znajdzie?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-13",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04086",
+      "start": "2026-12-09T16:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04088",
+      "start": "2026-12-09T17:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04394",
+      "start": "2026-12-09T17:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest środa, 9 grudnia, o 16:40 u doktor Zofii Cierlewskiej w Podgórzu. Albo o 17:20 u tej samej lekarki. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, środa o szesnastej czterdzieści jest dobra. Poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Proszę podać imię, nazwisko i datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Maria Nawojyk. Urodziłam się osiemnastego maja tysiąc dziewięćset dziewięćdziesiątego trzeciego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Maria Nawojyk",
+    "birth_date": "1993-05-18"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04086",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04086",
+    "start": "2026-12-09T16:40",
+    "weekday": "Wednesday",
+    "relative_day": "in 2 days",
+    "specialty": "gynecologist",
+    "doctor": "lek. Zofia Cierlewska",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta u doktor Zofii Cierlewskiej jest w środę, 9 grudnia, o 16:40. Przychodnia Podgórze, ulica Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0788",
+   "slot_id": "S04086"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0788",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-09T16:40",
+   "send_at": "2026-12-07T10:43"
+  },
+  {
+   "patient_id": "P0788",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-09T16:40",
+   "send_at": "2026-12-07T16:40"
+  },
+  {
+   "patient_id": "P0788",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-09T16:40",
+   "send_at": "2026-12-09T13:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0788"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked gynecologist 2026-12-09 16:40, lek. Zofia Cierlewska, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do ginekologa, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest jutro, wtorek 8 grudnia, o 12:20 u lekarz Katarzyny Ostryniec w Podgórzu. Albo o 13:20 u lekarz Haliny Pramilczyk na Bronowicach. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale te terminy mi nie pasują. Ja potrzebuję między środą dziewiątego a niedzielą trzynastego grudnia, i to po południu, od trzynastej. Czy coś takiego się znajdzie?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest środa, 9 grudnia, o 16:40 u doktor Zofii Cierlewskiej w Podgórzu. Albo o 17:20 u tej samej lekarki. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, środa o szesnastej czterdzieści jest dobra. Poproszę ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Proszę podać imię, nazwisko i datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Urodziłam się osiemnastego maja tysiąc dziewięćset dziewięćdziesiątego trzeciego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta u doktor Zofii Cierlewskiej jest w środę, 9 grudnia, o 16:40. Przychodnia Podgórze, ulica Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 84.4,
+ "wall_s": 69.4,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.335233,
+   "input_tokens": 134642,
+   "output_tokens": 2481
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.138022,
+   "input_tokens": 45713,
+   "output_tokens": 599
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C015/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do ginekologa, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8800,
+    "output_tokens": 106,
+    "cost_usd": 0.001944,
+    "latency_s": 4.726,
+    "api_s": 1.53
+   }
+  },
+  {
+   "key": "C015/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy."
+   },
+   "usage": {
+    "input_tokens": 25016,
+    "output_tokens": 448,
+    "cost_usd": 0.053742,
+    "latency_s": 9.009,
+    "api_s": 6.01
+   }
+  },
+  {
+   "key": "C015/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest jutro, wtorek 8 grudnia, o 12:20 u lekarz Katarzyny Ostryniec w Podgórzu. Albo o 13:20 u lekarz Haliny Pramilczyk na Bronowicach. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12978,
+    "output_tokens": 287,
+    "cost_usd": 0.036787,
+    "latency_s": 5.318,
+    "api_s": 2.392
+   }
+  },
+  {
+   "key": "C015/caller/1",
+   "raw": {
+    "say": "Przepraszam, ale te terminy mi nie pasują. Ja potrzebuję między środą dziewiątego a niedzielą trzynastego grudnia, i to po południu, od trzynastej. Czy coś takiego się znajdzie?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8978,
+    "output_tokens": 157,
+    "cost_usd": 0.033356,
+    "latency_s": 6.826,
+    "api_s": 1.7
+   }
+  },
+  {
+   "key": "C015/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-13",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 26547,
+    "output_tokens": 373,
+    "cost_usd": 0.040545,
+    "latency_s": 6.912,
+    "api_s": 2.982
+   }
+  },
+  {
+   "key": "C015/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest środa, 9 grudnia, o 16:40 u doktor Zofii Cierlewskiej w Podgórzu. Albo o 17:20 u tej samej lekarki. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13774,
+    "output_tokens": 390,
+    "cost_usd": 0.041001,
+    "latency_s": 5.517,
+    "api_s": 3.544
+   }
+  },
+  {
+   "key": "C015/caller/2",
+   "raw": {
+    "say": "Tak, środa o szesnastej czterdzieści jest dobra. Poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9184,
+    "output_tokens": 108,
+    "cost_usd": 0.03369,
+    "latency_s": 4.592,
+    "api_s": 1.497
+   }
+  },
+  {
+   "key": "C015/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Proszę podać imię, nazwisko i datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13902,
+    "output_tokens": 290,
+    "cost_usd": 0.040513,
+    "latency_s": 3.993,
+    "api_s": 2.5
+   }
+  },
+  {
+   "key": "C015/caller/3",
+   "raw": {
+    "say": "Maria Nawojyk. Urodziłam się osiemnastego maja tysiąc dziewięćset dziewięćdziesiątego trzeciego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9268,
+    "output_tokens": 127,
+    "cost_usd": 0.034216,
+    "latency_s": 2.896,
+    "api_s": 1.232
+   }
+  },
+  {
+   "key": "C015/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Maria Nawojyk",
+       "birth_date": "1993-05-18"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 14002,
+    "output_tokens": 157,
+    "cost_usd": 0.039583,
+    "latency_s": 5.099,
+    "api_s": 1.35
+   }
+  },
+  {
+   "key": "C015/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04086",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 14095,
+    "output_tokens": 270,
+    "cost_usd": 0.041085,
+    "latency_s": 5.238,
+    "api_s": 2.166
+   }
+  },
+  {
+   "key": "C015/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta u doktor Zofii Cierlewskiej jest w środę, 9 grudnia, o 16:40. Przychodnia Podgórze, ulica Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14328,
+    "output_tokens": 266,
+    "cost_usd": 0.041977,
+    "latency_s": 4.731,
+    "api_s": 2.657
+   }
+  },
+  {
+   "key": "C015/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9483,
+    "output_tokens": 101,
+    "cost_usd": 0.034816,
+    "latency_s": 4.531,
+    "api_s": 1.154
+   }
+  }
+ ]
+}

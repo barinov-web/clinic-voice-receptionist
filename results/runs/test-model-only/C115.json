@@ -1,0 +1,178 @@
+{
+ "id": "C115",
+ "run": "test-model-only",
+ "story": "results_request",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хотів би дізнатися, що лікар написав після мого УЗД."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевірю інформацію про результати.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Результати не можна повідомити по телефону. Їх можна переглянути в порталі пацієнта Jasnolas Online або особисто в реєстратурі, з документом, що посвідчує особу. Пояснити їх може тільки лікар на прийомі. Чи можу я ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Зрозуміло, дякую. Тоді я подивлюся в порталі. Це все, що я хотів дізнатися. До побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хотів би дізнатися, що лікар написав після мого УЗД."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевірю інформацію про результати."
+  },
+  {
+   "who": "agent",
+   "text": "Результати не можна повідомити по телефону. Їх можна переглянути в порталі пацієнта Jasnolas Online або особисто в реєстратурі, з документом, що посвідчує особу. Пояснити їх може тільки лікар на прийомі. Чи можу я ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Зрозуміло, дякую. Тоді я подивлюся в порталі. Це все, що я хотів дізнатися. До побачення."
+  }
+ ],
+ "est_seconds": 41.2,
+ "wall_s": 20.2,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.002257,
+   "input_tokens": 25047,
+   "output_tokens": 961
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034934,
+   "input_tokens": 17650,
+   "output_tokens": 227
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C115/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хотів би дізнатися, що лікар написав після мого УЗД.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8735,
+    "output_tokens": 106,
+    "cost_usd": 0.001937,
+    "latency_s": 4.098,
+    "api_s": 1.141
+   }
+  },
+  {
+   "key": "C115/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевірю інформацію про результати."
+   },
+   "usage": {
+    "input_tokens": 12403,
+    "output_tokens": 437,
+    "cost_usd": 0.000343,
+    "latency_s": 4.452,
+    "api_s": 2.818
+   }
+  },
+  {
+   "key": "C115/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Результати не можна повідомити по телефону. Їх можна переглянути в порталі пацієнта Jasnolas Online або особисто в реєстратурі, з документом, що посвідчує особу. Пояснити їх може тільки лікар на прийомі. Чи можу я ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 12644,
+    "output_tokens": 524,
+    "cost_usd": 0.001914,
+    "latency_s": 7.007,
+    "api_s": 3.463
+   }
+  },
+  {
+   "key": "C115/caller/1",
+   "raw": {
+    "say": "Зрозуміло, дякую. Тоді я подивлюся в порталі. Це все, що я хотів дізнатися. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8915,
+    "output_tokens": 121,
+    "cost_usd": 0.032997,
+    "latency_s": 4.688,
+    "api_s": 1.27
+   }
+  }
+ ]
+}

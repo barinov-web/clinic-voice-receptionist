@@ -1,0 +1,653 @@
+{
+ "id": "C102",
+ "run": "test-sonnet",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę zapisać się do lekarza. Do internisty, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, czy mogę rozmawiać po ukraińsku? Mam na imię Andrij Zawirewycz."
+  },
+  {
+   "type": "agent",
+   "text": "Так, звичайно, можемо говорити українською. Будь ласка, назвіть дату народження пацієнта.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Чотирнадцяте лютого дев'яносто сьомого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Andrij Zawirewycz",
+    "birth_date": "1997-02-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, шукаю вільні години.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00418",
+      "start": "2026-12-09T17:15",
+      "weekday": "Wednesday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S02353",
+      "start": "2026-12-10T12:00",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S02356",
+      "start": "2026-12-10T12:45",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі: сьогодні о 17:15, лікар Дамian Dobrzelak, Краків Подгужe. Або завтра, четвер, 10 грудня, о 12:00, лікарка Йоанна Здробєць, Броновіце. Який підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую. Мені потрібно в понеділок, чотирнадцятого грудня, зранку, до дванадцятої. Є щось таке?"
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю понеділок.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01665",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01668",
+      "start": "2026-12-14T08:45",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01669",
+      "start": "2026-12-14T09:00",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "У понеділок, 14 грудня, є о 8:00 у лікаря Генрика Новєльця, Краків Нова Гута. Підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, підходить. Дякую."
+  },
+  {
+   "type": "agent",
+   "text": "Записую вас, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01665",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01665",
+    "start": "2026-12-14T08:00",
+    "weekday": "Monday",
+    "relative_day": "in 5 days",
+    "specialty": "internist",
+    "doctor": "lek. Henryk Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово: ви записані на понеділок, 14 грудня, о 8:00 до лікаря Генрика Новєльця, Краків Нова Гута, вулиця Яворового Стоку 2. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, це все. До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1042",
+   "slot_id": "S01665"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1042",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-09T16:07"
+  },
+  {
+   "patient_id": "P1042",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-12T08:00"
+  },
+  {
+   "patient_id": "P1042",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-14T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1042"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked internist 2026-12-14 08:00, lek. Henryk Nowielec, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę zapisać się do lekarza. Do internisty, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, czy mogę rozmawiać po ukraińsku? Mam na imię [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Так, звичайно, можемо говорити українською. Будь ласка, назвіть дату народження пацієнта."
+  },
+  {
+   "who": "caller",
+   "text": "Чотирнадцяте лютого дев'яносто сьомого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, шукаю вільні години."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі: сьогодні о 17:15, лікар Дамian Dobrzelak, Краків Подгужe. Або завтра, четвер, 10 грудня, о 12:00, лікарка Йоанна Здробєць, Броновіце. Який підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую. Мені потрібно в понеділок, чотирнадцятого грудня, зранку, до дванадцятої. Є щось таке?"
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю понеділок."
+  },
+  {
+   "who": "agent",
+   "text": "У понеділок, 14 грудня, є о 8:00 у лікаря Генрика Новєльця, Краків Нова Гута. Підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підходить. Дякую."
+  },
+  {
+   "who": "agent",
+   "text": "Записую вас, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Готово: ви записані на понеділок, 14 грудня, о 8:00 до лікаря Генрика Новєльця, Краків Нова Гута, вулиця Яворового Стоку 2. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, це все. До побачення."
+  }
+ ],
+ "est_seconds": 82.0,
+ "wall_s": 59.7,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.361634,
+   "input_tokens": 157835,
+   "output_tokens": 2642
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.17037,
+   "input_tokens": 54651,
+   "output_tokens": 676
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C102/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę zapisać się do lekarza. Do internisty, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8802,
+    "output_tokens": 112,
+    "cost_usd": 0.002004,
+    "latency_s": 3.192,
+    "api_s": 1.126
+   }
+  },
+  {
+   "key": "C102/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12368,
+    "output_tokens": 246,
+    "cost_usd": 0.049416,
+    "latency_s": 3.648,
+    "api_s": 2.354
+   }
+  },
+  {
+   "key": "C102/caller/1",
+   "raw": {
+    "say": "Przepraszam, czy mogę rozmawiać po ukraińsku? Mam na imię Andrij Zawirewycz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8896,
+    "output_tokens": 118,
+    "cost_usd": 0.03263,
+    "latency_s": 3.917,
+    "api_s": 1.383
+   }
+  },
+  {
+   "key": "C102/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Так, звичайно, можемо говорити українською. Будь ласка, назвіть дату народження пацієнта."
+   },
+   "usage": {
+    "input_tokens": 12465,
+    "output_tokens": 136,
+    "cost_usd": 0.033303,
+    "latency_s": 2.676,
+    "api_s": 1.214
+   }
+  },
+  {
+   "key": "C102/caller/2",
+   "raw": {
+    "say": "Чотирнадцяте лютого дев'яносто сьомого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8994,
+    "output_tokens": 98,
+    "cost_usd": 0.032822,
+    "latency_s": 3.028,
+    "api_s": 1.208
+   }
+  },
+  {
+   "key": "C102/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Andrij Zawirewycz",
+       "birth_date": "1997-02-14"
+      }
+     }
+    ],
+    "say": "Дякую, хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 25205,
+    "output_tokens": 510,
+    "cost_usd": 0.039101,
+    "latency_s": 6.29,
+    "api_s": 4.594
+   }
+  },
+  {
+   "key": "C102/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, шукаю вільні години."
+   },
+   "usage": {
+    "input_tokens": 25487,
+    "output_tokens": 424,
+    "cost_usd": 0.038991,
+    "latency_s": 5.634,
+    "api_s": 3.721
+   }
+  },
+  {
+   "key": "C102/agent/2/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі: сьогодні о 17:15, лікар Дамian Dobrzelak, Краків Подгужe. Або завтра, четвер, 10 грудня, о 12:00, лікарка Йоанна Здробєць, Броновіце. Який підходить?"
+   },
+   "usage": {
+    "input_tokens": 13202,
+    "output_tokens": 289,
+    "cost_usd": 0.037781,
+    "latency_s": 4.52,
+    "api_s": 2.666
+   }
+  },
+  {
+   "key": "C102/caller/3",
+   "raw": {
+    "say": "Ні, дякую. Мені потрібно в понеділок, чотирнадцятого грудня, зранку, до дванадцятої. Є щось таке?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9178,
+    "output_tokens": 172,
+    "cost_usd": 0.034298,
+    "latency_s": 4.352,
+    "api_s": 1.743
+   }
+  },
+  {
+   "key": "C102/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю понеділок."
+   },
+   "usage": {
+    "input_tokens": 26867,
+    "output_tokens": 345,
+    "cost_usd": 0.040909,
+    "latency_s": 4.124,
+    "api_s": 2.86
+   }
+  },
+  {
+   "key": "C102/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "У понеділок, 14 грудня, є о 8:00 у лікаря Генрика Новєльця, Краків Нова Гута. Підходить?"
+   },
+   "usage": {
+    "input_tokens": 13955,
+    "output_tokens": 148,
+    "cost_usd": 0.039383,
+    "latency_s": 3.2,
+    "api_s": 1.503
+   }
+  },
+  {
+   "key": "C102/caller/4",
+   "raw": {
+    "say": "Так, підходить. Дякую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9324,
+    "output_tokens": 86,
+    "cost_usd": 0.034022,
+    "latency_s": 3.117,
+    "api_s": 0.962
+   }
+  },
+  {
+   "key": "C102/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01665",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Записую вас, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 14030,
+    "output_tokens": 280,
+    "cost_usd": 0.041003,
+    "latency_s": 4.553,
+    "api_s": 3.208
+   }
+  },
+  {
+   "key": "C102/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово: ви записані на понеділок, 14 грудня, о 8:00 до лікаря Генрика Новєльця, Краків Нова Гута, вулиця Яворового Стоку 2. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14256,
+    "output_tokens": 264,
+    "cost_usd": 0.041747,
+    "latency_s": 4.442,
+    "api_s": 2.235
+   }
+  },
+  {
+   "key": "C102/caller/5",
+   "raw": {
+    "say": "Ні, дякую, це все. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9457,
+    "output_tokens": 90,
+    "cost_usd": 0.034594,
+    "latency_s": 3.004,
+    "api_s": 1.075
+   }
+  }
+ ]
+}

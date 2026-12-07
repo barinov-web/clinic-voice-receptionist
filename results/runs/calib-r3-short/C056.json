@@ -1,0 +1,629 @@
+{
+ "id": "C056",
+ "run": "calib-r3-short",
+ "story": "booking_for_family",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Я хочу записати чоловіка до лікаря-окуліста, до офтальмолога, в Кракові."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, допоможу. Підкажіть, будь ласка, повне ім'я та прізвище чоловіка.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Його звати Switłana Łuhowenko. Свєтлана Луговенко, так, чоловік."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Щоб знайти пацієнта, назвіть, будь ласка, його дату народження.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Народився одинадцятого вересня тисяча дев'ятсот п'ятдесят другого року."
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, перевіряю дані пацієнта.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Svitlana Luhovenko",
+    "birth_date": "1952-09-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пацієнта знайдено. Зараз шукаю вільні терміни до офтальмолога в Кракові.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06678",
+      "start": "2026-12-11T11:40",
+      "weekday": "Friday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06682",
+      "start": "2026-12-11T13:00",
+      "weekday": "Friday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі вільні терміни: у п'ятницю, 11 грудня, о 11:40 або о 13:00, у доктора Халіни Бржеміновської в клініці на Старому Місті в Кракові. Який термін вам підходить?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, але одинадцятого грудня нам не підходить. Нам потрібно між вівторком п'ятнадцятого і суботою дев'ятнадцятого грудня, зранку, до дванадцятої. Чи є щось у ці дні?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, перевіряю вільні терміни з вівторка по суботу до дванадцятої.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-19",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06705",
+      "start": "2026-12-18T08:40",
+      "weekday": "Friday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06707",
+      "start": "2026-12-18T09:20",
+      "weekday": "Friday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі вільні ранкові терміни: у п'ятницю, 18 грудня, о 8:40 або о 9:20. Лікар — доктор Халіна Бржеміновська, клініка на Старому Місті в Кракові. Який термін вам підходить?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Чудово, п'ятниця вісімнадцятого грудня, о восьмій сорок — це нам підходить. Запишіть, будь ласка, на цей час."
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, записую на п'ятницю, 18 грудня, о 8:40.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06705",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06705",
+    "start": "2026-12-18T08:40",
+    "weekday": "Friday",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, запис підтверджено: п'ятниця, 18 грудня, о 8:40, окуліст доктор Халіна Бржеміновська, клініка на Старому Місті, вулиця Wrzosowego Wzgórza 7. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую вам велике, більше нічого не треба. Гарного дня, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0508",
+   "slot_id": "S06705"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0508",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:40",
+   "send_at": "2026-12-09T13:25"
+  },
+  {
+   "patient_id": "P0508",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:40",
+   "send_at": "2026-12-16T08:40"
+  },
+  {
+   "patient_id": "P0508",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:40",
+   "send_at": "2026-12-18T05:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0508"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked ophthalmologist 2026-12-18 08:40, dr n. med. Halina Brzeminowska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Я хочу записати чоловіка до лікаря-окуліста, до офтальмолога, в Кракові."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, допоможу. Підкажіть, будь ласка, повне ім'я та прізвище чоловіка."
+  },
+  {
+   "who": "caller",
+   "text": "Його звати [NAME]. Свєтлана Луговенко, так, чоловік."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Щоб знайти пацієнта, назвіть, будь ласка, його дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Народився одинадцятого вересня тисяча дев'ятсот п'ятдесят другого року."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, перевіряю дані пацієнта."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пацієнта знайдено. Зараз шукаю вільні терміни до офтальмолога в Кракові."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі вільні терміни: у п'ятницю, 11 грудня, о 11:40 або о 13:00, у доктора Халіни Бржеміновської в клініці на Старому Місті в Кракові. Який термін вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, але одинадцятого грудня нам не підходить. Нам потрібно між вівторком п'ятнадцятого і суботою дев'ятнадцятого грудня, зранку, до дванадцятої. Чи є щось у ці дні?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, перевіряю вільні терміни з вівторка по суботу до дванадцятої."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі вільні ранкові терміни: у п'ятницю, 18 грудня, о 8:40 або о 9:20. Лікар — доктор Халіна Бржеміновська, клініка на Старому Місті в Кракові. Який термін вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Чудово, п'ятниця вісімнадцятого грудня, о восьмій сорок — це нам підходить. Запишіть, будь ласка, на цей час."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, записую на п'ятницю, 18 грудня, о 8:40."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, запис підтверджено: п'ятниця, 18 грудня, о 8:40, окуліст доктор Халіна Бржеміновська, клініка на Старому Місті, вулиця Wrzosowego Wzgórza 7. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую вам велике, більше нічого не треба. Гарного дня, do widzenia!"
+  }
+ ],
+ "est_seconds": 109.6,
+ "wall_s": 65.0,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020619,
+   "input_tokens": 146106,
+   "output_tokens": 6811
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.172274,
+   "input_tokens": 54904,
+   "output_tokens": 728
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C056/caller/0",
+   "raw": {
+    "say": "Добрий день! Я хочу записати чоловіка до лікаря-окуліста, до офтальмолога, в Кракові.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8786,
+    "output_tokens": 117,
+    "cost_usd": 0.002052,
+    "latency_s": 2.308,
+    "api_s": 1.273
+   }
+  },
+  {
+   "key": "C056/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, допоможу. Підкажіть, будь ласка, повне ім'я та прізвище чоловіка."
+   },
+   "usage": {
+    "input_tokens": 12373,
+    "output_tokens": 473,
+    "cost_usd": 0.002589,
+    "latency_s": 4.272,
+    "api_s": 3.145
+   }
+  },
+  {
+   "key": "C056/caller/1",
+   "raw": {
+    "say": "Його звати Switłana Łuhowenko. Свєтлана Луговенко, так, чоловік.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8886,
+    "output_tokens": 109,
+    "cost_usd": 0.032562,
+    "latency_s": 2.338,
+    "api_s": 1.295
+   }
+  },
+  {
+   "key": "C056/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Щоб знайти пацієнта, назвіть, будь ласка, його дату народження."
+   },
+   "usage": {
+    "input_tokens": 12462,
+    "output_tokens": 680,
+    "cost_usd": 0.001964,
+    "latency_s": 4.889,
+    "api_s": 3.879
+   }
+  },
+  {
+   "key": "C056/caller/2",
+   "raw": {
+    "say": "Народився одинадцятого вересня тисяча дев'ятсот п'ятдесят другого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8972,
+    "output_tokens": 108,
+    "cost_usd": 0.032896,
+    "latency_s": 2.011,
+    "api_s": 1.086
+   }
+  },
+  {
+   "key": "C056/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Svitlana Luhovenko",
+       "birth_date": "1952-09-11"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, перевіряю дані пацієнта."
+   },
+   "usage": {
+    "input_tokens": 25820,
+    "output_tokens": 919,
+    "cost_usd": 0.002371,
+    "latency_s": 6.764,
+    "api_s": 5.876
+   }
+  },
+  {
+   "key": "C056/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, пацієнта знайдено. Зараз шукаю вільні терміни до офтальмолога в Кракові."
+   },
+   "usage": {
+    "input_tokens": 12646,
+    "output_tokens": 717,
+    "cost_usd": 0.002019,
+    "latency_s": 4.728,
+    "api_s": 3.677
+   }
+  },
+  {
+   "key": "C056/agent/2/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі вільні терміни: у п'ятницю, 11 грудня, о 11:40 або о 13:00, у доктора Халіни Бржеміновської в клініці на Старому Місті в Кракові. Який термін вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13251,
+    "output_tokens": 880,
+    "cost_usd": 0.002221,
+    "latency_s": 5.851,
+    "api_s": 4.858
+   }
+  },
+  {
+   "key": "C056/caller/3",
+   "raw": {
+    "say": "Дякую, але одинадцятого грудня нам не підходить. Нам потрібно між вівторком п'ятнадцятого і суботою дев'ятнадцятого грудня, зранку, до дванадцятої. Чи є щось у ці дні?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9190,
+    "output_tokens": 159,
+    "cost_usd": 0.034278,
+    "latency_s": 2.585,
+    "api_s": 1.667
+   }
+  },
+  {
+   "key": "C056/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-19",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, перевіряю вільні терміни з вівторка по суботу до дванадцятої."
+   },
+   "usage": {
+    "input_tokens": 27293,
+    "output_tokens": 665,
+    "cost_usd": 0.002371,
+    "latency_s": 5.468,
+    "api_s": 4.454
+   }
+  },
+  {
+   "key": "C056/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі вільні ранкові терміни: у п'ятницю, 18 грудня, о 8:40 або о 9:20. Лікар — доктор Халіна Бржеміновська, клініка на Старому Місті в Кракові. Який термін вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13898,
+    "output_tokens": 878,
+    "cost_usd": 0.00235,
+    "latency_s": 5.793,
+    "api_s": 4.704
+   }
+  },
+  {
+   "key": "C056/caller/4",
+   "raw": {
+    "say": "Чудово, п'ятниця вісімнадцятого грудня, о восьмій сорок — це нам підходить. Запишіть, будь ласка, на цей час.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9429,
+    "output_tokens": 130,
+    "cost_usd": 0.034944,
+    "latency_s": 4.025,
+    "api_s": 2.977
+   }
+  },
+  {
+   "key": "C056/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06705",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, записую на п'ятницю, 18 грудня, о 8:40."
+   },
+   "usage": {
+    "input_tokens": 14057,
+    "output_tokens": 719,
+    "cost_usd": 0.002302,
+    "latency_s": 5.01,
+    "api_s": 3.98
+   }
+  },
+  {
+   "key": "C056/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, запис підтверджено: п'ятниця, 18 грудня, о 8:40, окуліст доктор Халіна Бржеміновська, клініка на Старому Місті, вулиця Wrzosowego Wzgórza 7. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14306,
+    "output_tokens": 880,
+    "cost_usd": 0.002432,
+    "latency_s": 5.601,
+    "api_s": 4.648
+   }
+  },
+  {
+   "key": "C056/caller/5",
+   "raw": {
+    "say": "Дякую вам велике, більше нічого не треба. Гарного дня, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9641,
+    "output_tokens": 105,
+    "cost_usd": 0.035542,
+    "latency_s": 3.373,
+    "api_s": 2.224
+   }
+  }
+ ]
+}

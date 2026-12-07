@@ -1,0 +1,775 @@
+{
+ "id": "C100",
+ "run": "calib-r3-short",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę zapisać się do lekarza, ortopeda. We Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u ortopedy we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05970",
+      "start": "2026-12-11T09:40",
+      "weekday": "Friday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S06145",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S06146",
+      "start": "2026-12-14T08:20",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy termin u ortopedy we Wrocławiu to piątek, 11 grudnia, o 9:40, w Śródmieściu, u lekarz Agnieszki Pękalak. Czy ten termin Panu lub Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, цей термін не підходить. Вибачте, чи можна говорити українською?"
+  },
+  {
+   "type": "agent",
+   "text": "Так, можемо говорити українською. Зараз перевірю, чи є лікарі, які говорять українською мовою.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23",
+    "doctor_language": "uk"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "На жаль, зараз немає ортопеда, який говорить українською. Найближчий вільний термін: понеділок, 14 грудня, о 8:00, у Ягодно, лікар Камил Лозінчик, розмова польською. Чи підійде вам цей термін?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, не підходить. Мені потрібно між четвергом сімнадцятого і понеділком двадцять першим грудня, після тринадцятої години."
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, перевірю вільні терміни після 13:00.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-21",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06505",
+      "start": "2026-12-21T13:00",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Zofia Zielonewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06071",
+      "start": "2026-12-21T13:20",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S06215",
+      "start": "2026-12-21T13:20",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "На жаль, українськомовного ортопеда немає, лікарі приймають польською. Найближчий після 13:00 термін: понеділок, 21 грудня, о 13:00, на Фабричній, лікар Зофія Зелоневич. Чи підійде вам цей термін?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, цей термін підходить."
+  },
+  {
+   "type": "agent",
+   "text": "Чудово, понеділок, 21 грудня, о 13:00, на Фабричній, лікар Зофія Зелоневич. Будь ласка, назвіть ваше повне ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Наталія Вmicробевич"
+  },
+  {
+   "type": "agent",
+   "text": "Перепрошую, я не розчула прізвище. Будь ласка, повторіть повне ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Наталія Виробевич. Це по літерах: В, И, Р, О, Б, Е, В, И, Ч."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, Наталіє. Будь ласка, назвіть вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Одинадцяте листопада тисяча дев'ятсот дев'яносто."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, зачекайте, будь ласка, перевірю дані.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Наталія Виробевич",
+    "birth_date": "1990-11-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, знайшла вас у системі. Зараз запишу вас на понеділок, 21 грудня, о 13:00.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06505",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06505",
+    "start": "2026-12-21T13:00",
+    "weekday": "Monday",
+    "specialty": "orthopedist",
+    "doctor": "lek. Zofia Zielonewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, ви записані: понеділок, 21 грудня, о 13:00, Jasnolas Wrocław Fabryczna, лікар Зофія Зелоневич. Чи є ще питання?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше питань немає. Дякую, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0943",
+   "slot_id": "S06505"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0943",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-21T13:00",
+   "send_at": "2026-12-09T10:51"
+  },
+  {
+   "patient_id": "P0943",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T13:00",
+   "send_at": "2026-12-19T13:00"
+  },
+  {
+   "patient_id": "P0943",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T13:00",
+   "send_at": "2026-12-21T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0943"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked orthopedist 2026-12-21 13:00, lek. Zofia Zielonewicz, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę zapisać się do lekarza, ortopeda. We Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u ortopedy we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy termin u ortopedy we Wrocławiu to piątek, 11 grudnia, o 9:40, w Śródmieściu, u lekarz Agnieszki Pękalak. Czy ten termin Panu lub Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, цей термін не підходить. Вибачте, чи можна говорити українською?"
+  },
+  {
+   "who": "agent",
+   "text": "Так, можемо говорити українською. Зараз перевірю, чи є лікарі, які говорять українською мовою."
+  },
+  {
+   "who": "agent",
+   "text": "На жаль, зараз немає ортопеда, який говорить українською. Найближчий вільний термін: понеділок, 14 грудня, о 8:00, у Ягодно, лікар Камил Лозінчик, розмова польською. Чи підійде вам цей термін?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, не підходить. Мені потрібно між четвергом сімнадцятого і понеділком двадцять першим грудня, після тринадцятої години."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, перевірю вільні терміни після 13:00."
+  },
+  {
+   "who": "agent",
+   "text": "На жаль, українськомовного ортопеда немає, лікарі приймають польською. Найближчий після 13:00 термін: понеділок, 21 грудня, о 13:00, на Фабричній, лікар Зофія Зелоневич. Чи підійде вам цей термін?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, цей термін підходить."
+  },
+  {
+   "who": "agent",
+   "text": "Чудово, понеділок, 21 грудня, о 13:00, на Фабричній, лікар Зофія Зелоневич. Будь ласка, назвіть ваше повне ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Наталія Вmicробевич"
+  },
+  {
+   "who": "agent",
+   "text": "Перепрошую, я не розчула прізвище. Будь ласка, повторіть повне ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Наталія Виробевич. Це по літерах: В, И, Р, О, Б, Е, В, И, Ч."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, Наталіє. Будь ласка, назвіть вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Одинадцяте листопада тисяча дев'ятсот дев'яносто."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, зачекайте, будь ласка, перевірю дані."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, знайшла вас у системі. Зараз запишу вас на понеділок, 21 грудня, о 13:00."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, ви записані: понеділок, 21 грудня, о 13:00, Jasnolas Wrocław Fabryczna, лікар Зофія Зелоневич. Чи є ще питання?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше питань немає. Дякую, до побачення!"
+  }
+ ],
+ "est_seconds": 128.8,
+ "wall_s": 85.3,
+ "usage": {
+  "agent": {
+   "calls": 12,
+   "cost_usd": 0.028011,
+   "input_tokens": 164739,
+   "output_tokens": 9484
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.245712,
+   "input_tokens": 74938,
+   "output_tokens": 963
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C100/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę zapisać się do lekarza, ortopeda. We Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8815,
+    "output_tokens": 114,
+    "cost_usd": 0.002025,
+    "latency_s": 2.287,
+    "api_s": 1.188
+   }
+  },
+  {
+   "key": "C100/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u ortopedy we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12370,
+    "output_tokens": 406,
+    "cost_usd": 0.002554,
+    "latency_s": 3.84,
+    "api_s": 2.815
+   }
+  },
+  {
+   "key": "C100/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy termin u ortopedy we Wrocławiu to piątek, 11 grudnia, o 9:40, w Śródmieściu, u lekarz Agnieszki Pękalak. Czy ten termin Panu lub Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12942,
+    "output_tokens": 796,
+    "cost_usd": 0.002118,
+    "latency_s": 5.386,
+    "api_s": 4.31
+   }
+  },
+  {
+   "key": "C100/caller/1",
+   "raw": {
+    "say": "Ні, цей термін не підходить. Вибачте, чи можна говорити українською?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9005,
+    "output_tokens": 103,
+    "cost_usd": 0.032865,
+    "latency_s": 2.484,
+    "api_s": 1.538
+   }
+  },
+  {
+   "key": "C100/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23",
+       "doctor_language": "uk"
+      }
+     }
+    ],
+    "say": "Так, можемо говорити українською. Зараз перевірю, чи є лікарі, які говорять українською мовою."
+   },
+   "usage": {
+    "input_tokens": 13072,
+    "output_tokens": 1067,
+    "cost_usd": 0.002279,
+    "latency_s": 6.892,
+    "api_s": 5.968
+   }
+  },
+  {
+   "key": "C100/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "На жаль, зараз немає ортопеда, який говорить українською. Найближчий вільний термін: понеділок, 14 грудня, о 8:00, у Ягодно, лікар Камил Лозінчик, розмова польською. Чи підійде вам цей термін?"
+   },
+   "usage": {
+    "input_tokens": 13204,
+    "output_tokens": 1244,
+    "cost_usd": 0.002394,
+    "latency_s": 7.52,
+    "api_s": 6.609
+   }
+  },
+  {
+   "key": "C100/caller/2",
+   "raw": {
+    "say": "Ні, не підходить. Мені потрібно між четвергом сімнадцятого і понеділком двадцять першим грудня, після тринадцятої години.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9191,
+    "output_tokens": 126,
+    "cost_usd": 0.033839,
+    "latency_s": 2.227,
+    "api_s": 1.221
+   }
+  },
+  {
+   "key": "C100/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-21",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, перевірю вільні терміни після 13:00."
+   },
+   "usage": {
+    "input_tokens": 13360,
+    "output_tokens": 523,
+    "cost_usd": 0.002065,
+    "latency_s": 4.221,
+    "api_s": 3.297
+   }
+  },
+  {
+   "key": "C100/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "На жаль, українськомовного ортопеда немає, лікарі приймають польською. Найближчий після 13:00 термін: понеділок, 21 грудня, о 13:00, на Фабричній, лікар Зофія Зелоневич. Чи підійде вам цей термін?"
+   },
+   "usage": {
+    "input_tokens": 13939,
+    "output_tokens": 1168,
+    "cost_usd": 0.002503,
+    "latency_s": 7.272,
+    "api_s": 6.366
+   }
+  },
+  {
+   "key": "C100/caller/3",
+   "raw": {
+    "say": "Так, цей термін підходить.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9393,
+    "output_tokens": 85,
+    "cost_usd": 0.034237,
+    "latency_s": 2.044,
+    "api_s": 1.011
+   }
+  },
+  {
+   "key": "C100/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Чудово, понеділок, 21 грудня, о 13:00, на Фабричній, лікар Зофія Зелоневич. Будь ласка, назвіть ваше повне ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 14057,
+    "output_tokens": 844,
+    "cost_usd": 0.002365,
+    "latency_s": 5.805,
+    "api_s": 4.748
+   }
+  },
+  {
+   "key": "C100/caller/4",
+   "raw": {
+    "say": "Наталія Вmicробевич",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9490,
+    "output_tokens": 84,
+    "cost_usd": 0.034615,
+    "latency_s": 2.193,
+    "api_s": 1.154
+   }
+  },
+  {
+   "key": "C100/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перепрошую, я не розчула прізвище. Будь ласка, повторіть повне ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 14151,
+    "output_tokens": 641,
+    "cost_usd": 0.002282,
+    "latency_s": 4.872,
+    "api_s": 3.751
+   }
+  },
+  {
+   "key": "C100/caller/5",
+   "raw": {
+    "say": "Наталія Виробевич. Це по літерах: В, И, Р, О, Б, Е, В, И, Ч.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9557,
+    "output_tokens": 114,
+    "cost_usd": 0.035183,
+    "latency_s": 2.244,
+    "api_s": 1.219
+   }
+  },
+  {
+   "key": "C100/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, Наталіє. Будь ласка, назвіть вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 14244,
+    "output_tokens": 746,
+    "cost_usd": 0.002353,
+    "latency_s": 5.382,
+    "api_s": 4.278
+   }
+  },
+  {
+   "key": "C100/caller/6",
+   "raw": {
+    "say": "Одинадцяте листопада тисяча дев'ятсот дев'яносто.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9643,
+    "output_tokens": 242,
+    "cost_usd": 0.036807,
+    "latency_s": 3.935,
+    "api_s": 2.605
+   }
+  },
+  {
+   "key": "C100/agent/6/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Наталія Виробевич",
+       "birth_date": "1990-11-11"
+      }
+     }
+    ],
+    "say": "Дякую, зачекайте, будь ласка, перевірю дані."
+   },
+   "usage": {
+    "input_tokens": 14315,
+    "output_tokens": 498,
+    "cost_usd": 0.002243,
+    "latency_s": 4.061,
+    "api_s": 3.023
+   }
+  },
+  {
+   "key": "C100/agent/6/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06505",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Дякую, знайшла вас у системі. Зараз запишу вас на понеділок, 21 грудня, о 13:00."
+   },
+   "usage": {
+    "input_tokens": 14417,
+    "output_tokens": 643,
+    "cost_usd": 0.002336,
+    "latency_s": 4.568,
+    "api_s": 3.692
+   }
+  },
+  {
+   "key": "C100/agent/6/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, ви записані: понеділок, 21 грудня, о 13:00, Jasnolas Wrocław Fabryczna, лікар Зофія Зелоневич. Чи є ще питання?"
+   },
+   "usage": {
+    "input_tokens": 14668,
+    "output_tokens": 908,
+    "cost_usd": 0.002519,
+    "latency_s": 6.148,
+    "api_s": 5.233
+   }
+  },
+  {
+   "key": "C100/caller/7",
+   "raw": {
+    "say": "Ні, більше питань немає. Дякую, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9844,
+    "output_tokens": 95,
+    "cost_usd": 0.036141,
+    "latency_s": 1.94,
+    "api_s": 1.026
+   }
+  }
+ ]
+}

@@ -1,0 +1,845 @@
+{
+ "id": "C103",
+ "run": "test-sonnet",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień … się … do … internisty, do Krakowa, … południu.",
+   "said": "Dzień dobry. Chciałbym się umówić do lekarza internisty, do Krakowa, na przyszły tydzień po południu."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, wizyta u internisty w Krakowie, po południu. Proszę o imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, dobrze. Nazywam … Zbigniew Wiecmariński. … piątego lipca tysiąc dziewięćset … siódmego.",
+   "said": "Tak, dobrze. Nazywam się Zbigniew Wiecmariński. Urodziłem się piątego lipca tysiąc dziewięćset sześćdziesiątego siódmego."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie dosłyszałam roku urodzenia. Może Pan powtórzyć cały rok?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tysiąc … sześćdziesiąty siódmy. … sześćdziesiąty siódmy. … lipca.",
+   "said": "Tysiąc dziewięćset sześćdziesiąty siódmy. Rocznik sześćdziesiąty siódmy. Piąty lipca."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Zbigniew Wiecmariński",
+    "birth_date": "1967-07-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Zbigniewie. Chwileczkę, szukam terminów po południu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23",
+    "time_from": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00361",
+      "start": "2026-12-07T15:00",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00372",
+      "start": "2026-12-07T17:45",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00373",
+      "start": "2026-12-07T18:00",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest dziś o 15:00 lub o 17:45, u lekarza Damiana Dobrzelaka, w Nowej Hucie. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "… ale dziś nie mogę. Ja potrzebuję na przyszły tydzień, … poniedziałku czternastego … piątku osiemnastego … po godzinie … Czy … termin … Krakowie?",
+   "said": "Przepraszam, ale dziś nie mogę. Ja potrzebuję na przyszły tydzień, od poniedziałku czternastego do piątku osiemnastego grudnia, po godzinie trzynastej. Czy jest taki termin w Krakowie?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam przyszły tydzień.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-18",
+    "time_from": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01681",
+      "start": "2026-12-14T12:00",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00428",
+      "start": "2026-12-14T13:45",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00430",
+      "start": "2026-12-14T14:15",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie dosłyszałam godziny. Po której godzinie może Pan przyjść w przyszłym tygodniu?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Po godzinie trzynastej. Od trzynastej w górę, każdy dzień od poniedziałku do piątku. Mam słabą linię, jestem w pociągu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-18",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00428",
+      "start": "2026-12-14T13:45",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00430",
+      "start": "2026-12-14T14:15",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00439",
+      "start": "2026-12-14T16:30",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest w poniedziałek, 14 grudnia, o 13:45 lub o 14:15, u lekarza Damiana Dobrzelaka, w Nowej Hucie. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poniedziałek czternastego o trzynastej czterdzieści pięć. Ten termin mi pasuje."
+  },
+  {
+   "type": "agent",
+   "text": "Czy zapisać Pana w poniedziałek, 14 grudnia, o 13:45, do lekarza Damiana Dobrzelaka, w Nowej Hucie?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Proszę mnie zapisać na ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00428",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00428",
+    "start": "2026-12-14T13:45",
+    "weekday": "Monday",
+    "relative_day": "in 7 days",
+    "specialty": "internist",
+    "doctor": "lek. Damian Dobrzelak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Zapisałam Pana na poniedziałek, 14 grudnia, o 13:45, do lekarza Damiana Dobrzelaka, w Nowej Hucie. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0537",
+   "slot_id": "S00428"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0537",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:45",
+   "send_at": "2026-12-07T13:13"
+  },
+  {
+   "patient_id": "P0537",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:45",
+   "send_at": "2026-12-12T13:45"
+  },
+  {
+   "patient_id": "P0537",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:45",
+   "send_at": "2026-12-14T10:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0537"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-14 13:45, lek. Damian Dobrzelak, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień … się … do … internisty, do Krakowa, … południu."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, wizyta u internisty w Krakowie, po południu. Proszę o imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, dobrze. Nazywam … [NAME]. … piątego lipca tysiąc dziewięćset … siódmego."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie dosłyszałam roku urodzenia. Może Pan powtórzyć cały rok?"
+  },
+  {
+   "who": "caller",
+   "text": "Tysiąc … sześćdziesiąty siódmy. … sześćdziesiąty siódmy. … lipca."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Zbigniewie. Chwileczkę, szukam terminów po południu."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest dziś o 15:00 lub o 17:45, u lekarza Damiana Dobrzelaka, w Nowej Hucie. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "… ale dziś nie mogę. Ja potrzebuję na przyszły tydzień, … poniedziałku czternastego … piątku osiemnastego … po godzinie … Czy … termin … Krakowie?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam przyszły tydzień."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie dosłyszałam godziny. Po której godzinie może Pan przyjść w przyszłym tygodniu?"
+  },
+  {
+   "who": "caller",
+   "text": "Po godzinie trzynastej. Od trzynastej w górę, każdy dzień od poniedziałku do piątku. Mam słabą linię, jestem w pociągu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest w poniedziałek, 14 grudnia, o 13:45 lub o 14:15, u lekarza Damiana Dobrzelaka, w Nowej Hucie. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poniedziałek czternastego o trzynastej czterdzieści pięć. Ten termin mi pasuje."
+  },
+  {
+   "who": "agent",
+   "text": "Czy zapisać Pana w poniedziałek, 14 grudnia, o 13:45, do lekarza Damiana Dobrzelaka, w Nowej Hucie?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Proszę mnie zapisać na ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Zapisałam Pana na poniedziałek, 14 grudnia, o 13:45, do lekarza Damiana Dobrzelaka, w Nowej Hucie. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 120.8,
+ "wall_s": 80.6,
+ "usage": {
+  "agent": {
+   "calls": 12,
+   "cost_usd": 0.505318,
+   "input_tokens": 205659,
+   "output_tokens": 3997
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.245188,
+   "input_tokens": 74449,
+   "output_tokens": 1003
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C103/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do lekarza internisty, do Krakowa, na przyszły tydzień po południu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8782,
+    "output_tokens": 121,
+    "cost_usd": 0.002092,
+    "latency_s": 2.565,
+    "api_s": 1.236
+   }
+  },
+  {
+   "key": "C103/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, wizyta u internisty w Krakowie, po południu. Proszę o imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12374,
+    "output_tokens": 421,
+    "cost_usd": 0.05119,
+    "latency_s": 5.808,
+    "api_s": 4.232
+   }
+  },
+  {
+   "key": "C103/caller/1",
+   "raw": {
+    "say": "Tak, dobrze. Nazywam się Zbigniew Wiecmariński. Urodziłem się piątego lipca tysiąc dziewięćset sześćdziesiątego siódmego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8893,
+    "output_tokens": 141,
+    "cost_usd": 0.032926,
+    "latency_s": 3.403,
+    "api_s": 1.316
+   }
+  },
+  {
+   "key": "C103/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie dosłyszałam roku urodzenia. Może Pan powtórzyć cały rok?"
+   },
+   "usage": {
+    "input_tokens": 12488,
+    "output_tokens": 283,
+    "cost_usd": 0.034787,
+    "latency_s": 5.449,
+    "api_s": 2.759
+   }
+  },
+  {
+   "key": "C103/caller/2",
+   "raw": {
+    "say": "Tysiąc dziewięćset sześćdziesiąty siódmy. Rocznik sześćdziesiąty siódmy. Piąty lipca.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9016,
+    "output_tokens": 127,
+    "cost_usd": 0.033278,
+    "latency_s": 3.037,
+    "api_s": 1.29
+   }
+  },
+  {
+   "key": "C103/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Zbigniew Wiecmariński",
+       "birth_date": "1967-07-05"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12582,
+    "output_tokens": 277,
+    "cost_usd": 0.035103,
+    "latency_s": 3.718,
+    "api_s": 1.97
+   }
+  },
+  {
+   "key": "C103/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23",
+       "time_from": "12:00"
+      }
+     }
+    ],
+    "say": "Dziękuję, Panie Zbigniewie. Chwileczkę, szukam terminów po południu."
+   },
+   "usage": {
+    "input_tokens": 25700,
+    "output_tokens": 503,
+    "cost_usd": 0.040391,
+    "latency_s": 6.396,
+    "api_s": 4.835
+   }
+  },
+  {
+   "key": "C103/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest dziś o 15:00 lub o 17:45, u lekarza Damiana Dobrzelaka, w Nowej Hucie. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13267,
+    "output_tokens": 229,
+    "cost_usd": 0.037363,
+    "latency_s": 4.069,
+    "api_s": 2.028
+   }
+  },
+  {
+   "key": "C103/caller/3",
+   "raw": {
+    "say": "Przepraszam, ale dziś nie mogę. Ja potrzebuję na przyszły tydzień, od poniedziałku czternastego do piątku osiemnastego grudnia, po godzinie trzynastej. Czy jest taki termin w Krakowie?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9220,
+    "output_tokens": 164,
+    "cost_usd": 0.034464,
+    "latency_s": 3.517,
+    "api_s": 1.657
+   }
+  },
+  {
+   "key": "C103/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-18",
+       "time_from": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam przyszły tydzień."
+   },
+   "usage": {
+    "input_tokens": 27141,
+    "output_tokens": 512,
+    "cost_usd": 0.043378,
+    "latency_s": 5.912,
+    "api_s": 3.796
+   }
+  },
+  {
+   "key": "C103/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie dosłyszałam godziny. Po której godzinie może Pan przyjść w przyszłym tygodniu?"
+   },
+   "usage": {
+    "input_tokens": 14003,
+    "output_tokens": 444,
+    "cost_usd": 0.042457,
+    "latency_s": 4.848,
+    "api_s": 3.616
+   }
+  },
+  {
+   "key": "C103/caller/4",
+   "raw": {
+    "say": "Po godzinie trzynastej. Od trzynastej w górę, każdy dzień od poniedziałku do piątku. Mam słabą linię, jestem w pociągu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9407,
+    "output_tokens": 133,
+    "cost_usd": 0.034902,
+    "latency_s": 3.063,
+    "api_s": 1.356
+   }
+  },
+  {
+   "key": "C103/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-18",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 28486,
+    "output_tokens": 382,
+    "cost_usd": 0.044697,
+    "latency_s": 4.392,
+    "api_s": 3.057
+   }
+  },
+  {
+   "key": "C103/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest w poniedziałek, 14 grudnia, o 13:45 lub o 14:15, u lekarza Damiana Dobrzelaka, w Nowej Hucie. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 14701,
+    "output_tokens": 173,
+    "cost_usd": 0.042539,
+    "latency_s": 3.794,
+    "api_s": 1.669
+   }
+  },
+  {
+   "key": "C103/caller/5",
+   "raw": {
+    "say": "Tak, poniedziałek czternastego o trzynastej czterdzieści pięć. Ten termin mi pasuje.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9583,
+    "output_tokens": 116,
+    "cost_usd": 0.035436,
+    "latency_s": 2.576,
+    "api_s": 1.362
+   }
+  },
+  {
+   "key": "C103/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czy zapisać Pana w poniedziałek, 14 grudnia, o 13:45, do lekarza Damiana Dobrzelaka, w Nowej Hucie?"
+   },
+   "usage": {
+    "input_tokens": 14831,
+    "output_tokens": 391,
+    "cost_usd": 0.045239,
+    "latency_s": 5.798,
+    "api_s": 3.528
+   }
+  },
+  {
+   "key": "C103/caller/6",
+   "raw": {
+    "say": "Tak, poproszę. Proszę mnie zapisać na ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9701,
+    "output_tokens": 100,
+    "cost_usd": 0.035748,
+    "latency_s": 2.501,
+    "api_s": 1.177
+   }
+  },
+  {
+   "key": "C103/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00428",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję."
+   },
+   "usage": {
+    "input_tokens": 14930,
+    "output_tokens": 147,
+    "cost_usd": 0.043195,
+    "latency_s": 3.158,
+    "api_s": 1.444
+   }
+  },
+  {
+   "key": "C103/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Zapisałam Pana na poniedziałek, 14 grudnia, o 13:45, do lekarza Damiana Dobrzelaka, w Nowej Hucie. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15156,
+    "output_tokens": 235,
+    "cost_usd": 0.044979,
+    "latency_s": 4.149,
+    "api_s": 2.201
+   }
+  },
+  {
+   "key": "C103/caller/7",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9847,
+    "output_tokens": 101,
+    "cost_usd": 0.036342,
+    "latency_s": 2.359,
+    "api_s": 1.101
+   }
+  }
+ ]
+}

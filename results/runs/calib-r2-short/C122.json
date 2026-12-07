@@ -1,0 +1,126 @@
+{
+ "id": "C122",
+ "run": "calib-r2-short",
+ "story": "prescription",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Мне нужно продлить рецепт на моё обычное лекарство от давления. Можете оформить его сейчас, пожалуйста?"
+  },
+  {
+   "type": "agent",
+   "text": "Оформление рецептов я, к сожалению, не могу. Сейчас передам ваш вопрос сотруднику ресепшена.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller (Russian-speaking) asks to renew a regular blood pressure medication prescription now. Prescriptions are handled by a human receptionist; no identity check done yet."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller (Russian-speaking) asks to renew a regular blood pressure medication prescription now. Prescriptions are handled by a human receptionist; no identity check done yet."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "ru",
+  "lines": [
+   "Transferred to reception (prescription): Caller (Russian-speaking) asks to renew a regular blood pressure medication prescription now. Prescriptions are handled by a human receptionist; no identity check done yet."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Мне нужно продлить рецепт на моё обычное лекарство от давления. Можете оформить его сейчас, пожалуйста?"
+  },
+  {
+   "who": "agent",
+   "text": "Оформление рецептов я, к сожалению, не могу. Сейчас передам ваш вопрос сотруднику ресепшена."
+  }
+ ],
+ "est_seconds": 24.4,
+ "wall_s": 5.8,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002496,
+   "input_tokens": 12216,
+   "output_tokens": 350
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002158,
+   "input_tokens": 8737,
+   "output_tokens": 128
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C122/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Мне нужно продлить рецепт на моё обычное лекарство от давления. Можете оформить его сейчас, пожалуйста?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8737,
+    "output_tokens": 128,
+    "cost_usd": 0.002158,
+    "latency_s": 2.228,
+    "api_s": 1.248
+   }
+  },
+  {
+   "key": "C122/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller (Russian-speaking) asks to renew a regular blood pressure medication prescription now. Prescriptions are handled by a human receptionist; no identity check done yet."
+      }
+     }
+    ],
+    "say": "Оформление рецептов я, к сожалению, не могу. Сейчас передам ваш вопрос сотруднику ресепшена."
+   },
+   "usage": {
+    "input_tokens": 12216,
+    "output_tokens": 350,
+    "cost_usd": 0.002496,
+    "latency_s": 3.564,
+    "api_s": 2.475
+   }
+  }
+ ]
+}

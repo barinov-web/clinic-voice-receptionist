@@ -1,0 +1,483 @@
+{
+ "id": "C037",
+ "run": "test-sonnet",
+ "story": "new_patient_phone",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ginekologa w Krakowie, na przyszły tydzień, od środy do niedzieli, po trzynastej. To będzie moja pierwsza wizyta u was."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-20",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04147",
+      "start": "2026-12-16T13:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04148",
+      "start": "2026-12-16T13:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04422",
+      "start": "2026-12-16T14:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to środa, 16 grudnia, o 13:00 lub 13:20, u lekarz Zofii Cierlewskiej w Krakowie Podgórzu. Który Panu pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Może być trzynasta, ta pierwsza godzina."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Henryk Dzierwinczyk, urodzony dwudziestego siódmego marca tysiąc dziewięćset sześćdziesiątego."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Henryk Dzierwinczyk",
+    "birth_date": "1960-03-27"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Nie znalazłam Pana w systemie, więc założę kartę. Proszę podać numer telefonu.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dziewięćset dziewięćdziesiąt dziewięć, sześćset dwadzieścia osiem, trzysta siedemnaście. No, przepraszam, trzysta piętnaście."
+  },
+  {
+   "type": "system",
+   "text": "Not spoken: numbers not from the caller, a tool result or the knowledge base (9, 9, 9, 6, 8). Rephrase without it."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, tego nie mogę powiedzieć. Mogę przełączyć do rejestracji. Czy tak zrobić?",
+   "lang": "pl",
+   "kind": "guard_fallback",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, proszę przełączyć."
+  },
+  {
+   "type": "agent",
+   "text": "Już łączę z rejestracją. Dziękuję za cierpliwość.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other",
+    "summary": "New patient Henryk Dzierwinczyk, born 1960-03-27, not found in system. Wants a gynecologist in Kraków Podgórze on Wed 2026-12-16 at 13:00 (Dr Zofia Cierlewska). Registration was not completed because the phone number could not be saved; please register him and book the slot."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "New patient Henryk Dzierwinczyk, born 1960-03-27, not found in system. Wants a gynecologist in Kraków Podgórze on Wed 2026-12-16 at 13:00 (Dr Zofia Cierlewska). Registration was not completed because the phone number could not be saved; please register him and book the slot."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (other): New patient Henryk Dzierwinczyk, born 1960-03-27, not found in system. Wants a gynecologist in Kraków Podgórze on Wed 2026-12-16 at 13:00 (Dr Zofia Cierlewska). Registration was not completed because the phone number could not be saved; please register him and book the slot."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ginekologa w Krakowie, na przyszły tydzień, od środy do niedzieli, po trzynastej. To będzie moja pierwsza wizyta u was."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to środa, 16 grudnia, o 13:00 lub 13:20, u lekarz Zofii Cierlewskiej w Krakowie Podgórzu. Który Panu pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Może być trzynasta, ta pierwsza godzina."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Henryk Dzierwinczyk, urodzony dwudziestego siódmego marca tysiąc dziewięćset sześćdziesiątego."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Nie znalazłam Pana w systemie, więc założę kartę. Proszę podać numer telefonu."
+  },
+  {
+   "who": "caller",
+   "text": "Dziewięćset dziewięćdziesiąt dziewięć, sześćset dwadzieścia osiem, trzysta siedemnaście. No, przepraszam, trzysta piętnaście."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, tego nie mogę powiedzieć. Mogę przełączyć do rejestracji. Czy tak zrobić?"
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, proszę przełączyć."
+  },
+  {
+   "who": "agent",
+   "text": "Już łączę z rejestracją. Dziękuję za cierpliwość."
+  }
+ ],
+ "est_seconds": 69.2,
+ "wall_s": 70.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.327518,
+   "input_tokens": 131384,
+   "output_tokens": 2877
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.139623,
+   "input_tokens": 45842,
+   "output_tokens": 881
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C037/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do ginekologa w Krakowie, na przyszły tydzień, od środy do niedzieli, po trzynastej. To będzie moja pierwsza wizyta u was.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8889,
+    "output_tokens": 150,
+    "cost_usd": 0.002393,
+    "latency_s": 3.308,
+    "api_s": 1.756
+   }
+  },
+  {
+   "key": "C037/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-20",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy."
+   },
+   "usage": {
+    "input_tokens": 25135,
+    "output_tokens": 529,
+    "cost_usd": 0.055052,
+    "latency_s": 8.087,
+    "api_s": 4.184
+   }
+  },
+  {
+   "key": "C037/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to środa, 16 grudnia, o 13:00 lub 13:20, u lekarz Zofii Cierlewskiej w Krakowie Podgórzu. Który Panu pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12978,
+    "output_tokens": 448,
+    "cost_usd": 0.038592,
+    "latency_s": 7.315,
+    "api_s": 3.777
+   }
+  },
+  {
+   "key": "C037/caller/1",
+   "raw": {
+    "say": "Może być trzynasta, ta pierwsza godzina.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9084,
+    "output_tokens": 94,
+    "cost_usd": 0.032803,
+    "latency_s": 2.928,
+    "api_s": 1.166
+   }
+  },
+  {
+   "key": "C037/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13085,
+    "output_tokens": 274,
+    "cost_usd": 0.03728,
+    "latency_s": 6.428,
+    "api_s": 2.446
+   }
+  },
+  {
+   "key": "C037/caller/2",
+   "raw": {
+    "say": "Henryk Dzierwinczyk, urodzony dwudziestego siódmego marca tysiąc dziewięćset sześćdziesiątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9154,
+    "output_tokens": 125,
+    "cost_usd": 0.033393,
+    "latency_s": 2.597,
+    "api_s": 1.154
+   }
+  },
+  {
+   "key": "C037/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "say": "Dziękuję, chwileczkę, sprawdzam dane.",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Henryk Dzierwinczyk",
+       "birth_date": "1960-03-27"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 26495,
+    "output_tokens": 343,
+    "cost_usd": 0.0402,
+    "latency_s": 6.872,
+    "api_s": 3.448
+   }
+  },
+  {
+   "key": "C037/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie znalazłam Pana w systemie, więc założę kartę. Proszę podać numer telefonu."
+   },
+   "usage": {
+    "input_tokens": 13285,
+    "output_tokens": 290,
+    "cost_usd": 0.03824,
+    "latency_s": 4.327,
+    "api_s": 2.78
+   }
+  },
+  {
+   "key": "C037/caller/3",
+   "raw": {
+    "say": "Dziewięćset dziewięćdziesiąt dziewięć, sześćset dwadzieścia osiem, trzysta siedemnaście. No, przepraszam, trzysta piętnaście.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9292,
+    "output_tokens": 142,
+    "cost_usd": 0.034115,
+    "latency_s": 6.55,
+    "api_s": 2.798
+   }
+  },
+  {
+   "key": "C037/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Powtórzę numer: 9, 9, 9, 6, 2, 8, 3, 1, 5. Czy to się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 13403,
+    "output_tokens": 231,
+    "cost_usd": 0.038122,
+    "latency_s": 3.465,
+    "api_s": 2.02
+   }
+  },
+  {
+   "key": "C037/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Powtarzam numer: 9 9 9, 6 2 8, 3 1 5. Czy dobrze?"
+   },
+   "usage": {
+    "input_tokens": 13464,
+    "output_tokens": 398,
+    "cost_usd": 0.040036,
+    "latency_s": 7.129,
+    "api_s": 3.427
+   }
+  },
+  {
+   "key": "C037/caller/4",
+   "raw": {
+    "say": "Dobrze, proszę przełączyć.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9423,
+    "output_tokens": 370,
+    "cost_usd": 0.036919,
+    "latency_s": 6.811,
+    "api_s": 2.991
+   }
+  },
+  {
+   "key": "C037/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "say": "Już łączę z rejestracją. Dziękuję za cierpliwość.",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "other",
+       "summary": "New patient Henryk Dzierwinczyk, born 1960-03-27, not found in system. Wants a gynecologist in Kraków Podgórze on Wed 2026-12-16 at 13:00 (Dr Zofia Cierlewska). Registration was not completed because the phone number could not be saved; please register him and book the slot."
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 13539,
+    "output_tokens": 364,
+    "cost_usd": 0.039996,
+    "latency_s": 4.658,
+    "api_s": 2.905
+   }
+  }
+ ]
+}

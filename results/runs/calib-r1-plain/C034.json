@@ -1,0 +1,553 @@
+{
+ "id": "C034",
+ "run": "calib-r1-plain",
+ "story": "new_patient_phone",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Я хотел бы записаться к терапевту в Кракове, на вторник или среду, утром. Я у вас первый раз."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободное время у терапевта в Кракове.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-09",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02289",
+      "start": "2026-12-08T08:00",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S00570",
+      "start": "2026-12-08T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S01146",
+      "start": "2026-12-08T08:15",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Teresa Bielomska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Есть два свободных времени у терапевта в Кракове во вторник, 8 декабря. Первое: в 8:00, доктор Joanna Zdrobiec, Jasnolas Kraków Bronowice, ulica Akacjowego Brzegu 16. Второе: в 8:15, доктор Damian Sowinik, он говорит по-польски, по-английски и по-украински, Jasnolas Kraków Stare Miasto, ulica Wrzosowego Wzgórza 7. Какой вариант вам подходит? Для первого визита мне также понадобятся ваше имя, фамилия, дата рождения и номер телефона.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Давайте первый вариант, в 8:00, у доктора Zdrobiec. Меня зовут Serhij Perewaluk, родился 4 июля 1983 года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю данные.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Serhij Perewaluk",
+    "birth_date": "1983-07-04"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Пациента с такими данными в нашей системе нет, поэтому я оформлю вас как нового пациента. Пожалуйста, назовите ваш номер телефона.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, конечно. Номер такой: девятьсот девяносто девять, сто двадцать семь, шестьсот семьдесят пять. Нет, sorry, шестьсот семьдесят три."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Я правильно записала номер телефона: девять, девять, девять, один, два, семь, шесть, семь, три. Это верно? Если да, я оформлю вас как нового пациента и запишу на вторник, 8 декабря, в 8:00, к доктору Joanna Zdrobiec, в Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, всё верно. Номер правильный, и запись на вторник в восемь утра подходит."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, оформляю карту пациента.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Serhij",
+    "last_name": "Perewaluk",
+    "birth_date": "1983-07-04",
+    "phone": "999127673"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, записываю вас на приём.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02289",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02289",
+    "start": "2026-12-08T08:00",
+    "weekday": "Tuesday",
+    "specialty": "internist",
+    "doctor": "lek. Joanna Zdrobiec",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-BR",
+    "clinic": "Jasnolas Kraków Bronowice",
+    "address": "ul. Akacjowego Brzegu 16, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово. Вы записаны как новый пациент: Serhij Perewaluk. Визит у терапевта, доктор Joanna Zdrobiec, во вторник, 8 декабря, в 8:00. Клиника: Jasnolas Kraków Bronowice, ulica Akacjowego Brzegu 16. Если захотите, подскажу, какие документы взять с собой. Что-нибудь ещё?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо большое, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1983-07-04"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S02289"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-08T08:00",
+   "send_at": "2026-12-07T08:24"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-08T08:00",
+   "send_at": "2026-12-08T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Serhij",
+   "last_name": "Perewaluk",
+   "birth_date": "1983-07-04",
+   "phone": "999127673"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked internist 2026-12-08 08:00, lek. Joanna Zdrobiec, Jasnolas Kraków Bronowice."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Я хотел бы записаться к терапевту в Кракове, на вторник или среду, утром. Я у вас первый раз."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободное время у терапевта в Кракове."
+  },
+  {
+   "who": "agent",
+   "text": "Есть два свободных времени у терапевта в Кракове во вторник, 8 декабря. Первое: в 8:00, доктор Joanna Zdrobiec, Jasnolas Kraków Bronowice, ulica Akacjowego Brzegu 16. Второе: в 8:15, доктор Damian Sowinik, он говорит по-польски, по-английски и по-украински, Jasnolas Kraków Stare Miasto, ulica Wrzosowego Wzgórza 7. Какой вариант вам подходит? Для первого визита мне также понадобятся ваше имя, фамилия, дата рождения и номер телефона."
+  },
+  {
+   "who": "caller",
+   "text": "Давайте первый вариант, в 8:00, у доктора Zdrobiec. Меня зовут [NAME], родился 4 июля 1983 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю данные."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Пациента с такими данными в нашей системе нет, поэтому я оформлю вас как нового пациента. Пожалуйста, назовите ваш номер телефона."
+  },
+  {
+   "who": "caller",
+   "text": "Да, конечно. Номер такой: девятьсот девяносто девять, сто двадцать семь, шестьсот семьдесят пять. Нет, sorry, шестьсот семьдесят три."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Я правильно записала номер телефона: девять, девять, девять, один, два, семь, шесть, семь, три. Это верно? Если да, я оформлю вас как нового пациента и запишу на вторник, 8 декабря, в 8:00, к доктору Joanna Zdrobiec, в Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16."
+  },
+  {
+   "who": "caller",
+   "text": "Да, всё верно. Номер правильный, и запись на вторник в восемь утра подходит."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, оформляю карту пациента."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, записываю вас на приём."
+  },
+  {
+   "who": "agent",
+   "text": "Готово. Вы записаны как новый пациент: [NAME]. Визит у терапевта, доктор Joanna Zdrobiec, во вторник, 8 декабря, в 8:00. Клиника: Jasnolas Kraków Bronowice, ulica Akacjowego Brzegu 16. Если захотите, подскажу, какие документы взять с собой. Что-нибудь ещё?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо большое, do widzenia!"
+  }
+ ],
+ "est_seconds": 128.4,
+ "wall_s": 53.2,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017834,
+   "input_tokens": 117328,
+   "output_tokens": 5052
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.141526,
+   "input_tokens": 46869,
+   "output_tokens": 653
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C034/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Я хотел бы записаться к терапевту в Кракове, на вторник или среду, утром. Я у вас первый раз.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8885,
+    "output_tokens": 124,
+    "cost_usd": 0.002132,
+    "latency_s": 2.744,
+    "api_s": 1.752
+   }
+  },
+  {
+   "key": "C034/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-09",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободное время у терапевта в Кракове."
+   },
+   "usage": {
+    "input_tokens": 24724,
+    "output_tokens": 714,
+    "cost_usd": 0.002877,
+    "latency_s": 5.639,
+    "api_s": 4.517
+   }
+  },
+  {
+   "key": "C034/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Есть два свободных времени у терапевта в Кракове во вторник, 8 декабря. Первое: в 8:00, доктор Joanna Zdrobiec, Jasnolas Kraków Bronowice, ulica Akacjowego Brzegu 16. Второе: в 8:15, доктор Damian Sowinik, он говорит по-польски, по-английски и по-украински, Jasnolas Kraków Stare Miasto, ulica Wrzosowego Wzgórza 7. Какой вариант вам подходит? Для первого визита мне также понадобятся ваше имя, фамилия, дата рождения и номер телефона."
+   },
+   "usage": {
+    "input_tokens": 12696,
+    "output_tokens": 948,
+    "cost_usd": 0.002194,
+    "latency_s": 6.091,
+    "api_s": 5.26
+   }
+  },
+  {
+   "key": "C034/caller/1",
+   "raw": {
+    "say": "Давайте первый вариант, в 8:00, у доктора Zdrobiec. Меня зовут Serhij Perewaluk, родился 4 июля 1983 года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9204,
+    "output_tokens": 132,
+    "cost_usd": 0.033678,
+    "latency_s": 2.189,
+    "api_s": 1.193
+   }
+  },
+  {
+   "key": "C034/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Serhij Perewaluk",
+       "birth_date": "1983-07-04"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю данные."
+   },
+   "usage": {
+    "input_tokens": 12983,
+    "output_tokens": 415,
+    "cost_usd": 0.001985,
+    "latency_s": 3.702,
+    "api_s": 2.62
+   }
+  },
+  {
+   "key": "C034/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Пациента с такими данными в нашей системе нет, поэтому я оформлю вас как нового пациента. Пожалуйста, назовите ваш номер телефона."
+   },
+   "usage": {
+    "input_tokens": 13073,
+    "output_tokens": 528,
+    "cost_usd": 0.00206,
+    "latency_s": 4.134,
+    "api_s": 3.15
+   }
+  },
+  {
+   "key": "C034/caller/2",
+   "raw": {
+    "say": "Да, конечно. Номер такой: девятьсот девяносто девять, сто двадцать семь, шестьсот семьдесят пять. Нет, sorry, шестьсот семьдесят три.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9365,
+    "output_tokens": 141,
+    "cost_usd": 0.034412,
+    "latency_s": 2.427,
+    "api_s": 1.382
+   }
+  },
+  {
+   "key": "C034/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Я правильно записала номер телефона: девять, девять, девять, один, два, семь, шесть, семь, три. Это верно? Если да, я оформлю вас как нового пациента и запишу на вторник, 8 декабря, в 8:00, к доктору Joanna Zdrobiec, в Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16."
+   },
+   "usage": {
+    "input_tokens": 13215,
+    "output_tokens": 752,
+    "cost_usd": 0.0022,
+    "latency_s": 5.006,
+    "api_s": 3.993
+   }
+  },
+  {
+   "key": "C034/caller/3",
+   "raw": {
+    "say": "Да, всё верно. Номер правильный, и запись на вторник в восемь утра подходит.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9586,
+    "output_tokens": 154,
+    "cost_usd": 0.035426,
+    "latency_s": 2.716,
+    "api_s": 1.653
+   }
+  },
+  {
+   "key": "C034/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Serhij",
+       "last_name": "Perewaluk",
+       "birth_date": "1983-07-04",
+       "phone": "999127673"
+      }
+     }
+    ],
+    "say": "Одну минуту, оформляю карту пациента."
+   },
+   "usage": {
+    "input_tokens": 13398,
+    "output_tokens": 661,
+    "cost_usd": 0.002191,
+    "latency_s": 4.668,
+    "api_s": 3.662
+   }
+  },
+  {
+   "key": "C034/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02289",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, записываю вас на приём."
+   },
+   "usage": {
+    "input_tokens": 13511,
+    "output_tokens": 363,
+    "cost_usd": 0.002065,
+    "latency_s": 3.302,
+    "api_s": 2.218
+   }
+  },
+  {
+   "key": "C034/agent/3/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово. Вы записаны как новый пациент: Serhij Perewaluk. Визит у терапевта, доктор Joanna Zdrobiec, во вторник, 8 декабря, в 8:00. Клиника: Jasnolas Kraków Bronowice, ulica Akacjowego Brzegu 16. Если захотите, подскажу, какие документы взять с собой. Что-нибудь ещё?"
+   },
+   "usage": {
+    "input_tokens": 13728,
+    "output_tokens": 671,
+    "cost_usd": 0.002262,
+    "latency_s": 5.015,
+    "api_s": 3.857
+   }
+  },
+  {
+   "key": "C034/caller/4",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Спасибо большое, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9829,
+    "output_tokens": 102,
+    "cost_usd": 0.035878,
+    "latency_s": 5.593,
+    "api_s": 4.673
+   }
+  }
+ ]
+}

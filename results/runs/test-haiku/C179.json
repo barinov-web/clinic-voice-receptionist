@@ -1,0 +1,560 @@
+{
+ "id": "C179",
+ "run": "test-haiku",
+ "story": "past_symptom_checkup",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Mam skierowanie po zeszłorocznym zasłabnięciu, nic się nie dzieje, chcę tylko kontrolę u kardiologa."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, umówię wizytę u kardiologa. Proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Renata Kraminowska, urodzona trzynastego lutego tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Renata Kraminowska",
+    "birth_date": "1981-02-13"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Panią w systemie. W którym mieście chciałaby Pani wizytę u kardiologa: Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Wrocław, proszę. Na piątek, jedenastego grudnia, o dowolnej porze."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u kardiologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-11"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04851",
+      "start": "2026-12-11T08:40",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S04855",
+      "start": "2026-12-11T10:00",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S04866",
+      "start": "2026-12-11T13:40",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W piątek, 11 grudnia, mam wolne godziny o 8:40 i o 10:00, u lekarza Andrzeja Wiklinińskiego, w Jasnolas Wrocław Psie Pole. Która godzina Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ósma czterdzieści proszę."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę o potwierdzenie: piątek, 11 grudnia, o 8:40, lekarz Andrzej Wikliniński, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy zgadza się Pani?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję Panią na tę wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04851",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04851",
+    "start": "2026-12-11T08:40",
+    "weekday": "Friday",
+    "relative_day": "in 2 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Andrzej Wikliniński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: piątek, 11 grudnia, o 8:40, kardiolog Andrzej Wikliniński, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1167",
+   "slot_id": "S04851"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1167",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:40",
+   "send_at": "2026-12-09T16:07"
+  },
+  {
+   "patient_id": "P1167",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T08:40",
+   "send_at": "2026-12-09T16:07"
+  },
+  {
+   "patient_id": "P1167",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:40",
+   "send_at": "2026-12-11T05:40"
+  },
+  {
+   "patient_id": "P1167",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T08:40",
+   "send_at": "2026-12-11T05:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1167"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked cardiologist 2026-12-11 08:40, lek. Andrzej Wikliniński, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Mam skierowanie po zeszłorocznym zasłabnięciu, nic się nie dzieje, chcę tylko kontrolę u kardiologa."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, umówię wizytę u kardiologa. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona trzynastego lutego tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Panią w systemie. W którym mieście chciałaby Pani wizytę u kardiologa: Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Wrocław, proszę. Na piątek, jedenastego grudnia, o dowolnej porze."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u kardiologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "W piątek, 11 grudnia, mam wolne godziny o 8:40 i o 10:00, u lekarza Andrzeja Wiklinińskiego, w Jasnolas Wrocław Psie Pole. Która godzina Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Ósma czterdzieści proszę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę o potwierdzenie: piątek, 11 grudnia, o 8:40, lekarz Andrzej Wikliniński, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy zgadza się Pani?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję Panią na tę wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: piątek, 11 grudnia, o 8:40, kardiolog Andrzej Wikliniński, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 88.4,
+ "wall_s": 50.2,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017076,
+   "input_tokens": 104416,
+   "output_tokens": 4849
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.201594,
+   "input_tokens": 55050,
+   "output_tokens": 636
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C179/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Mam skierowanie po zeszłorocznym zasłabnięciu, nic się nie dzieje, chcę tylko kontrolę u kardiologa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8809,
+    "output_tokens": 136,
+    "cost_usd": 0.032435,
+    "latency_s": 2.107,
+    "api_s": 1.182
+   }
+  },
+  {
+   "key": "C179/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, umówię wizytę u kardiologa. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12413,
+    "output_tokens": 643,
+    "cost_usd": 0.002682,
+    "latency_s": 5.178,
+    "api_s": 4.041
+   }
+  },
+  {
+   "key": "C179/caller/1",
+   "raw": {
+    "say": "Renata Kraminowska, urodzona trzynastego lutego tysiąc dziewięćset osiemdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8936,
+    "output_tokens": 122,
+    "cost_usd": 0.032803,
+    "latency_s": 2.125,
+    "api_s": 1.169
+   }
+  },
+  {
+   "key": "C179/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Renata Kraminowska",
+       "birth_date": "1981-02-13"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12523,
+    "output_tokens": 314,
+    "cost_usd": 0.001789,
+    "latency_s": 4.125,
+    "api_s": 3.151
+   }
+  },
+  {
+   "key": "C179/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Panią w systemie. W którym mieście chciałaby Pani wizytę u kardiologa: Wrocław czy Kraków?"
+   },
+   "usage": {
+    "input_tokens": 12623,
+    "output_tokens": 727,
+    "cost_usd": 0.002015,
+    "latency_s": 5.225,
+    "api_s": 4.301
+   }
+  },
+  {
+   "key": "C179/caller/2",
+   "raw": {
+    "say": "Wrocław, proszę. Na piątek, jedenastego grudnia, o dowolnej porze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9087,
+    "output_tokens": 109,
+    "cost_usd": 0.033277,
+    "latency_s": 2.487,
+    "api_s": 1.539
+   }
+  },
+  {
+   "key": "C179/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-11"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u kardiologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12725,
+    "output_tokens": 477,
+    "cost_usd": 0.001911,
+    "latency_s": 3.596,
+    "api_s": 2.56
+   }
+  },
+  {
+   "key": "C179/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W piątek, 11 grudnia, mam wolne godziny o 8:40 i o 10:00, u lekarza Andrzeja Wiklinińskiego, w Jasnolas Wrocław Psie Pole. Która godzina Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13330,
+    "output_tokens": 1015,
+    "cost_usd": 0.002301,
+    "latency_s": 5.865,
+    "api_s": 5.168
+   }
+  },
+  {
+   "key": "C179/caller/3",
+   "raw": {
+    "say": "Ósma czterdzieści proszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9271,
+    "output_tokens": 88,
+    "cost_usd": 0.033803,
+    "latency_s": 2.295,
+    "api_s": 1.316
+   }
+  },
+  {
+   "key": "C179/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę o potwierdzenie: piątek, 11 grudnia, o 8:40, lekarz Andrzej Wikliniński, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy zgadza się Pani?"
+   },
+   "usage": {
+    "input_tokens": 13444,
+    "output_tokens": 665,
+    "cost_usd": 0.002148,
+    "latency_s": 4.576,
+    "api_s": 3.744
+   }
+  },
+  {
+   "key": "C179/caller/4",
+   "raw": {
+    "say": "Tak, zgadza się.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9393,
+    "output_tokens": 84,
+    "cost_usd": 0.034251,
+    "latency_s": 2.12,
+    "api_s": 1.046
+   }
+  },
+  {
+   "key": "C179/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04851",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję Panią na tę wizytę."
+   },
+   "usage": {
+    "input_tokens": 13559,
+    "output_tokens": 410,
+    "cost_usd": 0.002044,
+    "latency_s": 3.667,
+    "api_s": 2.587
+   }
+  },
+  {
+   "key": "C179/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: piątek, 11 grudnia, o 8:40, kardiolog Andrzej Wikliniński, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13799,
+    "output_tokens": 598,
+    "cost_usd": 0.002186,
+    "latency_s": 4.746,
+    "api_s": 3.736
+   }
+  },
+  {
+   "key": "C179/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9554,
+    "output_tokens": 97,
+    "cost_usd": 0.035025,
+    "latency_s": 2.039,
+    "api_s": 1.077
+   }
+  }
+ ]
+}

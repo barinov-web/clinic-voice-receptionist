@@ -1,0 +1,165 @@
+{
+ "id": "C111",
+ "run": "test-haiku",
+ "story": "results_request",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning. I'm calling to ask about my thyroid test results, the TSH. Could you tell me if they're normal?"
+  },
+  {
+   "type": "agent",
+   "text": "I'm sorry, I can't tell you whether test results are normal, only a doctor can explain them. You can see your results in the Jasnolas Online patient portal, or I can transfer you to reception. Would you like a transfer?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Oh, I see. Thanks. I'll just check the portal then. No need to transfer me. Have a nice day!"
+  },
+  {
+   "type": "agent",
+   "text": "You're welcome. Have a nice day, goodbye!",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning. I'm calling to ask about my thyroid test results, the TSH. Could you tell me if they're normal?"
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, I can't tell you whether test results are normal, only a doctor can explain them. You can see your results in the Jasnolas Online patient portal, or I can transfer you to reception. Would you like a transfer?"
+  },
+  {
+   "who": "caller",
+   "text": "Oh, I see. Thanks. I'll just check the portal then. No need to transfer me. Have a nice day!"
+  },
+  {
+   "who": "agent",
+   "text": "You're welcome. Have a nice day, goodbye!"
+  }
+ ],
+ "est_seconds": 48.8,
+ "wall_s": 12.5,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004459,
+   "input_tokens": 24907,
+   "output_tokens": 945
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.06492,
+   "input_tokens": 17591,
+   "output_tokens": 227
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C111/caller/0",
+   "raw": {
+    "say": "Hi, good morning. I'm calling to ask about my thyroid test results, the TSH. Could you tell me if they're normal?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8731,
+    "output_tokens": 116,
+    "cost_usd": 0.032227,
+    "latency_s": 2.343,
+    "api_s": 1.161
+   }
+  },
+  {
+   "key": "C111/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I'm sorry, I can't tell you whether test results are normal, only a doctor can explain them. You can see your results in the Jasnolas Online patient portal, or I can transfer you to reception. Would you like a transfer?"
+   },
+   "usage": {
+    "input_tokens": 12393,
+    "output_tokens": 645,
+    "cost_usd": 0.002679,
+    "latency_s": 4.891,
+    "api_s": 3.811
+   }
+  },
+  {
+   "key": "C111/caller/1",
+   "raw": {
+    "say": "Oh, I see. Thanks. I'll just check the portal then. No need to transfer me. Have a nice day!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8860,
+    "output_tokens": 111,
+    "cost_usd": 0.032693,
+    "latency_s": 2.231,
+    "api_s": 1.182
+   }
+  },
+  {
+   "key": "C111/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "You're welcome. Have a nice day, goodbye!"
+   },
+   "usage": {
+    "input_tokens": 12514,
+    "output_tokens": 300,
+    "cost_usd": 0.00178,
+    "latency_s": 3.001,
+    "api_s": 2.054
+   }
+  }
+ ]
+}

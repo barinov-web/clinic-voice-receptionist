@@ -1,0 +1,373 @@
+{
+ "id": "C080",
+ "run": "test-ivr",
+ "story": "no_slot_waitlist",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Запис на прийом."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Назвіть дату народження пацієнта: день, місяць і рік.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Четверте травня тисяча дев'ятсот сімдесят четвертого."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1974-05-04"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "МРТ."
+  },
+  {
+   "type": "agent",
+   "text": "Вроцлав чи Краків?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Вроцлав."
+  },
+  {
+   "type": "agent",
+   "text": "Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Субота дев'ятнадцяте, або понеділок двадцять перше грудня, зранку."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "time_to": "12:00",
+    "date_from": "2026-12-19"
+   },
+   "result": {
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Немає вільних термінів для цього вибору. Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Тоді неділя, двадцяте грудня, зранку."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "time_to": "12:00",
+    "date_from": "2026-12-20"
+   },
+   "result": {
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Немає вільних термінів для цього вибору. Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Мені підходять тільки ці дні, зранку. Є може лист очікування?"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "not_understood"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Не вдалося розпізнати відповідь. З'єдную з реєстратурою. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "not_understood",
+  "summary": "IVR: caller not understood at step day"
+ },
+ "emergency": null,
+ "verified": [
+  "P0825"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (not_understood): IVR: caller not understood at step day"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Запис на прийом."
+  },
+  {
+   "who": "agent",
+   "text": "Назвіть дату народження пацієнта: день, місяць і рік."
+  },
+  {
+   "who": "caller",
+   "text": "Четверте травня тисяча дев'ятсот сімдесят четвертого."
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД."
+  },
+  {
+   "who": "caller",
+   "text": "МРТ."
+  },
+  {
+   "who": "agent",
+   "text": "Вроцлав чи Краків?"
+  },
+  {
+   "who": "caller",
+   "text": "Вроцлав."
+  },
+  {
+   "who": "agent",
+   "text": "Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий."
+  },
+  {
+   "who": "caller",
+   "text": "Субота дев'ятнадцяте, або понеділок двадцять перше грудня, зранку."
+  },
+  {
+   "who": "agent",
+   "text": "Немає вільних термінів для цього вибору. Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий."
+  },
+  {
+   "who": "caller",
+   "text": "Тоді неділя, двадцяте грудня, зранку."
+  },
+  {
+   "who": "agent",
+   "text": "Немає вільних термінів для цього вибору. Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий."
+  },
+  {
+   "who": "caller",
+   "text": "Мені підходять тільки ці дні, зранку. Є може лист очікування?"
+  },
+  {
+   "who": "agent",
+   "text": "Не вдалося розпізнати відповідь. З'єдную з реєстратурою. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 85.6,
+ "wall_s": 20.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.175101,
+   "input_tokens": 72435,
+   "output_tokens": 953
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C080/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8821,
+    "output_tokens": 76,
+    "cost_usd": 0.001646,
+    "latency_s": 2.155,
+    "api_s": 0.921
+   }
+  },
+  {
+   "key": "C080/caller/1",
+   "raw": {
+    "say": "Запис на прийом.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8896,
+    "output_tokens": 82,
+    "cost_usd": 0.001713,
+    "latency_s": 2.051,
+    "api_s": 0.942
+   }
+  },
+  {
+   "key": "C080/caller/2",
+   "raw": {
+    "say": "Четверте травня тисяча дев'ятсот сімдесят четвертого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8944,
+    "output_tokens": 101,
+    "cost_usd": 0.001908,
+    "latency_s": 2.299,
+    "api_s": 1.198
+   }
+  },
+  {
+   "key": "C080/caller/3",
+   "raw": {
+    "say": "МРТ.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9030,
+    "output_tokens": 79,
+    "cost_usd": 0.03287,
+    "latency_s": 2.725,
+    "api_s": 1.053
+   }
+  },
+  {
+   "key": "C080/caller/4",
+   "raw": {
+    "say": "Вроцлав.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9063,
+    "output_tokens": 81,
+    "cost_usd": 0.033022,
+    "latency_s": 2.815,
+    "api_s": 1.094
+   }
+  },
+  {
+   "key": "C080/caller/5",
+   "raw": {
+    "say": "Субота дев'ятнадцяте, або понеділок двадцять перше грудня, зранку.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9126,
+    "output_tokens": 107,
+    "cost_usd": 0.033534,
+    "latency_s": 2.552,
+    "api_s": 1.298
+   }
+  },
+  {
+   "key": "C080/caller/6",
+   "raw": {
+    "say": "Тоді неділя, двадцяте грудня, зранку.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9231,
+    "output_tokens": 198,
+    "cost_usd": 0.034863,
+    "latency_s": 3.091,
+    "api_s": 1.972
+   }
+  },
+  {
+   "key": "C080/caller/7",
+   "raw": {
+    "say": "Мені підходять тільки ці дні, зранку. Є може лист очікування?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9324,
+    "output_tokens": 229,
+    "cost_usd": 0.035545,
+    "latency_s": 2.941,
+    "api_s": 1.969
+   }
+  }
+ ]
+}

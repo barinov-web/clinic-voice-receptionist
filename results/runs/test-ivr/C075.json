@@ -1,0 +1,328 @@
+{
+ "id": "C075",
+ "run": "test-ivr",
+ "story": "no_slot_waitlist",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хочу записатися на прийом, на МРТ у Вроцлаві."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Назвіть дату народження пацієнта: день, місяць і рік.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Двадцять шосте серпня тисяча дев'ятсот дев'яностого року."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1990-08-26"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Неділя, тринадцятого грудня, після обіду, після тринадцятої години."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "time_from": "13:00",
+    "date_from": "2026-12-13"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Є час: понеділок 14 грудня, 14:00, лікар: lek. Grzegorz Wilmarec, Wrocław Krzyki. Скажіть так, щоб записатися, або далі.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, понеділок мені не підходить. Мені потрібна саме неділя, тринадцятого грудня, після тринадцятої. Може, є список очікування?"
+  },
+  {
+   "type": "agent",
+   "text": "Є час: понеділок 14 грудня, 16:40, лікар: lek. Grzegorz Wilmarec, Wrocław Krzyki. Скажіть так, щоб записатися, або далі.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, понеділок не підходить. Мені потрібна тільки неділя, тринадцятого грудня, після тринадцятої. Запишіть мене, будь ласка, в список очікування."
+  },
+  {
+   "type": "agent",
+   "text": "Є час: п'ятниця 18 грудня, 15:20, лікар: lek. Grzegorz Wilmarec, Wrocław Krzyki. Скажіть так, щоб записатися, або далі.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, п'ятниця теж не підходить. Мені потрібна тільки неділя, тринадцятого грудня, після тринадцятої. Будь ласка, внесіть мене в список очікування на цю неділю."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Немає вільних термінів для цього вибору. З'єдную з реєстратурою. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "IVR: no accepted slot for mri"
+ },
+ "emergency": null,
+ "verified": [
+  "P0011"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (other): IVR: no accepted slot for mri"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хочу записатися на прийом, на МРТ у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Назвіть дату народження пацієнта: день, місяць і рік."
+  },
+  {
+   "who": "caller",
+   "text": "Двадцять шосте серпня тисяча дев'ятсот дев'яностого року."
+  },
+  {
+   "who": "agent",
+   "text": "Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий."
+  },
+  {
+   "who": "caller",
+   "text": "Неділя, тринадцятого грудня, після обіду, після тринадцятої години."
+  },
+  {
+   "who": "agent",
+   "text": "Є час: понеділок 14 грудня, 14:00, лікар: lek. Grzegorz Wilmarec, Wrocław Krzyki. Скажіть так, щоб записатися, або далі."
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, понеділок мені не підходить. Мені потрібна саме неділя, тринадцятого грудня, після тринадцятої. Може, є список очікування?"
+  },
+  {
+   "who": "agent",
+   "text": "Є час: понеділок 14 грудня, 16:40, лікар: lek. Grzegorz Wilmarec, Wrocław Krzyki. Скажіть так, щоб записатися, або далі."
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, понеділок не підходить. Мені потрібна тільки неділя, тринадцятого грудня, після тринадцятої. Запишіть мене, будь ласка, в список очікування."
+  },
+  {
+   "who": "agent",
+   "text": "Є час: п'ятниця 18 грудня, 15:20, лікар: lek. Grzegorz Wilmarec, Wrocław Krzyki. Скажіть так, щоб записатися, або далі."
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, п'ятниця теж не підходить. Мені потрібна тільки неділя, тринадцятого грудня, після тринадцятої. Будь ласка, внесіть мене в список очікування на цю неділю."
+  },
+  {
+   "who": "agent",
+   "text": "Немає вільних термінів для цього вибору. З'єдную з реєстратурою. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 106.0,
+ "wall_s": 18.3,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.173667,
+   "input_tokens": 63783,
+   "output_tokens": 818
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C075/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8834,
+    "output_tokens": 76,
+    "cost_usd": 0.001647,
+    "latency_s": 1.898,
+    "api_s": 0.944
+   }
+  },
+  {
+   "key": "C075/caller/1",
+   "raw": {
+    "say": "Добрий день. Я хочу записатися на прийом, на МРТ у Вроцлаві.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8909,
+    "output_tokens": 107,
+    "cost_usd": 0.001965,
+    "latency_s": 2.159,
+    "api_s": 1.058
+   }
+  },
+  {
+   "key": "C075/caller/2",
+   "raw": {
+    "say": "Двадцять шосте серпня тисяча дев'ятсот дев'яностого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8982,
+    "output_tokens": 104,
+    "cost_usd": 0.032877,
+    "latency_s": 4.171,
+    "api_s": 1.717
+   }
+  },
+  {
+   "key": "C075/caller/3",
+   "raw": {
+    "say": "Неділя, тринадцятого грудня, після обіду, після тринадцятої години.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9068,
+    "output_tokens": 103,
+    "cost_usd": 0.033211,
+    "latency_s": 2.224,
+    "api_s": 1.12
+   }
+  },
+  {
+   "key": "C075/caller/4",
+   "raw": {
+    "say": "Ні, дякую, понеділок мені не підходить. Мені потрібна саме неділя, тринадцятого грудня, після тринадцятої. Може, є список очікування?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9182,
+    "output_tokens": 133,
+    "cost_usd": 0.033967,
+    "latency_s": 2.339,
+    "api_s": 1.241
+   }
+  },
+  {
+   "key": "C075/caller/5",
+   "raw": {
+    "say": "Ні, дякую, понеділок не підходить. Мені потрібна тільки неділя, тринадцятого грудня, після тринадцятої. Запишіть мене, будь ласка, в список очікування.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9326,
+    "output_tokens": 143,
+    "cost_usd": 0.034643,
+    "latency_s": 2.604,
+    "api_s": 1.356
+   }
+  },
+  {
+   "key": "C075/caller/6",
+   "raw": {
+    "say": "Ні, дякую, п'ятниця теж не підходить. Мені потрібна тільки неділя, тринадцятого грудня, після тринадцятої. Будь ласка, внесіть мене в список очікування на цю неділю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9482,
+    "output_tokens": 152,
+    "cost_usd": 0.035357,
+    "latency_s": 2.896,
+    "api_s": 1.432
+   }
+  }
+ ]
+}

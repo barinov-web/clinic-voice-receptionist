@@ -1,0 +1,608 @@
+{
+ "id": "C057",
+ "run": "test-sonnet",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapisać dziecko do pediatry, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, już podaję. Dziecko nazywa się Andrzej Brzeminczyk, urodzony dwudziestego pierwszego kwietnia dwa tysiące dwunastego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Andrzej Brzeminczyk",
+    "birth_date": "2012-04-21"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, szukam terminów.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S03800",
+      "start": "2026-12-07T14:45",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Agnieszka Drabinowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S02938",
+      "start": "2026-12-08T08:15",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03246",
+      "start": "2026-12-08T09:15",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Zbigniew Ostryniński",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest dziś o 14:45 u doktor Drabinowskiej w Podgórzu, albo jutro o 8:15 na Starym Mieście. Który termin wybieramy?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale to nie ten termin. Ja potrzebuję między poniedziałkiem czternastego a środą szesnastego grudnia, po godzinie trzynastej. Czy coś takiego się znajdzie?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-16",
+    "time_from": "13:01"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S03050",
+      "start": "2026-12-14T13:15",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03051",
+      "start": "2026-12-14T13:30",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03891",
+      "start": "2026-12-14T13:30",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Agnieszka Drabinowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest w poniedziałek, 14 grudnia, o 13:15 u doktora Marchelińskiego na Starym Mieście. Albo o 13:30 u doktor Drabinowskiej w Podgórzu. Który termin Pan wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę ten pierwszy, w poniedziałek czternastego o trzynastej piętnaście, na Starym Mieście. Dziękuję bardzo."
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S03050",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S03050",
+    "start": "2026-12-14T13:15",
+    "weekday": "Monday",
+    "relative_day": "in 7 days",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Michał Marcheliński",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Andrzej jest zapisany na poniedziałek, 14 grudnia, o 13:15 do doktora Marchelińskiego. Przychodnia na Starym Mieście, ulica Wrzosowego Wzgórza 7. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0309",
+   "slot_id": "S03050"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0309",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:15",
+   "send_at": "2026-12-07T13:16"
+  },
+  {
+   "patient_id": "P0309",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:15",
+   "send_at": "2026-12-12T13:15"
+  },
+  {
+   "patient_id": "P0309",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:15",
+   "send_at": "2026-12-14T10:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0309"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-14 13:15, dr n. med. Michał Marcheliński, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapisać dziecko do pediatry, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, już podaję. Dziecko nazywa się [NAME], urodzony dwudziestego pierwszego kwietnia dwa tysiące dwunastego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, szukam terminów."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest dziś o 14:45 u doktor Drabinowskiej w Podgórzu, albo jutro o 8:15 na Starym Mieście. Który termin wybieramy?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale to nie ten termin. Ja potrzebuję między poniedziałkiem czternastego a środą szesnastego grudnia, po godzinie trzynastej. Czy coś takiego się znajdzie?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest w poniedziałek, 14 grudnia, o 13:15 u doktora Marchelińskiego na Starym Mieście. Albo o 13:30 u doktor Drabinowskiej w Podgórzu. Który termin Pan wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę ten pierwszy, w poniedziałek czternastego o trzynastej piętnaście, na Starym Mieście. Dziękuję bardzo."
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Andrzej jest zapisany na poniedziałek, 14 grudnia, o 13:15 do doktora Marchelińskiego. Przychodnia na Starym Mieście, ulica Wrzosowego Wzgórza 7. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 86.4,
+ "wall_s": 62.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.320207,
+   "input_tokens": 120052,
+   "output_tokens": 2058
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.137912,
+   "input_tokens": 45503,
+   "output_tokens": 637
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C057/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapisać dziecko do pediatry, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8782,
+    "output_tokens": 109,
+    "cost_usd": 0.001972,
+    "latency_s": 4.083,
+    "api_s": 1.268
+   }
+  },
+  {
+   "key": "C057/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię i nazwisko dziecka oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12385,
+    "output_tokens": 137,
+    "cost_usd": 0.048394,
+    "latency_s": 5.089,
+    "api_s": 1.856
+   }
+  },
+  {
+   "key": "C057/caller/1",
+   "raw": {
+    "say": "Tak, już podaję. Dziecko nazywa się Andrzej Brzeminczyk, urodzony dwudziestego pierwszego kwietnia dwa tysiące dwunastego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8872,
+    "output_tokens": 142,
+    "cost_usd": 0.032852,
+    "latency_s": 2.956,
+    "api_s": 1.334
+   }
+  },
+  {
+   "key": "C057/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Andrzej Brzeminczyk",
+       "birth_date": "2012-04-21"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12505,
+    "output_tokens": 161,
+    "cost_usd": 0.033635,
+    "latency_s": 5.196,
+    "api_s": 1.513
+   }
+  },
+  {
+   "key": "C057/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, szukam terminów."
+   },
+   "usage": {
+    "input_tokens": 12602,
+    "output_tokens": 331,
+    "cost_usd": 0.035723,
+    "latency_s": 3.777,
+    "api_s": 2.241
+   }
+  },
+  {
+   "key": "C057/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest dziś o 14:45 u doktor Drabinowskiej w Podgórzu, albo jutro o 8:15 na Starym Mieście. Który termin wybieramy?"
+   },
+   "usage": {
+    "input_tokens": 13202,
+    "output_tokens": 259,
+    "cost_usd": 0.037403,
+    "latency_s": 6.313,
+    "api_s": 2.414
+   }
+  },
+  {
+   "key": "C057/caller/2",
+   "raw": {
+    "say": "Przepraszam, ale to nie ten termin. Ja potrzebuję między poniedziałkiem czternastego a środą szesnastego grudnia, po godzinie trzynastej. Czy coś takiego się znajdzie?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9075,
+    "output_tokens": 152,
+    "cost_usd": 0.033764,
+    "latency_s": 3.343,
+    "api_s": 1.614
+   }
+  },
+  {
+   "key": "C057/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-16",
+       "time_from": "13:01"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 26864,
+    "output_tokens": 333,
+    "cost_usd": 0.040691,
+    "latency_s": 6.353,
+    "api_s": 3.3
+   }
+  },
+  {
+   "key": "C057/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest w poniedziałek, 14 grudnia, o 13:15 u doktora Marchelińskiego na Starym Mieście. Albo o 13:30 u doktor Drabinowskiej w Podgórzu. Który termin Pan wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13977,
+    "output_tokens": 407,
+    "cost_usd": 0.041983,
+    "latency_s": 7.468,
+    "api_s": 3.333
+   }
+  },
+  {
+   "key": "C057/caller/3",
+   "raw": {
+    "say": "Tak, poproszę ten pierwszy, w poniedziałek czternastego o trzynastej piętnaście, na Starym Mieście. Dziękuję bardzo.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9287,
+    "output_tokens": 133,
+    "cost_usd": 0.034422,
+    "latency_s": 2.607,
+    "api_s": 1.396
+   }
+  },
+  {
+   "key": "C057/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S03050",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 14141,
+    "output_tokens": 226,
+    "cost_usd": 0.040829,
+    "latency_s": 9.673,
+    "api_s": 7.666
+   }
+  },
+  {
+   "key": "C057/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Andrzej jest zapisany na poniedziałek, 14 grudnia, o 13:15 do doktora Marchelińskiego. Przychodnia na Starym Mieście, ulica Wrzosowego Wzgórza 7. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14376,
+    "output_tokens": 204,
+    "cost_usd": 0.041549,
+    "latency_s": 2.761,
+    "api_s": 1.641
+   }
+  },
+  {
+   "key": "C057/caller/4",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9487,
+    "output_tokens": 101,
+    "cost_usd": 0.034902,
+    "latency_s": 2.787,
+    "api_s": 1.535
+   }
+  }
+ ]
+}

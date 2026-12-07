@@ -1,0 +1,546 @@
+{
+ "id": "C077",
+ "run": "test-haiku",
+ "story": "no_slot_waitlist",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u dermatologa w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, sprawdzę wolne terminy u dermatologa w Krakowie. Na jaki dzień lub w jakim tygodniu mam szukać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Szukam terminu między sobotą dwunastego a poniedziałkiem czternastego grudnia. Mogę tylko po południu, od trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-12",
+    "date_to": "2026-12-14",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam późniejsze terminy po południu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-23",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05695",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05561",
+      "start": "2026-12-16T16:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05563",
+      "start": "2026-12-16T17:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Niestety, w sobotę i poniedziałek po 13:00 nie ma wolnych terminów. Najbliższe są: wtorek, 15 grudnia, o 13:00 na Podgórzu, albo środa, 16 grudnia, o 16:20 na Starym Mieście. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Niestety, te terminy mi nie pasują. Mogę tylko w ten weekend albo w poniedziałek po trzynastej. Czy jest może lista oczekujących na wcześniejsze terminy?"
+  },
+  {
+   "type": "agent",
+   "text": "Tak, mogę zapisać Panią na listę oczekujących u dermatologa w Krakowie. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Elżbieta Wardziczyk, urodzona dziesiątego listopada tysiąc dziewięćset czterdziestego dziewiątego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Elżbieta Wardziczyk",
+    "birth_date": "1949-11-10"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Elżbieto, chwileczkę, zapisuję Panią na listę oczekujących.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-12",
+    "date_to": "2026-12-14",
+    "time_from": "13:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Pani Elżbieto. Jest Pani na liście oczekujących do dermatologa w Krakowie, na sobotę i poniedziałek po 13:00. Gdy zwolni się termin, dostanie Pani SMS. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0107",
+   "specialty": "dermatologist"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0107",
+   "specialty": "dermatologist",
+   "city": "Kraków",
+   "date_from": "2026-12-12",
+   "date_to": "2026-12-14",
+   "time_from": "13:00",
+   "time_to": null,
+   "created_at": "2026-12-11T08:36",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0107"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "pl",
+  "lines": [
+   "Waiting list: dermatologist, Kraków, 2026-12-12 to 2026-12-14."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u dermatologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, sprawdzę wolne terminy u dermatologa w Krakowie. Na jaki dzień lub w jakim tygodniu mam szukać?"
+  },
+  {
+   "who": "caller",
+   "text": "Szukam terminu między sobotą dwunastego a poniedziałkiem czternastego grudnia. Mogę tylko po południu, od trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam późniejsze terminy po południu."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety, w sobotę i poniedziałek po 13:00 nie ma wolnych terminów. Najbliższe są: wtorek, 15 grudnia, o 13:00 na Podgórzu, albo środa, 16 grudnia, o 16:20 na Starym Mieście. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Niestety, te terminy mi nie pasują. Mogę tylko w ten weekend albo w poniedziałek po trzynastej. Czy jest może lista oczekujących na wcześniejsze terminy?"
+  },
+  {
+   "who": "agent",
+   "text": "Tak, mogę zapisać Panią na listę oczekujących u dermatologa w Krakowie. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona dziesiątego listopada tysiąc dziewięćset czterdziestego dziewiątego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Elżbieto, chwileczkę, zapisuję Panią na listę oczekujących."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Pani Elżbieto. Jest Pani na liście oczekujących do dermatologa w Krakowie, na sobotę i poniedziałek po 13:00. Gdy zwolni się termin, dostanie Pani SMS. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 96.8,
+ "wall_s": 53.4,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017561,
+   "input_tokens": 105113,
+   "output_tokens": 5477
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.168404,
+   "input_tokens": 45671,
+   "output_tokens": 602
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C077/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u dermatologa w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8783,
+    "output_tokens": 108,
+    "cost_usd": 0.032152,
+    "latency_s": 2.345,
+    "api_s": 1.25
+   }
+  },
+  {
+   "key": "C077/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, sprawdzę wolne terminy u dermatologa w Krakowie. Na jaki dzień lub w jakim tygodniu mam szukać?"
+   },
+   "usage": {
+    "input_tokens": 12361,
+    "output_tokens": 622,
+    "cost_usd": 0.002661,
+    "latency_s": 5.627,
+    "api_s": 4.577
+   }
+  },
+  {
+   "key": "C077/caller/1",
+   "raw": {
+    "say": "Szukam terminu między sobotą dwunastego a poniedziałkiem czternastego grudnia. Mogę tylko po południu, od trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8890,
+    "output_tokens": 127,
+    "cost_usd": 0.03277,
+    "latency_s": 2.382,
+    "api_s": 1.301
+   }
+  },
+  {
+   "key": "C077/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-12",
+       "date_to": "2026-12-14",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12484,
+    "output_tokens": 488,
+    "cost_usd": 0.001872,
+    "latency_s": 3.66,
+    "api_s": 2.615
+   }
+  },
+  {
+   "key": "C077/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-23",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam późniejsze terminy po południu."
+   },
+   "usage": {
+    "input_tokens": 12608,
+    "output_tokens": 579,
+    "cost_usd": 0.001943,
+    "latency_s": 4.251,
+    "api_s": 3.235
+   }
+  },
+  {
+   "key": "C077/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety, w sobotę i poniedziałek po 13:00 nie ma wolnych terminów. Najbliższe są: wtorek, 15 grudnia, o 13:00 na Podgórzu, albo środa, 16 grudnia, o 16:20 na Starym Mieście. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13228,
+    "output_tokens": 1309,
+    "cost_usd": 0.002432,
+    "latency_s": 7.599,
+    "api_s": 6.615
+   }
+  },
+  {
+   "key": "C077/caller/2",
+   "raw": {
+    "say": "Niestety, te terminy mi nie pasują. Mogę tylko w ten weekend albo w poniedziałek po trzynastej. Czy jest może lista oczekujących na wcześniejsze terminy?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9151,
+    "output_tokens": 145,
+    "cost_usd": 0.033994,
+    "latency_s": 4.394,
+    "api_s": 3.392
+   }
+  },
+  {
+   "key": "C077/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Tak, mogę zapisać Panią na listę oczekujących u dermatologa w Krakowie. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13423,
+    "output_tokens": 653,
+    "cost_usd": 0.002143,
+    "latency_s": 4.873,
+    "api_s": 3.76
+   }
+  },
+  {
+   "key": "C077/caller/3",
+   "raw": {
+    "say": "Elżbieta Wardziczyk, urodzona dziesiątego listopada tysiąc dziewięćset czterdziestego dziewiątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9298,
+    "output_tokens": 125,
+    "cost_usd": 0.034382,
+    "latency_s": 2.246,
+    "api_s": 1.194
+   }
+  },
+  {
+   "key": "C077/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Elżbieta Wardziczyk",
+       "birth_date": "1949-11-10"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 13547,
+    "output_tokens": 359,
+    "cost_usd": 0.002021,
+    "latency_s": 3.484,
+    "api_s": 2.429
+   }
+  },
+  {
+   "key": "C077/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-12",
+       "date_to": "2026-12-14",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Dziękuję, Pani Elżbieto, chwileczkę, zapisuję Panią na listę oczekujących."
+   },
+   "usage": {
+    "input_tokens": 13646,
+    "output_tokens": 836,
+    "cost_usd": 0.002279,
+    "latency_s": 5.609,
+    "api_s": 4.564
+   }
+  },
+  {
+   "key": "C077/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Pani Elżbieto. Jest Pani na liście oczekujących do dermatologa w Krakowie, na sobotę i poniedziałek po 13:00. Gdy zwolni się termin, dostanie Pani SMS. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13816,
+    "output_tokens": 631,
+    "cost_usd": 0.00221,
+    "latency_s": 4.733,
+    "api_s": 3.647
+   }
+  },
+  {
+   "key": "C077/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9549,
+    "output_tokens": 97,
+    "cost_usd": 0.035106,
+    "latency_s": 2.202,
+    "api_s": 1.233
+   }
+  }
+ ]
+}

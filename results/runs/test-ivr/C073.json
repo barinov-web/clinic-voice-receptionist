@@ -1,0 +1,360 @@
+{
+ "id": "C073",
+ "run": "test-ivr",
+ "story": "no_slot_waitlist",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałabym zapisać się na wizytę."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dwudziesty stycznia tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1981-01-20"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dermatolog, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wrocław, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wtorek piętnastego grudnia, rano, poproszę."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "time_to": "12:00",
+    "date_from": "2026-12-15"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: piątek 18 grudnia, 08:00, lekarz: dr n. med. Kamil Gostylewicz, placówka Wrocław Krzyki. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, piątek mi nie pasuje. Mogę tylko we wtorek piętnastego albo w środę szesnastego grudnia, rano, przed dwunastą."
+  },
+  {
+   "type": "agent",
+   "text": "Termin: poniedziałek 21 grudnia, 08:00, lekarz: dr n. med. Rafał Nowielec, placówka Wrocław Jagodno. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, poniedziałek też mi nie pasuje. Potrzebuję wtorku piętnastego albo środy szesnastego grudnia, rano. Czy jest lista oczekujących?"
+  },
+  {
+   "type": "agent",
+   "text": "Termin: poniedziałek 21 grudnia, 10:20, lekarz: dr n. med. Rafał Nowielec, placówka Wrocław Jagodno. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, ten termin też mi nie pasuje. Mogę tylko we wtorek piętnastego albo w środę szesnastego grudnia, rano. Poproszę o zapis na listę oczekujących."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Łączę z rejestracją. Proszę czekać na połączenie.",
+   "lang": "pl",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "IVR: no accepted slot for dermatologist"
+ },
+ "emergency": null,
+ "verified": [
+  "P0144"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (other): IVR: no accepted slot for dermatologist"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałabym zapisać się na wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Dwudziesty stycznia tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG."
+  },
+  {
+   "who": "caller",
+   "text": "Dermatolog, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Wrocław, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Wtorek piętnastego grudnia, rano, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: piątek 18 grudnia, 08:00, lekarz: dr n. med. Kamil Gostylewicz, placówka Wrocław Krzyki. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, piątek mi nie pasuje. Mogę tylko we wtorek piętnastego albo w środę szesnastego grudnia, rano, przed dwunastą."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: poniedziałek 21 grudnia, 08:00, lekarz: dr n. med. Rafał Nowielec, placówka Wrocław Jagodno. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Nie, poniedziałek też mi nie pasuje. Potrzebuję wtorku piętnastego albo środy szesnastego grudnia, rano. Czy jest lista oczekujących?"
+  },
+  {
+   "who": "agent",
+   "text": "Termin: poniedziałek 21 grudnia, 10:20, lekarz: dr n. med. Rafał Nowielec, placówka Wrocław Jagodno. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Nie, ten termin też mi nie pasuje. Mogę tylko we wtorek piętnastego albo w środę szesnastego grudnia, rano. Poproszę o zapis na listę oczekujących."
+  },
+  {
+   "who": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Łączę z rejestracją. Proszę czekać na połączenie."
+  }
+ ],
+ "est_seconds": 108.0,
+ "wall_s": 19.7,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.238492,
+   "input_tokens": 73064,
+   "output_tokens": 901
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C073/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałabym zapisać się na wizytę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8824,
+    "output_tokens": 98,
+    "cost_usd": 0.001866,
+    "latency_s": 1.995,
+    "api_s": 1.018
+   }
+  },
+  {
+   "key": "C073/caller/1",
+   "raw": {
+    "say": "Dwudziesty stycznia tysiąc dziewięćset osiemdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8896,
+    "output_tokens": 111,
+    "cost_usd": 0.032642,
+    "latency_s": 2.356,
+    "api_s": 1.335
+   }
+  },
+  {
+   "key": "C073/caller/2",
+   "raw": {
+    "say": "Dermatolog, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8996,
+    "output_tokens": 86,
+    "cost_usd": 0.032792,
+    "latency_s": 3.594,
+    "api_s": 1.0
+   }
+  },
+  {
+   "key": "C073/caller/3",
+   "raw": {
+    "say": "Wrocław, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9036,
+    "output_tokens": 85,
+    "cost_usd": 0.032942,
+    "latency_s": 2.169,
+    "api_s": 1.09
+   }
+  },
+  {
+   "key": "C073/caller/4",
+   "raw": {
+    "say": "Wtorek piętnastego grudnia, rano, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9114,
+    "output_tokens": 97,
+    "cost_usd": 0.033374,
+    "latency_s": 2.124,
+    "api_s": 1.044
+   }
+  },
+  {
+   "key": "C073/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, piątek mi nie pasuje. Mogę tylko we wtorek piętnastego albo w środę szesnastego grudnia, rano, przed dwunastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9235,
+    "output_tokens": 139,
+    "cost_usd": 0.034278,
+    "latency_s": 2.649,
+    "api_s": 1.319
+   }
+  },
+  {
+   "key": "C073/caller/6",
+   "raw": {
+    "say": "Nie, poniedziałek też mi nie pasuje. Potrzebuję wtorku piętnastego albo środy szesnastego grudnia, rano. Czy jest lista oczekujących?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9399,
+    "output_tokens": 140,
+    "cost_usd": 0.034944,
+    "latency_s": 2.28,
+    "api_s": 1.203
+   }
+  },
+  {
+   "key": "C073/caller/7",
+   "raw": {
+    "say": "Nie, ten termin też mi nie pasuje. Mogę tylko we wtorek piętnastego albo w środę szesnastego grudnia, rano. Poproszę o zapis na listę oczekujących.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9564,
+    "output_tokens": 145,
+    "cost_usd": 0.035654,
+    "latency_s": 2.493,
+    "api_s": 1.29
+   }
+  }
+ ]
+}

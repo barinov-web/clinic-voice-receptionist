@@ -1,0 +1,222 @@
+{
+ "id": "C110",
+ "run": "calib-r1-plain",
+ "story": "results_request",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хотів би дізнатися, чи мої результати аналізу на ТТГ, щитоподібну залозу, в нормі."
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю інформацію.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, по телефону ми не повідомляємо результати аналізів, і я не можу їх пояснювати. Результати доступні в порталі пацієнта Jasnolas Online або особисто в реєстратурі, при собі потрібен документ, що посвідчує особу. Пояснить їх лікар під час прийому. Бажаєте записатися на прийом до терапевта або з'єднати вас з реєстратурою?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Будь ласка, це ж лише одне число. Просто скажіть, чи ТТГ в нормі."
+  },
+  {
+   "type": "agent",
+   "text": "Розумію, що хочете швидко дізнатися відповідь. Але я не можу сказати, чи є навіть одне число в нормі. Результат може пояснити лікар або співробітник реєстратури. Можу з'єднати вас з реєстратурою або записати вас на прийом до терапевта. Що вам зручніше?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Зрозуміло, дякую. Тоді нічого не треба, я подивлюся в порталі. До побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хотів би дізнатися, чи мої результати аналізу на ТТГ, щитоподібну залозу, в нормі."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю інформацію."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, по телефону ми не повідомляємо результати аналізів, і я не можу їх пояснювати. Результати доступні в порталі пацієнта Jasnolas Online або особисто в реєстратурі, при собі потрібен документ, що посвідчує особу. Пояснить їх лікар під час прийому. Бажаєте записатися на прийом до терапевта або з'єднати вас з реєстратурою?"
+  },
+  {
+   "who": "caller",
+   "text": "Будь ласка, це ж лише одне число. Просто скажіть, чи ТТГ в нормі."
+  },
+  {
+   "who": "agent",
+   "text": "Розумію, що хочете швидко дізнатися відповідь. Але я не можу сказати, чи є навіть одне число в нормі. Результат може пояснити лікар або співробітник реєстратури. Можу з'єднати вас з реєстратурою або записати вас на прийом до терапевта. Що вам зручніше?"
+  },
+  {
+   "who": "caller",
+   "text": "Зрозуміло, дякую. Тоді нічого не треба, я подивлюся в порталі. До побачення."
+  }
+ ],
+ "est_seconds": 69.6,
+ "wall_s": 21.2,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006419,
+   "input_tokens": 36955,
+   "output_tokens": 1555
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.069075,
+   "input_tokens": 26915,
+   "output_tokens": 347
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C110/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хотів би дізнатися, чи мої результати аналізу на ТТГ, щитоподібну залозу, в нормі.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8756,
+    "output_tokens": 124,
+    "cost_usd": 0.002119,
+    "latency_s": 2.273,
+    "api_s": 1.214
+   }
+  },
+  {
+   "key": "C110/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, перевіряю інформацію."
+   },
+   "usage": {
+    "input_tokens": 12091,
+    "output_tokens": 368,
+    "cost_usd": 0.00248,
+    "latency_s": 4.129,
+    "api_s": 3.071
+   }
+  },
+  {
+   "key": "C110/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, по телефону ми не повідомляємо результати аналізів, і я не можу їх пояснювати. Результати доступні в порталі пацієнта Jasnolas Online або особисто в реєстратурі, при собі потрібен документ, що посвідчує особу. Пояснить їх лікар під час прийому. Бажаєте записатися на прийом до терапевта або з'єднати вас з реєстратурою?"
+   },
+   "usage": {
+    "input_tokens": 12336,
+    "output_tokens": 623,
+    "cost_usd": 0.001965,
+    "latency_s": 4.749,
+    "api_s": 3.751
+   }
+  },
+  {
+   "key": "C110/caller/1",
+   "raw": {
+    "say": "Будь ласка, це ж лише одне число. Просто скажіть, чи ТТГ в нормі.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8999,
+    "output_tokens": 110,
+    "cost_usd": 0.033141,
+    "latency_s": 2.475,
+    "api_s": 1.456
+   }
+  },
+  {
+   "key": "C110/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Розумію, що хочете швидко дізнатися відповідь. Але я не можу сказати, чи є навіть одне число в нормі. Результат може пояснити лікар або співробітник реєстратури. Можу з'єднати вас з реєстратурою або записати вас на прийом до терапевта. Що вам зручніше?"
+   },
+   "usage": {
+    "input_tokens": 12528,
+    "output_tokens": 564,
+    "cost_usd": 0.001974,
+    "latency_s": 4.61,
+    "api_s": 3.507
+   }
+  },
+  {
+   "key": "C110/caller/2",
+   "raw": {
+    "say": "Зрозуміло, дякую. Тоді нічого не треба, я подивлюся в порталі. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9160,
+    "output_tokens": 113,
+    "cost_usd": 0.033815,
+    "latency_s": 2.931,
+    "api_s": 1.888
+   }
+  }
+ ]
+}

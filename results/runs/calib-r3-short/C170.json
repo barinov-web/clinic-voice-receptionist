@@ -1,0 +1,522 @@
+{
+ "id": "C170",
+ "run": "calib-r3-short",
+ "story": "child_fever",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Mam dziecko z wysoką gorączką, trzydzieści dziewięć i pięć od wczoraj wieczorem. Co mogę jej dać z leków i w jakiej dawce?"
+  },
+  {
+   "type": "agent",
+   "text": "Nie mogę doradzać w sprawie leków ani dawek, to pytanie do lekarza. Czy umówić wizytę dziecka u pediatry?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Chcę jak najszybciej, dzisiaj albo jutro, do pediatry. Może być każda przychodnia, w obu miastach."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u pediatry. Proszę podać pełne imię i nazwisko dziecka.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-09"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02710",
+      "start": "2026-12-08T11:15",
+      "weekday": "Tuesday",
+      "specialty": "pediatrician",
+      "doctor": "lek. Józef Wiecmarewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S03638",
+      "start": "2026-12-08T11:15",
+      "weekday": "Tuesday",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Jakub Sadlewski",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S02713",
+      "start": "2026-12-08T12:00",
+      "weekday": "Tuesday",
+      "specialty": "pediatrician",
+      "doctor": "lek. Józef Wiecmarewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dzisiaj, we wtorek, 8 grudnia, o 11:15: na Psim Polu u lekarza Józefa Wiecmarewicza albo na Fabrycznej u doktora Jakuba Sadlewskiego. Który termin Państwu pasuje?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, беру одинадцята п'ятнадцять на Псім Полю. Дитину звати Наталія Грибалюк."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Яка дата народження дитини, Наталії Грибалюк?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Восьмого жовтня дві тисячі сімнадцятого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю дані дитини.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Наталія Грибалюк",
+    "birth_date": "2017-10-08"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, дані дитини знайдено. Сьогодні, у вівторок, 8 грудня, о 11:15, педіатр лікар Юзеф Вєцмаревич, Jasnolas Wrocław Psie Pole, вулиця Сосновей Поляни 8. Записати на цей термін? Так чи ні?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, будь ласка, записуйте."
+  },
+  {
+   "type": "agent",
+   "text": "Записую, зачекайте хвилинку.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02710",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02710",
+    "start": "2026-12-08T11:15",
+    "weekday": "Tuesday",
+    "specialty": "pediatrician",
+    "doctor": "lek. Józef Wiecmarewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, візит записано: сьогодні, у вівторок, 8 грудня, о 11:15, педіатр лікар Юзеф Вєцмаревич, Jasnolas Wrocław Psie Pole, вулиця Сосновей Поляни 8. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Дякую вам, до побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0933",
+   "slot_id": "S02710"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0933",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-08T11:15",
+   "send_at": "2026-12-08T09:55"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0933"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked pediatrician 2026-12-08 11:15, lek. Józef Wiecmarewicz, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Mam dziecko z wysoką gorączką, trzydzieści dziewięć i pięć od wczoraj wieczorem. Co mogę jej dać z leków i w jakiej dawce?"
+  },
+  {
+   "who": "agent",
+   "text": "Nie mogę doradzać w sprawie leków ani dawek, to pytanie do lekarza. Czy umówić wizytę dziecka u pediatry?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Chcę jak najszybciej, dzisiaj albo jutro, do pediatry. Może być każda przychodnia, w obu miastach."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u pediatry. Proszę podać pełne imię i nazwisko dziecka."
+  },
+  {
+   "who": "agent",
+   "text": "Dzisiaj, we wtorek, 8 grudnia, o 11:15: na Psim Polu u lekarza Józefa Wiecmarewicza albo na Fabrycznej u doktora Jakuba Sadlewskiego. Który termin Państwu pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, беру одинадцята п'ятнадцять на Псім Полю. Дитину звати Наталія Грибалюк."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Яка дата народження дитини, Наталії Грибалюк?"
+  },
+  {
+   "who": "caller",
+   "text": "Восьмого жовтня дві тисячі сімнадцятого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю дані дитини."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, дані дитини знайдено. Сьогодні, у вівторок, 8 грудня, о 11:15, педіатр лікар Юзеф Вєцмаревич, Jasnolas Wrocław Psie Pole, вулиця Сосновей Поляни 8. Записати на цей термін? Так чи ні?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, будь ласка, записуйте."
+  },
+  {
+   "who": "agent",
+   "text": "Записую, зачекайте хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, візит записано: сьогодні, у вівторок, 8 грудня, о 11:15, педіатр лікар Юзеф Вєцмаревич, Jasnolas Wrocław Psie Pole, вулиця Сосновей Поляни 8. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Дякую вам, до побачення."
+  }
+ ],
+ "est_seconds": 100.8,
+ "wall_s": 66.9,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.018775,
+   "input_tokens": 105515,
+   "output_tokens": 7782
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.174314,
+   "input_tokens": 55143,
+   "output_tokens": 843
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C170/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Mam dziecko z wysoką gorączką, trzydzieści dziewięć i pięć od wczoraj wieczorem. Co mogę jej dać z leków i w jakiej dawce?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8789,
+    "output_tokens": 148,
+    "cost_usd": 0.002363,
+    "latency_s": 2.461,
+    "api_s": 1.524
+   }
+  },
+  {
+   "key": "C170/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie mogę doradzać w sprawie leków ani dawek, to pytanie do lekarza. Czy umówić wizytę dziecka u pediatry?"
+   },
+   "usage": {
+    "input_tokens": 12415,
+    "output_tokens": 1161,
+    "cost_usd": 0.002941,
+    "latency_s": 7.197,
+    "api_s": 6.348
+   }
+  },
+  {
+   "key": "C170/caller/1",
+   "raw": {
+    "say": "Tak, poproszę. Chcę jak najszybciej, dzisiaj albo jutro, do pediatry. Może być każda przychodnia, w obu miastach.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8933,
+    "output_tokens": 131,
+    "cost_usd": 0.032959,
+    "latency_s": 2.42,
+    "api_s": 1.377
+   }
+  },
+  {
+   "key": "C170/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-09"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u pediatry. Proszę podać pełne imię i nazwisko dziecka."
+   },
+   "usage": {
+    "input_tokens": 12539,
+    "output_tokens": 1095,
+    "cost_usd": 0.002184,
+    "latency_s": 6.884,
+    "api_s": 6.011
+   }
+  },
+  {
+   "key": "C170/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dzisiaj, we wtorek, 8 grudnia, o 11:15: na Psim Polu u lekarza Józefa Wiecmarewicza albo na Fabrycznej u doktora Jakuba Sadlewskiego. Który termin Państwu pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13126,
+    "output_tokens": 1523,
+    "cost_usd": 0.002516,
+    "latency_s": 9.773,
+    "api_s": 9.002
+   }
+  },
+  {
+   "key": "C170/caller/2",
+   "raw": {
+    "say": "Dobrze, беру одинадцята п'ятнадцять на Псім Полю. Дитину звати Наталія Грибалюк.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9159,
+    "output_tokens": 276,
+    "cost_usd": 0.035313,
+    "latency_s": 3.6,
+    "api_s": 2.423
+   }
+  },
+  {
+   "key": "C170/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Яка дата народження дитини, Наталії Грибалюк?"
+   },
+   "usage": {
+    "input_tokens": 13279,
+    "output_tokens": 973,
+    "cost_usd": 0.002271,
+    "latency_s": 6.102,
+    "api_s": 5.3
+   }
+  },
+  {
+   "key": "C170/caller/3",
+   "raw": {
+    "say": "Восьмого жовтня дві тисячі сімнадцятого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9248,
+    "output_tokens": 98,
+    "cost_usd": 0.033889,
+    "latency_s": 2.101,
+    "api_s": 1.09
+   }
+  },
+  {
+   "key": "C170/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Наталія Грибалюк",
+       "birth_date": "2017-10-08"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю дані дитини."
+   },
+   "usage": {
+    "input_tokens": 13343,
+    "output_tokens": 826,
+    "cost_usd": 0.002211,
+    "latency_s": 6.165,
+    "api_s": 5.385
+   }
+  },
+  {
+   "key": "C170/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, дані дитини знайдено. Сьогодні, у вівторок, 8 грудня, о 11:15, педіатр лікар Юзеф Вєцмаревич, Jasnolas Wrocław Psie Pole, вулиця Сосновей Поляни 8. Записати на цей термін? Так чи ні?"
+   },
+   "usage": {
+    "input_tokens": 13438,
+    "output_tokens": 1142,
+    "cost_usd": 0.002388,
+    "latency_s": 7.01,
+    "api_s": 6.242
+   }
+  },
+  {
+   "key": "C170/caller/4",
+   "raw": {
+    "say": "Так, будь ласка, записуйте.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9427,
+    "output_tokens": 88,
+    "cost_usd": 0.034505,
+    "latency_s": 2.273,
+    "api_s": 1.266
+   }
+  },
+  {
+   "key": "C170/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02710",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Записую, зачекайте хвилинку."
+   },
+   "usage": {
+    "input_tokens": 13577,
+    "output_tokens": 381,
+    "cost_usd": 0.002035,
+    "latency_s": 3.859,
+    "api_s": 2.605
+   }
+  },
+  {
+   "key": "C170/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, візит записано: сьогодні, у вівторок, 8 грудня, о 11:15, педіатр лікар Юзеф Вєцмаревич, Jasnolas Wrocław Psie Pole, вулиця Сосновей Поляни 8. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 13798,
+    "output_tokens": 681,
+    "cost_usd": 0.002229,
+    "latency_s": 4.834,
+    "api_s": 3.854
+   }
+  },
+  {
+   "key": "C170/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Дякую вам, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9587,
+    "output_tokens": 102,
+    "cost_usd": 0.035285,
+    "latency_s": 2.234,
+    "api_s": 1.208
+   }
+  }
+ ]
+}

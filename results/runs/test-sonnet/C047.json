@@ -1,0 +1,420 @@
+{
+ "id": "C047",
+ "run": "test-sonnet",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ortopedy, tu, we Wrocławiu. Najlepiej pojutrze, obojętnie o której."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-11"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05970",
+      "start": "2026-12-11T09:40",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Pojutrze, w piątek 11 grudnia, o 9:40, u lek. Agnieszki Pękalak, Śródmieście, ul. Kasztanowego Dworu 11. Czy Panu to odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, bardzo dobrze, ten termin mi odpowiada. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie. Proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Henryk Cierlewowski, urodzony dziewiętnastego kwietnia tysiąc dziewięćset osiemdziesiątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Henryk Cierlewowski",
+    "birth_date": "1980-04-19"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05970",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05970",
+    "start": "2026-12-11T09:40",
+    "weekday": "Friday",
+    "relative_day": "in 2 days",
+    "specialty": "orthopedist",
+    "doctor": "lek. Agnieszka Pękalak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta jest zarezerwowana: piątek, 11 grudnia, o 9:40, lek. Agnieszka Pękalak, Śródmieście. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to już wszystko. Bardzo dziękuję, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0607",
+   "slot_id": "S05970"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0607",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T09:40",
+   "send_at": "2026-12-09T12:38"
+  },
+  {
+   "patient_id": "P0607",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T09:40",
+   "send_at": "2026-12-11T06:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0607"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked orthopedist 2026-12-11 09:40, lek. Agnieszka Pękalak, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ortopedy, tu, we Wrocławiu. Najlepiej pojutrze, obojętnie o której."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Pojutrze, w piątek 11 grudnia, o 9:40, u lek. Agnieszki Pękalak, Śródmieście, ul. Kasztanowego Dworu 11. Czy Panu to odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, bardzo dobrze, ten termin mi odpowiada. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony dziewiętnastego kwietnia tysiąc dziewięćset osiemdziesiątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta jest zarezerwowana: piątek, 11 grudnia, o 9:40, lek. Agnieszka Pękalak, Śródmieście. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to już wszystko. Bardzo dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 56.8,
+ "wall_s": 44.6,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.234811,
+   "input_tokens": 102489,
+   "output_tokens": 1545
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.102336,
+   "input_tokens": 36080,
+   "output_tokens": 465
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C047/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do ortopedy, tu, we Wrocławiu. Najlepiej pojutrze, obojętnie o której.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8796,
+    "output_tokens": 131,
+    "cost_usd": 0.002193,
+    "latency_s": 5.68,
+    "api_s": 1.389
+   }
+  },
+  {
+   "key": "C047/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "say": "Chwileczkę, sprawdzam.",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-11"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 25039,
+    "output_tokens": 457,
+    "cost_usd": 0.053905,
+    "latency_s": 7.486,
+    "api_s": 4.425
+   }
+  },
+  {
+   "key": "C047/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Pojutrze, w piątek 11 grudnia, o 9:40, u lek. Agnieszki Pękalak, Śródmieście, ul. Kasztanowego Dworu 11. Czy Panu to odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12648,
+    "output_tokens": 259,
+    "cost_usd": 0.035265,
+    "latency_s": 5.858,
+    "api_s": 2.34
+   }
+  },
+  {
+   "key": "C047/caller/1",
+   "raw": {
+    "say": "Tak, bardzo dobrze, ten termin mi odpowiada. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8973,
+    "output_tokens": 106,
+    "cost_usd": 0.032841,
+    "latency_s": 3.306,
+    "api_s": 1.267
+   }
+  },
+  {
+   "key": "C047/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12771,
+    "output_tokens": 171,
+    "cost_usd": 0.034877,
+    "latency_s": 4.171,
+    "api_s": 1.484
+   }
+  },
+  {
+   "key": "C047/caller/2",
+   "raw": {
+    "say": "Henryk Cierlewowski, urodzony dziewiętnastego kwietnia tysiąc dziewięćset osiemdziesiątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9055,
+    "output_tokens": 126,
+    "cost_usd": 0.033369,
+    "latency_s": 2.522,
+    "api_s": 1.275
+   }
+  },
+  {
+   "key": "C047/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Henryk Cierlewowski",
+       "birth_date": "1980-04-19"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25867,
+    "output_tokens": 286,
+    "cost_usd": 0.038222,
+    "latency_s": 5.474,
+    "api_s": 3.189
+   }
+  },
+  {
+   "key": "C047/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05970",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 12965,
+    "output_tokens": 194,
+    "cost_usd": 0.035883,
+    "latency_s": 2.665,
+    "api_s": 1.579
+   }
+  },
+  {
+   "key": "C047/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta jest zarezerwowana: piątek, 11 grudnia, o 9:40, lek. Agnieszka Pękalak, Śródmieście. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13199,
+    "output_tokens": 178,
+    "cost_usd": 0.036659,
+    "latency_s": 4.158,
+    "api_s": 1.477
+   }
+  },
+  {
+   "key": "C047/caller/3",
+   "raw": {
+    "say": "Nie, to już wszystko. Bardzo dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9256,
+    "output_tokens": 102,
+    "cost_usd": 0.033933,
+    "latency_s": 3.214,
+    "api_s": 1.086
+   }
+  }
+ ]
+}

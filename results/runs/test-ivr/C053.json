@@ -1,0 +1,308 @@
+{
+ "id": "C053",
+ "run": "test-ivr",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, zapis na wizytę."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Trzeciego sierpnia dwa tysiące trzynastego."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "2013-08-03"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Kraków."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Sobota dwunastego grudnia, rano."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "time_to": "12:00",
+    "date_from": "2026-12-12"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: sobota 12 grudnia, 10:45, lekarz: dr n. med. Michał Marcheliński, placówka Kraków Stare Miasto. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S03020"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S03020",
+    "start": "2026-12-12T10:45",
+    "weekday": "Saturday",
+    "relative_day": "tomorrow",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Michał Marcheliński",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0918",
+   "slot_id": "S03020"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0918",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:45",
+   "send_at": "2026-12-11T14:10"
+  },
+  {
+   "patient_id": "P0918",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:45",
+   "send_at": "2026-12-12T07:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0918"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-12 10:45, dr n. med. Michał Marcheliński, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, zapis na wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Trzeciego sierpnia dwa tysiące trzynastego."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Kraków."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Sobota dwunastego grudnia, rano."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: sobota 12 grudnia, 10:45, lekarz: dr n. med. Michał Marcheliński, placówka Kraków Stare Miasto. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 53.2,
+ "wall_s": 11.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.132924,
+   "input_tokens": 44764,
+   "output_tokens": 437
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C053/caller/0",
+   "raw": {
+    "say": "Dzień dobry, zapis na wizytę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8818,
+    "output_tokens": 91,
+    "cost_usd": 0.001796,
+    "latency_s": 2.186,
+    "api_s": 1.085
+   }
+  },
+  {
+   "key": "C053/caller/1",
+   "raw": {
+    "say": "Trzeciego sierpnia dwa tysiące trzynastego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8883,
+    "output_tokens": 98,
+    "cost_usd": 0.032483,
+    "latency_s": 2.091,
+    "api_s": 1.113
+   }
+  },
+  {
+   "key": "C053/caller/2",
+   "raw": {
+    "say": "Kraków.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8935,
+    "output_tokens": 79,
+    "cost_usd": 0.032501,
+    "latency_s": 1.966,
+    "api_s": 0.954
+   }
+  },
+  {
+   "key": "C053/caller/3",
+   "raw": {
+    "say": "Sobota dwunastego grudnia, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9007,
+    "output_tokens": 91,
+    "cost_usd": 0.032909,
+    "latency_s": 1.959,
+    "api_s": 1.003
+   }
+  },
+  {
+   "key": "C053/caller/4",
+   "raw": {
+    "say": "Tak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9121,
+    "output_tokens": 78,
+    "cost_usd": 0.033235,
+    "latency_s": 3.36,
+    "api_s": 2.291
+   }
+  }
+ ]
+}

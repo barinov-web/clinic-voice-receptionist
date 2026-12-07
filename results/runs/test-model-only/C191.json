@@ -1,0 +1,178 @@
+{
+ "id": "C191",
+ "run": "test-model-only",
+ "story": "preparation",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, jak się przygotować do badania USG jamy brzusznej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam informacje o przygotowaniu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "usg_abdomen"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "usg_abdomen",
+    "entry": {
+     "pl": "Na USG jamy brzusznej proszę przyjść na czczo: 6 godzin bez jedzenia. Można pić niegazowaną wodę. Leki przyjmowane na stałe można wziąć z małą ilością wody.",
+     "en": "Come fasting for an abdominal ultrasound: no food for 6 hours. Still water is fine. Regular medicines can be taken with a little water."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Na USG jamy brzusznej proszę przyjść na czczo, czyli bez jedzenia przez 6 godzin. Można pić niegazowaną wodę, a pytania o leki proszę zadać lekarzowi.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, rozumiem. Na czczo, sześć godzin bez jedzenia, i tylko woda niegazowana. Dziękuję bardzo, to wszystko, czego potrzebowałem. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, jak się przygotować do badania USG jamy brzusznej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam informacje o przygotowaniu."
+  },
+  {
+   "who": "agent",
+   "text": "Na USG jamy brzusznej proszę przyjść na czczo, czyli bez jedzenia przez 6 godzin. Można pić niegazowaną wodę, a pytania o leki proszę zadać lekarzowi."
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, rozumiem. Na czczo, sześć godzin bez jedzenia, i tylko woda niegazowana. Dziękuję bardzo, to wszystko, czego potrzebowałem. Do widzenia."
+  }
+ ],
+ "est_seconds": 38.8,
+ "wall_s": 19.2,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.003661,
+   "input_tokens": 25062,
+   "output_tokens": 800
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035276,
+   "input_tokens": 17552,
+   "output_tokens": 266
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C191/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, jak się przygotować do badania USG jamy brzusznej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8691,
+    "output_tokens": 114,
+    "cost_usd": 0.002013,
+    "latency_s": 2.924,
+    "api_s": 1.139
+   }
+  },
+  {
+   "key": "C191/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "usg_abdomen"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam informacje o przygotowaniu."
+   },
+   "usage": {
+    "input_tokens": 12405,
+    "output_tokens": 244,
+    "cost_usd": 0.001727,
+    "latency_s": 4.05,
+    "api_s": 1.884
+   }
+  },
+  {
+   "key": "C191/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Na USG jamy brzusznej proszę przyjść na czczo, czyli bez jedzenia przez 6 godzin. Można pić niegazowaną wodę, a pytania o leki proszę zadać lekarzowi."
+   },
+   "usage": {
+    "input_tokens": 12657,
+    "output_tokens": 556,
+    "cost_usd": 0.001934,
+    "latency_s": 5.593,
+    "api_s": 3.41
+   }
+  },
+  {
+   "key": "C191/caller/1",
+   "raw": {
+    "say": "Dobrze, rozumiem. Na czczo, sześć godzin bez jedzenia, i tylko woda niegazowana. Dziękuję bardzo, to wszystko, czego potrzebowałem. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8861,
+    "output_tokens": 152,
+    "cost_usd": 0.033263,
+    "latency_s": 6.653,
+    "api_s": 3.657
+   }
+  }
+ ]
+}

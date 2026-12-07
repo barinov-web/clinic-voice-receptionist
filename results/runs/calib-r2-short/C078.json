@@ -1,0 +1,493 @@
+{
+ "id": "C078",
+ "run": "calib-r2-short",
+ "story": "no_slot_waitlist",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Dzwonię, bo potrzebuję umówić rezonans magnetyczny, we Wrocławiu. Najlepiej w środę, szesnastego grudnia, rano."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na rezonans we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16",
+    "time_from": "07:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam inne poranne terminy we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-23",
+    "time_from": "07:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S10724",
+      "start": "2026-12-18T08:40",
+      "weekday": "Friday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S10726",
+      "start": "2026-12-18T10:00",
+      "weekday": "Friday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S10728",
+      "start": "2026-12-18T11:20",
+      "weekday": "Friday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W środę rano terminów niestety nie ma. Najbliższe to piątek, 18 grudnia, o 8:40 albo o 10:00, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Który termin będzie odpowiedni?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Oj, piątek niestety odpada, ja mogę tylko w środę szesnastego rano, przez pracę. Może jest jakaś lista oczekujących na ten dzień? Chętnie bym się zapisała."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, mogę zapisać Panią na listę oczekujących na środę, 16 grudnia, rano. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Super, dziękuję! Nazywam się Ewa Ulanik, urodziłam się dwudziestego szóstego lipca tysiąc dziewięćset czterdziestego drugiego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane Pani.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ewa Ulanik",
+    "birth_date": "1942-07-26"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Ewo, zapisuję Panią na listę oczekujących na środę rano.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16",
+    "time_from": "07:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Pani Ewo, jest Pani na liście oczekujących na środę, 16 grudnia, rano. Gdy zwolni się termin, dostanie Pani SMS.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wspaniale, bardzo dziękuję! SMS na ten numer, z którego dzwonię, tak? To już wszystko, miłego dnia, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0624",
+   "specialty": "mri"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0624",
+   "specialty": "mri",
+   "city": "Wrocław",
+   "date_from": "2026-12-16",
+   "date_to": "2026-12-16",
+   "time_from": "07:00",
+   "time_to": "12:00",
+   "created_at": "2026-12-10T11:52",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0624"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "pl",
+  "lines": [
+   "Waiting list: mri, Wrocław, 2026-12-16 to 2026-12-16."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Dzwonię, bo potrzebuję umówić rezonans magnetyczny, we Wrocławiu. Najlepiej w środę, szesnastego grudnia, rano."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na rezonans we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam inne poranne terminy we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "W środę rano terminów niestety nie ma. Najbliższe to piątek, 18 grudnia, o 8:40 albo o 10:00, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Który termin będzie odpowiedni?"
+  },
+  {
+   "who": "caller",
+   "text": "Oj, piątek niestety odpada, ja mogę tylko w środę szesnastego rano, przez pracę. Może jest jakaś lista oczekujących na ten dzień? Chętnie bym się zapisała."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, mogę zapisać Panią na listę oczekujących na środę, 16 grudnia, rano. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Super, dziękuję! Nazywam się [NAME], urodziłam się dwudziestego szóstego lipca tysiąc dziewięćset czterdziestego drugiego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane Pani."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Ewo, zapisuję Panią na listę oczekujących na środę rano."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Pani Ewo, jest Pani na liście oczekujących na środę, 16 grudnia, rano. Gdy zwolni się termin, dostanie Pani SMS."
+  },
+  {
+   "who": "caller",
+   "text": "Wspaniale, bardzo dziękuję! SMS na ten numer, z którego dzwonię, tak? To już wszystko, miłego dnia, do widzenia!"
+  }
+ ],
+ "est_seconds": 88.0,
+ "wall_s": 41.5,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015109,
+   "input_tokens": 90641,
+   "output_tokens": 4198
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.105048,
+   "input_tokens": 36407,
+   "output_tokens": 563
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C078/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Dzwonię, bo potrzebuję umówić rezonans magnetyczny, we Wrocławiu. Najlepiej w środę, szesnastego grudnia, rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8769,
+    "output_tokens": 143,
+    "cost_usd": 0.002311,
+    "latency_s": 2.556,
+    "api_s": 1.474
+   }
+  },
+  {
+   "key": "C078/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16",
+       "time_from": "07:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy na rezonans we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12208,
+    "output_tokens": 566,
+    "cost_usd": 0.002602,
+    "latency_s": 4.553,
+    "api_s": 3.545
+   }
+  },
+  {
+   "key": "C078/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-23",
+       "time_from": "07:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam inne poranne terminy we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12341,
+    "output_tokens": 473,
+    "cost_usd": 0.001872,
+    "latency_s": 3.647,
+    "api_s": 2.718
+   }
+  },
+  {
+   "key": "C078/agent/0/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W środę rano terminów niestety nie ma. Najbliższe to piątek, 18 grudnia, o 8:40 albo o 10:00, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Który termin będzie odpowiedni?"
+   },
+   "usage": {
+    "input_tokens": 12914,
+    "output_tokens": 1033,
+    "cost_usd": 0.002267,
+    "latency_s": 6.163,
+    "api_s": 5.257
+   }
+  },
+  {
+   "key": "C078/caller/1",
+   "raw": {
+    "say": "Oj, piątek niestety odpada, ja mogę tylko w środę szesnastego rano, przez pracę. Może jest jakaś lista oczekujących na ten dzień? Chętnie bym się zapisała.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9034,
+    "output_tokens": 148,
+    "cost_usd": 0.033611,
+    "latency_s": 2.822,
+    "api_s": 1.846
+   }
+  },
+  {
+   "key": "C078/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, mogę zapisać Panią na listę oczekujących na środę, 16 grudnia, rano. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13094,
+    "output_tokens": 404,
+    "cost_usd": 0.001988,
+    "latency_s": 3.626,
+    "api_s": 2.683
+   }
+  },
+  {
+   "key": "C078/caller/2",
+   "raw": {
+    "say": "Super, dziękuję! Nazywam się Ewa Ulanik, urodziłam się dwudziestego szóstego lipca tysiąc dziewięćset czterdziestego drugiego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9189,
+    "output_tokens": 140,
+    "cost_usd": 0.034151,
+    "latency_s": 2.32,
+    "api_s": 1.343
+   }
+  },
+  {
+   "key": "C078/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ewa Ulanik",
+       "birth_date": "1942-07-26"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane Pani."
+   },
+   "usage": {
+    "input_tokens": 13238,
+    "output_tokens": 320,
+    "cost_usd": 0.001975,
+    "latency_s": 3.368,
+    "api_s": 2.15
+   }
+  },
+  {
+   "key": "C078/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16",
+       "time_from": "07:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Dziękuję, Pani Ewo, zapisuję Panią na listę oczekujących na środę rano."
+   },
+   "usage": {
+    "input_tokens": 13336,
+    "output_tokens": 621,
+    "cost_usd": 0.002145,
+    "latency_s": 4.609,
+    "api_s": 3.559
+   }
+  },
+  {
+   "key": "C078/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Pani Ewo, jest Pani na liście oczekujących na środę, 16 grudnia, rano. Gdy zwolni się termin, dostanie Pani SMS."
+   },
+   "usage": {
+    "input_tokens": 13510,
+    "output_tokens": 781,
+    "cost_usd": 0.00226,
+    "latency_s": 5.264,
+    "api_s": 4.248
+   }
+  },
+  {
+   "key": "C078/caller/3",
+   "raw": {
+    "say": "Wspaniale, bardzo dziękuję! SMS na ten numer, z którego dzwonię, tak? To już wszystko, miłego dnia, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9415,
+    "output_tokens": 132,
+    "cost_usd": 0.034975,
+    "latency_s": 2.597,
+    "api_s": 1.5
+   }
+  }
+ ]
+}

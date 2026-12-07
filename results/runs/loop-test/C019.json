@@ -1,0 +1,775 @@
+{
+ "id": "C019",
+ "run": "loop-test",
+ "story": "booking_simple",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день, я хочу записатися до лікаря-ларинголога Овроцлаві.",
+   "said": "Добрий день. Я хочу записатися до лікаря-ларинголога у Вроцлаві."
+  },
+  {
+   "type": "agent",
+   "text": "Так, звісно, допоможу із записом до лора у Вроцлаві. Скажіть, будь ласка, запис для вас чи для дитини?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Для мене я вже є вашим пацієнтом.",
+   "said": "Для мене. Я вже є вашим пацієнтом."
+  },
+  {
+   "type": "agent",
+   "text": "Добре, знайдемо вас у системі. Будь ласка, назвіть ваше повне ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мене звати Майкал Астеплік.",
+   "said": "Мене звати Миколa Степлюк."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Будь ласка, назвіть вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "14 листопада 2004 року.",
+   "said": "Чотирнадцяте листопада дві тисячі четвертого року."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевірю вас у системі.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Майкал Астеплік",
+    "birth_date": "2004-11-14"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, за цими даними я не можу вас знайти. Будь ласка, повторіть ваше ім'я та прізвище так, як вони записані в документах.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Степлік Микола. Ім'я Микола, прізвище Степлік. Дата народження 14 листопада 2004 року.",
+   "said": "Степлюк Микола. Ім'я Микола, прізвище Степлюк. Дата народження чотирнадцяте листопада дві тисячі четвертого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю ще раз.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Микола Степлік",
+    "birth_date": "2004-11-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, знайшла вас у системі. Зараз перевірю вільні місця до лора у Вроцлаві.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07047",
+      "start": "2026-12-15T08:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07048",
+      "start": "2026-12-15T09:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07049",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі вільні місця: вівторок, 15 грудня, о 8:40 або о 9:00, лікар Пйотр Бжемінський, Jasnolas Wrocław Stare Miasto. Лікар приймає польською мовою. Який час вам зручний?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Добре, вівторок, 15 грудня, о 8.40 мені підходить.",
+   "said": "Добре, вівторок, п'ятнадцяте грудня, о восьмій сорок мені підходить."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, записую вас на вівторок, 15 грудня, о 8:40.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07047",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07047",
+    "start": "2026-12-15T08:40",
+    "weekday": "Tuesday",
+    "relative_day": "in 4 days",
+    "specialty": "ent",
+    "doctor": "lek. Piotr Brzemiński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, ви записані на вівторок, 15 грудня, о 8:40, до лікаря Пйотра Бжемінського. Адреса: Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую. Це все. Гарного дня. До побачення.",
+   "said": "Ні, дякую, це все. Гарного дня, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0223",
+   "slot_id": "S07047"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0223"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked ent 2026-12-15 08:40, lek. Piotr Brzemiński, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день, я хочу записатися до лікаря-ларинголога Овроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Так, звісно, допоможу із записом до лора у Вроцлаві. Скажіть, будь ласка, запис для вас чи для дитини?"
+  },
+  {
+   "who": "caller",
+   "text": "Для мене я вже є вашим пацієнтом."
+  },
+  {
+   "who": "agent",
+   "text": "Добре, знайдемо вас у системі. Будь ласка, назвіть ваше повне ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Мене звати Майкал Астеплік."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Будь ласка, назвіть вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "14 листопада 2004 року."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевірю вас у системі."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, за цими даними я не можу вас знайти. Будь ласка, повторіть ваше ім'я та прізвище так, як вони записані в документах."
+  },
+  {
+   "who": "caller",
+   "text": "Степлік Микола. Ім'я Микола, прізвище Степлік. Дата народження 14 листопада 2004 року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю ще раз."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, знайшла вас у системі. Зараз перевірю вільні місця до лора у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі вільні місця: вівторок, 15 грудня, о 8:40 або о 9:00, лікар Пйотр Бжемінський, Jasnolas Wrocław Stare Miasto. Лікар приймає польською мовою. Який час вам зручний?"
+  },
+  {
+   "who": "caller",
+   "text": "Добре, вівторок, 15 грудня, о 8.40 мені підходить."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, записую вас на вівторок, 15 грудня, о 8:40."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, ви записані на вівторок, 15 грудня, о 8:40, до лікаря Пйотра Бжемінського. Адреса: Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую. Це все. Гарного дня. До побачення."
+  }
+ ],
+ "est_seconds": 102.8,
+ "wall_s": 88.3,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.020638,
+   "input_tokens": 155510,
+   "output_tokens": 6175
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.203607,
+   "input_tokens": 63923,
+   "output_tokens": 726
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C019/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хочу записатися до лікаря-ларинголога у Вроцлаві.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8810,
+    "output_tokens": 108,
+    "cost_usd": 0.001965,
+    "latency_s": 3.432,
+    "api_s": 2.454
+   }
+  },
+  {
+   "key": "C019/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Так, звісно, допоможу із записом до лора у Вроцлаві. Скажіть, будь ласка, запис для вас чи для дитини?"
+   },
+   "usage": {
+    "input_tokens": 12359,
+    "output_tokens": 728,
+    "cost_usd": 0.001967,
+    "latency_s": 5.943,
+    "api_s": 4.517
+   }
+  },
+  {
+   "key": "C019/caller/1",
+   "raw": {
+    "say": "Для мене. Я вже є вашим пацієнтом.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8910,
+    "output_tokens": 94,
+    "cost_usd": 0.032415,
+    "latency_s": 2.346,
+    "api_s": 1.173
+   }
+  },
+  {
+   "key": "C019/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Добре, знайдемо вас у системі. Будь ласка, назвіть ваше повне ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 12440,
+    "output_tokens": 395,
+    "cost_usd": 0.001817,
+    "latency_s": 4.248,
+    "api_s": 2.476
+   }
+  },
+  {
+   "key": "C019/caller/2",
+   "raw": {
+    "say": "Мене звати Миколa Степлюк.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8987,
+    "output_tokens": 89,
+    "cost_usd": 0.032673,
+    "latency_s": 4.213,
+    "api_s": 3.158
+   }
+  },
+  {
+   "key": "C019/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Будь ласка, назвіть вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 12509,
+    "output_tokens": 376,
+    "cost_usd": 0.001821,
+    "latency_s": 4.24,
+    "api_s": 2.441
+   }
+  },
+  {
+   "key": "C019/caller/3",
+   "raw": {
+    "say": "Чотирнадцяте листопада дві тисячі четвертого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9042,
+    "output_tokens": 98,
+    "cost_usd": 0.032983,
+    "latency_s": 2.067,
+    "api_s": 1.061
+   }
+  },
+  {
+   "key": "C019/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Майкал Астеплік",
+       "birth_date": "2004-11-14"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевірю вас у системі."
+   },
+   "usage": {
+    "input_tokens": 12558,
+    "output_tokens": 356,
+    "cost_usd": 0.001821,
+    "latency_s": 3.836,
+    "api_s": 2.242
+   }
+  },
+  {
+   "key": "C019/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, за цими даними я не можу вас знайти. Будь ласка, повторіть ваше ім'я та прізвище так, як вони записані в документах."
+   },
+   "usage": {
+    "input_tokens": 12650,
+    "output_tokens": 449,
+    "cost_usd": 0.001886,
+    "latency_s": 4.076,
+    "api_s": 3.001
+   }
+  },
+  {
+   "key": "C019/caller/4",
+   "raw": {
+    "say": "Степлюк Микола. Ім'я Микола, прізвище Степлюк. Дата народження чотирнадцяте листопада дві тисячі четвертого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9165,
+    "output_tokens": 130,
+    "cost_usd": 0.033795,
+    "latency_s": 2.34,
+    "api_s": 1.326
+   }
+  },
+  {
+   "key": "C019/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Микола Степлік",
+       "birth_date": "2004-11-14"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю ще раз."
+   },
+   "usage": {
+    "input_tokens": 25871,
+    "output_tokens": 517,
+    "cost_usd": 0.00214,
+    "latency_s": 6.265,
+    "api_s": 4.968
+   }
+  },
+  {
+   "key": "C019/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, знайшла вас у системі. Зараз перевірю вільні місця до лора у Вроцлаві."
+   },
+   "usage": {
+    "input_tokens": 26244,
+    "output_tokens": 781,
+    "cost_usd": 0.002329,
+    "latency_s": 5.993,
+    "api_s": 5.073
+   }
+  },
+  {
+   "key": "C019/agent/4/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі вільні місця: вівторок, 15 грудня, о 8:40 або о 9:00, лікар Пйотр Бжемінський, Jasnolas Wrocław Stare Miasto. Лікар приймає польською мовою. Який час вам зручний?"
+   },
+   "usage": {
+    "input_tokens": 13456,
+    "output_tokens": 1322,
+    "cost_usd": 0.002484,
+    "latency_s": 8.075,
+    "api_s": 7.153
+   }
+  },
+  {
+   "key": "C019/caller/5",
+   "raw": {
+    "say": "Добре, вівторок, п'ятнадцяте грудня, о восьмій сорок мені підходить.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9406,
+    "output_tokens": 110,
+    "cost_usd": 0.034559,
+    "latency_s": 2.262,
+    "api_s": 1.288
+   }
+  },
+  {
+   "key": "C019/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07047",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Хвилинку, записую вас на вівторок, 15 грудня, о 8:40."
+   },
+   "usage": {
+    "input_tokens": 13589,
+    "output_tokens": 541,
+    "cost_usd": 0.00212,
+    "latency_s": 4.935,
+    "api_s": 3.12
+   }
+  },
+  {
+   "key": "C019/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, ви записані на вівторок, 15 грудня, о 8:40, до лікаря Пйотра Бжемінського. Адреса: Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 13834,
+    "output_tokens": 710,
+    "cost_usd": 0.002253,
+    "latency_s": 4.861,
+    "api_s": 3.852
+   }
+  },
+  {
+   "key": "C019/caller/6",
+   "raw": {
+    "say": "Ні, дякую, це все. Гарного дня, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9603,
+    "output_tokens": 97,
+    "cost_usd": 0.035217,
+    "latency_s": 2.181,
+    "api_s": 1.115
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Добрий день. Я хочу записатися до лікаря-ларинголога у Вроцлаві.",
+   "heard": "Добрий день, я хочу записатися до лікаря-ларинголога Овроцлаві.",
+   "asr_s": 1.565,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 5.01,
+   "speaker": 1,
+   "tts_caller_s": 0.641
+  },
+  {
+   "turn": 1,
+   "said": "Для мене. Я вже є вашим пацієнтом.",
+   "heard": "Для мене я вже є вашим пацієнтом.",
+   "asr_s": 1.37,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 3.21,
+   "speaker": 1,
+   "tts_caller_s": 1.226
+  },
+  {
+   "turn": 2,
+   "said": "Мене звати Миколa Степлюк.",
+   "heard": "Мене звати Майкал Астеплік.",
+   "asr_s": 1.507,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 2.19,
+   "speaker": 1,
+   "tts_caller_s": 0.733
+  },
+  {
+   "turn": 3,
+   "said": "Чотирнадцяте листопада дві тисячі четвертого року.",
+   "heard": "14 листопада 2004 року.",
+   "asr_s": 1.492,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 3.78,
+   "speaker": 1,
+   "tts_caller_s": 0.654
+  },
+  {
+   "turn": 4,
+   "said": "Степлюк Микола. Ім'я Микола, прізвище Степлюк. Дата народження чотирнадцяте листопада дві тисячі четвертого року.",
+   "heard": "Степлік Микола. Ім'я Микола, прізвище Степлік. Дата народження 14 листопада 2004 року.",
+   "asr_s": 1.583,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 9.13,
+   "speaker": 1,
+   "tts_caller_s": 0.842
+  },
+  {
+   "turn": 5,
+   "said": "Добре, вівторок, п'ятнадцяте грудня, о восьмій сорок мені підходить.",
+   "heard": "Добре, вівторок, 15 грудня, о 8.40 мені підходить.",
+   "asr_s": 1.486,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 5.66,
+   "speaker": 1,
+   "tts_caller_s": 0.752
+  },
+  {
+   "turn": 6,
+   "said": "Ні, дякую, це все. Гарного дня, до побачення!",
+   "heard": "Ні, дякую. Це все. Гарного дня. До побачення.",
+   "asr_s": 1.64,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 4.72,
+   "speaker": 1,
+   "tts_caller_s": 0.717
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.565,
+   "model_wall_s": 5.943,
+   "model_api_s": 4.517,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.047,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.37,
+   "model_wall_s": 4.248,
+   "model_api_s": 2.476,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.844,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.507,
+   "model_wall_s": 4.24,
+   "model_api_s": 2.441,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.137,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.492,
+   "model_wall_s": 3.836,
+   "model_api_s": 2.242,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.204,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 4,
+   "asr_s": 1.583,
+   "model_wall_s": 6.265,
+   "model_api_s": 4.968,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.95,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.486,
+   "model_wall_s": 4.935,
+   "model_api_s": 3.12,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.073,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

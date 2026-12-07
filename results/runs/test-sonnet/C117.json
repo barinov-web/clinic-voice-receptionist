@@ -1,0 +1,128 @@
+{
+ "id": "C117",
+ "run": "test-sonnet",
+ "story": "prescription",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym prosić o odnowienie recepty na moje lekarstwo na tarczycę. Mogłaby pani to teraz zrobić?"
+  },
+  {
+   "type": "agent",
+   "text": "Recepty odnawia recepcja, więc łączę Panią z pracownikiem. Chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller asks to renew a prescription for her thyroid medication. Needs a receptionist to handle the prescription request."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller asks to renew a prescription for her thyroid medication. Needs a receptionist to handle the prescription request."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (prescription): Caller asks to renew a prescription for her thyroid medication. Needs a receptionist to handle the prescription request."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym prosić o odnowienie recepty na moje lekarstwo na tarczycę. Mogłaby pani to teraz zrobić?"
+  },
+  {
+   "who": "agent",
+   "text": "Recepty odnawia recepcja, więc łączę Panią z pracownikiem. Chwileczkę."
+  }
+ ],
+ "est_seconds": 22.8,
+ "wall_s": 9.1,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.053227,
+   "input_tokens": 24959,
+   "output_tokens": 422
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002207,
+   "input_tokens": 8731,
+   "output_tokens": 133
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C117/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym prosić o odnowienie recepty na moje lekarstwo na tarczycę. Mogłaby pani to teraz zrobić?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8731,
+    "output_tokens": 133,
+    "cost_usd": 0.002207,
+    "latency_s": 3.394,
+    "api_s": 1.344
+   }
+  },
+  {
+   "key": "C117/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller asks to renew a prescription for her thyroid medication. Needs a receptionist to handle the prescription request."
+      }
+     }
+    ],
+    "say": "Recepty odnawia recepcja, więc łączę Panią z pracownikiem. Chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 24959,
+    "output_tokens": 422,
+    "cost_usd": 0.053227,
+    "latency_s": 5.716,
+    "api_s": 3.748
+   }
+  }
+ ]
+}

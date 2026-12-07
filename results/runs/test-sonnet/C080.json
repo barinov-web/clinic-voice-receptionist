@@ -1,0 +1,521 @@
+{
+ "id": "C080",
+ "run": "test-sonnet",
+ "story": "no_slot_waitlist",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Мені потрібно записатися на МРТ у Вроцлаві."
+  },
+  {
+   "type": "agent",
+   "text": "Добре, допоможу. Назвіть, будь ласка, ваше повне ім'я та прізвище і дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Оксана Мирошук. Народилася четвертого травня тисяча дев'ятсот сімдесят четвертого."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Оксана Мирошук",
+    "birth_date": "1974-05-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S10693",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S10696",
+      "start": "2026-12-14T10:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S10697",
+      "start": "2026-12-14T10:40",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі: через 3 дні, в понеділок, 14 грудня, о 8:00 або о 10:00, в клініці Крижі. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, чотирнадцяте не підходить. Мені потрібно між суботою дев'ятнадцятого і понеділком двадцять першого грудня, зранку, до дванадцятої."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, шукаю вільний час на ці дні.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-19",
+    "date_to": "2026-12-21",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "На жаль, на ці дні зранку вільних місць немає. Записати вас у список очікування на МРТ?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, будь ласка, запишіть мене у список очікування."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, записую вас.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "mri",
+    "city": "Wrocław",
+    "date_from": "2026-12-19",
+    "date_to": "2026-12-21",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, ви в списку очікування на МРТ у Вроцлаві, на 19–21 грудня, зранку до 12:00. Коли з'явиться вільний час, ми надішлемо SMS. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, це все. До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0825",
+   "specialty": "mri"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0825",
+   "specialty": "mri",
+   "city": "Wrocław",
+   "date_from": "2026-12-19",
+   "date_to": "2026-12-21",
+   "time_from": "08:00",
+   "time_to": "12:00",
+   "created_at": "2026-12-11T09:08",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0825"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "uk",
+  "lines": [
+   "Waiting list: mri, Wrocław, 2026-12-19 to 2026-12-21."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Мені потрібно записатися на МРТ у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Добре, допоможу. Назвіть, будь ласка, ваше повне ім'я та прізвище і дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Оксана Мирошук. Народилася четвертого травня тисяча дев'ятсот сімдесят четвертого."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі: через 3 дні, в понеділок, 14 грудня, о 8:00 або о 10:00, в клініці Крижі. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, чотирнадцяте не підходить. Мені потрібно між суботою дев'ятнадцятого і понеділком двадцять першого грудня, зранку, до дванадцятої."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, шукаю вільний час на ці дні."
+  },
+  {
+   "who": "agent",
+   "text": "На жаль, на ці дні зранку вільних місць немає. Записати вас у список очікування на МРТ?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, будь ласка, запишіть мене у список очікування."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, записую вас."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, ви в списку очікування на МРТ у Вроцлаві, на 19–21 грудня, зранку до 12:00. Коли з'явиться вільний час, ми надішлемо SMS. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, це все. До побачення."
+  }
+ ],
+ "est_seconds": 75.6,
+ "wall_s": 52.8,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.287914,
+   "input_tokens": 131210,
+   "output_tokens": 2482
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.135496,
+   "input_tokens": 45104,
+   "output_tokens": 547
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C080/caller/0",
+   "raw": {
+    "say": "Добрий день. Мені потрібно записатися на МРТ у Вроцлаві.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8778,
+    "output_tokens": 104,
+    "cost_usd": 0.001922,
+    "latency_s": 3.706,
+    "api_s": 2.018
+   }
+  },
+  {
+   "key": "C080/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Добре, допоможу. Назвіть, будь ласка, ваше повне ім'я та прізвище і дату народження."
+   },
+   "usage": {
+    "input_tokens": 12336,
+    "output_tokens": 302,
+    "cost_usd": 0.049848,
+    "latency_s": 5.78,
+    "api_s": 3.755
+   }
+  },
+  {
+   "key": "C080/caller/1",
+   "raw": {
+    "say": "Оксана Мирошук. Народилася четвертого травня тисяча дев'ятсот сімдесят четвертого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8865,
+    "output_tokens": 115,
+    "cost_usd": 0.03257,
+    "latency_s": 3.971,
+    "api_s": 1.434
+   }
+  },
+  {
+   "key": "C080/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Оксана Мирошук",
+       "birth_date": "1974-05-04"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 25190,
+    "output_tokens": 482,
+    "cost_usd": 0.03928,
+    "latency_s": 4.628,
+    "api_s": 3.363
+   }
+  },
+  {
+   "key": "C080/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі: через 3 дні, в понеділок, 14 грудня, о 8:00 або о 10:00, в клініці Крижі. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13076,
+    "output_tokens": 346,
+    "cost_usd": 0.037941,
+    "latency_s": 4.68,
+    "api_s": 2.863
+   }
+  },
+  {
+   "key": "C080/caller/2",
+   "raw": {
+    "say": "Ні, дякую, чотирнадцяте не підходить. Мені потрібно між суботою дев'ятнадцятого і понеділком двадцять першого грудня, зранку, до дванадцятої.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9003,
+    "output_tokens": 143,
+    "cost_usd": 0.033402,
+    "latency_s": 3.7,
+    "api_s": 1.561
+   }
+  },
+  {
+   "key": "C080/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "say": "Хвилинку, шукаю вільний час на ці дні.",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-19",
+       "date_to": "2026-12-21",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 26650,
+    "output_tokens": 461,
+    "cost_usd": 0.041852,
+    "latency_s": 5.417,
+    "api_s": 3.895
+   }
+  },
+  {
+   "key": "C080/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "На жаль, на ці дні зранку вільних місць немає. Записати вас у список очікування на МРТ?"
+   },
+   "usage": {
+    "input_tokens": 13335,
+    "output_tokens": 200,
+    "cost_usd": 0.037517,
+    "latency_s": 5.144,
+    "api_s": 1.853
+   }
+  },
+  {
+   "key": "C080/caller/3",
+   "raw": {
+    "say": "Так, будь ласка, запишіть мене у список очікування.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9157,
+    "output_tokens": 95,
+    "cost_usd": 0.033538,
+    "latency_s": 3.059,
+    "api_s": 1.076
+   }
+  },
+  {
+   "key": "C080/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "mri",
+       "city": "Wrocław",
+       "date_from": "2026-12-19",
+       "date_to": "2026-12-21",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Хвилинку, записую вас."
+   },
+   "usage": {
+    "input_tokens": 27068,
+    "output_tokens": 509,
+    "cost_usd": 0.043259,
+    "latency_s": 6.389,
+    "api_s": 4.02
+   }
+  },
+  {
+   "key": "C080/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, ви в списку очікування на МРТ у Вроцлаві, на 19–21 грудня, зранку до 12:00. Коли з'явиться вільний час, ми надішлемо SMS. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 13555,
+    "output_tokens": 182,
+    "cost_usd": 0.038217,
+    "latency_s": 3.476,
+    "api_s": 1.934
+   }
+  },
+  {
+   "key": "C080/caller/4",
+   "raw": {
+    "say": "Ні, дякую, це все. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9301,
+    "output_tokens": 90,
+    "cost_usd": 0.034064,
+    "latency_s": 2.777,
+    "api_s": 1.031
+   }
+  }
+ ]
+}

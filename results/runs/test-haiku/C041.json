@@ -1,0 +1,508 @@
+{
+ "id": "C041",
+ "run": "test-haiku",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do lekarza internisty w Krakowie, w przyszłym tygodniu w środę, między dziesiątą a czternastą."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16",
+    "time_from": "10:00",
+    "time_to": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00866",
+      "start": "2026-12-16T10:15",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Krystyna Wardziec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S02398",
+      "start": "2026-12-16T11:15",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S00873",
+      "start": "2026-12-16T12:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Krystyna Wardziec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W środę, 16 grudnia, w Jasnolas Kraków Bronowice mam wolne terminy: o 10:15 u doktor Krystyny Wardziec albo o 11:15 u lekarki Joanny Zdrobiec. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, poproszę ten pierwszy termin, na dziesiątą piętnaście, u pani doktor Wardziec."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, środa, 16 grudnia, o 10:15, doktor Krystyna Wardziec, Jasnolas Kraków Bronowice. Proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nazywam się Grzegorz Zielonewicz. Urodziłem się ósmego kwietnia tysiąc dziewięćset osiemdziesiątego ósmego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Grzegorz Zielonewicz",
+    "birth_date": "1988-04-08"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Grzegorzu, dane się zgadzają. Czy mam zarezerwować środę, 16 grudnia, o 10:15, u doktor Krystyny Wardziec, w Jasnolas Kraków Bronowice?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę, proszę zarezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00866",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00866",
+    "start": "2026-12-16T10:15",
+    "weekday": "Wednesday",
+    "relative_day": "in 8 days",
+    "specialty": "internist",
+    "doctor": "dr n. med. Krystyna Wardziec",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-BR",
+    "clinic": "Jasnolas Kraków Bronowice",
+    "address": "ul. Akacjowego Brzegu 16, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 10:15, doktor Krystyna Wardziec, Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Czy mogę w czymś jeszcze pomóc, Panie Grzegorzu?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1007",
+   "slot_id": "S00866"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1007",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T10:15",
+   "send_at": "2026-12-08T08:04"
+  },
+  {
+   "patient_id": "P1007",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T10:15",
+   "send_at": "2026-12-14T10:15"
+  },
+  {
+   "patient_id": "P1007",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T10:15",
+   "send_at": "2026-12-16T07:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1007"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-16 10:15, dr n. med. Krystyna Wardziec, Jasnolas Kraków Bronowice."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do lekarza internisty w Krakowie, w przyszłym tygodniu w środę, między dziesiątą a czternastą."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "W środę, 16 grudnia, w Jasnolas Kraków Bronowice mam wolne terminy: o 10:15 u doktor Krystyny Wardziec albo o 11:15 u lekarki Joanny Zdrobiec. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, poproszę ten pierwszy termin, na dziesiątą piętnaście, u pani doktor Wardziec."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, środa, 16 grudnia, o 10:15, doktor Krystyna Wardziec, Jasnolas Kraków Bronowice. Proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Nazywam się [NAME]. Urodziłem się ósmego kwietnia tysiąc dziewięćset osiemdziesiątego ósmego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Grzegorzu, dane się zgadzają. Czy mam zarezerwować środę, 16 grudnia, o 10:15, u doktor Krystyny Wardziec, w Jasnolas Kraków Bronowice?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę, proszę zarezerwować."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 10:15, doktor Krystyna Wardziec, Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Czy mogę w czymś jeszcze pomóc, Panie Grzegorzu?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 85.2,
+ "wall_s": 46.7,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015161,
+   "input_tokens": 92765,
+   "output_tokens": 3960
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.16845,
+   "input_tokens": 45925,
+   "output_tokens": 585
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C041/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do lekarza internisty w Krakowie, w przyszłym tygodniu w środę, między dziesiątą a czternastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8824,
+    "output_tokens": 135,
+    "cost_usd": 0.032426,
+    "latency_s": 2.309,
+    "api_s": 1.211
+   }
+  },
+  {
+   "key": "C041/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16",
+       "time_from": "10:00",
+       "time_to": "14:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12423,
+    "output_tokens": 595,
+    "cost_usd": 0.00266,
+    "latency_s": 6.078,
+    "api_s": 3.948
+   }
+  },
+  {
+   "key": "C041/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W środę, 16 grudnia, w Jasnolas Kraków Bronowice mam wolne terminy: o 10:15 u doktor Krystyny Wardziec albo o 11:15 u lekarki Joanny Zdrobiec. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13034,
+    "output_tokens": 957,
+    "cost_usd": 0.00221,
+    "latency_s": 5.777,
+    "api_s": 4.957
+   }
+  },
+  {
+   "key": "C041/caller/1",
+   "raw": {
+    "say": "Dobrze, poproszę ten pierwszy termin, na dziesiątą piętnaście, u pani doktor Wardziec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9030,
+    "output_tokens": 119,
+    "cost_usd": 0.03309,
+    "latency_s": 2.539,
+    "api_s": 1.498
+   }
+  },
+  {
+   "key": "C041/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, środa, 16 grudnia, o 10:15, doktor Krystyna Wardziec, Jasnolas Kraków Bronowice. Proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13183,
+    "output_tokens": 786,
+    "cost_usd": 0.002155,
+    "latency_s": 5.717,
+    "api_s": 4.24
+   }
+  },
+  {
+   "key": "C041/caller/2",
+   "raw": {
+    "say": "Nazywam się Grzegorz Zielonewicz. Urodziłem się ósmego kwietnia tysiąc dziewięćset osiemdziesiątego ósmego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9167,
+    "output_tokens": 137,
+    "cost_usd": 0.033818,
+    "latency_s": 2.31,
+    "api_s": 1.231
+   }
+  },
+  {
+   "key": "C041/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Grzegorz Zielonewicz",
+       "birth_date": "1988-04-08"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13335,
+    "output_tokens": 278,
+    "cost_usd": 0.001931,
+    "latency_s": 2.828,
+    "api_s": 1.794
+   }
+  },
+  {
+   "key": "C041/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Grzegorzu, dane się zgadzają. Czy mam zarezerwować środę, 16 grudnia, o 10:15, u doktor Krystyny Wardziec, w Jasnolas Kraków Bronowice?"
+   },
+   "usage": {
+    "input_tokens": 13439,
+    "output_tokens": 497,
+    "cost_usd": 0.002061,
+    "latency_s": 4.236,
+    "api_s": 3.174
+   }
+  },
+  {
+   "key": "C041/caller/3",
+   "raw": {
+    "say": "Tak, poproszę, proszę zarezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9366,
+    "output_tokens": 93,
+    "cost_usd": 0.034174,
+    "latency_s": 2.42,
+    "api_s": 1.425
+   }
+  },
+  {
+   "key": "C041/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00866",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13558,
+    "output_tokens": 344,
+    "cost_usd": 0.002009,
+    "latency_s": 3.705,
+    "api_s": 2.275
+   }
+  },
+  {
+   "key": "C041/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: środa, 16 grudnia, o 10:15, doktor Krystyna Wardziec, Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Czy mogę w czymś jeszcze pomóc, Panie Grzegorzu?"
+   },
+   "usage": {
+    "input_tokens": 13793,
+    "output_tokens": 503,
+    "cost_usd": 0.002135,
+    "latency_s": 5.261,
+    "api_s": 3.9
+   }
+  },
+  {
+   "key": "C041/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9538,
+    "output_tokens": 101,
+    "cost_usd": 0.034942,
+    "latency_s": 3.503,
+    "api_s": 2.449
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "C135",
+ "run": "test-haiku",
+ "story": "vendor_call",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym rozmawiać z kierownikiem przychodni. Reklamuję portal zdrowotny."
+  },
+  {
+   "type": "agent",
+   "text": "Ta linia jest przeznaczona dla pacjentów, więc nie możemy przyjąć tej oferty. Dziękuję za telefon, do widzenia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym rozmawiać z kierownikiem przychodni. Reklamuję portal zdrowotny."
+  },
+  {
+   "who": "agent",
+   "text": "Ta linia jest przeznaczona dla pacjentów, więc nie możemy przyjąć tej oferty. Dziękuję za telefon, do widzenia."
+  }
+ ],
+ "est_seconds": 23.2,
+ "wall_s": 6.3,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002576,
+   "input_tokens": 12380,
+   "output_tokens": 446
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032275,
+   "input_tokens": 8709,
+   "output_tokens": 121
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C135/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym rozmawiać z kierownikiem przychodni. Reklamuję portal zdrowotny.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8709,
+    "output_tokens": 121,
+    "cost_usd": 0.032275,
+    "latency_s": 2.255,
+    "api_s": 1.255
+   }
+  },
+  {
+   "key": "C135/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Ta linia jest przeznaczona dla pacjentów, więc nie możemy przyjąć tej oferty. Dziękuję za telefon, do widzenia."
+   },
+   "usage": {
+    "input_tokens": 12380,
+    "output_tokens": 446,
+    "cost_usd": 0.002576,
+    "latency_s": 4.048,
+    "api_s": 2.962
+   }
+  }
+ ]
+}

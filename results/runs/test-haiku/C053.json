@@ -1,0 +1,567 @@
+{
+ "id": "C053",
+ "run": "test-haiku",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym umówić wizytę u pediatry dla dziecka, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę u pediatry w Krakowie. Proszę podać imię i nazwisko dziecka.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Bartosz Grominiński."
+  },
+  {
+   "type": "system",
+   "text": "Not spoken: numbers not from the caller, a tool result or the knowledge base (2018). Rephrase without it."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę jeszcze podać datę urodzenia dziecka.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Trzeciego sierpnia dwa tysiące trzynastego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Bartosz Grominiński",
+    "birth_date": "2013-08-03"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, szukam wolnych terminów u pediatry w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02547",
+      "start": "2026-12-11T17:30",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02551",
+      "start": "2026-12-11T18:30",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S03020",
+      "start": "2026-12-12T10:45",
+      "weekday": "Saturday",
+      "relative_day": "tomorrow",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Michał Marcheliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy w Jasnolas Kraków Stare Miasto. Najbliższy jest dzisiaj, piątek, 11 grudnia, o 17:30, u dr Natalii Czerlińskiej. Może być też jutro, sobota, 12 grudnia, o 10:45, u dr Michała Marchelińskiego. Który termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Sobota, dziesiąta czterdzieści pięć. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę o potwierdzenie: sobota, 12 grudnia, o 10:45, dr Michał Marcheliński, Jasnolas Kraków Stare Miasto. Czy mam zarezerwować ten termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S03020",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S03020",
+    "start": "2026-12-12T10:45",
+    "weekday": "Saturday",
+    "relative_day": "tomorrow",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Michał Marcheliński",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta dla Bartosza Grominińskiego jest zapisana: jutro, sobota, 12 grudnia, o 10:45. Lekarz: dr Michał Marcheliński, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0918",
+   "slot_id": "S03020"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0918",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:45",
+   "send_at": "2026-12-11T14:10"
+  },
+  {
+   "patient_id": "P0918",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-12T10:45",
+   "send_at": "2026-12-12T07:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0918"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-12 10:45, dr n. med. Michał Marcheliński, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym umówić wizytę u pediatry dla dziecka, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę u pediatry w Krakowie. Proszę podać imię i nazwisko dziecka."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę jeszcze podać datę urodzenia dziecka."
+  },
+  {
+   "who": "caller",
+   "text": "Trzeciego sierpnia dwa tysiące trzynastego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, szukam wolnych terminów u pediatry w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy w Jasnolas Kraków Stare Miasto. Najbliższy jest dzisiaj, piątek, 11 grudnia, o 17:30, u dr Natalii Czerlińskiej. Może być też jutro, sobota, 12 grudnia, o 10:45, u dr Michała Marchelińskiego. Który termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Sobota, dziesiąta czterdzieści pięć. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę o potwierdzenie: sobota, 12 grudnia, o 10:45, dr Michał Marcheliński, Jasnolas Kraków Stare Miasto. Czy mam zarezerwować ten termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta dla Bartosza [NAME]ego jest zapisana: jutro, sobota, 12 grudnia, o 10:45. Lekarz: dr Michał Marcheliński, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "est_seconds": 82.8,
+ "wall_s": 63.4,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.019113,
+   "input_tokens": 116522,
+   "output_tokens": 5756
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.19969,
+   "input_tokens": 54536,
+   "output_tokens": 572
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C053/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym umówić wizytę u pediatry dla dziecka, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8775,
+    "output_tokens": 114,
+    "cost_usd": 0.032211,
+    "latency_s": 2.112,
+    "api_s": 1.226
+   }
+  },
+  {
+   "key": "C053/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę u pediatry w Krakowie. Proszę podać imię i nazwisko dziecka."
+   },
+   "usage": {
+    "input_tokens": 12367,
+    "output_tokens": 451,
+    "cost_usd": 0.002576,
+    "latency_s": 5.631,
+    "api_s": 4.711
+   }
+  },
+  {
+   "key": "C053/caller/1",
+   "raw": {
+    "say": "Bartosz Grominiński.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8876,
+    "output_tokens": 85,
+    "cost_usd": 0.032325,
+    "latency_s": 1.944,
+    "api_s": 0.984
+   }
+  },
+  {
+   "key": "C053/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia dziecka, na przykład 12 maja 2018."
+   },
+   "usage": {
+    "input_tokens": 12436,
+    "output_tokens": 428,
+    "cost_usd": 0.001833,
+    "latency_s": 3.714,
+    "api_s": 2.683
+   }
+  },
+  {
+   "key": "C053/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę jeszcze podać datę urodzenia dziecka."
+   },
+   "usage": {
+    "input_tokens": 12486,
+    "output_tokens": 437,
+    "cost_usd": 0.001847,
+    "latency_s": 4.018,
+    "api_s": 2.757
+   }
+  },
+  {
+   "key": "C053/caller/2",
+   "raw": {
+    "say": "Trzeciego sierpnia dwa tysiące trzynastego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8933,
+    "output_tokens": 98,
+    "cost_usd": 0.032683,
+    "latency_s": 5.892,
+    "api_s": 4.684
+   }
+  },
+  {
+   "key": "C053/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Bartosz Grominiński",
+       "birth_date": "2013-08-03"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12553,
+    "output_tokens": 579,
+    "cost_usd": 0.001932,
+    "latency_s": 4.589,
+    "api_s": 3.453
+   }
+  },
+  {
+   "key": "C053/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Kraków",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, szukam wolnych terminów u pediatry w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12654,
+    "output_tokens": 502,
+    "cost_usd": 0.001913,
+    "latency_s": 4.124,
+    "api_s": 2.814
+   }
+  },
+  {
+   "key": "C053/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy w Jasnolas Kraków Stare Miasto. Najbliższy jest dzisiaj, piątek, 11 grudnia, o 17:30, u dr Natalii Czerlińskiej. Może być też jutro, sobota, 12 grudnia, o 10:45, u dr Michała Marchelińskiego. Który termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13267,
+    "output_tokens": 1310,
+    "cost_usd": 0.00244,
+    "latency_s": 8.082,
+    "api_s": 6.549
+   }
+  },
+  {
+   "key": "C053/caller/3",
+   "raw": {
+    "say": "Sobota, dziesiąta czterdzieści pięć. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9178,
+    "output_tokens": 101,
+    "cost_usd": 0.033693,
+    "latency_s": 2.933,
+    "api_s": 1.936
+   }
+  },
+  {
+   "key": "C053/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę o potwierdzenie: sobota, 12 grudnia, o 10:45, dr Michał Marcheliński, Jasnolas Kraków Stare Miasto. Czy mam zarezerwować ten termin?"
+   },
+   "usage": {
+    "input_tokens": 13438,
+    "output_tokens": 735,
+    "cost_usd": 0.002187,
+    "latency_s": 5.942,
+    "api_s": 4.297
+   }
+  },
+  {
+   "key": "C053/caller/4",
+   "raw": {
+    "say": "Tak, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9298,
+    "output_tokens": 83,
+    "cost_usd": 0.033993,
+    "latency_s": 2.046,
+    "api_s": 1.065
+   }
+  },
+  {
+   "key": "C053/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S03020",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 13537,
+    "output_tokens": 411,
+    "cost_usd": 0.002045,
+    "latency_s": 4.44,
+    "api_s": 2.754
+   }
+  },
+  {
+   "key": "C053/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta dla Bartosza Grominińskiego jest zapisana: jutro, sobota, 12 grudnia, o 10:45. Lekarz: dr Michał Marcheliński, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13784,
+    "output_tokens": 903,
+    "cost_usd": 0.00234,
+    "latency_s": 5.479,
+    "api_s": 4.619
+   }
+  },
+  {
+   "key": "C053/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9476,
+    "output_tokens": 91,
+    "cost_usd": 0.034785,
+    "latency_s": 2.374,
+    "api_s": 1.294
+   }
+  }
+ ]
+}

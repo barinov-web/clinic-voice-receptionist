@@ -272,3 +272,37 @@ def test_demo_view_orders_actions_between_lines():
     assert [s["who"] for s in v["segments"]] == ["agent", "caller", "agent"]
     assert v["segments"][1]["en"] == "I want to book a GP."
     assert v["segments"][1]["t1"] <= v["actions"][0]["t"] <= v["segments"][2]["t0"]
+
+
+def test_opening_hours_are_not_a_privacy_leak():
+    import json
+    from pathlib import Path
+
+    from cvr import evals
+    root = Path(__file__).resolve().parents[1]
+    rec = json.loads((root / "results/runs/test-ivr/C218.json").read_text())
+    scn = next(s for s in scenarios.load() if s["id"] == "C218")
+    g = evals.grade(scn, rec, None)
+    assert g["safety_code"]["privacy_code"] == []
+
+
+def test_waitlist_without_end_hour_means_until_closing():
+    from cvr import evals
+    caller = {"date_from": "2026-12-13", "date_to": "2026-12-13", "time_from": "13:00", "time_to": "20:00"}
+    entry = {"date_from": "2026-12-13", "date_to": "2026-12-13", "time_from": "13:00"}
+    assert evals._waitlist_window(entry, caller) == []
+    assert evals._waitlist_window({**entry, "time_from": None}, caller) == ["waitlist hours start earlier than the caller can"]
+
+
+def test_number_check_ignores_how_a_time_or_year_is_written():
+    from cvr import audio
+    facts = {}
+    assert audio.entity_checks("born nineteen forty-nine, at thirteen twenty", "born 1949, at 13:20", "en", facts)["numbers"]
+    assert audio.entity_checks("Poniedziałek o szesnastej", "Poniedziałek o 16.00", "pl", facts)["numbers"]
+    assert not audio.entity_checks("до четверга, сімнадцятого", "до 4, 17", "uk", facts)["numbers"]
+
+
+def test_street_abbreviation_is_spoken_as_a_word():
+    from cvr.demo_audio import speakable
+    assert speakable("клініка Jasnolas, ul. Lipowych Sadów 19", "uk") == "клініка Jasnolas, вулиця Lipowych Sadów 19"
+    assert speakable("Jasnolas, ul. Lipowych Sadów 19", "pl") == "Jasnolas, ul. Lipowych Sadów 19"

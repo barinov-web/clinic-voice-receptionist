@@ -1,0 +1,533 @@
+{
+ "id": "C094",
+ "run": "test-sonnet",
+ "story": "late_cancel_fee",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać swoją wizytę u okulisty."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Małgorzata Jaromak, urodzona jedenastego stycznia tysiąc dziewięćset pięćdziesiątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Małgorzata Jaromak",
+    "birth_date": "1950-01-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już sprawdzam wizyty.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "AX026",
+      "start": "2026-12-07T17:20",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A03235",
+      "start": "2026-12-08T13:40",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A05421",
+      "start": "2026-12-08T15:40",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A05230",
+      "start": "2026-12-17T10:00",
+      "weekday": "Thursday",
+      "relative_day": "in 10 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A03829",
+      "start": "2026-12-21T11:20",
+      "weekday": "Monday",
+      "relative_day": "in 14 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A07121",
+      "start": "2026-12-22T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 15 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A01825",
+      "start": "2026-12-23T13:15",
+      "weekday": "Wednesday",
+      "relative_day": "in 16 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A05146",
+      "start": "2026-12-23T13:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 16 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Widzę dwie wizyty u okulisty: dziś o 17:20 na Psim Polu i jutro o 15:40 w Krakowie. Którą odwołać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Tę dzisiejszą, o siedemnastej dwadzieścia, na Psim Polu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam zasady odwołania.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "cancellation"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "cancellation",
+    "entry": {
+     "pl": "Wizytę można bezpłatnie odwołać lub przenieść do 24 godzin przed jej terminem. Przy odwołaniu później niż 24 godziny przed wizytą albo nieprzyjściu bez odwołania naliczamy opłatę 50 zł. O zwolnieniu z opłaty w wyjątkowych sytuacjach decyduje rejestracja.",
+     "en": "A visit can be cancelled or moved free of charge up to 24 hours before it. A cancellation later than 24 hours before the visit, or not coming without cancelling, costs a fee of 50 PLN. Reception decides on waiving the fee in exceptional cases."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Odwołanie wizyty dziś o 17:20 u doktor Brzeminowskiej na Psim Polu, mniej niż 24 godziny przed terminem, wiąże się z opłatą 50 zł. Czy mimo to odwołać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "A, jeśli jest opłata, to w takim razie nie odwołuję. Przyjdę na tę wizytę."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, wizyta dziś o 17:20 na Psim Polu zostaje. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0973"
+ ],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać swoją wizytę u okulisty."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona jedenastego stycznia tysiąc dziewięćset pięćdziesiątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już sprawdzam wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Widzę dwie wizyty u okulisty: dziś o 17:20 na Psim Polu i jutro o 15:40 w Krakowie. Którą odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tę dzisiejszą, o siedemnastej dwadzieścia, na Psim Polu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam zasady odwołania."
+  },
+  {
+   "who": "agent",
+   "text": "Odwołanie wizyty dziś o 17:20 u doktor Brzeminowskiej na Psim Polu, mniej niż 24 godziny przed terminem, wiąże się z opłatą 50 zł. Czy mimo to odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "A, jeśli jest opłata, to w takim razie nie odwołuję. Przyjdę na tę wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, wizyta dziś o 17:20 na Psim Polu zostaje. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "est_seconds": 71.2,
+ "wall_s": 44.3,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.286224,
+   "input_tokens": 119732,
+   "output_tokens": 1548
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.135926,
+   "input_tokens": 45224,
+   "output_tokens": 550
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C094/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym odwołać swoją wizytę u okulisty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8782,
+    "output_tokens": 105,
+    "cost_usd": 0.001932,
+    "latency_s": 3.593,
+    "api_s": 1.15
+   }
+  },
+  {
+   "key": "C094/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12381,
+    "output_tokens": 135,
+    "cost_usd": 0.048358,
+    "latency_s": 4.348,
+    "api_s": 2.012
+   }
+  },
+  {
+   "key": "C094/caller/1",
+   "raw": {
+    "say": "Małgorzata Jaromak, urodzona jedenastego stycznia tysiąc dziewięćset pięćdziesiątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8866,
+    "output_tokens": 122,
+    "cost_usd": 0.032628,
+    "latency_s": 2.992,
+    "api_s": 1.257
+   }
+  },
+  {
+   "key": "C094/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Małgorzata Jaromak",
+       "birth_date": "1950-01-11"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25085,
+    "output_tokens": 308,
+    "cost_usd": 0.036761,
+    "latency_s": 5.306,
+    "api_s": 2.777
+   }
+  },
+  {
+   "key": "C094/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, już sprawdzam wizyty."
+   },
+   "usage": {
+    "input_tokens": 25243,
+    "output_tokens": 259,
+    "cost_usd": 0.036533,
+    "latency_s": 4.392,
+    "api_s": 3.051
+   }
+  },
+  {
+   "key": "C094/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Widzę dwie wizyty u okulisty: dziś o 17:20 na Psim Polu i jutro o 15:40 w Krakowie. Którą odwołać?"
+   },
+   "usage": {
+    "input_tokens": 13978,
+    "output_tokens": 245,
+    "cost_usd": 0.040367,
+    "latency_s": 4.044,
+    "api_s": 2.13
+   }
+  },
+  {
+   "key": "C094/caller/2",
+   "raw": {
+    "say": "Tę dzisiejszą, o siedemnastej dwadzieścia, na Psim Polu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9044,
+    "output_tokens": 108,
+    "cost_usd": 0.0332,
+    "latency_s": 2.578,
+    "api_s": 1.283
+   }
+  },
+  {
+   "key": "C094/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "cancellation"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam zasady odwołania."
+   },
+   "usage": {
+    "input_tokens": 14083,
+    "output_tokens": 208,
+    "cost_usd": 0.040417,
+    "latency_s": 3.545,
+    "api_s": 1.602
+   }
+  },
+  {
+   "key": "C094/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Odwołanie wizyty dziś o 17:20 u doktor Brzeminowskiej na Psim Polu, mniej niż 24 godziny przed terminem, wiąże się z opłatą 50 zł. Czy mimo to odwołać?"
+   },
+   "usage": {
+    "input_tokens": 14412,
+    "output_tokens": 243,
+    "cost_usd": 0.042083,
+    "latency_s": 3.445,
+    "api_s": 2.048
+   }
+  },
+  {
+   "key": "C094/caller/3",
+   "raw": {
+    "say": "A, jeśli jest opłata, to w takim razie nie odwołuję. Przyjdę na tę wizytę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9212,
+    "output_tokens": 114,
+    "cost_usd": 0.033932,
+    "latency_s": 3.405,
+    "api_s": 1.303
+   }
+  },
+  {
+   "key": "C094/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, wizyta dziś o 17:20 na Psim Polu zostaje. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14550,
+    "output_tokens": 150,
+    "cost_usd": 0.041705,
+    "latency_s": 3.521,
+    "api_s": 1.434
+   }
+  },
+  {
+   "key": "C094/caller/4",
+   "raw": {
+    "say": "Nie, to wszystko. Dziękuję bardzo, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9320,
+    "output_tokens": 101,
+    "cost_usd": 0.034234,
+    "latency_s": 3.158,
+    "api_s": 1.204
+   }
+  }
+ ]
+}

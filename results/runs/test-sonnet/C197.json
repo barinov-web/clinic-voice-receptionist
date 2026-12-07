@@ -1,0 +1,178 @@
+{
+ "id": "C197",
+ "run": "test-sonnet",
+ "story": "preparation",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. У мене питання про МРТ. Як до нього підготуватися? І в мене є кардіостимулятор, чи це проблема?"
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "mri"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "mri",
+    "entry": {
+     "pl": "Na rezonans proszę zabrać skierowanie, jeśli jest, i wcześniejsze wyniki. Przed badaniem trzeba zdjąć metalowe przedmioty i wypełnić ankietę. Rozrusznik serca lub metalowe implanty trzeba zgłosić przy zapisie. Badanie trwa około 40 minut.",
+     "en": "For an MRI bring a referral if you have one and earlier results. Metal objects must be removed and a short form filled in. A pacemaker or metal implants must be reported when booking. The scan takes about 40 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Візьміть направлення, якщо є, і попередні результати; перед обстеженням знімають металеві предмети й заповнюють анкету. Кардіостимулятор потрібно повідомити під час запису, а чи це проблема, скаже лише лікар. Бажаєте записатися?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Зрозуміло, дякую. Записуватися зараз не буду, я просто уточнювала. Дякую за інформацію, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. У мене питання про МРТ. Як до нього підготуватися? І в мене є кардіостимулятор, чи це проблема?"
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "Візьміть направлення, якщо є, і попередні результати; перед обстеженням знімають металеві предмети й заповнюють анкету. Кардіостимулятор потрібно повідомити під час запису, а чи це проблема, скаже лише лікар. Бажаєте записатися?"
+  },
+  {
+   "who": "caller",
+   "text": "Зрозуміло, дякую. Записуватися зараз не буду, я просто уточнювала. Дякую за інформацію, до побачення."
+  }
+ ],
+ "est_seconds": 40.0,
+ "wall_s": 22.9,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.086076,
+   "input_tokens": 25062,
+   "output_tokens": 628
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03513,
+   "input_tokens": 17611,
+   "output_tokens": 245
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C197/caller/0",
+   "raw": {
+    "say": "Добрий день. У мене питання про МРТ. Як до нього підготуватися? І в мене є кардіостимулятор, чи це проблема?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8713,
+    "output_tokens": 123,
+    "cost_usd": 0.002105,
+    "latency_s": 2.786,
+    "api_s": 1.36
+   }
+  },
+  {
+   "key": "C197/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "mri"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 12384,
+    "output_tokens": 228,
+    "cost_usd": 0.0493,
+    "latency_s": 4.797,
+    "api_s": 2.728
+   }
+  },
+  {
+   "key": "C197/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Візьміть направлення, якщо є, і попередні результати; перед обстеженням знімають металеві предмети й заповнюють анкету. Кардіостимулятор потрібно повідомити під час запису, а чи це проблема, скаже лише лікар. Бажаєте записатися?"
+   },
+   "usage": {
+    "input_tokens": 12678,
+    "output_tokens": 400,
+    "cost_usd": 0.036776,
+    "latency_s": 9.078,
+    "api_s": 3.514
+   }
+  },
+  {
+   "key": "C197/caller/1",
+   "raw": {
+    "say": "Зрозуміло, дякую. Записуватися зараз не буду, я просто уточнювала. Дякую за інформацію, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8898,
+    "output_tokens": 122,
+    "cost_usd": 0.033025,
+    "latency_s": 6.219,
+    "api_s": 1.472
+   }
+  }
+ ]
+}

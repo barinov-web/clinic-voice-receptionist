@@ -1,0 +1,560 @@
+{
+ "id": "C097",
+ "run": "test-sonnet",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę umówić wizytę do lekarza. Do internisty."
+  },
+  {
+   "type": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, czy mogę mówić po ukraińsku? Mi tak jest łatwiej."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, говоримо українською. Будь ласка, назвіть ім'я, прізвище та дату народження пацієнта.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. Мене звати Тарас Степленко. Дата народження — двадцять сьоме грудня тисяча дев'ятсот сорок сьомого року."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Тарас Степленко",
+    "birth_date": "1947-12-27"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пане Тарасе. У якому місті вам зручно: у Вроцлаві чи в Кракові?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "У Кракові, будь ласка. Мені потрібен терапевт, лікар внутрішніх хвороб. Бажано вранці, до дванадцятої, між четвергом десятого і понеділком чотирнадцятого грудня."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, шукаю вільні години.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-14",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01642",
+      "start": "2026-12-11T08:15",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01655",
+      "start": "2026-12-11T11:30",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01665",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчі: п'ятниця, 11 грудня, о 8:15 або об 11:30, лікар Генрик Новелец, Нова Гута. Який варіант вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Підходить перший варіант, п'ятниця, одинадцяте грудня, о восьмій п'ятнадцять. Дякую."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, записую.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01642",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01642",
+    "start": "2026-12-11T08:15",
+    "weekday": "Friday",
+    "relative_day": "in 3 days",
+    "specialty": "internist",
+    "doctor": "lek. Henryk Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, пане Тарасе: п'ятниця, 11 грудня, о 8:15, лікар Генрик Новелец, Нова Гута, вулиця Яворового Стоку 2. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, більше нічого не потрібно. Усього найкращого, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0749",
+   "slot_id": "S01642"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0749",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:15",
+   "send_at": "2026-12-08T18:33"
+  },
+  {
+   "patient_id": "P0749",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:15",
+   "send_at": "2026-12-09T08:15"
+  },
+  {
+   "patient_id": "P0749",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:15",
+   "send_at": "2026-12-11T05:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0749"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked internist 2026-12-11 08:15, lek. Henryk Nowielec, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę umówić wizytę do lekarza. Do internisty."
+  },
+  {
+   "who": "agent",
+   "text": "Chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, czy mogę mówić po ukraińsku? Mi tak jest łatwiej."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, говоримо українською. Будь ласка, назвіть ім'я, прізвище та дату народження пацієнта."
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. Мене звати Тарас Степленко. Дата народження — двадцять сьоме грудня тисяча дев'ятсот сорок сьомого року."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пане Тарасе. У якому місті вам зручно: у Вроцлаві чи в Кракові?"
+  },
+  {
+   "who": "caller",
+   "text": "У Кракові, будь ласка. Мені потрібен терапевт, лікар внутрішніх хвороб. Бажано вранці, до дванадцятої, між четвергом десятого і понеділком чотирнадцятого грудня."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, шукаю вільні години."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчі: п'ятниця, 11 грудня, о 8:15 або об 11:30, лікар Генрик Новелец, Нова Гута. Який варіант вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Підходить перший варіант, п'ятниця, одинадцяте грудня, о восьмій п'ятнадцять. Дякую."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, записую."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, пане Тарасе: п'ятниця, 11 грудня, о 8:15, лікар Генрик Новелец, Нова Гута, вулиця Яворового Стоку 2. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, більше нічого не потрібно. Усього найкращого, до побачення!"
+  }
+ ],
+ "est_seconds": 86.0,
+ "wall_s": 64.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.314724,
+   "input_tokens": 129226,
+   "output_tokens": 2499
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.171568,
+   "input_tokens": 54585,
+   "output_tokens": 827
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C097/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę umówić wizytę do lekarza. Do internisty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8804,
+    "output_tokens": 107,
+    "cost_usd": 0.001954,
+    "latency_s": 3.847,
+    "api_s": 1.97
+   }
+  },
+  {
+   "key": "C097/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12374,
+    "output_tokens": 262,
+    "cost_usd": 0.0496,
+    "latency_s": 4.404,
+    "api_s": 2.796
+   }
+  },
+  {
+   "key": "C097/caller/1",
+   "raw": {
+    "say": "Przepraszam, czy mogę mówić po ukraińsku? Mi tak jest łatwiej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8891,
+    "output_tokens": 211,
+    "cost_usd": 0.033532,
+    "latency_s": 4.022,
+    "api_s": 2.045
+   }
+  },
+  {
+   "key": "C097/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, говоримо українською. Будь ласка, назвіть ім'я, прізвище та дату народження пацієнта."
+   },
+   "usage": {
+    "input_tokens": 12461,
+    "output_tokens": 142,
+    "cost_usd": 0.033304,
+    "latency_s": 3.249,
+    "api_s": 1.332
+   }
+  },
+  {
+   "key": "C097/caller/2",
+   "raw": {
+    "say": "Дякую. Мене звати Тарас Степленко. Дата народження — двадцять сьоме грудня тисяча дев'ятсот сорок сьомого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8987,
+    "output_tokens": 130,
+    "cost_usd": 0.033106,
+    "latency_s": 3.838,
+    "api_s": 1.737
+   }
+  },
+  {
+   "key": "C097/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Тарас Степленко",
+       "birth_date": "1947-12-27"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю."
+   },
+   "usage": {
+    "input_tokens": 25272,
+    "output_tokens": 312,
+    "cost_usd": 0.037214,
+    "latency_s": 4.622,
+    "api_s": 2.882
+   }
+  },
+  {
+   "key": "C097/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, пане Тарасе. У якому місті вам зручно: у Вроцлаві чи в Кракові?"
+   },
+   "usage": {
+    "input_tokens": 12664,
+    "output_tokens": 322,
+    "cost_usd": 0.035916,
+    "latency_s": 5.386,
+    "api_s": 3.038
+   }
+  },
+  {
+   "key": "C097/caller/3",
+   "raw": {
+    "say": "У Кракові, будь ласка. Мені потрібен терапевт, лікар внутрішніх хвороб. Бажано вранці, до дванадцятої, між четвергом десятого і понеділком чотирнадцятого грудня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9123,
+    "output_tokens": 153,
+    "cost_usd": 0.03388,
+    "latency_s": 3.013,
+    "api_s": 1.453
+   }
+  },
+  {
+   "key": "C097/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-14",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Хвилинку, шукаю вільні години."
+   },
+   "usage": {
+    "input_tokens": 25811,
+    "output_tokens": 432,
+    "cost_usd": 0.039704,
+    "latency_s": 5.762,
+    "api_s": 4.078
+   }
+  },
+  {
+   "key": "C097/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчі: п'ятниця, 11 грудня, о 8:15 або об 11:30, лікар Генрик Новелец, Нова Гута. Який варіант вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13392,
+    "output_tokens": 290,
+    "cost_usd": 0.038508,
+    "latency_s": 7.035,
+    "api_s": 4.515
+   }
+  },
+  {
+   "key": "C097/caller/4",
+   "raw": {
+    "say": "Підходить перший варіант, п'ятниця, одинадцяте грудня, о восьмій п'ятнадцять. Дякую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9308,
+    "output_tokens": 120,
+    "cost_usd": 0.03429,
+    "latency_s": 3.73,
+    "api_s": 1.162
+   }
+  },
+  {
+   "key": "C097/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01642",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Хвилинку, записую."
+   },
+   "usage": {
+    "input_tokens": 13514,
+    "output_tokens": 506,
+    "cost_usd": 0.041156,
+    "latency_s": 5.762,
+    "api_s": 4.188
+   }
+  },
+  {
+   "key": "C097/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, пане Тарасе: п'ятниця, 11 грудня, о 8:15, лікар Генрик Новелец, Нова Гута, вулиця Яворового Стоку 2. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 13738,
+    "output_tokens": 233,
+    "cost_usd": 0.039322,
+    "latency_s": 6.291,
+    "api_s": 4.295
+   }
+  },
+  {
+   "key": "C097/caller/5",
+   "raw": {
+    "say": "Ні, дякую, більше нічого не потрібно. Усього найкращого, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9472,
+    "output_tokens": 106,
+    "cost_usd": 0.034806,
+    "latency_s": 3.503,
+    "api_s": 1.422
+   }
+  }
+ ]
+}

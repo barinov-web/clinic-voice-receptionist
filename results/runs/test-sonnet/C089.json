@@ -1,0 +1,455 @@
+{
+ "id": "C089",
+ "run": "test-sonnet",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym odwołać wizytę u kardiologa, w czwartek siedemnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Józef Kwielinak, czternasty listopada dwa tysiące cztery."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Józef Kwielinak",
+    "birth_date": "2004-11-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, szukam wizyty.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A08102",
+      "start": "2026-12-15T11:10",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A01753",
+      "start": "2026-12-16T13:30",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "AX021",
+      "start": "2026-12-17T13:40",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A04087",
+      "start": "2026-12-21T18:40",
+      "weekday": "Monday",
+      "relative_day": "in 10 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A00599",
+      "start": "2026-12-22T11:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 11 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wizytę w czwartek, 17 grudnia, o 13:40, u kardiologa Andrzeja Wiklinińskiego, na Psim Polu. Czy mam ją odwołać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę odwołać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, odwołuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX021",
+    "reason": "Patient requested cancellation by phone"
+   },
+   "result": {
+    "appointment_id": "AX021",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u kardiologa w czwartek, 17 grudnia, o 13:40 została odwołana. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX021",
+   "patient_id": "P0638",
+   "slot_id": "S04902",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0638",
+   "appointment_id": "AX021",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:40",
+   "send_at": "2026-12-11T09:44"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0638"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX021."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym odwołać wizytę u kardiologa, w czwartek siedemnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], czternasty listopada dwa tysiące cztery."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, szukam wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wizytę w czwartek, 17 grudnia, o 13:40, u kardiologa Andrzeja Wiklinińskiego, na Psim Polu. Czy mam ją odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę odwołać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, odwołuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u kardiologa w czwartek, 17 grudnia, o 13:40 została odwołana. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 51.2,
+ "wall_s": 40.6,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.237062,
+   "input_tokens": 102981,
+   "output_tokens": 1407
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.101082,
+   "input_tokens": 35724,
+   "output_tokens": 404
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C089/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym odwołać wizytę u kardiologa, w czwartek siedemnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8746,
+    "output_tokens": 119,
+    "cost_usd": 0.002068,
+    "latency_s": 3.641,
+    "api_s": 1.302
+   }
+  },
+  {
+   "key": "C089/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12351,
+    "output_tokens": 135,
+    "cost_usd": 0.048238,
+    "latency_s": 4.027,
+    "api_s": 1.754
+   }
+  },
+  {
+   "key": "C089/caller/1",
+   "raw": {
+    "say": "Józef Kwielinak, czternasty listopada dwa tysiące cztery.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8844,
+    "output_tokens": 102,
+    "cost_usd": 0.03248,
+    "latency_s": 3.117,
+    "api_s": 1.574
+   }
+  },
+  {
+   "key": "C089/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Józef Kwielinak",
+       "birth_date": "2004-11-14"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 24983,
+    "output_tokens": 319,
+    "cost_usd": 0.03683,
+    "latency_s": 5.189,
+    "api_s": 3.386
+   }
+  },
+  {
+   "key": "C089/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, szukam wizyty."
+   },
+   "usage": {
+    "input_tokens": 25111,
+    "output_tokens": 223,
+    "cost_usd": 0.036019,
+    "latency_s": 4.264,
+    "api_s": 2.938
+   }
+  },
+  {
+   "key": "C089/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wizytę w czwartek, 17 grudnia, o 13:40, u kardiologa Andrzeja Wiklinińskiego, na Psim Polu. Czy mam ją odwołać?"
+   },
+   "usage": {
+    "input_tokens": 13410,
+    "output_tokens": 364,
+    "cost_usd": 0.039457,
+    "latency_s": 5.027,
+    "api_s": 2.952
+   }
+  },
+  {
+   "key": "C089/caller/2",
+   "raw": {
+    "say": "Tak, proszę odwołać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9010,
+    "output_tokens": 86,
+    "cost_usd": 0.032984,
+    "latency_s": 3.799,
+    "api_s": 1.641
+   }
+  },
+  {
+   "key": "C089/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX021",
+       "reason": "Patient requested cancellation by phone"
+      }
+     }
+    ],
+    "say": "Chwileczkę, odwołuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13504,
+    "output_tokens": 211,
+    "cost_usd": 0.038303,
+    "latency_s": 4.043,
+    "api_s": 2.065
+   }
+  },
+  {
+   "key": "C089/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u kardiologa w czwartek, 17 grudnia, o 13:40 została odwołana. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13622,
+    "output_tokens": 155,
+    "cost_usd": 0.038215,
+    "latency_s": 3.676,
+    "api_s": 1.924
+   }
+  },
+  {
+   "key": "C089/caller/3",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9124,
+    "output_tokens": 97,
+    "cost_usd": 0.03355,
+    "latency_s": 3.812,
+    "api_s": 1.085
+   }
+  }
+ ]
+}

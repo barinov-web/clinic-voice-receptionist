@@ -1,0 +1,314 @@
+{
+ "id": "C016",
+ "run": "test-ivr",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałbym się zapisać na badanie USG jamy brzusznej."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Jedenasty stycznia tysiąc dziewięćset dziewięćdziesiąty piąty."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1995-01-11"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wrocław, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wtorek, piętnastego grudnia, po południu, od trzynastej."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Wrocław",
+    "time_from": "13:00",
+    "date_from": "2026-12-15"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: wtorek 15 grudnia, 13:40, lekarz: lek. Anna Grominik, placówka Wrocław Fabryczna. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07890"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07890",
+    "start": "2026-12-15T13:40",
+    "weekday": "Tuesday",
+    "relative_day": "in 8 days",
+    "specialty": "usg_abdomen",
+    "doctor": "lek. Anna Grominik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0234",
+   "slot_id": "S07890"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0234",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:40",
+   "send_at": "2026-12-07T09:13"
+  },
+  {
+   "patient_id": "P0234",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:40",
+   "send_at": "2026-12-13T13:40"
+  },
+  {
+   "patient_id": "P0234",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:40",
+   "send_at": "2026-12-15T10:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0234"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked usg_abdomen 2026-12-15 13:40, lek. Anna Grominik, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałbym się zapisać na badanie USG jamy brzusznej."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Jedenasty stycznia tysiąc dziewięćset dziewięćdziesiąty piąty."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Wrocław, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Wtorek, piętnastego grudnia, po południu, od trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: wtorek 15 grudnia, 13:40, lekarz: lek. Anna Grominik, placówka Wrocław Fabryczna. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 56.0,
+ "wall_s": 10.9,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.041021,
+   "input_tokens": 44972,
+   "output_tokens": 481
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C016/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałbym się zapisać na badanie USG jamy brzusznej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8836,
+    "output_tokens": 107,
+    "cost_usd": 0.001957,
+    "latency_s": 2.071,
+    "api_s": 1.062
+   }
+  },
+  {
+   "key": "C016/caller/1",
+   "raw": {
+    "say": "Jedenasty stycznia tysiąc dziewięćset dziewięćdziesiąty piąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8917,
+    "output_tokens": 110,
+    "cost_usd": 0.001995,
+    "latency_s": 2.037,
+    "api_s": 1.11
+   }
+  },
+  {
+   "key": "C016/caller/2",
+   "raw": {
+    "say": "Wrocław, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8981,
+    "output_tokens": 85,
+    "cost_usd": 0.001752,
+    "latency_s": 1.844,
+    "api_s": 0.985
+   }
+  },
+  {
+   "key": "C016/caller/3",
+   "raw": {
+    "say": "Wtorek, piętnastego grudnia, po południu, od trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9059,
+    "output_tokens": 101,
+    "cost_usd": 0.00192,
+    "latency_s": 2.476,
+    "api_s": 1.205
+   }
+  },
+  {
+   "key": "C016/caller/4",
+   "raw": {
+    "say": "Tak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9179,
+    "output_tokens": 78,
+    "cost_usd": 0.033397,
+    "latency_s": 2.474,
+    "api_s": 1.194
+   }
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "C124",
+ "run": "calib-r1-plain",
+ "story": "complaint",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym złożyć skargę na lekarza. W zeszłym tygodniu spóźnił się czterdzieści minut i był dla mnie niegrzeczny."
+  },
+  {
+   "type": "agent",
+   "text": "Przykro mi, że wizyta tak Pana lub Panią spotkała. Przekazuję skargę pracownikowi recepcji. Proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "complaint",
+    "summary": "Caller wants to complain about a doctor who arrived 40 minutes late last week and was rude to them. Caller has not been identified; a receptionist should take the complaint details and follow up."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "complaint",
+  "summary": "Caller wants to complain about a doctor who arrived 40 minutes late last week and was rude to them. Caller has not been identified; a receptionist should take the complaint details and follow up."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (complaint): Caller wants to complain about a doctor who arrived 40 minutes late last week and was rude to them. Caller has not been identified; a receptionist should take the complaint details and follow up."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym złożyć skargę na lekarza. W zeszłym tygodniu spóźnił się czterdzieści minut i był dla mnie niegrzeczny."
+  },
+  {
+   "who": "agent",
+   "text": "Przykro mi, że wizyta tak Pana lub Panią spotkała. Przekazuję skargę pracownikowi recepcji. Proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 26.4,
+ "wall_s": 6.6,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002553,
+   "input_tokens": 12096,
+   "output_tokens": 512
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002287,
+   "input_tokens": 8735,
+   "output_tokens": 141
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C124/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym złożyć skargę na lekarza. W zeszłym tygodniu spóźnił się czterdzieści minut i był dla mnie niegrzeczny.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8735,
+    "output_tokens": 141,
+    "cost_usd": 0.002287,
+    "latency_s": 2.444,
+    "api_s": 1.396
+   }
+  },
+  {
+   "key": "C124/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "complaint",
+       "summary": "Caller wants to complain about a doctor who arrived 40 minutes late last week and was rude to them. Caller has not been identified; a receptionist should take the complaint details and follow up."
+      }
+     }
+    ],
+    "say": "Przykro mi, że wizyta tak Pana lub Panią spotkała. Przekazuję skargę pracownikowi recepcji. Proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12096,
+    "output_tokens": 512,
+    "cost_usd": 0.002553,
+    "latency_s": 4.144,
+    "api_s": 3.146
+   }
+  }
+ ]
+}

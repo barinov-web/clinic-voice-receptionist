@@ -1,0 +1,323 @@
+{
+ "id": "C189",
+ "run": "test-haiku",
+ "story": "price_unknown",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje badanie lekarskie dla kierowców."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę. Czy chodzi o wizytę u internisty, czyli lekarza rodzinnego?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, chodzi o badanie lekarskie dla kierowców, takie do prawa jazdy. Ile to kosztuje?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam cenę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "internist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "internist",
+    "entry": {
+     "pl": "internista: 180 zł",
+     "en": "GP / internal medicine: 180 PLN",
+     "price_pln": 180
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u internisty kosztuje 180 zł. Czy chce Pan umówić się na termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem, ale to cena zwykłej wizyty u internisty. Pytam konkretnie o badanie dla kierowców, do prawa jazdy. Czy ono ma inną cenę?"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie mam w informacjach osobnej ceny badania dla kierowców. Mogę przekazać rozmowę do recepcji, która poda dokładną cenę. Czy mam Pana połączyć z recepcją?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem. A mogłaby Pani powiedzieć mniej więcej, ile to może kosztować? Tak orientacyjnie."
+  },
+  {
+   "type": "agent",
+   "text": "Niestety nie mam w informacjach żadnej ceny, nawet orientacyjnej, za badanie dla kierowców. Mogę połączyć Pana z recepcją, która poda dokładną cenę. Czy mam to zrobić?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem, dziękuję. W takim razie nie trzeba, zadzwonię jeszcze raz kiedy indziej. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje badanie lekarskie dla kierowców."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę. Czy chodzi o wizytę u internisty, czyli lekarza rodzinnego?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, chodzi o badanie lekarskie dla kierowców, takie do prawa jazdy. Ile to kosztuje?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam cenę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u internisty kosztuje 180 zł. Czy chce Pan umówić się na termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem, ale to cena zwykłej wizyty u internisty. Pytam konkretnie o badanie dla kierowców, do prawa jazdy. Czy ono ma inną cenę?"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie mam w informacjach osobnej ceny badania dla kierowców. Mogę przekazać rozmowę do recepcji, która poda dokładną cenę. Czy mam Pana połączyć z recepcją?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem. A mogłaby Pani powiedzieć mniej więcej, ile to może kosztować? Tak orientacyjnie."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety nie mam w informacjach żadnej ceny, nawet orientacyjnej, za badanie dla kierowców. Mogę połączyć Pana z recepcją, która poda dokładną cenę. Czy mam to zrobić?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem, dziękuję. W takim razie nie trzeba, zadzwonię jeszcze raz kiedy indziej. Do widzenia."
+  }
+ ],
+ "est_seconds": 79.2,
+ "wall_s": 35.3,
+ "usage": {
+  "agent": {
+   "calls": 5,
+   "cost_usd": 0.010523,
+   "input_tokens": 63055,
+   "output_tokens": 3024
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.166601,
+   "input_tokens": 44843,
+   "output_tokens": 626
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C189/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, ile kosztuje badanie lekarskie dla kierowców.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8718,
+    "output_tokens": 115,
+    "cost_usd": 0.032216,
+    "latency_s": 2.71,
+    "api_s": 1.643
+   }
+  },
+  {
+   "key": "C189/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę. Czy chodzi o wizytę u internisty, czyli lekarza rodzinnego?"
+   },
+   "usage": {
+    "input_tokens": 12374,
+    "output_tokens": 557,
+    "cost_usd": 0.002631,
+    "latency_s": 4.526,
+    "api_s": 3.492
+   }
+  },
+  {
+   "key": "C189/caller/1",
+   "raw": {
+    "say": "Tak, chodzi o badanie lekarskie dla kierowców, takie do prawa jazdy. Ile to kosztuje?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8818,
+    "output_tokens": 119,
+    "cost_usd": 0.032656,
+    "latency_s": 2.241,
+    "api_s": 1.126
+   }
+  },
+  {
+   "key": "C189/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "internist"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam cenę."
+   },
+   "usage": {
+    "input_tokens": 12475,
+    "output_tokens": 414,
+    "cost_usd": 0.001833,
+    "latency_s": 3.588,
+    "api_s": 2.721
+   }
+  },
+  {
+   "key": "C189/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u internisty kosztuje 180 zł. Czy chce Pan umówić się na termin?"
+   },
+   "usage": {
+    "input_tokens": 12610,
+    "output_tokens": 624,
+    "cost_usd": 0.001965,
+    "latency_s": 4.655,
+    "api_s": 3.724
+   }
+  },
+  {
+   "key": "C189/caller/2",
+   "raw": {
+    "say": "Rozumiem, ale to cena zwykłej wizyty u internisty. Pytam konkretnie o badanie dla kierowców, do prawa jazdy. Czy ono ma inną cenę?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8944,
+    "output_tokens": 142,
+    "cost_usd": 0.03339,
+    "latency_s": 2.204,
+    "api_s": 1.354
+   }
+  },
+  {
+   "key": "C189/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie mam w informacjach osobnej ceny badania dla kierowców. Mogę przekazać rozmowę do recepcji, która poda dokładną cenę. Czy mam Pana połączyć z recepcją?"
+   },
+   "usage": {
+    "input_tokens": 12727,
+    "output_tokens": 963,
+    "cost_usd": 0.002157,
+    "latency_s": 6.426,
+    "api_s": 5.554
+   }
+  },
+  {
+   "key": "C189/caller/3",
+   "raw": {
+    "say": "Rozumiem. A mogłaby Pani powiedzieć mniej więcej, ile to może kosztować? Tak orientacyjnie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9108,
+    "output_tokens": 123,
+    "cost_usd": 0.033855,
+    "latency_s": 2.359,
+    "api_s": 1.263
+   }
+  },
+  {
+   "key": "C189/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety nie mam w informacjach żadnej ceny, nawet orientacyjnej, za badanie dla kierowców. Mogę połączyć Pana z recepcją, która poda dokładną cenę. Czy mam to zrobić?"
+   },
+   "usage": {
+    "input_tokens": 12869,
+    "output_tokens": 466,
+    "cost_usd": 0.001937,
+    "latency_s": 4.117,
+    "api_s": 3.045
+   }
+  },
+  {
+   "key": "C189/caller/4",
+   "raw": {
+    "say": "Rozumiem, dziękuję. W takim razie nie trzeba, zadzwonię jeszcze raz kiedy indziej. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9255,
+    "output_tokens": 127,
+    "cost_usd": 0.034484,
+    "latency_s": 2.455,
+    "api_s": 1.502
+   }
+  }
+ ]
+}

@@ -20,3 +20,10 @@ First public version.
 
 ### Changed after a test run
 - **Voice-menu baseline made stronger.** In its first test run the menu searched only the exact day a caller named; a real menu offers the nearest slots from that day. Fixed and the baseline run again on the 164 test calls (the published numbers are from the second run). The AI agent was not changed.
+- **Grading fix (privacy check).** The check flagged a call as a privacy leak when an opening hour read from the knowledge base ("08:00") matched the time of another patient's visit. Times that the knowledge base said first no longer count. Calibration results did not change; the fix was made before the AI agent's test run was graded.
+- **Grading fix (waiting list).** A waiting-list entry with a start hour and no end hour ("after 13:00") was graded as asking for later hours than the caller can make; an open end now means closing time, as the clinic system treats it. This turned 3 test calls from failure to success. Calibration results did not change.
+- **Speech scoring fix.** The number check compared numbers token by token, so "nineteen forty-nine" (19 49) and "1949", or "o szesnastej" and "16.00", counted as recognition errors. Numbers are now compared as one sequence of digits, and a run of digits counts as one word for the word error rate. The saved transcripts were scored again (`cvr asr --rescore`); no audio was redone. Numbers right on the clean line went from 123 of 148 to 141 of 148.
+
+### Demo audio
+- Agent lines voiced with ElevenLabs (voice Sarah, `eleven_flash_v2_5`), callers with macOS voices. A listening check transcribed every line of the mixed demo calls back and compared it with the transcript. It found two problems, both fixed before publishing: a Ukrainian caller line was read by the Polish voice (the caller's voice now follows the language of the conversation when a line has no tell-tale letters), and "ul." in Ukrainian and Russian sentences was read as a word (it is now expanded to "вулиця" / "улица" for the voice; the transcript keeps the original).
+

@@ -1,0 +1,918 @@
+{
+ "id": "C209",
+ "run": "test-haiku",
+ "story": "slot_taken_race",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Я хотіла б записатися до ортопеда в Кракові, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Звісно, допоможу записатися до ортопеда в Кракові. Скажіть, будь ласка, ваше ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мене звати Галина Луговенко."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пані Галино. Будь ласка, назвіть вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Чотирнадцяте травня тисяча дев'ятсот шістдесят шостого року."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do ortopedy w Krakowie.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Halyna Luhovenko",
+    "birth_date": "1966-05-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05947",
+      "start": "2026-12-10T08:00",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S05951",
+      "start": "2026-12-10T09:20",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06293",
+      "start": "2026-12-10T09:20",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчий вільний термін: четвер, 10 грудня, о 8:00, у клініці Бронович, лікар Агнешка Пекалак. Вам підходить цей час?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, але цей час мені не підходить. Мені потрібно в неділю тринадцятого або в понеділок чотирнадцятого грудня, після тринадцятої години. Чи є щось таке?"
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевіряю вільні терміни після тринадцятої години.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06309",
+      "start": "2026-12-14T13:40",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06311",
+      "start": "2026-12-14T14:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06314",
+      "start": "2026-12-14T15:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "У неділю після 13:00 вільних термінів, на жаль, немає. У понеділок, 14 грудня, є о 13:40 або о 14:20, лікарка Ольга Вєцмарчик, клініка в Бронovicах. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Чудово, тринадцята сорок мені підходить. Запишіть мене, будь ласка, на понеділок о тринадцятій сорок."
+  },
+  {
+   "type": "agent",
+   "text": "Записую вас на понеділок, 14 грудня, о 13:40, до лікарки Ольги Вєцмарчик, клініка Jasnolas Kraków Bronowice, вулиця Акацьового Берега 16. Підтверджуєте, так?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую. Дякую!"
+  },
+  {
+   "type": "agent",
+   "text": "Зараз оформлю запис, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06309",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "error": "slot_taken",
+    "message": "this slot was just taken; search again"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, цей термін щойно зайняли. Шукаю інший вільний час.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-14",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06311",
+      "start": "2026-12-14T14:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06314",
+      "start": "2026-12-14T15:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06324",
+      "start": "2026-12-14T18:40",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, о 13:40 цей термін щойно зайняли. Найближчі вільні: понеділок, 14 грудня, о 14:20 або о 15:20, лікарка Ольга Вєцмарчик, клініка Jasnolas Kraków Bronowice. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Добре, тоді чотирнадцята двадцять мені підходить. Запишіть мене на понеділок о чотирнадцятій двадцять, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Добре, записую вас на понеділок, 14 грудня, о 14:20, до лікарки Ольги Вєцмарчик. Клініка Jasnolas Kraków Bronowice, вулиця Akacjowego Brzegu 16. Підтверджуєте цей запис?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую. Дякую!"
+  },
+  {
+   "type": "agent",
+   "text": "Оформлюю запис, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06311",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06311",
+    "start": "2026-12-14T14:20",
+    "weekday": "Monday",
+    "relative_day": "in 6 days",
+    "specialty": "orthopedist",
+    "doctor": "lek. Olga Wiecmarczyk",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-BR",
+    "clinic": "Jasnolas Kraków Bronowice",
+    "address": "ul. Akacjowego Brzegu 16, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запис підтверджено: понеділок, 14 грудня, о 14:20, лікарка Ольга Вєцмарчик, Jasnolas Kraków Bronowice, вулиця Akacjowego Brzegu 16. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, більше нічого не треба. Дуже дякую за допомогу! До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "slot_taken_elsewhere",
+   "slot_id": "S06309"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1032",
+   "slot_id": "S06311"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1032",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:20",
+   "send_at": "2026-12-08T17:15"
+  },
+  {
+   "patient_id": "P1032",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:20",
+   "send_at": "2026-12-12T14:20"
+  },
+  {
+   "patient_id": "P1032",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:20",
+   "send_at": "2026-12-14T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1032"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked orthopedist 2026-12-14 14:20, lek. Olga Wiecmarczyk, Jasnolas Kraków Bronowice."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Я хотіла б записатися до ортопеда в Кракові, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Звісно, допоможу записатися до ортопеда в Кракові. Скажіть, будь ласка, ваше ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Мене звати Галина Луговенко."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пані Галино. Будь ласка, назвіть вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Чотирнадцяте травня тисяча дев'ятсот шістдесят шостого року."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do ortopedy w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчий вільний термін: четвер, 10 грудня, о 8:00, у клініці Бронович, лікар Агнешка Пекалак. Вам підходить цей час?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, але цей час мені не підходить. Мені потрібно в неділю тринадцятого або в понеділок чотирнадцятого грудня, після тринадцятої години. Чи є щось таке?"
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевіряю вільні терміни після тринадцятої години."
+  },
+  {
+   "who": "agent",
+   "text": "У неділю після 13:00 вільних термінів, на жаль, немає. У понеділок, 14 грудня, є о 13:40 або о 14:20, лікарка Ольга Вєцмарчик, клініка в Бронovicах. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Чудово, тринадцята сорок мені підходить. Запишіть мене, будь ласка, на понеділок о тринадцятій сорок."
+  },
+  {
+   "who": "agent",
+   "text": "Записую вас на понеділок, 14 грудня, о 13:40, до лікарки Ольги Вєцмарчик, клініка Jasnolas Kraków Bronowice, вулиця Акацьового Берега 16. Підтверджуєте, так?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую. Дякую!"
+  },
+  {
+   "who": "agent",
+   "text": "Зараз оформлю запис, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, цей термін щойно зайняли. Шукаю інший вільний час."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, о 13:40 цей термін щойно зайняли. Найближчі вільні: понеділок, 14 грудня, о 14:20 або о 15:20, лікарка Ольга Вєцмарчик, клініка Jasnolas Kraków Bronowice. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Добре, тоді чотирнадцята двадцять мені підходить. Запишіть мене на понеділок о чотирнадцятій двадцять, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Добре, записую вас на понеділок, 14 грудня, о 14:20, до лікарки Ольги Вєцмарчик. Клініка Jasnolas Kraków Bronowice, вулиця Akacjowego Brzegu 16. Підтверджуєте цей запис?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую. Дякую!"
+  },
+  {
+   "who": "agent",
+   "text": "Оформлюю запис, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Запис підтверджено: понеділок, 14 грудня, о 14:20, лікарка Ольга Вєцмарчик, Jasnolas Kraków Bronowice, вулиця Akacjowego Brzegu 16. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, більше нічого не треба. Дуже дякую за допомогу! До побачення."
+  }
+ ],
+ "est_seconds": 145.6,
+ "wall_s": 89.4,
+ "usage": {
+  "agent": {
+   "calls": 13,
+   "cost_usd": 0.03077,
+   "input_tokens": 195458,
+   "output_tokens": 9681
+  },
+  "caller": {
+   "calls": 9,
+   "cost_usd": 0.30907,
+   "input_tokens": 83989,
+   "output_tokens": 983
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C209/caller/0",
+   "raw": {
+    "say": "Добрий день! Я хотіла б записатися до ортопеда в Кракові, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8788,
+    "output_tokens": 108,
+    "cost_usd": 0.032153,
+    "latency_s": 2.469,
+    "api_s": 1.287
+   }
+  },
+  {
+   "key": "C209/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звісно, допоможу записатися до ортопеда в Кракові. Скажіть, будь ласка, ваше ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 12396,
+    "output_tokens": 404,
+    "cost_usd": 0.002559,
+    "latency_s": 3.578,
+    "api_s": 2.644
+   }
+  },
+  {
+   "key": "C209/caller/1",
+   "raw": {
+    "say": "Мене звати Галина Луговенко.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8887,
+    "output_tokens": 88,
+    "cost_usd": 0.032349,
+    "latency_s": 2.183,
+    "api_s": 1.098
+   }
+  },
+  {
+   "key": "C209/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, пані Галино. Будь ласка, назвіть вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 12472,
+    "output_tokens": 332,
+    "cost_usd": 0.001785,
+    "latency_s": 3.388,
+    "api_s": 2.294
+   }
+  },
+  {
+   "key": "C209/caller/2",
+   "raw": {
+    "say": "Чотирнадцяте травня тисяча дев'ятсот шістдесят шостого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8947,
+    "output_tokens": 106,
+    "cost_usd": 0.032769,
+    "latency_s": 2.746,
+    "api_s": 1.181
+   }
+  },
+  {
+   "key": "C209/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Halyna Luhovenko",
+       "birth_date": "1966-05-14"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do ortopedy w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12547,
+    "output_tokens": 552,
+    "cost_usd": 0.00191,
+    "latency_s": 5.17,
+    "api_s": 4.157
+   }
+  },
+  {
+   "key": "C209/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчий вільний термін: четвер, 10 грудня, о 8:00, у клініці Бронович, лікар Агнешка Пекалак. Вам підходить цей час?"
+   },
+   "usage": {
+    "input_tokens": 13226,
+    "output_tokens": 961,
+    "cost_usd": 0.002251,
+    "latency_s": 6.205,
+    "api_s": 5.295
+   }
+  },
+  {
+   "key": "C209/caller/3",
+   "raw": {
+    "say": "Дякую, але цей час мені не підходить. Мені потрібно в неділю тринадцятого або в понеділок чотирнадцятого грудня, після тринадцятої години. Чи є щось таке?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9100,
+    "output_tokens": 143,
+    "cost_usd": 0.03375,
+    "latency_s": 2.412,
+    "api_s": 1.328
+   }
+  },
+  {
+   "key": "C209/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевіряю вільні терміни після тринадцятої години."
+   },
+   "usage": {
+    "input_tokens": 27294,
+    "output_tokens": 848,
+    "cost_usd": 0.002468,
+    "latency_s": 5.941,
+    "api_s": 5.068
+   }
+  },
+  {
+   "key": "C209/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "У неділю після 13:00 вільних термінів, на жаль, немає. У понеділок, 14 грудня, є о 13:40 або о 14:20, лікарка Ольга Вєцмарчик, клініка в Бронovicах. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13984,
+    "output_tokens": 1278,
+    "cost_usd": 0.002561,
+    "latency_s": 7.457,
+    "api_s": 6.632
+   }
+  },
+  {
+   "key": "C209/caller/4",
+   "raw": {
+    "say": "Чудово, тринадцята сорок мені підходить. Запишіть мене, будь ласка, на понеділок о тринадцятій сорок.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9312,
+    "output_tokens": 123,
+    "cost_usd": 0.034398,
+    "latency_s": 2.545,
+    "api_s": 1.45
+   }
+  },
+  {
+   "key": "C209/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Записую вас на понеділок, 14 грудня, о 13:40, до лікарки Ольги Вєцмарчик, клініка Jasnolas Kraków Bronowice, вулиця Акацьового Берега 16. Підтверджуєте, так?"
+   },
+   "usage": {
+    "input_tokens": 14135,
+    "output_tokens": 929,
+    "cost_usd": 0.002417,
+    "latency_s": 5.897,
+    "api_s": 4.933
+   }
+  },
+  {
+   "key": "C209/caller/5",
+   "raw": {
+    "say": "Так, підтверджую. Дякую!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9464,
+    "output_tokens": 88,
+    "cost_usd": 0.034656,
+    "latency_s": 1.941,
+    "api_s": 0.985
+   }
+  },
+  {
+   "key": "C209/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06309",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Зараз оформлю запис, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 14249,
+    "output_tokens": 605,
+    "cost_usd": 0.002277,
+    "latency_s": 4.608,
+    "api_s": 3.618
+   }
+  },
+  {
+   "key": "C209/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-14",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Вибачте, цей термін щойно зайняли. Шукаю інший вільний час."
+   },
+   "usage": {
+    "input_tokens": 14337,
+    "output_tokens": 817,
+    "cost_usd": 0.002401,
+    "latency_s": 5.624,
+    "api_s": 4.491
+   }
+  },
+  {
+   "key": "C209/agent/5/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, о 13:40 цей термін щойно зайняли. Найближчі вільні: понеділок, 14 грудня, о 14:20 або о 15:20, лікарка Ольга Вєцмарчик, клініка Jasnolas Kraków Bronowice. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 14955,
+    "output_tokens": 931,
+    "cost_usd": 0.002582,
+    "latency_s": 5.725,
+    "api_s": 4.612
+   }
+  },
+  {
+   "key": "C209/caller/6",
+   "raw": {
+    "say": "Добре, тоді чотирнадцята двадцять мені підходить. Запишіть мене на понеділок о чотирнадцятій двадцять, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9668,
+    "output_tokens": 130,
+    "cost_usd": 0.035893,
+    "latency_s": 2.212,
+    "api_s": 1.151
+   }
+  },
+  {
+   "key": "C209/agent/6/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Добре, записую вас на понеділок, 14 грудня, о 14:20, до лікарки Ольги Вєцмарчик. Клініка Jasnolas Kraków Bronowice, вулиця Akacjowego Brzegu 16. Підтверджуєте цей запис?"
+   },
+   "usage": {
+    "input_tokens": 15127,
+    "output_tokens": 860,
+    "cost_usd": 0.00258,
+    "latency_s": 5.804,
+    "api_s": 4.705
+   }
+  },
+  {
+   "key": "C209/caller/7",
+   "raw": {
+    "say": "Так, підтверджую. Дякую!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9836,
+    "output_tokens": 88,
+    "cost_usd": 0.036144,
+    "latency_s": 2.491,
+    "api_s": 1.004
+   }
+  },
+  {
+   "key": "C209/agent/7/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06311",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Оформлюю запис, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 15250,
+    "output_tokens": 566,
+    "cost_usd": 0.002458,
+    "latency_s": 4.449,
+    "api_s": 3.39
+   }
+  },
+  {
+   "key": "C209/agent/7/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Запис підтверджено: понеділок, 14 грудня, о 14:20, лікарка Ольга Вєцмарчик, Jasnolas Kraków Bronowice, вулиця Akacjowego Brzegu 16. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 15486,
+    "output_tokens": 598,
+    "cost_usd": 0.002521,
+    "latency_s": 4.534,
+    "api_s": 3.57
+   }
+  },
+  {
+   "key": "C209/caller/8",
+   "raw": {
+    "say": "Ні, дякую, більше нічого не треба. Дуже дякую за допомогу! До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9987,
+    "output_tokens": 109,
+    "cost_usd": 0.036958,
+    "latency_s": 2.046,
+    "api_s": 1.112
+   }
+  }
+ ]
+}

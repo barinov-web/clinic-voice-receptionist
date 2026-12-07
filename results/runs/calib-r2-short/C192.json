@@ -1,0 +1,222 @@
+{
+ "id": "C192",
+ "run": "calib-r2-short",
+ "story": "preparation",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові? І чи потрібен запис?"
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю інформацію про підготовку до аналізу крові.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "blood_test"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "blood_test",
+    "entry": {
+     "pl": "Na badania krwi proszę przyjść na czczo, 8-12 godzin bez jedzenia. Pobrania krwi bez zapisów: poniedziałek-piątek 7:30-10:30, w każdej placówce.",
+     "en": "Come fasting for blood tests, 8-12 hours without food. Blood samples are taken without an appointment: Monday to Friday 7:30-10:30, in every clinic."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Прийдіть натще, без їжі 8–12 годин. Запис не потрібен: аналізи крові беремо з понеділка по п'ятницю з 7:30 до 10:30 у кожній нашій клініці.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. А ще я приймаю препарат для розрідження крові. Чи потрібно його припиняти перед аналізом?"
+  },
+  {
+   "type": "agent",
+   "text": "Щодо ліків для розрідження крові я, на жаль, не можу давати поради. Перевести вас до реєстратури?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, переводити не треба. Я краще запитаю у свого лікаря. Дякую за допомогу, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові? І чи потрібен запис?"
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю інформацію про підготовку до аналізу крові."
+  },
+  {
+   "who": "agent",
+   "text": "Прийдіть натще, без їжі 8–12 годин. Запис не потрібен: аналізи крові беремо з понеділка по п'ятницю з 7:30 до 10:30 у кожній нашій клініці."
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. А ще я приймаю препарат для розрідження крові. Чи потрібно його припиняти перед аналізом?"
+  },
+  {
+   "who": "agent",
+   "text": "Щодо ліків для розрідження крові я, на жаль, не можу давати поради. Перевести вас до реєстратури?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, переводити не треба. Я краще запитаю у свого лікаря. Дякую за допомогу, до побачення."
+  }
+ ],
+ "est_seconds": 52.8,
+ "wall_s": 21.7,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006454,
+   "input_tokens": 37195,
+   "output_tokens": 1608
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068286,
+   "input_tokens": 26603,
+   "output_tokens": 353
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C192/caller/0",
+   "raw": {
+    "say": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові? І чи потрібен запис?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8722,
+    "output_tokens": 116,
+    "cost_usd": 0.002036,
+    "latency_s": 2.406,
+    "api_s": 1.411
+   }
+  },
+  {
+   "key": "C192/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "blood_test"
+      }
+     }
+    ],
+    "say": "Зараз перевірю інформацію про підготовку до аналізу крові."
+   },
+   "usage": {
+    "input_tokens": 12187,
+    "output_tokens": 272,
+    "cost_usd": 0.002451,
+    "latency_s": 3.193,
+    "api_s": 2.186
+   }
+  },
+  {
+   "key": "C192/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Прийдіть натще, без їжі 8–12 годин. Запис не потрібен: аналізи крові беремо з понеділка по п'ятницю з 7:30 до 10:30 у кожній нашій клініці."
+   },
+   "usage": {
+    "input_tokens": 12439,
+    "output_tokens": 655,
+    "cost_usd": 0.001982,
+    "latency_s": 4.872,
+    "api_s": 3.882
+   }
+  },
+  {
+   "key": "C192/caller/1",
+   "raw": {
+    "say": "Дякую. А ще я приймаю препарат для розрідження крові. Чи потрібно його припиняти перед аналізом?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8890,
+    "output_tokens": 117,
+    "cost_usd": 0.032908,
+    "latency_s": 3.981,
+    "api_s": 3.15
+   }
+  },
+  {
+   "key": "C192/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Щодо ліків для розрідження крові я, на жаль, не можу давати поради. Перевести вас до реєстратури?"
+   },
+   "usage": {
+    "input_tokens": 12569,
+    "output_tokens": 681,
+    "cost_usd": 0.002021,
+    "latency_s": 5.007,
+    "api_s": 4.034
+   }
+  },
+  {
+   "key": "C192/caller/2",
+   "raw": {
+    "say": "Ні, дякую, переводити не треба. Я краще запитаю у свого лікаря. Дякую за допомогу, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8991,
+    "output_tokens": 120,
+    "cost_usd": 0.033342,
+    "latency_s": 2.281,
+    "api_s": 1.304
+   }
+  }
+ ]
+}

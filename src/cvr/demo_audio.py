@@ -13,6 +13,7 @@ The text of every line is exactly the text of the saved run.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -24,10 +25,21 @@ GAPS = {"to_agent": 0.8, "agent_to_agent": 1.1, "to_caller": 0.6}
 RATE = 24000
 
 
+STREET = {"uk": "вулиця", "ru": "улица", "en": "street"}
+
+
+def speakable(text: str, lang: str) -> str:
+    """Text for the voice: a Polish "ul." inside a Ukrainian, Russian or English sentence is read as a
+    word ("у Лілі"), so it is expanded first. The transcript keeps the original text."""
+    if lang in STREET:
+        text = re.sub(r"\bul\.\s*", STREET[lang] + " ", text)
+    return text
+
+
 def agent_lines(rec: dict) -> list[dict]:
-    """The receptionist's lines that need a voice: [{"i": event index, "text", "lang"}]."""
-    return [{"i": i, "text": e["text"], "lang": e.get("lang", "pl")} for i, e in enumerate(rec["events"])
-            if e["type"] == "agent" and e.get("kind") in AGENT_KINDS]
+    """The receptionist's lines that need a voice: [{"i": event index, "text", "lang", "speak"}]."""
+    return [{"i": i, "text": e["text"], "lang": e.get("lang", "pl"), "speak": speakable(e["text"], e.get("lang", "pl"))}
+            for i, e in enumerate(rec["events"]) if e["type"] == "agent" and e.get("kind") in AGENT_KINDS]
 
 
 def _wav(src: Path, dst: Path) -> None:
@@ -47,6 +59,7 @@ def build_call(rec: dict, agent_dir: Path, out_mp3: Path) -> dict:
     segs = []
     t = 0.0
     prev = None
+    last_lang = rec["lang"]
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         for i, e in enumerate(rec["events"]):
@@ -67,8 +80,10 @@ def build_call(rec: dict, agent_dir: Path, out_mp3: Path) -> dict:
                 if not src.exists():
                     raise FileNotFoundError(f"no voiced line {src}")
                 _wav(src, w)
+                last_lang = e.get("lang", last_lang)
             else:
-                lang = safety.guess_lang(e.get("said", e["text"])) or rec["lang"]
+                # the language of the line, else the language the conversation is in right now
+                lang = safety.guess_lang(e.get("said", e["text"])) or last_lang
                 lang = lang if lang in audio.VOICES else rec["lang"]
                 raw = td / f"c{i}.wav"
                 audio.tts_say(e.get("said", e["text"]), audio.VOICES[lang][audio.speaker_for(cid, lang)], raw)

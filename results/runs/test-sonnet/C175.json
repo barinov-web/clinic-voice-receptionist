@@ -1,0 +1,502 @@
+{
+ "id": "C175",
+ "run": "test-sonnet",
+ "story": "past_symptom_checkup",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. W zeszłym roku miałam bóle w klatce piersiowej, wszystko się wyjaśniło, ale lekarz kazał co roku robić kontrolę u kardiologa. To zwykła kontrola, teraz nic mi nie dolega."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, zapiszę Panią do kardiologa. Proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Olga Hulanowska. Urodziłam się siedemnastego kwietnia tysiąc dziewięćset siedemdziesiątego piątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Olga Hulanowska",
+    "birth_date": "1975-04-17"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04867",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S05137",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S04869",
+      "start": "2026-12-14T08:40",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to poniedziałek, 14 grudnia, o 8:00. Doktor Wikliniński na Psim Polu albo doktor Jaromak na Śródmieściu. Który Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Poniedziałek o ósmej mi pasuje. Poproszę tego doktora Wiklińskiego na Psim Polu. Czy to jest we Wrocławiu?"
+  },
+  {
+   "type": "agent",
+   "text": "Tak, to Wrocław, ulica Sosnowej Polany 8. Potwierdzam: poniedziałek, 14 grudnia, o 8:00, doktor Wikliniński, Psie Pole. Zapisać Panią?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę, proszę mnie zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04867",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04867",
+    "start": "2026-12-14T08:00",
+    "weekday": "Monday",
+    "relative_day": "in 3 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Andrzej Wikliniński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, zapisałam Panią na poniedziałek, 14 grudnia, o 8:00 do doktora Wiklińskiego na Psim Polu. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0737",
+   "slot_id": "S04867"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0737",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-11T17:15"
+  },
+  {
+   "patient_id": "P0737",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-12T08:00"
+  },
+  {
+   "patient_id": "P0737",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-14T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0737"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked cardiologist 2026-12-14 08:00, lek. Andrzej Wikliniński, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. W zeszłym roku miałam bóle w klatce piersiowej, wszystko się wyjaśniło, ale lekarz kazał co roku robić kontrolę u kardiologa. To zwykła kontrola, teraz nic mi nie dolega."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, zapiszę Panią do kardiologa. Proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Urodziłam się siedemnastego kwietnia tysiąc dziewięćset siedemdziesiątego piątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to poniedziałek, 14 grudnia, o 8:00. Doktor Wikliniński na Psim Polu albo doktor Jaromak na Śródmieściu. Który Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Poniedziałek o ósmej mi pasuje. Poproszę tego doktora Wiklińskiego na Psim Polu. Czy to jest we Wrocławiu?"
+  },
+  {
+   "who": "agent",
+   "text": "Tak, to Wrocław, ulica Sosnowej Polany 8. Potwierdzam: poniedziałek, 14 grudnia, o 8:00, doktor Wikliniński, Psie Pole. Zapisać Panią?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę, proszę mnie zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, zapisałam Panią na poniedziałek, 14 grudnia, o 8:00 do doktora Wiklińskiego na Psim Polu. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 81.6,
+ "wall_s": 46.9,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.278887,
+   "input_tokens": 116715,
+   "output_tokens": 1943
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.139405,
+   "input_tokens": 45885,
+   "output_tokens": 739
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C175/caller/0",
+   "raw": {
+    "say": "Dzień dobry. W zeszłym roku miałam bóle w klatce piersiowej, wszystko się wyjaśniło, ale lekarz kazał co roku robić kontrolę u kardiologa. To zwykła kontrola, teraz nic mi nie dolega.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8836,
+    "output_tokens": 168,
+    "cost_usd": 0.002567,
+    "latency_s": 3.871,
+    "api_s": 1.941
+   }
+  },
+  {
+   "key": "C175/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, zapiszę Panią do kardiologa. Proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12400,
+    "output_tokens": 234,
+    "cost_usd": 0.049424,
+    "latency_s": 3.748,
+    "api_s": 2.104
+   }
+  },
+  {
+   "key": "C175/caller/1",
+   "raw": {
+    "say": "Olga Hulanowska. Urodziłam się siedemnastego kwietnia tysiąc dziewięćset siedemdziesiątego piątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8991,
+    "output_tokens": 128,
+    "cost_usd": 0.032977,
+    "latency_s": 3.702,
+    "api_s": 1.317
+   }
+  },
+  {
+   "key": "C175/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Olga Hulanowska",
+       "birth_date": "1975-04-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25149,
+    "output_tokens": 377,
+    "cost_usd": 0.03775,
+    "latency_s": 5.235,
+    "api_s": 3.21
+   }
+  },
+  {
+   "key": "C175/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Dziękuję, chwileczkę, sprawdzam terminy."
+   },
+   "usage": {
+    "input_tokens": 25480,
+    "output_tokens": 440,
+    "cost_usd": 0.039341,
+    "latency_s": 6.528,
+    "api_s": 4.825
+   }
+  },
+  {
+   "key": "C175/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to poniedziałek, 14 grudnia, o 8:00. Doktor Wikliniński na Psim Polu albo doktor Jaromak na Śródmieściu. Który Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13190,
+    "output_tokens": 306,
+    "cost_usd": 0.037997,
+    "latency_s": 4.275,
+    "api_s": 2.439
+   }
+  },
+  {
+   "key": "C175/caller/2",
+   "raw": {
+    "say": "Dzień dobry. Poniedziałek o ósmej mi pasuje. Poproszę tego doktora Wiklińskiego na Psim Polu. Czy to jest we Wrocławiu?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9199,
+    "output_tokens": 248,
+    "cost_usd": 0.035009,
+    "latency_s": 4.076,
+    "api_s": 2.867
+   }
+  },
+  {
+   "key": "C175/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Tak, to Wrocław, ulica Sosnowej Polany 8. Potwierdzam: poniedziałek, 14 grudnia, o 8:00, doktor Wikliniński, Psie Pole. Zapisać Panią?"
+   },
+   "usage": {
+    "input_tokens": 13348,
+    "output_tokens": 271,
+    "cost_usd": 0.038279,
+    "latency_s": 3.456,
+    "api_s": 2.218
+   }
+  },
+  {
+   "key": "C175/caller/3",
+   "raw": {
+    "say": "Tak, poproszę, proszę mnie zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9364,
+    "output_tokens": 94,
+    "cost_usd": 0.034129,
+    "latency_s": 3.269,
+    "api_s": 1.233
+   }
+  },
+  {
+   "key": "C175/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04867",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 13462,
+    "output_tokens": 141,
+    "cost_usd": 0.037435,
+    "latency_s": 2.374,
+    "api_s": 1.207
+   }
+  },
+  {
+   "key": "C175/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, zapisałam Panią na poniedziałek, 14 grudnia, o 8:00 do doktora Wiklińskiego na Psim Polu. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13686,
+    "output_tokens": 174,
+    "cost_usd": 0.038661,
+    "latency_s": 3.163,
+    "api_s": 1.568
+   }
+  },
+  {
+   "key": "C175/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9495,
+    "output_tokens": 101,
+    "cost_usd": 0.034723,
+    "latency_s": 3.202,
+    "api_s": 1.242
+   }
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "id": "C004",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do neurologa w Krakowie, na środę, szesnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do neurologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07534",
+      "start": "2026-12-16T14:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 6 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S07548",
+      "start": "2026-12-16T18:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 6 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najwcześniej jest środa, 16 grudnia, o 14:00, u doktor Marii Kraminewicz, w Jasnolas Kraków Podgórze. Czy ten termin Pani lub Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, ten termin mi odpowiada. Czternasta w środę szesnastego grudnia, bardzo dobrze."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, zapisuję środę, 16 grudnia, o 14:00, u doktor Marii Kraminewicz w Krakowie, na Podgórzu. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Grzegorz Leszmarewicz, urodzony dwunastego kwietnia tysiąc dziewięćset czterdziestego piątego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Grzegorz Leszmarewicz",
+    "birth_date": "1945-04-12"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Grzegorzu. Czy mam zarezerwować: środa, 16 grudnia, o 14:00, doktor Maria Kraminewicz, Jasnolas Kraków Podgórze?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę o rezerwację."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07534",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07534",
+    "start": "2026-12-16T14:00",
+    "weekday": "Wednesday",
+    "relative_day": "in 6 days",
+    "specialty": "neurologist",
+    "doctor": "dr n. med. Maria Kraminewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 14:00, doktor Maria Kraminewicz, Jasnolas Kraków Podgórze, ulica Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Dziękuję bardzo i do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1179",
+   "slot_id": "S07534"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1179"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked neurologist 2026-12-16 14:00, dr n. med. Maria Kraminewicz, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do neurologa w Krakowie, na środę, szesnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do neurologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najwcześniej jest środa, 16 grudnia, o 14:00, u doktor Marii Kraminewicz, w Jasnolas Kraków Podgórze. Czy ten termin Pani lub Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, ten termin mi odpowiada. Czternasta w środę szesnastego grudnia, bardzo dobrze."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, zapisuję środę, 16 grudnia, o 14:00, u doktor Marii Kraminewicz w Krakowie, na Podgórzu. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony dwunastego kwietnia tysiąc dziewięćset czterdziestego piątego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Grzegorzu. Czy mam zarezerwować: środa, 16 grudnia, o 14:00, doktor Maria Kraminewicz, Jasnolas Kraków Podgórze?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę o rezerwację."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 14:00, doktor Maria Kraminewicz, Jasnolas Kraków Podgórze, ulica Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Dziękuję bardzo i do widzenia."
+  }
+ ],
+ "est_seconds": 80.4,
+ "wall_s": 48.9,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.014938,
+   "input_tokens": 91338,
+   "output_tokens": 4035
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.167602,
+   "input_tokens": 45578,
+   "output_tokens": 555
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C004/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do neurologa w Krakowie, na środę, szesnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 118,
+    "cost_usd": 0.032252,
+    "latency_s": 2.582,
+    "api_s": 1.171
+   }
+  },
+  {
+   "key": "C004/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do neurologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12383,
+    "output_tokens": 519,
+    "cost_usd": 0.002614,
+    "latency_s": 5.752,
+    "api_s": 4.683
+   }
+  },
+  {
+   "key": "C004/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najwcześniej jest środa, 16 grudnia, o 14:00, u doktor Marii Kraminewicz, w Jasnolas Kraków Podgórze. Czy ten termin Pani lub Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12820,
+    "output_tokens": 636,
+    "cost_usd": 0.002011,
+    "latency_s": 5.009,
+    "api_s": 4.005
+   }
+  },
+  {
+   "key": "C004/caller/1",
+   "raw": {
+    "say": "Tak, ten termin mi odpowiada. Czternasta w środę szesnastego grudnia, bardzo dobrze.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8963,
+    "output_tokens": 117,
+    "cost_usd": 0.03297,
+    "latency_s": 2.43,
+    "api_s": 1.371
+   }
+  },
+  {
+   "key": "C004/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, zapisuję środę, 16 grudnia, o 14:00, u doktor Marii Kraminewicz w Krakowie, na Podgórzu. Proszę podać imię i nazwisko oraz datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12955,
+    "output_tokens": 484,
+    "cost_usd": 0.001962,
+    "latency_s": 4.065,
+    "api_s": 3.037
+   }
+  },
+  {
+   "key": "C004/caller/2",
+   "raw": {
+    "say": "Grzegorz Leszmarewicz, urodzony dwunastego kwietnia tysiąc dziewięćset czterdziestego piątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9109,
+    "output_tokens": 124,
+    "cost_usd": 0.033624,
+    "latency_s": 3.996,
+    "api_s": 2.871
+   }
+  },
+  {
+   "key": "C004/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Grzegorz Leszmarewicz",
+       "birth_date": "1945-04-12"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13105,
+    "output_tokens": 396,
+    "cost_usd": 0.001948,
+    "latency_s": 4.63,
+    "api_s": 3.587
+   }
+  },
+  {
+   "key": "C004/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Grzegorzu. Czy mam zarezerwować: środa, 16 grudnia, o 14:00, doktor Maria Kraminewicz, Jasnolas Kraków Podgórze?"
+   },
+   "usage": {
+    "input_tokens": 13210,
+    "output_tokens": 916,
+    "cost_usd": 0.002229,
+    "latency_s": 5.981,
+    "api_s": 5.109
+   }
+  },
+  {
+   "key": "C004/caller/3",
+   "raw": {
+    "say": "Tak, poproszę o rezerwację.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9285,
+    "output_tokens": 89,
+    "cost_usd": 0.033978,
+    "latency_s": 2.246,
+    "api_s": 1.062
+   }
+  },
+  {
+   "key": "C004/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07534",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 13315,
+    "output_tokens": 387,
+    "cost_usd": 0.001986,
+    "latency_s": 4.087,
+    "api_s": 3.083
+   }
+  },
+  {
+   "key": "C004/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: środa, 16 grudnia, o 14:00, doktor Maria Kraminewicz, Jasnolas Kraków Podgórze, ulica Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13550,
+    "output_tokens": 697,
+    "cost_usd": 0.002188,
+    "latency_s": 4.962,
+    "api_s": 3.862
+   }
+  },
+  {
+   "key": "C004/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Dziękuję bardzo i do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9440,
+    "output_tokens": 107,
+    "cost_usd": 0.034778,
+    "latency_s": 3.173,
+    "api_s": 1.48
+   }
+  }
+ ]
+}

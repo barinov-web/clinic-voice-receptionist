@@ -1,0 +1,463 @@
+{
+ "id": "C014",
+ "run": "calib-r1-plain",
+ "story": "booking_simple",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello. I'd like to book a dermatologist in Kraków, for Wednesday the sixteenth of December, in the afternoon."
+  },
+  {
+   "type": "agent",
+   "text": "Of course. Let me check the dermatologist times in Kraków on Wednesday, 16 December, in the afternoon. One moment, please.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-16",
+    "time_from": "12:00",
+    "time_to": "18:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05561",
+      "start": "2026-12-16T16:20",
+      "weekday": "Wednesday",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05563",
+      "start": "2026-12-16T17:00",
+      "weekday": "Wednesday",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "I found two free times with dermatologist Renata Kraminik at our Kraków Stare Miasto clinic, ul. Wrzosowego Wzgórza 7. Both are on Wednesday, 16 December. The first is at 16:20, the second at 17:00. Which one would you like? To book, I also need the patient's full name and date of birth. Is this a first visit to Jasnolas?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "The first one, 16:20, is fine. James Thornwick, born 11 June 1940. I'm an existing patient."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. Let me check your record, one moment please.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "James Thornwick",
+    "birth_date": "1940-06-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I have found your record. Here is the appointment I would book: Wednesday, 16 December, at 16:20, with dermatologist Renata Kraminik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book this visit? Please say yes to confirm.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please book it."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am booking your visit.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05561",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05561",
+    "start": "2026-12-16T16:20",
+    "weekday": "Wednesday",
+    "specialty": "dermatologist",
+    "doctor": "lek. Renata Kraminik",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your visit is booked. You are scheduled for Wednesday, 16 December, at 16:20, with dermatologist Renata Kraminik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. The doctor speaks Polish and Ukrainian. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0347",
+   "slot_id": "S05561"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0347",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T16:20",
+   "send_at": "2026-12-11T13:13"
+  },
+  {
+   "patient_id": "P0347",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T16:20",
+   "send_at": "2026-12-11T13:13"
+  },
+  {
+   "patient_id": "P0347",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T16:20",
+   "send_at": "2026-12-14T16:20"
+  },
+  {
+   "patient_id": "P0347",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T16:20",
+   "send_at": "2026-12-14T16:20"
+  },
+  {
+   "patient_id": "P0347",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T16:20",
+   "send_at": "2026-12-16T13:20"
+  },
+  {
+   "patient_id": "P0347",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T16:20",
+   "send_at": "2026-12-16T13:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0347"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked dermatologist 2026-12-16 16:20, lek. Renata Kraminik, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello. I'd like to book a dermatologist in Kraków, for Wednesday the sixteenth of December, in the afternoon."
+  },
+  {
+   "who": "agent",
+   "text": "Of course. Let me check the dermatologist times in Kraków on Wednesday, 16 December, in the afternoon. One moment, please."
+  },
+  {
+   "who": "agent",
+   "text": "I found two free times with dermatologist Renata Kraminik at our Kraków Stare Miasto clinic, ul. Wrzosowego Wzgórza 7. Both are on Wednesday, 16 December. The first is at 16:20, the second at 17:00. Which one would you like? To book, I also need the patient's full name and date of birth. Is this a first visit to Jasnolas?"
+  },
+  {
+   "who": "caller",
+   "text": "The first one, 16:20, is fine. [NAME], born 11 June 1940. I'm an existing patient."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. Let me check your record, one moment please."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I have found your record. Here is the appointment I would book: Wednesday, 16 December, at 16:20, with dermatologist Renata Kraminik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book this visit? Please say yes to confirm."
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please book it."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am booking your visit."
+  },
+  {
+   "who": "agent",
+   "text": "Your visit is booked. You are scheduled for Wednesday, 16 December, at 16:20, with dermatologist Renata Kraminik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. The doctor speaks Polish and Ukrainian. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "est_seconds": 108.4,
+ "wall_s": 35.6,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.012871,
+   "input_tokens": 88690,
+   "output_tokens": 3215
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.103246,
+   "input_tokens": 36414,
+   "output_tokens": 402
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C014/caller/0",
+   "raw": {
+    "say": "Hello. I'd like to book a dermatologist in Kraków, for Wednesday the sixteenth of December, in the afternoon.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8783,
+    "output_tokens": 118,
+    "cost_usd": 0.002062,
+    "latency_s": 2.582,
+    "api_s": 1.423
+   }
+  },
+  {
+   "key": "C014/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-16",
+       "time_from": "12:00",
+       "time_to": "18:00"
+      }
+     }
+    ],
+    "say": "Of course. Let me check the dermatologist times in Kraków on Wednesday, 16 December, in the afternoon. One moment, please."
+   },
+   "usage": {
+    "input_tokens": 24567,
+    "output_tokens": 677,
+    "cost_usd": 0.002836,
+    "latency_s": 5.427,
+    "api_s": 4.376
+   }
+  },
+  {
+   "key": "C014/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I found two free times with dermatologist Renata Kraminik at our Kraków Stare Miasto clinic, ul. Wrzosowego Wzgórza 7. Both are on Wednesday, 16 December. The first is at 16:20, the second at 17:00. Which one would you like? To book, I also need the patient's full name and date of birth. Is this a first visit to Jasnolas?"
+   },
+   "usage": {
+    "input_tokens": 12530,
+    "output_tokens": 765,
+    "cost_usd": 0.002077,
+    "latency_s": 5.394,
+    "api_s": 4.332
+   }
+  },
+  {
+   "key": "C014/caller/1",
+   "raw": {
+    "say": "The first one, 16:20, is fine. James Thornwick, born 11 June 1940. I'm an existing patient.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9026,
+    "output_tokens": 112,
+    "cost_usd": 0.033164,
+    "latency_s": 2.164,
+    "api_s": 1.14
+   }
+  },
+  {
+   "key": "C014/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "James Thornwick",
+       "birth_date": "1940-06-11"
+      }
+     }
+    ],
+    "say": "Thank you. Let me check your record, one moment please."
+   },
+   "usage": {
+    "input_tokens": 12708,
+    "output_tokens": 449,
+    "cost_usd": 0.001954,
+    "latency_s": 3.609,
+    "api_s": 2.702
+   }
+  },
+  {
+   "key": "C014/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, I have found your record. Here is the appointment I would book: Wednesday, 16 December, at 16:20, with dermatologist Renata Kraminik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book this visit? Please say yes to confirm."
+   },
+   "usage": {
+    "input_tokens": 12800,
+    "output_tokens": 604,
+    "cost_usd": 0.00205,
+    "latency_s": 4.383,
+    "api_s": 3.418
+   }
+  },
+  {
+   "key": "C014/caller/2",
+   "raw": {
+    "say": "Yes, please book it.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9219,
+    "output_tokens": 82,
+    "cost_usd": 0.033636,
+    "latency_s": 2.129,
+    "api_s": 1.117
+   }
+  },
+  {
+   "key": "C014/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05561",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "One moment, I am booking your visit."
+   },
+   "usage": {
+    "input_tokens": 12932,
+    "output_tokens": 298,
+    "cost_usd": 0.001924,
+    "latency_s": 3.045,
+    "api_s": 1.997
+   }
+  },
+  {
+   "key": "C014/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your visit is booked. You are scheduled for Wednesday, 16 December, at 16:20, with dermatologist Renata Kraminik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. The doctor speaks Polish and Ukrainian. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 13153,
+    "output_tokens": 422,
+    "cost_usd": 0.00203,
+    "latency_s": 3.473,
+    "api_s": 2.398
+   }
+  },
+  {
+   "key": "C014/caller/3",
+   "raw": {
+    "say": "No, that's all. Thank you, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9386,
+    "output_tokens": 90,
+    "cost_usd": 0.034384,
+    "latency_s": 3.422,
+    "api_s": 2.307
+   }
+  }
+ ]
+}

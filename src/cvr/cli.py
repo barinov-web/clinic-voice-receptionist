@@ -194,7 +194,12 @@ def cmd_eval(a):
 def cmd_asr(a):
     from . import asr_eval
 
-    summary = asr_eval.run(a.from_run, a.name, per_lang=a.per_lang, auto_detect=not a.no_auto)
+    if a.rescore:
+        summary = asr_eval.rescore(a.name)
+    else:
+        if not a.from_run:
+            sys.exit("--from-run is needed for a new test")
+        summary = asr_eval.run(a.from_run, a.name, per_lang=a.per_lang, auto_detect=not a.no_auto)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
@@ -291,7 +296,8 @@ def main(argv=None):
     e.set_defaults(fn=cmd_eval)
 
     w = sub.add_parser("asr", help="speech recognition test on the callers' words from a finished run")
-    w.add_argument("--from-run", required=True)
+    w.add_argument("--from-run")
+    w.add_argument("--rescore", action="store_true", help="score the saved transcripts of --name again, no audio")
     w.add_argument("--name", required=True)
     w.add_argument("--per-lang", type=int, default=60)
     w.add_argument("--no-auto", action="store_true", help="skip the language auto-detection pass")

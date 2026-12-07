@@ -1,0 +1,613 @@
+{
+ "id": "C088",
+ "run": "test-haiku",
+ "story": "cancel",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к дерматологу."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, помогу отменить визит. Назовите, пожалуйста, полное имя пациента.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Тарас Steplewycz. Это S-T-E-P-L-E-W-Y-C-Z."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Для проверки назовите, пожалуйста, дату рождения пациента.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Двадцать первого апреля тысяча девятьсот шестьдесят пятого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Taras Steplewycz",
+    "birth_date": "1965-04-21"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, пациент найден. Сейчас посмотрю ваши визиты.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A08059",
+      "start": "2026-12-11T10:00",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A00185",
+      "start": "2026-12-11T14:45",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "dr n. med. Józef Hulanik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A07237",
+      "start": "2026-12-14T10:40",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Wojciech Wikliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A07019",
+      "start": "2026-12-14T13:00",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A05536",
+      "start": "2026-12-14T17:40",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A04667",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A01766",
+      "start": "2026-12-16T17:30",
+      "weekday": "Wednesday",
+      "relative_day": "in 6 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "AX020",
+      "start": "2026-12-17T18:40",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A01417",
+      "start": "2026-12-18T11:00",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Нашла два визита к дерматологу. Какой из них отменить: вторник, 15 декабря, в 17:40 в Кракове, или четверг, 17 декабря, в 18:40 во Вроцлаве?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Нужно отменить четверг, семнадцатое декабря, в восемнадцать сорок, во Вроцлаве."
+  },
+  {
+   "type": "agent",
+   "text": "Итак, отменяем визит: четверг, 17 декабря, в 18:40, дерматолог, врач Renata Kraminik, Jasnolas Wrocław Jagodno. Подтверждаете отмену? Ответьте, пожалуйста, да или нет.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, отменяю визит.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX020",
+    "reason": "Patient confirmed cancellation of dermatologist visit by phone"
+   },
+   "result": {
+    "appointment_id": "AX020",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Визит к дерматологу в четверг, 17 декабря, в 18:40, во Вроцлаве, отменён. Платы за отмену нет. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, спасибо, больше ничего не нужно. До свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX020",
+   "patient_id": "P0827",
+   "slot_id": "S05586",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0827",
+   "appointment_id": "AX020",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T18:40",
+   "send_at": "2026-12-10T11:35"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0827"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "ru",
+  "lines": [
+   "Cancelled visit AX020."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к дерматологу."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, помогу отменить визит. Назовите, пожалуйста, полное имя пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Тарас [NAME]. Это S-T-E-P-L-E-W-Y-C-Z."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Для проверки назовите, пожалуйста, дату рождения пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Двадцать первого апреля тысяча девятьсот шестьдесят пятого года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, пациент найден. Сейчас посмотрю ваши визиты."
+  },
+  {
+   "who": "agent",
+   "text": "Нашла два визита к дерматологу. Какой из них отменить: вторник, 15 декабря, в 17:40 в Кракове, или четверг, 17 декабря, в 18:40 во Вроцлаве?"
+  },
+  {
+   "who": "caller",
+   "text": "Нужно отменить четверг, семнадцатое декабря, в восемнадцать сорок, во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Итак, отменяем визит: четверг, 17 декабря, в 18:40, дерматолог, врач Renata Kraminik, Jasnolas Wrocław Jagodno. Подтверждаете отмену? Ответьте, пожалуйста, да или нет."
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, отменяю визит."
+  },
+  {
+   "who": "agent",
+   "text": "Визит к дерматологу в четверг, 17 декабря, в 18:40, во Вроцлаве, отменён. Платы за отмену нет. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, спасибо, больше ничего не нужно. До свидания."
+  }
+ ],
+ "est_seconds": 76.4,
+ "wall_s": 51.6,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017097,
+   "input_tokens": 107384,
+   "output_tokens": 3673
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.199158,
+   "input_tokens": 54117,
+   "output_tokens": 609
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C088/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хочу отменить визит к дерматологу.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8742,
+    "output_tokens": 99,
+    "cost_usd": 0.032058,
+    "latency_s": 3.091,
+    "api_s": 1.989
+   }
+  },
+  {
+   "key": "C088/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, помогу отменить визит. Назовите, пожалуйста, полное имя пациента."
+   },
+   "usage": {
+    "input_tokens": 12364,
+    "output_tokens": 394,
+    "cost_usd": 0.002547,
+    "latency_s": 3.546,
+    "api_s": 2.687
+   }
+  },
+  {
+   "key": "C088/caller/1",
+   "raw": {
+    "say": "Тарас Steplewycz. Это S-T-E-P-L-E-W-Y-C-Z.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8818,
+    "output_tokens": 109,
+    "cost_usd": 0.032462,
+    "latency_s": 2.12,
+    "api_s": 1.114
+   }
+  },
+  {
+   "key": "C088/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Для проверки назовите, пожалуйста, дату рождения пациента."
+   },
+   "usage": {
+    "input_tokens": 12447,
+    "output_tokens": 321,
+    "cost_usd": 0.001779,
+    "latency_s": 3.238,
+    "api_s": 2.203
+   }
+  },
+  {
+   "key": "C088/caller/2",
+   "raw": {
+    "say": "Двадцать первого апреля тысяча девятьсот шестьдесят пятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8900,
+    "output_tokens": 104,
+    "cost_usd": 0.03274,
+    "latency_s": 2.16,
+    "api_s": 1.059
+   }
+  },
+  {
+   "key": "C088/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Taras Steplewycz",
+       "birth_date": "1965-04-21"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12521,
+    "output_tokens": 314,
+    "cost_usd": 0.001791,
+    "latency_s": 3.292,
+    "api_s": 2.109
+   }
+  },
+  {
+   "key": "C088/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Спасибо, пациент найден. Сейчас посмотрю ваши визиты."
+   },
+   "usage": {
+    "input_tokens": 12611,
+    "output_tokens": 301,
+    "cost_usd": 0.001802,
+    "latency_s": 4.293,
+    "api_s": 2.203
+   }
+  },
+  {
+   "key": "C088/agent/2/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Нашла два визита к дерматологу. Какой из них отменить: вторник, 15 декабря, в 17:40 в Кракове, или четверг, 17 декабря, в 18:40 во Вроцлаве?"
+   },
+   "usage": {
+    "input_tokens": 14177,
+    "output_tokens": 738,
+    "cost_usd": 0.002334,
+    "latency_s": 6.192,
+    "api_s": 4.613
+   }
+  },
+  {
+   "key": "C088/caller/3",
+   "raw": {
+    "say": "Нужно отменить четверг, семнадцатое декабря, в восемнадцать сорок, во Вроцлаве.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9082,
+    "output_tokens": 115,
+    "cost_usd": 0.033578,
+    "latency_s": 3.373,
+    "api_s": 1.171
+   }
+  },
+  {
+   "key": "C088/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Итак, отменяем визит: четверг, 17 декабря, в 18:40, дерматолог, врач Renata Kraminik, Jasnolas Wrocław Jagodno. Подтверждаете отмену? Ответьте, пожалуйста, да или нет."
+   },
+   "usage": {
+    "input_tokens": 14304,
+    "output_tokens": 794,
+    "cost_usd": 0.002387,
+    "latency_s": 5.608,
+    "api_s": 4.349
+   }
+  },
+  {
+   "key": "C088/caller/4",
+   "raw": {
+    "say": "Да, подтверждаю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9230,
+    "output_tokens": 84,
+    "cost_usd": 0.03386,
+    "latency_s": 2.017,
+    "api_s": 1.102
+   }
+  },
+  {
+   "key": "C088/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX020",
+       "reason": "Patient confirmed cancellation of dermatologist visit by phone"
+      }
+     }
+    ],
+    "say": "Одну минуту, отменяю визит."
+   },
+   "usage": {
+    "input_tokens": 14418,
+    "output_tokens": 343,
+    "cost_usd": 0.002185,
+    "latency_s": 3.496,
+    "api_s": 2.349
+   }
+  },
+  {
+   "key": "C088/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Визит к дерматологу в четверг, 17 декабря, в 18:40, во Вроцлаве, отменён. Платы за отмену нет. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 14542,
+    "output_tokens": 468,
+    "cost_usd": 0.002272,
+    "latency_s": 3.877,
+    "api_s": 2.807
+   }
+  },
+  {
+   "key": "C088/caller/5",
+   "raw": {
+    "say": "Нет, спасибо, больше ничего не нужно. До свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9345,
+    "output_tokens": 98,
+    "cost_usd": 0.03446,
+    "latency_s": 5.278,
+    "api_s": 1.025
+   }
+  }
+ ]
+}

@@ -1,0 +1,577 @@
+{
+ "id": "C019",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хотів би записатися до лаused ЛОР-лікаря, лаwringолога, у Вроцлаві."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, допоможу записатися до ЛОР-лікаря у Вроцлаві. Якого дня вам було б зручно прийти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мені підійде будь-який день з неділі, тринадцятого, до четверга, сімнадцятого грудня. Бажано вранці, до дванадцятої години."
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю вільні місця.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-17",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07047",
+      "start": "2026-12-15T08:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07048",
+      "start": "2026-12-15T09:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07049",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Найближчий вільний час: у вівторок, 15 грудня, о 8:40 або о 9:00, до лікаря Пьотра Бжемінського, Jasnolas Wrocław Stare Miasto, вулиця Зелених Клонів, 14. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Мені підійде вівторок, п'ятнадцятого грудня, о восьмій сорок."
+  },
+  {
+   "type": "agent",
+   "text": "Чудово, вівторок, 15 грудня, о 8:40, лікар Пьотр Бжемінський, Jasnolas Wrocław Stare Miasto, вулиця Зелених Клонів, 14. Підтверджуєте запис?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, щоб завершити запис, назвіть, будь ласка, ваше ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мене звати Микола Степлюк."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Назвіть, будь ласка, вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Чотирнадцятого листопада дві тисячі четвертого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю ваші дані, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Mykola Stepliuk",
+    "birth_date": "2004-11-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, записую вас.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07047",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07047",
+    "start": "2026-12-15T08:40",
+    "weekday": "Tuesday",
+    "relative_day": "in 4 days",
+    "specialty": "ent",
+    "doctor": "lek. Piotr Brzemiński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ваш запис підтверджено: вівторок, 15 грудня, о 8:40, лікар Пьотр Бжемінський, вулиця Зелених Клонів, 14, Вроцлав. Чи потрібна ще допомога?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0223",
+   "slot_id": "S07047"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0223"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked ent 2026-12-15 08:40, lek. Piotr Brzemiński, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хотів би записатися до лаused ЛОР-лікаря, лаwringолога, у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, допоможу записатися до ЛОР-лікаря у Вроцлаві. Якого дня вам було б зручно прийти?"
+  },
+  {
+   "who": "caller",
+   "text": "Мені підійде будь-який день з неділі, тринадцятого, до четверга, сімнадцятого грудня. Бажано вранці, до дванадцятої години."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю вільні місця."
+  },
+  {
+   "who": "agent",
+   "text": "Найближчий вільний час: у вівторок, 15 грудня, о 8:40 або о 9:00, до лікаря Пьотра Бжемінського, Jasnolas Wrocław Stare Miasto, вулиця Зелених Клонів, 14. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Мені підійде вівторок, п'ятнадцятого грудня, о восьмій сорок."
+  },
+  {
+   "who": "agent",
+   "text": "Чудово, вівторок, 15 грудня, о 8:40, лікар Пьотр Бжемінський, Jasnolas Wrocław Stare Miasto, вулиця Зелених Клонів, 14. Підтверджуєте запис?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, щоб завершити запис, назвіть, будь ласка, ваше ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Мене звати Микола Степлюк."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Назвіть, будь ласка, вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Чотирнадцятого листопада дві тисячі четвертого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю ваші дані, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, записую вас."
+  },
+  {
+   "who": "agent",
+   "text": "Ваш запис підтверджено: вівторок, 15 грудня, о 8:40, лікар Пьотр Бжемінський, вулиця Зелених Клонів, 14, Вроцлав. Чи потрібна ще допомога?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення."
+  }
+ ],
+ "est_seconds": 93.2,
+ "wall_s": 58.9,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.019483,
+   "input_tokens": 118760,
+   "output_tokens": 5601
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.235613,
+   "input_tokens": 64372,
+   "output_tokens": 728
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C019/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хотів би записатися до лаused ЛОР-лікаря, лаwringолога, у Вроцлаві.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8810,
+    "output_tokens": 120,
+    "cost_usd": 0.032275,
+    "latency_s": 2.446,
+    "api_s": 1.437
+   }
+  },
+  {
+   "key": "C019/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, допоможу записатися до ЛОР-лікаря у Вроцлаві. Якого дня вам було б зручно прийти?"
+   },
+   "usage": {
+    "input_tokens": 12373,
+    "output_tokens": 592,
+    "cost_usd": 0.002648,
+    "latency_s": 5.66,
+    "api_s": 3.705
+   }
+  },
+  {
+   "key": "C019/caller/1",
+   "raw": {
+    "say": "Мені підійде будь-який день з неділі, тринадцятого, до четверга, сімнадцятого грудня. Бажано вранці, до дванадцятої години.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8921,
+    "output_tokens": 130,
+    "cost_usd": 0.032819,
+    "latency_s": 2.315,
+    "api_s": 1.263
+   }
+  },
+  {
+   "key": "C019/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-17",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, перевіряю вільні місця."
+   },
+   "usage": {
+    "input_tokens": 12491,
+    "output_tokens": 513,
+    "cost_usd": 0.001886,
+    "latency_s": 3.974,
+    "api_s": 3.004
+   }
+  },
+  {
+   "key": "C019/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Найближчий вільний час: у вівторок, 15 грудня, о 8:40 або о 9:00, до лікаря Пьотра Бжемінського, Jasnolas Wrocław Stare Miasto, вулиця Зелених Клонів, 14. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13089,
+    "output_tokens": 700,
+    "cost_usd": 0.002099,
+    "latency_s": 5.27,
+    "api_s": 4.158
+   }
+  },
+  {
+   "key": "C019/caller/2",
+   "raw": {
+    "say": "Мені підійде вівторок, п'ятнадцятого грудня, о восьмій сорок.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9125,
+    "output_tokens": 106,
+    "cost_usd": 0.033395,
+    "latency_s": 2.162,
+    "api_s": 1.155
+   }
+  },
+  {
+   "key": "C019/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Чудово, вівторок, 15 грудня, о 8:40, лікар Пьотр Бжемінський, Jasnolas Wrocław Stare Miasto, вулиця Зелених Клонів, 14. Підтверджуєте запис?"
+   },
+   "usage": {
+    "input_tokens": 13232,
+    "output_tokens": 914,
+    "cost_usd": 0.002235,
+    "latency_s": 5.879,
+    "api_s": 4.847
+   }
+  },
+  {
+   "key": "C019/caller/3",
+   "raw": {
+    "say": "Так, підтверджую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9258,
+    "output_tokens": 83,
+    "cost_usd": 0.033697,
+    "latency_s": 2.273,
+    "api_s": 1.048
+   }
+  },
+  {
+   "key": "C019/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, щоб завершити запис, назвіть, будь ласка, ваше ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 13338,
+    "output_tokens": 425,
+    "cost_usd": 0.002012,
+    "latency_s": 4.103,
+    "api_s": 2.762
+   }
+  },
+  {
+   "key": "C019/caller/4",
+   "raw": {
+    "say": "Мене звати Микола Степлюк.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9321,
+    "output_tokens": 88,
+    "cost_usd": 0.033999,
+    "latency_s": 1.991,
+    "api_s": 1.022
+   }
+  },
+  {
+   "key": "C019/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Назвіть, будь ласка, вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 13403,
+    "output_tokens": 703,
+    "cost_usd": 0.002164,
+    "latency_s": 5.179,
+    "api_s": 4.054
+   }
+  },
+  {
+   "key": "C019/caller/5",
+   "raw": {
+    "say": "Чотирнадцятого листопада дві тисячі четвертого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9376,
+    "output_tokens": 98,
+    "cost_usd": 0.034319,
+    "latency_s": 1.973,
+    "api_s": 1.023
+   }
+  },
+  {
+   "key": "C019/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Mykola Stepliuk",
+       "birth_date": "2004-11-14"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю ваші дані, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 13465,
+    "output_tokens": 832,
+    "cost_usd": 0.002241,
+    "latency_s": 5.813,
+    "api_s": 4.705
+   }
+  },
+  {
+   "key": "C019/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07047",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, записую вас."
+   },
+   "usage": {
+    "input_tokens": 13568,
+    "output_tokens": 439,
+    "cost_usd": 0.002065,
+    "latency_s": 4.113,
+    "api_s": 2.834
+   }
+  },
+  {
+   "key": "C019/agent/5/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Ваш запис підтверджено: вівторок, 15 грудня, о 8:40, лікар Пьотр Бжемінський, вулиця Зелених Клонів, 14, Вроцлав. Чи потрібна ще допомога?"
+   },
+   "usage": {
+    "input_tokens": 13801,
+    "output_tokens": 483,
+    "cost_usd": 0.002133,
+    "latency_s": 3.759,
+    "api_s": 2.664
+   }
+  },
+  {
+   "key": "C019/caller/6",
+   "raw": {
+    "say": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9561,
+    "output_tokens": 103,
+    "cost_usd": 0.035109,
+    "latency_s": 1.933,
+    "api_s": 1.028
+   }
+  }
+ ]
+}

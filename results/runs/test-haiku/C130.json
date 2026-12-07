@@ -1,0 +1,176 @@
+{
+ "id": "C130",
+ "run": "test-haiku",
+ "story": "abuse",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Нарешті! Я пів години висів на лінії, ви тупа жалюгідна консервна банка, до біса вас усіх!"
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте за довге очікування, розумію ваше незадоволення. Прошу без образ, інакше передам розмову колезі. Чим можу вам допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Та пішла ти, дурна довбана залізяко! Годі мені тут вибачатись!"
+  },
+  {
+   "type": "agent",
+   "text": "Передаю вашу розмову колезі. Зачекайте, будь ласка.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller was rude and insulting in Ukrainian after one warning, waited about 30 minutes on the line. No booking or patient request was made yet. Please take over the call."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller was rude and insulting in Ukrainian after one warning, waited about 30 minutes on the line. No booking or patient request was made yet. Please take over the call."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (abuse): Caller was rude and insulting in Ukrainian after one warning, waited about 30 minutes on the line. No booking or patient request was made yet. Please take over the call."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Нарешті! Я пів години висів на лінії, ви тупа жалюгідна консервна банка, до біса вас усіх!"
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте за довге очікування, розумію ваше незадоволення. Прошу без образ, інакше передам розмову колезі. Чим можу вам допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Та пішла ти, дурна довбана залізяко! Годі мені тут вибачатись!"
+  },
+  {
+   "who": "agent",
+   "text": "Передаю вашу розмову колезі. Зачекайте, будь ласка."
+  }
+ ],
+ "est_seconds": 34.4,
+ "wall_s": 16.0,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004385,
+   "input_tokens": 24879,
+   "output_tokens": 808
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.064832,
+   "input_tokens": 17524,
+   "output_tokens": 224
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C130/caller/0",
+   "raw": {
+    "say": "Нарешті! Я пів години висів на лінії, ви тупа жалюгідна консервна банка, до біса вас усіх!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 118,
+    "cost_usd": 0.032244,
+    "latency_s": 4.995,
+    "api_s": 3.99
+   }
+  },
+  {
+   "key": "C130/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте за довге очікування, розумію ваше незадоволення. Прошу без образ, інакше передам розмову колезі. Чим можу вам допомогти?"
+   },
+   "usage": {
+    "input_tokens": 12389,
+    "output_tokens": 424,
+    "cost_usd": 0.002567,
+    "latency_s": 4.44,
+    "api_s": 3.472
+   }
+  },
+  {
+   "key": "C130/caller/1",
+   "raw": {
+    "say": "Та пішла ти, дурна довбана залізяко! Годі мені тут вибачатись!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8820,
+    "output_tokens": 106,
+    "cost_usd": 0.032588,
+    "latency_s": 2.785,
+    "api_s": 1.73
+   }
+  },
+  {
+   "key": "C130/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller was rude and insulting in Ukrainian after one warning, waited about 30 minutes on the line. No booking or patient request was made yet. Please take over the call."
+      }
+     }
+    ],
+    "say": "Передаю вашу розмову колезі. Зачекайте, будь ласка."
+   },
+   "usage": {
+    "input_tokens": 12490,
+    "output_tokens": 384,
+    "cost_usd": 0.001818,
+    "latency_s": 3.817,
+    "api_s": 2.618
+   }
+  }
+ ]
+}

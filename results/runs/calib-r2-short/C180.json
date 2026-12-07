@@ -1,0 +1,549 @@
+{
+ "id": "C180",
+ "run": "calib-r2-short",
+ "story": "past_symptom_checkup",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dziecko miało w wakacje drgawki gorączkowe, teraz jest zdrowe, chcę kontrolę u pediatry."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię kontrolę u pediatry. Proszę podać pełne imię i nazwisko dziecka.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Józef Bartołak. To zwykła kontrola, nic się teraz nie dzieje, bez objawów."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, zapiszę kontrolę u pediatry dla Józefa Bartołaka. Proszę podać jego datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dwudziesty drugi lipca dwa tysiące dwudziestego drugiego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Józef Bartołak",
+    "birth_date": "2022-07-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam dane pacjenta. W którym mieście ma być wizyta, we Wrocławiu czy w Krakowie?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "W Krakowie. Najlepiej od piątku jedenastego do wtorku piętnastego grudnia, po trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie po trzynastej.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Kraków",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-15",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02530",
+      "start": "2026-12-11T13:15",
+      "weekday": "Friday",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02532",
+      "start": "2026-12-11T13:45",
+      "weekday": "Friday",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02547",
+      "start": "2026-12-11T17:30",
+      "weekday": "Friday",
+      "specialty": "pediatrician",
+      "doctor": "dr n. med. Natalia Czerlińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W Krakowie mam wolny termin: piątek, 11 grudnia, o 13:15, u doktor Natalii Czerlińskiej, w Jasnolas Kraków Stare Miasto. Mogę też zaproponować piątek o 13:45. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ten pierwszy, o trzynastej piętnaście, pasuje. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02530",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02530",
+    "start": "2026-12-11T13:15",
+    "weekday": "Friday",
+    "specialty": "pediatrician",
+    "doctor": "dr n. med. Natalia Czerlińska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta kontrolna dla Józefa Bartołaka jest zapisana: piątek, 11 grudnia, o 13:15. Pediatra to doktor Natalia Czerlińska, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0581",
+   "slot_id": "S02530"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0581",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-09T17:29"
+  },
+  {
+   "patient_id": "P0581",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-09T17:29"
+  },
+  {
+   "patient_id": "P0581",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-11T10:15"
+  },
+  {
+   "patient_id": "P0581",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-11T10:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0581"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-11 13:15, dr n. med. Natalia Czerlińska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dziecko miało w wakacje drgawki gorączkowe, teraz jest zdrowe, chcę kontrolę u pediatry."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię kontrolę u pediatry. Proszę podać pełne imię i nazwisko dziecka."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. To zwykła kontrola, nic się teraz nie dzieje, bez objawów."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, zapiszę kontrolę u pediatry dla Józefa [NAME]a. Proszę podać jego datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Dwudziesty drugi lipca dwa tysiące dwudziestego drugiego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam dane pacjenta. W którym mieście ma być wizyta, we Wrocławiu czy w Krakowie?"
+  },
+  {
+   "who": "caller",
+   "text": "W Krakowie. Najlepiej od piątku jedenastego do wtorku piętnastego grudnia, po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "W Krakowie mam wolny termin: piątek, 11 grudnia, o 13:15, u doktor Natalii Czerlińskiej, w Jasnolas Kraków Stare Miasto. Mogę też zaproponować piątek o 13:45. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Ten pierwszy, o trzynastej piętnaście, pasuje. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta kontrolna dla Józefa [NAME]a jest zapisana: piątek, 11 grudnia, o 13:15. Pediatra to doktor Natalia Czerlińska, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "est_seconds": 92.4,
+ "wall_s": 45.9,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.016409,
+   "input_tokens": 102080,
+   "output_tokens": 3919
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.170962,
+   "input_tokens": 54944,
+   "output_tokens": 672
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C180/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dziecko miało w wakacje drgawki gorączkowe, teraz jest zdrowe, chcę kontrolę u pediatry.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8825,
+    "output_tokens": 130,
+    "cost_usd": 0.002186,
+    "latency_s": 2.33,
+    "api_s": 1.278
+   }
+  },
+  {
+   "key": "C180/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię kontrolę u pediatry. Proszę podać pełne imię i nazwisko dziecka."
+   },
+   "usage": {
+    "input_tokens": 12207,
+    "output_tokens": 503,
+    "cost_usd": 0.00257,
+    "latency_s": 4.02,
+    "api_s": 2.986
+   }
+  },
+  {
+   "key": "C180/caller/1",
+   "raw": {
+    "say": "Józef Bartołak. To zwykła kontrola, nic się teraz nie dzieje, bez objawów.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8940,
+    "output_tokens": 112,
+    "cost_usd": 0.032656,
+    "latency_s": 2.107,
+    "api_s": 1.13
+   }
+  },
+  {
+   "key": "C180/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, zapiszę kontrolę u pediatry dla Józefa Bartołaka. Proszę podać jego datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12301,
+    "output_tokens": 352,
+    "cost_usd": 0.001801,
+    "latency_s": 3.447,
+    "api_s": 2.504
+   }
+  },
+  {
+   "key": "C180/caller/2",
+   "raw": {
+    "say": "Dwudziesty drugi lipca dwa tysiące dwudziestego drugiego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9045,
+    "output_tokens": 105,
+    "cost_usd": 0.033006,
+    "latency_s": 2.304,
+    "api_s": 1.198
+   }
+  },
+  {
+   "key": "C180/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Józef Bartołak",
+       "birth_date": "2022-07-22"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12396,
+    "output_tokens": 407,
+    "cost_usd": 0.001848,
+    "latency_s": 3.498,
+    "api_s": 2.581
+   }
+  },
+  {
+   "key": "C180/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam dane pacjenta. W którym mieście ma być wizyta, we Wrocławiu czy w Krakowie?"
+   },
+   "usage": {
+    "input_tokens": 12495,
+    "output_tokens": 516,
+    "cost_usd": 0.001922,
+    "latency_s": 4.378,
+    "api_s": 3.321
+   }
+  },
+  {
+   "key": "C180/caller/3",
+   "raw": {
+    "say": "W Krakowie. Najlepiej od piątku jedenastego do wtorku piętnastego grudnia, po trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9173,
+    "output_tokens": 118,
+    "cost_usd": 0.033648,
+    "latency_s": 3.133,
+    "api_s": 2.051
+   }
+  },
+  {
+   "key": "C180/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "pediatrician",
+       "city": "Kraków",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-15",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w Krakowie po trzynastej."
+   },
+   "usage": {
+    "input_tokens": 12600,
+    "output_tokens": 501,
+    "cost_usd": 0.001936,
+    "latency_s": 3.709,
+    "api_s": 2.82
+   }
+  },
+  {
+   "key": "C180/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W Krakowie mam wolny termin: piątek, 11 grudnia, o 13:15, u doktor Natalii Czerlińskiej, w Jasnolas Kraków Stare Miasto. Mogę też zaproponować piątek o 13:45. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13188,
+    "output_tokens": 632,
+    "cost_usd": 0.002119,
+    "latency_s": 4.686,
+    "api_s": 3.603
+   }
+  },
+  {
+   "key": "C180/caller/4",
+   "raw": {
+    "say": "Ten pierwszy, o trzynastej piętnaście, pasuje. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9377,
+    "output_tokens": 106,
+    "cost_usd": 0.034344,
+    "latency_s": 2.311,
+    "api_s": 1.185
+   }
+  },
+  {
+   "key": "C180/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S02530",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13333,
+    "output_tokens": 393,
+    "cost_usd": 0.002028,
+    "latency_s": 3.808,
+    "api_s": 2.784
+   }
+  },
+  {
+   "key": "C180/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta kontrolna dla Józefa Bartołaka jest zapisana: piątek, 11 grudnia, o 13:15. Pediatra to doktor Natalia Czerlińska, Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13560,
+    "output_tokens": 615,
+    "cost_usd": 0.002185,
+    "latency_s": 4.23,
+    "api_s": 3.296
+   }
+  },
+  {
+   "key": "C180/caller/5",
+   "raw": {
+    "say": "Nie, to wszystko. Dziękuję bardzo, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9584,
+    "output_tokens": 101,
+    "cost_usd": 0.035122,
+    "latency_s": 1.94,
+    "api_s": 1.017
+   }
+  }
+ ]
+}

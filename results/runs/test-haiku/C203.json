@@ -1,0 +1,179 @@
+{
+ "id": "C203",
+ "run": "test-haiku",
+ "story": "clinic_info",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałam się dowiedzieć, jaki jest adres waszej przychodni w Jagodnie i w jakich godzinach jest otwarta."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-JA"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-JA",
+    "entry": {
+     "en": "Jasnolas Wrocław Jagodno: ul. Brzozowych Alej 5, Wrocław. Open Mon-Fri 08:00-18:00, closed on Saturdays. Services on site: lab and specialist visits.",
+     "city": "Wrocław",
+     "district": "Jagodno"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Jasnolas Wrocław Jagodno mieści się przy ulicy Brzozowych Alej 5. Jesteśmy otwarci od poniedziałku do piątku, od 8:00 do 18:00, w soboty jest zamknięte.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Super, bardzo dziękuję! Brzozowych Alej 5, od poniedziałku do piątku od ósmej do osiemnastej. Wszystko jasne, to już wszystko, czego potrzebowałam. Dziękuję pięknie i miłego dnia, do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałam się dowiedzieć, jaki jest adres waszej przychodni w Jagodnie i w jakich godzinach jest otwarta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Jasnolas Wrocław Jagodno mieści się przy ulicy Brzozowych Alej 5. Jesteśmy otwarci od poniedziałku do piątku, od 8:00 do 18:00, w soboty jest zamknięte."
+  },
+  {
+   "who": "caller",
+   "text": "Super, bardzo dziękuję! Brzozowych Alej 5, od poniedziałku do piątku od ósmej do osiemnastej. Wszystko jasne, to już wszystko, czego potrzebowałam. Dziękuję pięknie i miłego dnia, do widzenia!"
+  }
+ ],
+ "est_seconds": 42.8,
+ "wall_s": 14.5,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004485,
+   "input_tokens": 25036,
+   "output_tokens": 949
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.065928,
+   "input_tokens": 17554,
+   "output_tokens": 306
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C203/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałam się dowiedzieć, jaki jest adres waszej przychodni w Jagodnie i w jakich godzinach jest otwarta.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8684,
+    "output_tokens": 133,
+    "cost_usd": 0.032392,
+    "latency_s": 3.914,
+    "api_s": 3.009
+   }
+  },
+  {
+   "key": "C203/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "WRO-JA"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12415,
+    "output_tokens": 351,
+    "cost_usd": 0.002536,
+    "latency_s": 3.387,
+    "api_s": 2.313
+   }
+  },
+  {
+   "key": "C203/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Jasnolas Wrocław Jagodno mieści się przy ulicy Brzozowych Alej 5. Jesteśmy otwarci od poniedziałku do piątku, od 8:00 do 18:00, w soboty jest zamknięte."
+   },
+   "usage": {
+    "input_tokens": 12621,
+    "output_tokens": 598,
+    "cost_usd": 0.001949,
+    "latency_s": 4.546,
+    "api_s": 3.406
+   }
+  },
+  {
+   "key": "C203/caller/1",
+   "raw": {
+    "say": "Super, bardzo dziękuję! Brzozowych Alej 5, od poniedziałku do piątku od ósmej do osiemnastej. Wszystko jasne, to już wszystko, czego potrzebowałam. Dziękuję pięknie i miłego dnia, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8870,
+    "output_tokens": 173,
+    "cost_usd": 0.033536,
+    "latency_s": 2.692,
+    "api_s": 1.663
+   }
+  }
+ ]
+}

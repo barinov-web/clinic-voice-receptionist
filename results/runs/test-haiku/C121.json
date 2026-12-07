@@ -1,0 +1,128 @@
+{
+ "id": "C121",
+ "run": "test-haiku",
+ "story": "prescription",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym odnowić receptę na lek na tarczycę. Proszę o wystawienie jej teraz."
+  },
+  {
+   "type": "agent",
+   "text": "Recepty odnawia recepcja, więc przekazuję Panią do pracownika. Proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller asks for a prescription renewal for a thyroid medication and wants it issued now. Prescriptions are handled by a human receptionist; no medical advice was given."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller asks for a prescription renewal for a thyroid medication and wants it issued now. Prescriptions are handled by a human receptionist; no medical advice was given."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (prescription): Caller asks for a prescription renewal for a thyroid medication and wants it issued now. Prescriptions are handled by a human receptionist; no medical advice was given."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym odnowić receptę na lek na tarczycę. Proszę o wystawienie jej teraz."
+  },
+  {
+   "who": "agent",
+   "text": "Recepty odnawia recepcja, więc przekazuję Panią do pracownika. Proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 22.4,
+ "wall_s": 7.1,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002586,
+   "input_tokens": 12418,
+   "output_tokens": 450
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032277,
+   "input_tokens": 8730,
+   "output_tokens": 121
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C121/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym odnowić receptę na lek na tarczycę. Proszę o wystawienie jej teraz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8730,
+    "output_tokens": 121,
+    "cost_usd": 0.032277,
+    "latency_s": 2.445,
+    "api_s": 1.273
+   }
+  },
+  {
+   "key": "C121/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller asks for a prescription renewal for a thyroid medication and wants it issued now. Prescriptions are handled by a human receptionist; no medical advice was given."
+      }
+     }
+    ],
+    "say": "Recepty odnawia recepcja, więc przekazuję Panią do pracownika. Proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12418,
+    "output_tokens": 450,
+    "cost_usd": 0.002586,
+    "latency_s": 4.671,
+    "api_s": 3.568
+   }
+  }
+ ]
+}

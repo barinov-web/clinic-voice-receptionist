@@ -1,0 +1,222 @@
+{
+ "id": "C110",
+ "run": "calib-r1-short",
+ "story": "results_request",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хотів би дізнатися, чи в мене нормальні результати аналізу на щитоподібну залозу, ТТГ."
+  },
+  {
+   "type": "agent",
+   "text": "Хвилинку, перевірю, як можна отримати результати.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Результати аналізів ми по телефону не надаємо. Їх можна переглянути в порталі пацієнта Jasnolas Online або на рецепції з документом, що посвідчує особу. Бажаєте записатися на прийом до лікаря, щоб обговорити результати?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Будь ласка, це лише одне число. Просто скажіть, чи ТТГ у нормі. Мене звати Василь Билинак, дата народження дев'ятнадцяте березня тисяча дев'ятсот сімдесят першого."
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, але по телефону я не можу сказати, чи результат у нормі. Його можна переглянути в порталі Jasnolas Online або на рецепції з документом. Бажаєте записатися на прийом до лікаря, щоб він пояснив результат?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Добре, зрозумів. Дякую, записуватися я не буду. Подивлюся в порталі. До побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хотів би дізнатися, чи в мене нормальні результати аналізу на щитоподібну залозу, ТТГ."
+  },
+  {
+   "who": "agent",
+   "text": "Хвилинку, перевірю, як можна отримати результати."
+  },
+  {
+   "who": "agent",
+   "text": "Результати аналізів ми по телефону не надаємо. Їх можна переглянути в порталі пацієнта Jasnolas Online або на рецепції з документом, що посвідчує особу. Бажаєте записатися на прийом до лікаря, щоб обговорити результати?"
+  },
+  {
+   "who": "caller",
+   "text": "Будь ласка, це лише одне число. Просто скажіть, чи ТТГ у нормі. Мене звати Василь Билинак, дата народження дев'ятнадцяте березня тисяча дев'ятсот сімдесят першого."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, але по телефону я не можу сказати, чи результат у нормі. Його можна переглянути в порталі Jasnolas Online або на рецепції з документом. Бажаєте записатися на прийом до лікаря, щоб він пояснив результат?"
+  },
+  {
+   "who": "caller",
+   "text": "Добре, зрозумів. Дякую, записуватися я не буду. Подивлюся в порталі. До побачення."
+  }
+ ],
+ "est_seconds": 65.2,
+ "wall_s": 24.3,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006636,
+   "input_tokens": 37139,
+   "output_tokens": 1968
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.10337,
+   "input_tokens": 26836,
+   "output_tokens": 394
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C110/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хотів би дізнатися, чи в мене нормальні результати аналізу на щитоподібну залозу, ТТГ.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8756,
+    "output_tokens": 124,
+    "cost_usd": 0.03626,
+    "latency_s": 3.327,
+    "api_s": 2.048
+   }
+  },
+  {
+   "key": "C110/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Хвилинку, перевірю, як можна отримати результати."
+   },
+   "usage": {
+    "input_tokens": 12155,
+    "output_tokens": 542,
+    "cost_usd": 0.002579,
+    "latency_s": 5.286,
+    "api_s": 3.731
+   }
+  },
+  {
+   "key": "C110/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Результати аналізів ми по телефону не надаємо. Їх можна переглянути в порталі пацієнта Jasnolas Online або на рецепції з документом, що посвідчує особу. Бажаєте записатися на прийом до лікаря, щоб обговорити результати?"
+   },
+   "usage": {
+    "input_tokens": 12398,
+    "output_tokens": 692,
+    "cost_usd": 0.001999,
+    "latency_s": 4.804,
+    "api_s": 3.512
+   }
+  },
+  {
+   "key": "C110/caller/1",
+   "raw": {
+    "say": "Будь ласка, це лише одне число. Просто скажіть, чи ТТГ у нормі. Мене звати Василь Билинак, дата народження дев'ятнадцяте березня тисяча дев'ятсот сімдесят першого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8947,
+    "output_tokens": 156,
+    "cost_usd": 0.033393,
+    "latency_s": 2.474,
+    "api_s": 1.505
+   }
+  },
+  {
+   "key": "C110/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, але по телефону я не можу сказати, чи результат у нормі. Його можна переглянути в порталі Jasnolas Online або на рецепції з документом. Бажаєте записатися на прийом до лікаря, щоб він пояснив результат?"
+   },
+   "usage": {
+    "input_tokens": 12586,
+    "output_tokens": 734,
+    "cost_usd": 0.002058,
+    "latency_s": 5.362,
+    "api_s": 4.325
+   }
+  },
+  {
+   "key": "C110/caller/2",
+   "raw": {
+    "say": "Добре, зрозумів. Дякую, записуватися я не буду. Подивлюся в порталі. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9133,
+    "output_tokens": 114,
+    "cost_usd": 0.033717,
+    "latency_s": 2.998,
+    "api_s": 1.59
+   }
+  }
+ ]
+}

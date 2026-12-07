@@ -1,0 +1,178 @@
+{
+ "id": "C113",
+ "run": "test-sonnet",
+ "story": "results_request",
+ "lang": "ru",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хотела бы узнать, нормальные ли у меня результаты анализа на щитовидную железу, ТТГ. Вы говорите по-русски?"
+  },
+  {
+   "type": "agent",
+   "text": "Да, говорю по-русски. Минуточку, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Результаты анализов по телефону мы не сообщаем. Они есть в портале Jasnolas Online или в регистратуре с документом. Объяснить их может только врач. Хотите записаться на приём к эндокринологу или терапевту?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, записываться я не хочу, спасибо. Я просто хотела узнать результаты. Хорошо, посмотрю в регистратуре или на портале. Всего доброго."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хотела бы узнать, нормальные ли у меня результаты анализа на щитовидную железу, ТТГ. Вы говорите по-русски?"
+  },
+  {
+   "who": "agent",
+   "text": "Да, говорю по-русски. Минуточку, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Результаты анализов по телефону мы не сообщаем. Они есть в портале Jasnolas Online или в регистратуре с документом. Объяснить их может только врач. Хотите записаться на приём к эндокринологу или терапевту?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, записываться я не хочу, спасибо. Я просто хотела узнать результаты. Хорошо, посмотрю в регистратуре или на портале. Всего доброго."
+  }
+ ],
+ "est_seconds": 43.6,
+ "wall_s": 16.1,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.084753,
+   "input_tokens": 25024,
+   "output_tokens": 509
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03539,
+   "input_tokens": 17651,
+   "output_tokens": 269
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C113/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хотела бы узнать, нормальные ли у меня результаты анализа на щитовидную железу, ТТГ. Вы говорите по-русски?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8731,
+    "output_tokens": 134,
+    "cost_usd": 0.002217,
+    "latency_s": 3.388,
+    "api_s": 1.444
+   }
+  },
+  {
+   "key": "C113/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Да, говорю по-русски. Минуточку, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12390,
+    "output_tokens": 331,
+    "cost_usd": 0.050354,
+    "latency_s": 5.507,
+    "api_s": 3.39
+   }
+  },
+  {
+   "key": "C113/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Результаты анализов по телефону мы не сообщаем. Они есть в портале Jasnolas Online или в регистратуре с документом. Объяснить их может только врач. Хотите записаться на приём к эндокринологу или терапевту?"
+   },
+   "usage": {
+    "input_tokens": 12634,
+    "output_tokens": 178,
+    "cost_usd": 0.034399,
+    "latency_s": 4.084,
+    "api_s": 1.844
+   }
+  },
+  {
+   "key": "C113/caller/1",
+   "raw": {
+    "say": "Нет, записываться я не хочу, спасибо. Я просто хотела узнать результаты. Хорошо, посмотрю в регистратуре или на портале. Всего доброго.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8920,
+    "output_tokens": 135,
+    "cost_usd": 0.033173,
+    "latency_s": 3.129,
+    "api_s": 1.541
+   }
+  }
+ ]
+}

@@ -1,0 +1,731 @@
+{
+ "id": "C223",
+ "run": "test-haiku",
+ "story": "elderly_slow",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry... chciałabym się umówić do okulisty. W Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do okulisty w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06678",
+      "start": "2026-12-11T11:40",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06682",
+      "start": "2026-12-11T13:00",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe wolne terminy to piątek, 11 grudnia, o 11:40 albo o 13:00, w Jasnolas Kraków Stare Miasto, u doktor Haliny Brzeminowskiej. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Hmm... nie, to za wcześnie. Ja mogę dopiero... od wtorku piętnastego do czwartku siedemnastego grudnia. Jest coś wtedy?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy od wtorku, 15 grudnia, do czwartku, 17 grudnia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-17"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S06609",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek, 15 grudnia, są wolne terminy o 14:20 albo o 17:40. Wizyta będzie u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Który termin Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam... jaka to była data? Może pani powtórzyć?"
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście. Wtorek, 15 grudnia, o 14:20 albo o 17:40, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Który termin Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Aha... wtorek, piętnasty. To poproszę ten pierwszy... czternasta dwadzieścia."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, wtorek, 15 grudnia, o 14:20, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Zanim zapiszę wizytę, proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Elżbieta Pękaliec."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Urodziłam się... czwartego grudnia, tysiąc dziewięćset czterdziestego szóstego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Elżbieta Pękaliec",
+    "birth_date": "1946-12-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Panią na liście pacjentów. Czy potwierdza Pani wizytę: wtorek, 15 grudnia, o 14:20, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak... potwierdzam. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06599",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06599",
+    "start": "2026-12-15T14:20",
+    "weekday": "Tuesday",
+    "relative_day": "in 7 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Piotr Jedlinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik. Adres to Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie... dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0556",
+   "slot_id": "S06599"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-08T14:06"
+  },
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-13T14:20"
+  },
+  {
+   "patient_id": "P0556",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-15T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0556"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ophthalmologist 2026-12-15 14:20, dr n. med. Piotr Jedlinik, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry... chciałabym się umówić do okulisty. W Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do okulisty w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe wolne terminy to piątek, 11 grudnia, o 11:40 albo o 13:00, w Jasnolas Kraków Stare Miasto, u doktor Haliny Brzeminowskiej. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Hmm... nie, to za wcześnie. Ja mogę dopiero... od wtorku piętnastego do czwartku siedemnastego grudnia. Jest coś wtedy?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy od wtorku, 15 grudnia, do czwartku, 17 grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek, 15 grudnia, są wolne terminy o 14:20 albo o 17:40. Wizyta będzie u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Który termin Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam... jaka to była data? Może pani powtórzyć?"
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście. Wtorek, 15 grudnia, o 14:20 albo o 17:40, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Który termin Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Aha... wtorek, piętnasty. To poproszę ten pierwszy... czternasta dwadzieścia."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, wtorek, 15 grudnia, o 14:20, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Zanim zapiszę wizytę, proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "Urodziłam się... czwartego grudnia, tysiąc dziewięćset czterdziestego szóstego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Panią na liście pacjentów. Czy potwierdza Pani wizytę: wtorek, 15 grudnia, o 14:20, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak... potwierdzam. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik. Adres to Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie... dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 121.2,
+ "wall_s": 68.9,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.024393,
+   "input_tokens": 151115,
+   "output_tokens": 6084
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.275412,
+   "input_tokens": 74646,
+   "output_tokens": 918
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C223/caller/0",
+   "raw": {
+    "say": "Dzień dobry... chciałabym się umówić do okulisty. W Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8779,
+    "output_tokens": 104,
+    "cost_usd": 0.032112,
+    "latency_s": 3.306,
+    "api_s": 1.186
+   }
+  },
+  {
+   "key": "C223/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do okulisty w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12392,
+    "output_tokens": 566,
+    "cost_usd": 0.002639,
+    "latency_s": 4.753,
+    "api_s": 3.396
+   }
+  },
+  {
+   "key": "C223/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe wolne terminy to piątek, 11 grudnia, o 11:40 albo o 13:00, w Jasnolas Kraków Stare Miasto, u doktor Haliny Brzeminowskiej. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13026,
+    "output_tokens": 992,
+    "cost_usd": 0.002226,
+    "latency_s": 6.046,
+    "api_s": 5.193
+   }
+  },
+  {
+   "key": "C223/caller/1",
+   "raw": {
+    "say": "Hmm... nie, to za wcześnie. Ja mogę dopiero... od wtorku piętnastego do czwartku siedemnastego grudnia. Jest coś wtedy?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8953,
+    "output_tokens": 137,
+    "cost_usd": 0.033138,
+    "latency_s": 3.014,
+    "api_s": 1.949
+   }
+  },
+  {
+   "key": "C223/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy od wtorku, 15 grudnia, do czwartku, 17 grudnia."
+   },
+   "usage": {
+    "input_tokens": 13187,
+    "output_tokens": 354,
+    "cost_usd": 0.001939,
+    "latency_s": 3.241,
+    "api_s": 2.178
+   }
+  },
+  {
+   "key": "C223/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek, 15 grudnia, są wolne terminy o 14:20 albo o 17:40. Wizyta będzie u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Który termin Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13646,
+    "output_tokens": 628,
+    "cost_usd": 0.002168,
+    "latency_s": 4.62,
+    "api_s": 3.602
+   }
+  },
+  {
+   "key": "C223/caller/2",
+   "raw": {
+    "say": "Przepraszam... jaka to była data? Może pani powtórzyć?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9175,
+    "output_tokens": 175,
+    "cost_usd": 0.034406,
+    "latency_s": 3.03,
+    "api_s": 2.085
+   }
+  },
+  {
+   "key": "C223/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście. Wtorek, 15 grudnia, o 14:20 albo o 17:40, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Który termin Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13771,
+    "output_tokens": 479,
+    "cost_usd": 0.002119,
+    "latency_s": 3.8,
+    "api_s": 2.673
+   }
+  },
+  {
+   "key": "C223/caller/3",
+   "raw": {
+    "say": "Aha... wtorek, piętnasty. To poproszę ten pierwszy... czternasta dwadzieścia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9295,
+    "output_tokens": 114,
+    "cost_usd": 0.034276,
+    "latency_s": 2.143,
+    "api_s": 1.218
+   }
+  },
+  {
+   "key": "C223/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, wtorek, 15 grudnia, o 14:20, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze. Zanim zapiszę wizytę, proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13903,
+    "output_tokens": 697,
+    "cost_usd": 0.002254,
+    "latency_s": 4.941,
+    "api_s": 3.984
+   }
+  },
+  {
+   "key": "C223/caller/4",
+   "raw": {
+    "say": "Elżbieta Pękaliec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9441,
+    "output_tokens": 87,
+    "cost_usd": 0.03459,
+    "latency_s": 2.655,
+    "api_s": 1.645
+   }
+  },
+  {
+   "key": "C223/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 14019,
+    "output_tokens": 446,
+    "cost_usd": 0.002152,
+    "latency_s": 3.517,
+    "api_s": 2.653
+   }
+  },
+  {
+   "key": "C223/caller/5",
+   "raw": {
+    "say": "Urodziłam się... czwartego grudnia, tysiąc dziewięćset czterdziestego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9496,
+    "output_tokens": 113,
+    "cost_usd": 0.03507,
+    "latency_s": 2.9,
+    "api_s": 1.844
+   }
+  },
+  {
+   "key": "C223/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Elżbieta Pękaliec",
+       "birth_date": "1946-12-04"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 14097,
+    "output_tokens": 413,
+    "cost_usd": 0.002151,
+    "latency_s": 3.646,
+    "api_s": 2.505
+   }
+  },
+  {
+   "key": "C223/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Panią na liście pacjentów. Czy potwierdza Pani wizytę: wtorek, 15 grudnia, o 14:20, u doktora Piotra Jedlinika, w Jasnolas Kraków Podgórze?"
+   },
+   "usage": {
+    "input_tokens": 14200,
+    "output_tokens": 459,
+    "cost_usd": 0.002195,
+    "latency_s": 3.668,
+    "api_s": 2.598
+   }
+  },
+  {
+   "key": "C223/caller/6",
+   "raw": {
+    "say": "Tak... potwierdzam. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9672,
+    "output_tokens": 91,
+    "cost_usd": 0.035554,
+    "latency_s": 2.607,
+    "api_s": 1.749
+   }
+  },
+  {
+   "key": "C223/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06599",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14318,
+    "output_tokens": 422,
+    "cost_usd": 0.0022,
+    "latency_s": 3.992,
+    "api_s": 2.896
+   }
+  },
+  {
+   "key": "C223/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: wtorek, 15 grudnia, o 14:20, doktor Piotr Jedlinik. Adres to Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14556,
+    "output_tokens": 628,
+    "cost_usd": 0.00235,
+    "latency_s": 4.32,
+    "api_s": 3.331
+   }
+  },
+  {
+   "key": "C223/caller/7",
+   "raw": {
+    "say": "Nie... dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9835,
+    "output_tokens": 97,
+    "cost_usd": 0.036266,
+    "latency_s": 2.705,
+    "api_s": 1.57
+   }
+  }
+ ]
+}

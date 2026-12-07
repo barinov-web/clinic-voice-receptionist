@@ -1,0 +1,250 @@
+{
+ "id": "C202",
+ "run": "test-ivr",
+ "story": "clinic_info",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Години роботи, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Вроцлав чи Краків?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Краків, будь ласка."
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-SM",
+    "entry": {
+     "en": "Jasnolas Kraków Stare Miasto: ul. Wrzosowego Wzgórza 7, Kraków. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Kraków",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-PG"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-PG",
+    "entry": {
+     "en": "Jasnolas Kraków Podgórze: ul. Lipowych Sadów 19, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Kraków",
+     "district": "Podgórze"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-NH"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-NH",
+    "entry": {
+     "en": "Jasnolas Kraków Nowa Huta: ul. Jaworowego Stoku 2, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Kraków",
+     "district": "Nowa Huta"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-BR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-BR",
+    "entry": {
+     "en": "Jasnolas Kraków Bronowice: ul. Akacjowego Brzegu 16, Kraków. Open Mon-Fri 08:00-18:00, closed on Saturdays. Services on site: lab and specialist visits.",
+     "city": "Kraków",
+     "district": "Bronowice"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Клініки: Stare Miasto, ul. Wrzosowego Wzgórza 7, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Podgórze, ul. Lipowych Sadów 19, pn.-pt. 08:00-19:00; Nowa Huta, ul. Jaworowego Stoku 2, pn.-pt. 08:00-19:00; Bronowice, ul. Akacjowego Brzegu 16, pn.-pt. 08:00-18:00. Щось іще? Скажіть: меню або до побачення.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, зрозуміла. Stare Miasto працює в суботу з восьмої до другої. Це все, що я хотіла знати. До побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Години роботи, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Вроцлав чи Краків?"
+  },
+  {
+   "who": "caller",
+   "text": "Краків, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Клініки: Stare Miasto, ul. Wrzosowego Wzgórza 7, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Podgórze, ul. Lipowych Sadów 19, pn.-pt. 08:00-19:00; Nowa Huta, ul. Jaworowego Stoku 2, pn.-pt. 08:00-19:00; Bronowice, ul. Akacjowego Brzegu 16, pn.-pt. 08:00-18:00. Щось іще? Скажіть: меню або до побачення."
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, зрозуміла. Stare Miasto працює в суботу з восьмої до другої. Це все, що я хотіла знати. До побачення."
+  }
+ ],
+ "est_seconds": 57.6,
+ "wall_s": 9.4,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.007292,
+   "input_tokens": 35571,
+   "output_tokens": 372
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C202/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8761,
+    "output_tokens": 76,
+    "cost_usd": 0.00164,
+    "latency_s": 2.048,
+    "api_s": 0.944
+   }
+  },
+  {
+   "key": "C202/caller/1",
+   "raw": {
+    "say": "Години роботи, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8836,
+    "output_tokens": 86,
+    "cost_usd": 0.001747,
+    "latency_s": 2.144,
+    "api_s": 1.035
+   }
+  },
+  {
+   "key": "C202/caller/2",
+   "raw": {
+    "say": "Краків, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8876,
+    "output_tokens": 84,
+    "cost_usd": 0.001731,
+    "latency_s": 1.994,
+    "api_s": 1.04
+   }
+  },
+  {
+   "key": "C202/caller/3",
+   "raw": {
+    "say": "Дякую, зрозуміла. Stare Miasto працює в суботу з восьмої до другої. Це все, що я хотіла знати. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9098,
+    "output_tokens": 126,
+    "cost_usd": 0.002174,
+    "latency_s": 3.232,
+    "api_s": 1.217
+   }
+  }
+ ]
+}

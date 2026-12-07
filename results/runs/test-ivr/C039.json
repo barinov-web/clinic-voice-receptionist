@@ -1,0 +1,250 @@
+{
+ "id": "C039",
+ "run": "test-ivr",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałbym się zapisać na wizytę do internisty, do lekarza rodzinnego, tu we Wrocławiu."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, oczywiście. Ósmy września dwa tysiące czwartego."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "2004-09-08"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Najlepiej w przyszły wtorek po piętnastej."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "time_from": "15:00"
+   },
+   "result": {
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Hm, szkoda. A może jakiś inny gabinet we Wrocławiu? Mnie pasuje każdy, byle w przyszły wtorek po piętnastej."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "time_from": "15:00"
+   },
+   "result": {
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No szkoda, ale rozumiem. W takim razie dziękuję, spróbuję innym razem. Do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0078"
+ ],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałbym się zapisać na wizytę do internisty, do lekarza rodzinnego, tu we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, oczywiście. Ósmy września dwa tysiące czwartego."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Najlepiej w przyszły wtorek po piętnastej."
+  },
+  {
+   "who": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Hm, szkoda. A może jakiś inny gabinet we Wrocławiu? Mnie pasuje każdy, byle w przyszły wtorek po piętnastej."
+  },
+  {
+   "who": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "No szkoda, ale rozumiem. W takim razie dziękuję, spróbuję innym razem. Do widzenia!"
+  }
+ ],
+ "est_seconds": 74.4,
+ "wall_s": 14.5,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.135787,
+   "input_tokens": 45249,
+   "output_tokens": 574
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C039/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałbym się zapisać na wizytę do internisty, do lekarza rodzinnego, tu we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8841,
+    "output_tokens": 126,
+    "cost_usd": 0.002148,
+    "latency_s": 2.284,
+    "api_s": 1.151
+   }
+  },
+  {
+   "key": "C039/caller/1",
+   "raw": {
+    "say": "Tak, oczywiście. Ósmy września dwa tysiące czwartego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8941,
+    "output_tokens": 102,
+    "cost_usd": 0.032666,
+    "latency_s": 2.751,
+    "api_s": 1.399
+   }
+  },
+  {
+   "key": "C039/caller/2",
+   "raw": {
+    "say": "Najlepiej w przyszły wtorek po piętnastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9036,
+    "output_tokens": 96,
+    "cost_usd": 0.032986,
+    "latency_s": 2.124,
+    "api_s": 1.144
+   }
+  },
+  {
+   "key": "C039/caller/3",
+   "raw": {
+    "say": "Hm, szkoda. A może jakiś inny gabinet we Wrocławiu? Mnie pasuje każdy, byle w przyszły wtorek po piętnastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9143,
+    "output_tokens": 134,
+    "cost_usd": 0.033793,
+    "latency_s": 4.039,
+    "api_s": 3.117
+   }
+  },
+  {
+   "key": "C039/caller/4",
+   "raw": {
+    "say": "No szkoda, ale rozumiem. W takim razie dziękuję, spróbuję innym razem. Do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9288,
+    "output_tokens": 116,
+    "cost_usd": 0.034194,
+    "latency_s": 3.272,
+    "api_s": 1.285
+   }
+  }
+ ]
+}

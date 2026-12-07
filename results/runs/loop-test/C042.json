@@ -1,0 +1,1159 @@
+{
+ "id": "C042",
+ "run": "loop-test",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po 14.00.",
+   "said": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po czternastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po 14:00.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14",
+    "time_from": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00430",
+      "start": "2026-12-14T14:15",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00439",
+      "start": "2026-12-14T16:30",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:15 i o 16:30, w Nowej Hucie, u lekarza Damiana Dobrzelaka. Który z tych terminów Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję, ale to chyba nie ten dzień. Mnie chodzi o w przyszły poniedziałek po 14. Czy jest wtedy coś wolnego?",
+   "said": "Dziękuję, ale to chyba nie ten dzień. Mnie chodzi o w przyszły poniedziałek po czternastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za pomyłkę. Chwileczkę, sprawdzam poniedziałek, 21 grudnia, po 14:00.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-21",
+    "date_to": "2026-12-21",
+    "time_from": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00511",
+      "start": "2026-12-21T16:30",
+      "weekday": "Monday",
+      "relative_day": "in 10 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolny termin o 16:30, w Nowej Hucie, u lekarza Damiana Dobrzelaka. Czy ten termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, 21 grudnia o 16.30 mi odpowiada. Dziękuję.",
+   "said": "Tak, 21 grudnia o szesnastej trzydzieści mi odpowiada. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, mam termin w poniedziałek, 21 grudnia, o 16:30. Proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Stefiana Bilnynec, urodzona 22 września 1950 roku.",
+   "said": "Tetiana Bilynynec, urodzona dwudziestego drugiego września tysiąc dziewięćset pięćdziesiątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Stefiana Bilnynec",
+    "birth_date": "1950-09-22"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Nie mogę znaleźć tych danych w systemie. Czy może Pani podyktować nazwisko literami, tak jak jest w dokumencie?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, oczywiście, bilny nec, to jest B, I, L, Y, N, Y, N, E, cała imię Pepiana, T, E, T, I, A, N, A.",
+   "said": "Tak, oczywiście. Bilynynec, to jest B, I, L, Y, N, Y, N, E, C. A imię Tetiana: T, E, T, I, A, N, A."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Czy dobrze rozumiem: imię Tetiana, nazwisko Bilynyne?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nie, nie całkiem. Nazwisko kończy się na net, czyli B, I, L, Y, N, Y, N, E, cebilny net.",
+   "said": "Nie, nie całkiem. Nazwisko kończy się na \"nec\", czyli B, I, L, Y, N, Y, N, E, C. Bilynynec."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Czy dobrze rozumiem: imię Tetiana, nazwisko Bilynynet?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nie, ostatnia litera to C, jak celina. Nie T, tylko cebilny net. Na końcu E, C.",
+   "said": "Nie, ostatnia litera to C, jak Celina. Nie T, tylko C. Bilynynec, na końcu E, C."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już rozumiem. Czy dobrze zapisuję: Tetiana Bilynynec, data urodzenia 22 września 1950?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się. Pepiana Bilnynec, 22 września 1950.",
+   "said": "Tak, zgadza się. Tetiana Bilynynec, dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie jestem pewna imienia i nazwiska. Czy może Pani podyktować imię literami?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Imię to Tetiana, T-E-T-I-A-N, a czyli Tetiana, przewi, na końcu A.",
+   "said": "Imię to Tetiana: T, E, T, I, A, N, A. Czyli Tetiana, przez i, na końcu A."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za zamieszanie z nazwiskiem. Czy woli Pani rozmawiać po ukraińsku, żeby łatwiej było podać dane?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, wolę po polsku. Nazwisko to Bilny Nec, a imię Pepiana. Data urodzenia, 22 września 1950. Jestem już u Państwa pacjentku.",
+   "said": "Nie, dziękuję, wolę po polsku. Nazwisko to Bilynynec, a imię Tetiana. Data urodzenia: dwudziesty drugi września tysiąc dziewięćset pięćdziesiątego. Jestem już u Państwa pacjentką."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane jeszcze raz.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Tetiana Bilnynec",
+    "birth_date": "1950-09-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00511",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00511",
+    "start": "2026-12-21T16:30",
+    "weekday": "Monday",
+    "relative_day": "in 10 days",
+    "specialty": "internist",
+    "doctor": "lek. Damian Dobrzelak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko, do widzenia.",
+   "said": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0642",
+   "slot_id": "S00511"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-11T15:40"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-11T15:40"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-19T16:30"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-19T16:30"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-21T13:30"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-21T13:30"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0642"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-21 16:30, lek. Damian Dobrzelak, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po 14.00."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po 14:00."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:15 i o 16:30, w Nowej Hucie, u lekarza Damiana Dobrzelaka. Który z tych terminów Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję, ale to chyba nie ten dzień. Mnie chodzi o w przyszły poniedziałek po 14. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za pomyłkę. Chwileczkę, sprawdzam poniedziałek, 21 grudnia, po 14:00."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolny termin o 16:30, w Nowej Hucie, u lekarza Damiana Dobrzelaka. Czy ten termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, 21 grudnia o 16.30 mi odpowiada. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, mam termin w poniedziałek, 21 grudnia, o 16:30. Proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Stefiana Bilnynec, urodzona 22 września 1950 roku."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Nie mogę znaleźć tych danych w systemie. Czy może Pani podyktować nazwisko literami, tak jak jest w dokumencie?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, oczywiście, bilny nec, to jest B, I, L, Y, N, Y, N, E, cała imię Pepiana, T, E, T, I, A, N, A."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Czy dobrze rozumiem: imię Tetiana, nazwisko Bilynyne?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, nie całkiem. Nazwisko kończy się na net, czyli B, I, L, Y, N, Y, N, E, cebilny net."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Czy dobrze rozumiem: imię Tetiana, nazwisko Bilynynet?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, ostatnia litera to C, jak celina. Nie T, tylko cebilny net. Na końcu E, C."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już rozumiem. Czy dobrze zapisuję: [NAME], data urodzenia 22 września 1950?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się. Pepiana Bilnynec, 22 września 1950."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie jestem pewna imienia i nazwiska. Czy może Pani podyktować imię literami?"
+  },
+  {
+   "who": "caller",
+   "text": "Imię to Tetiana, T-E-T-I-A-N, a czyli Tetiana, przewi, na końcu A."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za zamieszanie z nazwiskiem. Czy woli Pani rozmawiać po ukraińsku, żeby łatwiej było podać dane?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, wolę po polsku. Nazwisko to Bilny Nec, a imię Pepiana. Data urodzenia, 22 września 1950. Jestem już u Państwa pacjentku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane jeszcze raz."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko, do widzenia."
+  }
+ ],
+ "est_seconds": 172.8,
+ "wall_s": 141.8,
+ "usage": {
+  "agent": {
+   "calls": 15,
+   "cost_usd": 0.034856,
+   "input_tokens": 204845,
+   "output_tokens": 13826
+  },
+  "caller": {
+   "calls": 11,
+   "cost_usd": 0.3629,
+   "input_tokens": 105323,
+   "output_tokens": 1710
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C042/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po czternastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8798,
+    "output_tokens": 141,
+    "cost_usd": 0.002294,
+    "latency_s": 3.048,
+    "api_s": 2.04
+   }
+  },
+  {
+   "key": "C042/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14",
+       "time_from": "14:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po 14:00."
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 641,
+    "cost_usd": 0.001931,
+    "latency_s": 6.407,
+    "api_s": 4.905
+   }
+  },
+  {
+   "key": "C042/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:15 i o 16:30, w Nowej Hucie, u lekarza Damiana Dobrzelaka. Który z tych terminów Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12832,
+    "output_tokens": 686,
+    "cost_usd": 0.002041,
+    "latency_s": 4.62,
+    "api_s": 3.663
+   }
+  },
+  {
+   "key": "C042/caller/1",
+   "raw": {
+    "say": "Dziękuję, ale to chyba nie ten dzień. Mnie chodzi o w przyszły poniedziałek po czternastej. Czy jest wtedy coś wolnego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9007,
+    "output_tokens": 378,
+    "cost_usd": 0.035689,
+    "latency_s": 3.945,
+    "api_s": 2.884
+   }
+  },
+  {
+   "key": "C042/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-21",
+       "date_to": "2026-12-21",
+       "time_from": "14:00"
+      }
+     }
+    ],
+    "say": "Przepraszam za pomyłkę. Chwileczkę, sprawdzam poniedziałek, 21 grudnia, po 14:00."
+   },
+   "usage": {
+    "input_tokens": 12988,
+    "output_tokens": 429,
+    "cost_usd": 0.001944,
+    "latency_s": 3.517,
+    "api_s": 2.457
+   }
+  },
+  {
+   "key": "C042/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 21 grudnia, mam wolny termin o 16:30, w Nowej Hucie, u lekarza Damiana Dobrzelaka. Czy ten termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13283,
+    "output_tokens": 716,
+    "cost_usd": 0.002146,
+    "latency_s": 5.173,
+    "api_s": 4.178
+   }
+  },
+  {
+   "key": "C042/caller/2",
+   "raw": {
+    "say": "Tak, 21 grudnia o szesnastej trzydzieści mi odpowiada. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9219,
+    "output_tokens": 112,
+    "cost_usd": 0.033878,
+    "latency_s": 2.215,
+    "api_s": 1.166
+   }
+  },
+  {
+   "key": "C042/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, mam termin w poniedziałek, 21 grudnia, o 16:30. Proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13401,
+    "output_tokens": 775,
+    "cost_usd": 0.002199,
+    "latency_s": 5.466,
+    "api_s": 4.451
+   }
+  },
+  {
+   "key": "C042/caller/3",
+   "raw": {
+    "say": "Tetiana Bilynynec, urodzona dwudziestego drugiego września tysiąc dziewięćset pięćdziesiątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9328,
+    "output_tokens": 124,
+    "cost_usd": 0.034434,
+    "latency_s": 2.243,
+    "api_s": 1.179
+   }
+  },
+  {
+   "key": "C042/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Stefiana Bilnynec",
+       "birth_date": "1950-09-22"
+      }
+     }
+    ],
+    "say": "Dziękuję, chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13496,
+    "output_tokens": 367,
+    "cost_usd": 0.002014,
+    "latency_s": 3.594,
+    "api_s": 2.415
+   }
+  },
+  {
+   "key": "C042/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie mogę znaleźć tych danych w systemie. Czy może Pani podyktować nazwisko literami, tak jak jest w dokumencie?"
+   },
+   "usage": {
+    "input_tokens": 13601,
+    "output_tokens": 799,
+    "cost_usd": 0.002251,
+    "latency_s": 5.72,
+    "api_s": 4.629
+   }
+  },
+  {
+   "key": "C042/caller/4",
+   "raw": {
+    "say": "Tak, oczywiście. Bilynynec, to jest B, I, L, Y, N, Y, N, E, C. A imię Tetiana: T, E, T, I, A, N, A.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9485,
+    "output_tokens": 137,
+    "cost_usd": 0.035192,
+    "latency_s": 2.192,
+    "api_s": 1.264
+   }
+  },
+  {
+   "key": "C042/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Czy dobrze rozumiem: imię Tetiana, nazwisko Bilynyne?"
+   },
+   "usage": {
+    "input_tokens": 13727,
+    "output_tokens": 1035,
+    "cost_usd": 0.002395,
+    "latency_s": 5.998,
+    "api_s": 5.205
+   }
+  },
+  {
+   "key": "C042/caller/5",
+   "raw": {
+    "say": "Nie, nie całkiem. Nazwisko kończy się na \"nec\", czyli B, I, L, Y, N, Y, N, E, C. Bilynynec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9604,
+    "output_tokens": 130,
+    "cost_usd": 0.035598,
+    "latency_s": 2.377,
+    "api_s": 1.275
+   }
+  },
+  {
+   "key": "C042/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Czy dobrze rozumiem: imię Tetiana, nazwisko Bilynynet?"
+   },
+   "usage": {
+    "input_tokens": 13831,
+    "output_tokens": 937,
+    "cost_usd": 0.002366,
+    "latency_s": 6.509,
+    "api_s": 4.987
+   }
+  },
+  {
+   "key": "C042/caller/6",
+   "raw": {
+    "say": "Nie, ostatnia litera to C, jak Celina. Nie T, tylko C. Bilynynec, na końcu E, C.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9716,
+    "output_tokens": 119,
+    "cost_usd": 0.035936,
+    "latency_s": 2.153,
+    "api_s": 1.217
+   }
+  },
+  {
+   "key": "C042/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, już rozumiem. Czy dobrze zapisuję: Tetiana Bilynynec, data urodzenia 22 września 1950?"
+   },
+   "usage": {
+    "input_tokens": 13926,
+    "output_tokens": 1247,
+    "cost_usd": 0.00254,
+    "latency_s": 7.295,
+    "api_s": 6.536
+   }
+  },
+  {
+   "key": "C042/caller/7",
+   "raw": {
+    "say": "Tak, zgadza się. Tetiana Bilynynec, dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9830,
+    "output_tokens": 184,
+    "cost_usd": 0.037041,
+    "latency_s": 2.614,
+    "api_s": 1.697
+   }
+  },
+  {
+   "key": "C042/agent/7/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie jestem pewna imienia i nazwiska. Czy może Pani podyktować imię literami?"
+   },
+   "usage": {
+    "input_tokens": 14022,
+    "output_tokens": 1351,
+    "cost_usd": 0.002612,
+    "latency_s": 8.046,
+    "api_s": 7.14
+   }
+  },
+  {
+   "key": "C042/caller/8",
+   "raw": {
+    "say": "Imię to Tetiana: T, E, T, I, A, N, A. Czyli Tetiana, przez i, na końcu A.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9940,
+    "output_tokens": 118,
+    "cost_usd": 0.036822,
+    "latency_s": 2.275,
+    "api_s": 1.193
+   }
+  },
+  {
+   "key": "C042/agent/8/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam za zamieszanie z nazwiskiem. Czy woli Pani rozmawiać po ukraińsku, żeby łatwiej było podać dane?"
+   },
+   "usage": {
+    "input_tokens": 14118,
+    "output_tokens": 1219,
+    "cost_usd": 0.002565,
+    "latency_s": 7.558,
+    "api_s": 6.72
+   }
+  },
+  {
+   "key": "C042/caller/9",
+   "raw": {
+    "say": "Nie, dziękuję, wolę po polsku. Nazwisko to Bilynynec, a imię Tetiana. Data urodzenia: dwudziesty drugi września tysiąc dziewięćset pięćdziesiątego. Jestem już u Państwa pacjentką.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 10058,
+    "output_tokens": 170,
+    "cost_usd": 0.037813,
+    "latency_s": 2.641,
+    "api_s": 1.477
+   }
+  },
+  {
+   "key": "C042/agent/9/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Tetiana Bilnynec",
+       "birth_date": "1950-09-22"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane jeszcze raz."
+   },
+   "usage": {
+    "input_tokens": 14263,
+    "output_tokens": 1002,
+    "cost_usd": 0.002485,
+    "latency_s": 6.115,
+    "api_s": 5.202
+   }
+  },
+  {
+   "key": "C042/agent/9/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00511",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 14367,
+    "output_tokens": 1152,
+    "cost_usd": 0.002581,
+    "latency_s": 7.023,
+    "api_s": 6.075
+   }
+  },
+  {
+   "key": "C042/agent/9/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14596,
+    "output_tokens": 1470,
+    "cost_usd": 0.002786,
+    "latency_s": 8.338,
+    "api_s": 7.529
+   }
+  },
+  {
+   "key": "C042/caller/10",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10338,
+    "output_tokens": 97,
+    "cost_usd": 0.038203,
+    "latency_s": 2.214,
+    "api_s": 1.171
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po czternastej.",
+   "heard": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po 14.00.",
+   "asr_s": 1.746,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 9.09,
+   "speaker": 0,
+   "tts_caller_s": 1.191
+  },
+  {
+   "turn": 1,
+   "said": "Dziękuję, ale to chyba nie ten dzień. Mnie chodzi o w przyszły poniedziałek po czternastej. Czy jest wtedy coś wolnego?",
+   "heard": "Dziękuję, ale to chyba nie ten dzień. Mnie chodzi o w przyszły poniedziałek po 14. Czy jest wtedy coś wolnego?",
+   "asr_s": 1.101,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 7.3,
+   "speaker": 0,
+   "tts_caller_s": 0.708
+  },
+  {
+   "turn": 2,
+   "said": "Tak, 21 grudnia o szesnastej trzydzieści mi odpowiada. Dziękuję.",
+   "heard": "Tak, 21 grudnia o 16.30 mi odpowiada. Dziękuję.",
+   "asr_s": 1.011,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.74,
+   "speaker": 0,
+   "tts_caller_s": 0.715
+  },
+  {
+   "turn": 3,
+   "said": "Tetiana Bilynynec, urodzona dwudziestego drugiego września tysiąc dziewięćset pięćdziesiątego roku.",
+   "heard": "Stefiana Bilnynec, urodzona 22 września 1950 roku.",
+   "asr_s": 1.034,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.97,
+   "speaker": 0,
+   "tts_caller_s": 0.619
+  },
+  {
+   "turn": 4,
+   "said": "Tak, oczywiście. Bilynynec, to jest B, I, L, Y, N, Y, N, E, C. A imię Tetiana: T, E, T, I, A, N, A.",
+   "heard": "Tak, oczywiście, bilny nec, to jest B, I, L, Y, N, Y, N, E, cała imię Pepiana, T, E, T, I, A, N, A.",
+   "asr_s": 1.18,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 12.78,
+   "speaker": 0,
+   "tts_caller_s": 0.649
+  },
+  {
+   "turn": 5,
+   "said": "Nie, nie całkiem. Nazwisko kończy się na \"nec\", czyli B, I, L, Y, N, Y, N, E, C. Bilynynec.",
+   "heard": "Nie, nie całkiem. Nazwisko kończy się na net, czyli B, I, L, Y, N, Y, N, E, cebilny net.",
+   "asr_s": 1.933,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 10.04,
+   "speaker": 0,
+   "tts_caller_s": 1.043
+  },
+  {
+   "turn": 6,
+   "said": "Nie, ostatnia litera to C, jak Celina. Nie T, tylko C. Bilynynec, na końcu E, C.",
+   "heard": "Nie, ostatnia litera to C, jak celina. Nie T, tylko cebilny net. Na końcu E, C.",
+   "asr_s": 1.104,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 7.08,
+   "speaker": 0,
+   "tts_caller_s": 0.666
+  },
+  {
+   "turn": 7,
+   "said": "Tak, zgadza się. Tetiana Bilynynec, dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty.",
+   "heard": "Tak, zgadza się. Pepiana Bilnynec, 22 września 1950.",
+   "asr_s": 1.05,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 6.56,
+   "speaker": 0,
+   "tts_caller_s": 0.573
+  },
+  {
+   "turn": 8,
+   "said": "Imię to Tetiana: T, E, T, I, A, N, A. Czyli Tetiana, przez i, na końcu A.",
+   "heard": "Imię to Tetiana, T-E-T-I-A-N, a czyli Tetiana, przewi, na końcu A.",
+   "asr_s": 1.241,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 7.26,
+   "speaker": 0,
+   "tts_caller_s": 0.667
+  },
+  {
+   "turn": 9,
+   "said": "Nie, dziękuję, wolę po polsku. Nazwisko to Bilynynec, a imię Tetiana. Data urodzenia: dwudziesty drugi września tysiąc dziewięćset pięćdziesiątego. Jestem już u Państwa pacjentką.",
+   "heard": "Nie, dziękuję, wolę po polsku. Nazwisko to Bilny Nec, a imię Pepiana. Data urodzenia, 22 września 1950. Jestem już u Państwa pacjentku.",
+   "asr_s": 1.163,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 12.8,
+   "speaker": 0,
+   "tts_caller_s": 0.626
+  },
+  {
+   "turn": 10,
+   "said": "Nie, dziękuję, to wszystko. Do widzenia.",
+   "heard": "Nie, dziękuję, to wszystko, do widzenia.",
+   "asr_s": 1.049,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.49,
+   "speaker": 0,
+   "tts_caller_s": 0.668
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.746,
+   "model_wall_s": 6.407,
+   "model_api_s": 4.905,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.632,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.101,
+   "model_wall_s": 3.517,
+   "model_api_s": 2.457,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.534,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.011,
+   "model_wall_s": 5.466,
+   "model_api_s": 4.451,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.579,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.034,
+   "model_wall_s": 3.594,
+   "model_api_s": 2.415,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.549,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 4,
+   "asr_s": 1.18,
+   "model_wall_s": 5.998,
+   "model_api_s": 5.205,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.523,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.933,
+   "model_wall_s": 6.509,
+   "model_api_s": 4.987,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.574,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.104,
+   "model_wall_s": 7.295,
+   "model_api_s": 6.536,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.527,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 7,
+   "asr_s": 1.05,
+   "model_wall_s": 8.046,
+   "model_api_s": 7.14,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.578,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 8,
+   "asr_s": 1.241,
+   "model_wall_s": 7.558,
+   "model_api_s": 6.72,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.576,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 9,
+   "asr_s": 1.163,
+   "model_wall_s": 6.115,
+   "model_api_s": 5.202,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.582,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

@@ -1,0 +1,574 @@
+{
+ "id": "C086",
+ "run": "calib-r3b-short",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać wizytę, proszę pani. Mam USG jamy brzusznej we wtorek, piętnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę odwołać wizytę. Najpierw proszę podać imię i nazwisko osoby, na którą jest zapisana wizyta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Maria Tyszelczyk. Tyszelczyk, przez te, zet, e, el, ce, zet, igrek, kaen."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę jeszcze podać datę urodzenia tej osoby.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Urodziłam się dziesiątego września, tysiąc dziewięćset czterdziestego piątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Maria Tyszelczyk",
+    "birth_date": "1945-09-10"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już sprawdzam wizyty.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A00174",
+      "start": "2026-12-08T12:45",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Józef Hulanik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A01669",
+      "start": "2026-12-08T13:30",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A03763",
+      "start": "2026-12-14T08:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "AX018",
+      "start": "2026-12-15T10:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A04539",
+      "start": "2026-12-16T18:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A00448",
+      "start": "2026-12-22T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 14 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Mario, znalazłam wizytę. USG jamy brzusznej, wtorek, 15 grudnia, o 10:40, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mam ją odwołać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę. Proszę ją odwołać."
+  },
+  {
+   "type": "agent",
+   "text": "Pani Mario, zanim odwołam, proszę o potwierdzenie: USG jamy brzusznej, u lekarz Marty Kramińskiej, wtorek, 15 grudnia, o 10:40, Jasnolas Wrocław Śródmieście. Czy mam ją odwołać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę odwołać. Potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, odwołuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX018",
+    "reason": "Patient requested cancellation by phone"
+   },
+   "result": {
+    "appointment_id": "AX018",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Pani Mario, wizyta USG jamy brzusznej we wtorek, 15 grudnia, została odwołana. Nie ma żadnej opłaty. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX018",
+   "patient_id": "P0248",
+   "slot_id": "S08511",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0248",
+   "appointment_id": "AX018",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T10:40",
+   "send_at": "2026-12-08T10:40"
+  },
+  {
+   "patient_id": "P0248",
+   "appointment_id": "AX018",
+   "kind": "cancellation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T10:40",
+   "send_at": "2026-12-08T10:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0248"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX018."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać wizytę, proszę pani. Mam USG jamy brzusznej we wtorek, piętnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę odwołać wizytę. Najpierw proszę podać imię i nazwisko osoby, na którą jest zapisana wizyta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. [NAME], przez te, zet, e, el, ce, zet, igrek, kaen."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę jeszcze podać datę urodzenia tej osoby."
+  },
+  {
+   "who": "caller",
+   "text": "Urodziłam się dziesiątego września, tysiąc dziewięćset czterdziestego piątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już sprawdzam wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Mario, znalazłam wizytę. USG jamy brzusznej, wtorek, 15 grudnia, o 10:40, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mam ją odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę. Proszę ją odwołać."
+  },
+  {
+   "who": "agent",
+   "text": "Pani Mario, zanim odwołam, proszę o potwierdzenie: USG jamy brzusznej, u lekarz Marty Kramińskiej, wtorek, 15 grudnia, o 10:40, Jasnolas Wrocław Śródmieście. Czy mam ją odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę odwołać. Potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, odwołuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Pani Mario, wizyta USG jamy brzusznej we wtorek, 15 grudnia, została odwołana. Nie ma żadnej opłaty. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc. Do widzenia."
+  }
+ ],
+ "est_seconds": 86.4,
+ "wall_s": 45.1,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.016822,
+   "input_tokens": 106127,
+   "output_tokens": 3687
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.171172,
+   "input_tokens": 54583,
+   "output_tokens": 664
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C086/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym odwołać wizytę, proszę pani. Mam USG jamy brzusznej we wtorek, piętnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8751,
+    "output_tokens": 132,
+    "cost_usd": 0.002199,
+    "latency_s": 2.457,
+    "api_s": 1.358
+   }
+  },
+  {
+   "key": "C086/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę odwołać wizytę. Najpierw proszę podać imię i nazwisko osoby, na którą jest zapisana wizyta."
+   },
+   "usage": {
+    "input_tokens": 12420,
+    "output_tokens": 377,
+    "cost_usd": 0.00255,
+    "latency_s": 3.918,
+    "api_s": 2.899
+   }
+  },
+  {
+   "key": "C086/caller/1",
+   "raw": {
+    "say": "Maria Tyszelczyk. Tyszelczyk, przez te, zet, e, el, ce, zet, igrek, kaen.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8881,
+    "output_tokens": 120,
+    "cost_usd": 0.032789,
+    "latency_s": 2.503,
+    "api_s": 1.387
+   }
+  },
+  {
+   "key": "C086/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę jeszcze podać datę urodzenia tej osoby."
+   },
+   "usage": {
+    "input_tokens": 12535,
+    "output_tokens": 300,
+    "cost_usd": 0.001782,
+    "latency_s": 3.224,
+    "api_s": 2.161
+   }
+  },
+  {
+   "key": "C086/caller/2",
+   "raw": {
+    "say": "Urodziłam się dziesiątego września, tysiąc dziewięćset czterdziestego piątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8974,
+    "output_tokens": 112,
+    "cost_usd": 0.033081,
+    "latency_s": 2.149,
+    "api_s": 1.167
+   }
+  },
+  {
+   "key": "C086/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Maria Tyszelczyk",
+       "birth_date": "1945-09-10"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 12617,
+    "output_tokens": 384,
+    "cost_usd": 0.00184,
+    "latency_s": 3.262,
+    "api_s": 2.256
+   }
+  },
+  {
+   "key": "C086/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, już sprawdzam wizyty."
+   },
+   "usage": {
+    "input_tokens": 12714,
+    "output_tokens": 210,
+    "cost_usd": 0.001773,
+    "latency_s": 2.658,
+    "api_s": 1.674
+   }
+  },
+  {
+   "key": "C086/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Mario, znalazłam wizytę. USG jamy brzusznej, wtorek, 15 grudnia, o 10:40, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mam ją odwołać?"
+   },
+   "usage": {
+    "input_tokens": 13763,
+    "output_tokens": 816,
+    "cost_usd": 0.002286,
+    "latency_s": 5.242,
+    "api_s": 4.205
+   }
+  },
+  {
+   "key": "C086/caller/3",
+   "raw": {
+    "say": "Tak, proszę. Proszę ją odwołać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9187,
+    "output_tokens": 93,
+    "cost_usd": 0.033743,
+    "latency_s": 2.099,
+    "api_s": 1.183
+   }
+  },
+  {
+   "key": "C086/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Pani Mario, zanim odwołam, proszę o potwierdzenie: USG jamy brzusznej, u lekarz Marty Kramińskiej, wtorek, 15 grudnia, o 10:40, Jasnolas Wrocław Śródmieście. Czy mam ją odwołać?"
+   },
+   "usage": {
+    "input_tokens": 13896,
+    "output_tokens": 727,
+    "cost_usd": 0.002268,
+    "latency_s": 5.128,
+    "api_s": 4.148
+   }
+  },
+  {
+   "key": "C086/caller/4",
+   "raw": {
+    "say": "Tak, proszę odwołać. Potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9325,
+    "output_tokens": 94,
+    "cost_usd": 0.034305,
+    "latency_s": 1.999,
+    "api_s": 1.075
+   }
+  },
+  {
+   "key": "C086/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX018",
+       "reason": "Patient requested cancellation by phone"
+      }
+     }
+    ],
+    "say": "Chwileczkę, odwołuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14032,
+    "output_tokens": 363,
+    "cost_usd": 0.002113,
+    "latency_s": 3.919,
+    "api_s": 2.871
+   }
+  },
+  {
+   "key": "C086/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Pani Mario, wizyta USG jamy brzusznej we wtorek, 15 grudnia, została odwołana. Nie ma żadnej opłaty. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14150,
+    "output_tokens": 510,
+    "cost_usd": 0.00221,
+    "latency_s": 4.366,
+    "api_s": 3.22
+   }
+  },
+  {
+   "key": "C086/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9465,
+    "output_tokens": 113,
+    "cost_usd": 0.035055,
+    "latency_s": 2.161,
+    "api_s": 1.183
+   }
+  }
+ ]
+}

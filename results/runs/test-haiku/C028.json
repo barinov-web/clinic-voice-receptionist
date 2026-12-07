@@ -1,0 +1,518 @@
+{
+ "id": "C028",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do okulisty w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do okulisty w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06678",
+      "start": "2026-12-11T11:40",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06682",
+      "start": "2026-12-11T13:00",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Jutro, w piątek, 11 grudnia, mam wolne godziny o 11:40 albo o 13:00, u doktor Haliny Brzeminowskiej na Starym Mieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę 11:40."
+  },
+  {
+   "type": "agent",
+   "text": "Piątek, 11 grudnia, o 11:40, u doktor Haliny Brzeminowskiej, Jasnolas Kraków Stare Miasto. Czy mam to Pani zarezerwować?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zanim zarezerwuję wizytę, proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Joanna Ostrynik, czwartego stycznia dwa tysiące pierwszego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Joanna Ostrynik",
+    "birth_date": "2001-01-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06678",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06678",
+    "start": "2026-12-11T11:40",
+    "weekday": "Friday",
+    "relative_day": "tomorrow",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zarezerwowana: piątek, 11 grudnia, o 11:40, u doktor Haliny Brzeminowskiej, ul. Wrzosowego Wzgórza 7, Kraków. Czy mogę w czymś jeszcze pomóc, Pani Joanno?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0006",
+   "slot_id": "S06678"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0006",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-10T09:02"
+  },
+  {
+   "patient_id": "P0006",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-10T09:02"
+  },
+  {
+   "patient_id": "P0006",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-11T08:40"
+  },
+  {
+   "patient_id": "P0006",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-11T08:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0006"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ophthalmologist 2026-12-11 11:40, dr n. med. Halina Brzeminowska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do okulisty w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do okulisty w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Jutro, w piątek, 11 grudnia, mam wolne godziny o 11:40 albo o 13:00, u doktor Haliny Brzeminowskiej na Starym Mieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę 11:40."
+  },
+  {
+   "who": "agent",
+   "text": "Piątek, 11 grudnia, o 11:40, u doktor Haliny Brzeminowskiej, Jasnolas Kraków Stare Miasto. Czy mam to Pani zarezerwować?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zanim zarezerwuję wizytę, proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], czwartego stycznia dwa tysiące pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zarezerwowana: piątek, 11 grudnia, o 11:40, u doktor Haliny Brzeminowskiej, ul. Wrzosowego Wzgórza 7, Kraków. Czy mogę w czymś jeszcze pomóc, Pani Joanno?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "est_seconds": 67.2,
+ "wall_s": 47.0,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015542,
+   "input_tokens": 105559,
+   "output_tokens": 4601
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.165276,
+   "input_tokens": 45244,
+   "output_tokens": 468
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C028/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do okulisty w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8787,
+    "output_tokens": 104,
+    "cost_usd": 0.032112,
+    "latency_s": 2.12,
+    "api_s": 1.054
+   }
+  },
+  {
+   "key": "C028/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do okulisty w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12369,
+    "output_tokens": 600,
+    "cost_usd": 0.002651,
+    "latency_s": 4.781,
+    "api_s": 3.65
+   }
+  },
+  {
+   "key": "C028/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Jutro, w piątek, 11 grudnia, mam wolne godziny o 11:40 albo o 13:00, u doktor Haliny Brzeminowskiej na Starym Mieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13003,
+    "output_tokens": 1127,
+    "cost_usd": 0.002294,
+    "latency_s": 7.108,
+    "api_s": 5.926
+   }
+  },
+  {
+   "key": "C028/caller/1",
+   "raw": {
+    "say": "Poproszę 11:40.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8954,
+    "output_tokens": 84,
+    "cost_usd": 0.03258,
+    "latency_s": 2.1,
+    "api_s": 1.016
+   }
+  },
+  {
+   "key": "C028/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Piątek, 11 grudnia, o 11:40, u doktor Haliny Brzeminowskiej, Jasnolas Kraków Stare Miasto. Czy mam to Pani zarezerwować?"
+   },
+   "usage": {
+    "input_tokens": 13104,
+    "output_tokens": 699,
+    "cost_usd": 0.0021,
+    "latency_s": 5.18,
+    "api_s": 3.858
+   }
+  },
+  {
+   "key": "C028/caller/2",
+   "raw": {
+    "say": "Tak, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9051,
+    "output_tokens": 83,
+    "cost_usd": 0.032958,
+    "latency_s": 2.096,
+    "api_s": 1.048
+   }
+  },
+  {
+   "key": "C028/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zanim zarezerwuję wizytę, proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13197,
+    "output_tokens": 539,
+    "cost_usd": 0.002038,
+    "latency_s": 4.551,
+    "api_s": 3.382
+   }
+  },
+  {
+   "key": "C028/caller/3",
+   "raw": {
+    "say": "Joanna Ostrynik, czwartego stycznia dwa tysiące pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9119,
+    "output_tokens": 106,
+    "cost_usd": 0.03346,
+    "latency_s": 2.651,
+    "api_s": 1.101
+   }
+  },
+  {
+   "key": "C028/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Joanna Ostrynik",
+       "birth_date": "2001-01-04"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 26865,
+    "output_tokens": 445,
+    "cost_usd": 0.002201,
+    "latency_s": 4.835,
+    "api_s": 3.464
+   }
+  },
+  {
+   "key": "C028/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06678",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13386,
+    "output_tokens": 421,
+    "cost_usd": 0.002017,
+    "latency_s": 3.831,
+    "api_s": 2.904
+   }
+  },
+  {
+   "key": "C028/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zarezerwowana: piątek, 11 grudnia, o 11:40, u doktor Haliny Brzeminowskiej, ul. Wrzosowego Wzgórza 7, Kraków. Czy mogę w czymś jeszcze pomóc, Pani Joanno?"
+   },
+   "usage": {
+    "input_tokens": 13635,
+    "output_tokens": 770,
+    "cost_usd": 0.002241,
+    "latency_s": 5.166,
+    "api_s": 3.927
+   }
+  },
+  {
+   "key": "C028/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9333,
+    "output_tokens": 91,
+    "cost_usd": 0.034166,
+    "latency_s": 2.576,
+    "api_s": 1.082
+   }
+  }
+ ]
+}

@@ -1,0 +1,1050 @@
+{
+ "id": "C031",
+ "run": "loop-test",
+ "story": "new_patient_phone",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хотіла б записатися до терапевта в Кракові на четвер або татницю, 10 чи 11 грудня, зранку.",
+   "said": "Добрий день! Я хотіла б записатися до терапевта в Кракові, на четвер або п'ятницю, десятого чи одинадцятого грудня, зранку."
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю вільні місця до терапевта в Кракові.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-11",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01642",
+      "start": "2026-12-11T08:15",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01655",
+      "start": "2026-12-11T11:30",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Є вільний час у п'ятницю, 11 грудня, о 8:15, у лікаря Henryk Nowielec, Jasnolas Kraków Nowa Huta, вулиця Jaworowego Stoku 2. Чи підходить вам цей час?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, татниця, 11 грудня о 8.15 мені підходить. Дякую.",
+   "said": "Так, п'ятниця, одинадцяте грудня о восьмій п'ятнадцять мені підходить. Дякую."
+  },
+  {
+   "type": "agent",
+   "text": "Чудово, записую на п'ятницю, 11 грудня, о 8:15. Назвіть, будь ласка, ваше ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Оксана Кривонюк",
+   "said": "Оксана Кривонюк."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, Оксано. Будь ласка, назвіть вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "4 березня 2000.",
+   "said": "Четвертого березня дві тисячі."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, зараз перевірю вашу картку, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Оксана Кривонюк",
+    "birth_date": "2000-03-04"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, Оксано. Чи це ваш перший візит до нашої клініки?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, це мій перший візит до вашої клініки."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Для першого візиту мені потрібен ваш номер телефону. Будь ласка, назвіть його.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "999-355-550. Ні, перепрошую, 558.",
+   "said": "Дев'ять дев'ять дев'ять, три п'ять п'ять, п'ять п'ять нуль. Ні, перепрошую, п'ять п'ять вісім."
+  },
+  {
+   "type": "system",
+   "text": "Not spoken: numbers not from the caller, a tool result or the knowledge base (5, 5, 5, 5). Rephrase without it."
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, я не встигла записати номер повністю. Продиктуйте, будь ласка, номер телефону ще раз, повільно, по одній цифрі.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Добре. 999355558",
+   "said": "Добре. Дев'ять, дев'ять, дев'ять, три, п'ять, п'ять, п'ять, п'ять, вісім."
+  },
+  {
+   "type": "system",
+   "text": "Not spoken: numbers not from the caller, a tool result or the knowledge base (5, 5, 5, 5). Rephrase without it."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Номер починається на дев'ять, дев'ять, дев'ять, три, а закінчується на вісім. Це правильно?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, усе правильна.",
+   "said": "Так, усе правильно."
+  },
+  {
+   "type": "agent",
+   "text": "Перепрошую, повторю номер повністю: дев'ять, дев'ять, дев'ять, три, п'ять, п'ять, п'ять, п'ять, вісім. Це правильно?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, це перо все правило.",
+   "said": "Так, тепер усе правильно."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, зараз оформлю вашу картку пацієнта, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Оксана",
+    "last_name": "Кривонюк",
+    "birth_date": "2000-03-04",
+    "phone": "999355558"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Записую вас, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01642",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01642",
+    "start": "2026-12-11T08:15",
+    "weekday": "Friday",
+    "relative_day": "in 2 days",
+    "specialty": "internist",
+    "doctor": "lek. Henryk Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Оксано, вас записано на п'ятницю, 11 грудня, на 8:15, до лікаря Henryk Nowielec, Jasnolas Kraków Nowa Huta, вулиця Jaworowego Stoku 2. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення.",
+   "said": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "2000-03-04"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S01642"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:15",
+   "send_at": "2026-12-09T18:31"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:15",
+   "send_at": "2026-12-11T05:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Оксана",
+   "last_name": "Кривонюк",
+   "birth_date": "2000-03-04",
+   "phone": "999355558"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked internist 2026-12-11 08:15, lek. Henryk Nowielec, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хотіла б записатися до терапевта в Кракові на четвер або татницю, 10 чи 11 грудня, зранку."
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю вільні місця до терапевта в Кракові."
+  },
+  {
+   "who": "agent",
+   "text": "Є вільний час у п'ятницю, 11 грудня, о 8:15, у лікаря Henryk Nowielec, Jasnolas Kraków Nowa Huta, вулиця Jaworowego Stoku 2. Чи підходить вам цей час?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, татниця, 11 грудня о 8.15 мені підходить. Дякую."
+  },
+  {
+   "who": "agent",
+   "text": "Чудово, записую на п'ятницю, 11 грудня, о 8:15. Назвіть, будь ласка, ваше ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]"
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, Оксано. Будь ласка, назвіть вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "4 березня 2000."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, зараз перевірю вашу картку, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, Оксано. Чи це ваш перший візит до нашої клініки?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, це мій перший візит до вашої клініки."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Для першого візиту мені потрібен ваш номер телефону. Будь ласка, назвіть його."
+  },
+  {
+   "who": "caller",
+   "text": "[PHONE]. Ні, перепрошую, 558."
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, я не встигла записати номер повністю. Продиктуйте, будь ласка, номер телефону ще раз, повільно, по одній цифрі."
+  },
+  {
+   "who": "caller",
+   "text": "Добре. [PHONE]"
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Номер починається на дев'ять, дев'ять, дев'ять, три, а закінчується на вісім. Це правильно?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, усе правильна."
+  },
+  {
+   "who": "agent",
+   "text": "Перепрошую, повторю номер повністю: дев'ять, дев'ять, дев'ять, три, п'ять, п'ять, п'ять, п'ять, вісім. Це правильно?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, це перо все правило."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, зараз оформлю вашу картку пацієнта, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Записую вас, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Оксано, вас записано на п'ятницю, 11 грудня, на 8:15, до лікаря Henryk Nowielec, Jasnolas Kraków Nowa Huta, вулиця Jaworowego Stoku 2. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення."
+  }
+ ],
+ "est_seconds": 124.0,
+ "wall_s": 140.4,
+ "usage": {
+  "agent": {
+   "calls": 15,
+   "cost_usd": 0.033239,
+   "input_tokens": 199652,
+   "output_tokens": 12772
+  },
+  "caller": {
+   "calls": 10,
+   "cost_usd": 0.315358,
+   "input_tokens": 94092,
+   "output_tokens": 1372
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C031/caller/0",
+   "raw": {
+    "say": "Добрий день! Я хотіла б записатися до терапевта в Кракові, на четвер або п'ятницю, десятого чи одинадцятого грудня, зранку.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8884,
+    "output_tokens": 132,
+    "cost_usd": 0.002212,
+    "latency_s": 2.866,
+    "api_s": 1.465
+   }
+  },
+  {
+   "key": "C031/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-11",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Зараз перевірю вільні місця до терапевта в Кракові."
+   },
+   "usage": {
+    "input_tokens": 12396,
+    "output_tokens": 574,
+    "cost_usd": 0.001894,
+    "latency_s": 4.635,
+    "api_s": 3.296
+   }
+  },
+  {
+   "key": "C031/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Є вільний час у п'ятницю, 11 грудня, о 8:15, у лікаря Henryk Nowielec, Jasnolas Kraków Nowa Huta, вулиця Jaworowego Stoku 2. Чи підходить вам цей час?"
+   },
+   "usage": {
+    "input_tokens": 12839,
+    "output_tokens": 845,
+    "cost_usd": 0.002119,
+    "latency_s": 5.338,
+    "api_s": 4.442
+   }
+  },
+  {
+   "key": "C031/caller/1",
+   "raw": {
+    "say": "Так, п'ятниця, одинадцяте грудня о восьмій п'ятнадцять мені підходить. Дякую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9082,
+    "output_tokens": 117,
+    "cost_usd": 0.033044,
+    "latency_s": 2.241,
+    "api_s": 1.185
+   }
+  },
+  {
+   "key": "C031/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Чудово, записую на п'ятницю, 11 грудня, о 8:15. Назвіть, будь ласка, ваше ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 12971,
+    "output_tokens": 523,
+    "cost_usd": 0.001984,
+    "latency_s": 5.665,
+    "api_s": 3.377
+   }
+  },
+  {
+   "key": "C031/caller/2",
+   "raw": {
+    "say": "Оксана Кривонюк.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9194,
+    "output_tokens": 85,
+    "cost_usd": 0.033172,
+    "latency_s": 1.899,
+    "api_s": 1.056
+   }
+  },
+  {
+   "key": "C031/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, Оксано. Будь ласка, назвіть вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 13047,
+    "output_tokens": 485,
+    "cost_usd": 0.00198,
+    "latency_s": 5.269,
+    "api_s": 3.089
+   }
+  },
+  {
+   "key": "C031/caller/3",
+   "raw": {
+    "say": "Четвертого березня дві тисячі.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9250,
+    "output_tokens": 88,
+    "cost_usd": 0.033426,
+    "latency_s": 2.18,
+    "api_s": 1.022
+   }
+  },
+  {
+   "key": "C031/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Оксана Кривонюк",
+       "birth_date": "2000-03-04"
+      }
+     }
+    ],
+    "say": "Дякую, зараз перевірю вашу картку, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 13098,
+    "output_tokens": 392,
+    "cost_usd": 0.001944,
+    "latency_s": 4.404,
+    "api_s": 2.411
+   }
+  },
+  {
+   "key": "C031/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, Оксано. Чи це ваш перший візит до нашої клініки?"
+   },
+   "usage": {
+    "input_tokens": 13200,
+    "output_tokens": 706,
+    "cost_usd": 0.002121,
+    "latency_s": 4.962,
+    "api_s": 3.992
+   }
+  },
+  {
+   "key": "C031/caller/4",
+   "raw": {
+    "say": "Так, це мій перший візит до вашої клініки.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9346,
+    "output_tokens": 92,
+    "cost_usd": 0.03385,
+    "latency_s": 1.991,
+    "api_s": 0.996
+   }
+  },
+  {
+   "key": "C031/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Для першого візиту мені потрібен ваш номер телефону. Будь ласка, назвіть його."
+   },
+   "usage": {
+    "input_tokens": 13260,
+    "output_tokens": 556,
+    "cost_usd": 0.002058,
+    "latency_s": 4.583,
+    "api_s": 3.136
+   }
+  },
+  {
+   "key": "C031/caller/5",
+   "raw": {
+    "say": "Дев'ять дев'ять дев'ять, три п'ять п'ять, п'ять п'ять нуль. Ні, перепрошую, п'ять п'ять вісім.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9420,
+    "output_tokens": 135,
+    "cost_usd": 0.034576,
+    "latency_s": 2.136,
+    "api_s": 1.216
+   }
+  },
+  {
+   "key": "C031/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Перевірю номер: 9, 9, 9, 3, 5, 5, 5, 5, 8. Це правильно?"
+   },
+   "usage": {
+    "input_tokens": 13333,
+    "output_tokens": 1054,
+    "cost_usd": 0.002322,
+    "latency_s": 6.665,
+    "api_s": 5.413
+   }
+  },
+  {
+   "key": "C031/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, я не встигла записати номер повністю. Продиктуйте, будь ласка, номер телефону ще раз, повільно, по одній цифрі."
+   },
+   "usage": {
+    "input_tokens": 13391,
+    "output_tokens": 638,
+    "cost_usd": 0.002125,
+    "latency_s": 4.912,
+    "api_s": 3.846
+   }
+  },
+  {
+   "key": "C031/caller/6",
+   "raw": {
+    "say": "Добре. Дев'ять, дев'ять, дев'ять, три, п'ять, п'ять, п'ять, п'ять, вісім.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9552,
+    "output_tokens": 123,
+    "cost_usd": 0.034984,
+    "latency_s": 2.623,
+    "api_s": 1.57
+   }
+  },
+  {
+   "key": "C031/agent/6/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Повторю номер по одній цифрі: 9, 9, 9, 3, 5, 5, 5, 5, 8. Це правильно?"
+   },
+   "usage": {
+    "input_tokens": 13467,
+    "output_tokens": 1279,
+    "cost_usd": 0.002461,
+    "latency_s": 7.165,
+    "api_s": 6.398
+   }
+  },
+  {
+   "key": "C031/agent/6/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Номер починається на дев'ять, дев'ять, дев'ять, три, а закінчується на вісім. Це правильно?"
+   },
+   "usage": {
+    "input_tokens": 13525,
+    "output_tokens": 1590,
+    "cost_usd": 0.002628,
+    "latency_s": 9.079,
+    "api_s": 8.262
+   }
+  },
+  {
+   "key": "C031/caller/7",
+   "raw": {
+    "say": "Так, усе правильно.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9664,
+    "output_tokens": 225,
+    "cost_usd": 0.036452,
+    "latency_s": 2.903,
+    "api_s": 1.83
+   }
+  },
+  {
+   "key": "C031/agent/7/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перепрошую, повторю номер повністю: дев'ять, дев'ять, дев'ять, три, п'ять, п'ять, п'ять, п'ять, вісім. Це правильно?"
+   },
+   "usage": {
+    "input_tokens": 13594,
+    "output_tokens": 1174,
+    "cost_usd": 0.002434,
+    "latency_s": 7.037,
+    "api_s": 6.193
+   }
+  },
+  {
+   "key": "C031/caller/8",
+   "raw": {
+    "say": "Так, тепер усе правильно.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9755,
+    "output_tokens": 272,
+    "cost_usd": 0.037286,
+    "latency_s": 3.189,
+    "api_s": 2.045
+   }
+  },
+  {
+   "key": "C031/agent/8/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Оксана",
+       "last_name": "Кривонюк",
+       "birth_date": "2000-03-04",
+       "phone": "999355558"
+      }
+     }
+    ],
+    "say": "Дякую, зараз оформлю вашу картку пацієнта, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 13683,
+    "output_tokens": 1013,
+    "cost_usd": 0.002371,
+    "latency_s": 6.403,
+    "api_s": 5.436
+   }
+  },
+  {
+   "key": "C031/agent/8/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01642",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Записую вас, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 13810,
+    "output_tokens": 1005,
+    "cost_usd": 0.002393,
+    "latency_s": 5.965,
+    "api_s": 5.229
+   }
+  },
+  {
+   "key": "C031/agent/8/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Оксано, вас записано на п'ятницю, 11 грудня, на 8:15, до лікаря Henryk Nowielec, Jasnolas Kraków Nowa Huta, вулиця Jaworowego Stoku 2. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 14038,
+    "output_tokens": 938,
+    "cost_usd": 0.002405,
+    "latency_s": 5.792,
+    "api_s": 4.977
+   }
+  },
+  {
+   "key": "C031/caller/9",
+   "raw": {
+    "say": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9945,
+    "output_tokens": 103,
+    "cost_usd": 0.036356,
+    "latency_s": 2.226,
+    "api_s": 1.179
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Добрий день! Я хотіла б записатися до терапевта в Кракові, на четвер або п'ятницю, десятого чи одинадцятого грудня, зранку.",
+   "heard": "Добрий день. Я хотіла б записатися до терапевта в Кракові на четвер або татницю, 10 чи 11 грудня, зранку.",
+   "asr_s": 2.433,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 9.8,
+   "speaker": 0,
+   "tts_caller_s": 0.851
+  },
+  {
+   "turn": 1,
+   "said": "Так, п'ятниця, одинадцяте грудня о восьмій п'ятнадцять мені підходить. Дякую.",
+   "heard": "Так, татниця, 11 грудня о 8.15 мені підходить. Дякую.",
+   "asr_s": 2.719,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 6.38,
+   "speaker": 0,
+   "tts_caller_s": 2.119
+  },
+  {
+   "turn": 2,
+   "said": "Оксана Кривонюк.",
+   "heard": "Оксана Кривонюк",
+   "asr_s": 1.574,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 1.51,
+   "speaker": 0,
+   "tts_caller_s": 0.66
+  },
+  {
+   "turn": 3,
+   "said": "Четвертого березня дві тисячі.",
+   "heard": "4 березня 2000.",
+   "asr_s": 2.496,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 2.41,
+   "speaker": 0,
+   "tts_caller_s": 0.742
+  },
+  {
+   "turn": 4,
+   "said": "Так, це мій перший візит до вашої клініки.",
+   "heard": "Так, це мій перший візит до вашої клініки.",
+   "asr_s": 2.526,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 3.32,
+   "speaker": 0,
+   "tts_caller_s": 0.76
+  },
+  {
+   "turn": 5,
+   "said": "Дев'ять дев'ять дев'ять, три п'ять п'ять, п'ять п'ять нуль. Ні, перепрошую, п'ять п'ять вісім.",
+   "heard": "999-355-550. Ні, перепрошую, 558.",
+   "asr_s": 1.149,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 7.74,
+   "speaker": 0,
+   "tts_caller_s": 0.728
+  },
+  {
+   "turn": 6,
+   "said": "Добре. Дев'ять, дев'ять, дев'ять, три, п'ять, п'ять, п'ять, п'ять, вісім.",
+   "heard": "Добре. 999355558",
+   "asr_s": 1.015,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 7.26,
+   "speaker": 0,
+   "tts_caller_s": 0.693
+  },
+  {
+   "turn": 7,
+   "said": "Так, усе правильно.",
+   "heard": "Так, усе правильна.",
+   "asr_s": 1.047,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 1.71,
+   "speaker": 0,
+   "tts_caller_s": 0.916
+  },
+  {
+   "turn": 8,
+   "said": "Так, тепер усе правильно.",
+   "heard": "Так, це перо все правило.",
+   "asr_s": 1.07,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 2.11,
+   "speaker": 0,
+   "tts_caller_s": 0.565
+  },
+  {
+   "turn": 9,
+   "said": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення!",
+   "heard": "Ні, дякую, більше нічого не треба. Гарного дня, до побачення.",
+   "asr_s": 1.819,
+   "hint": "uk",
+   "voice_lang": "uk",
+   "detected": "uk",
+   "audio_s": 5.65,
+   "speaker": 0,
+   "tts_caller_s": 1.021
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 2.433,
+   "model_wall_s": 4.635,
+   "model_api_s": 3.296,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.755,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 1,
+   "asr_s": 2.719,
+   "model_wall_s": 5.665,
+   "model_api_s": 3.377,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.09,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.574,
+   "model_wall_s": 5.269,
+   "model_api_s": 3.089,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.923,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 2.496,
+   "model_wall_s": 4.404,
+   "model_api_s": 2.411,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.815,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 4,
+   "asr_s": 2.526,
+   "model_wall_s": 4.583,
+   "model_api_s": 3.136,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.021,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.149,
+   "model_wall_s": 11.577,
+   "model_api_s": 9.259,
+   "model_steps": 2,
+   "tts_first_sentence_s": 0.768,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.015,
+   "model_wall_s": 16.244,
+   "model_api_s": 14.66,
+   "model_steps": 2,
+   "tts_first_sentence_s": 0.742,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 7,
+   "asr_s": 1.047,
+   "model_wall_s": 7.037,
+   "model_api_s": 6.193,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.799,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 8,
+   "asr_s": 1.07,
+   "model_wall_s": 6.403,
+   "model_api_s": 5.436,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.141,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

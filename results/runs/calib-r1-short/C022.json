@@ -1,0 +1,652 @@
+{
+ "id": "C022",
+ "run": "calib-r1-short",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Ja govoriu po-russki, ничего? Mne nuzhno zapisatsia k laryngologu, w Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, ничего, помогу записаться к ЛОР-врачу во Вроцлаве. Визит для вас или для другого человека?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Для меня, для себя. Я уже пациентка у вас."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, помогу найти время. Назовите, пожалуйста, ваши фамилию, имя и дату рождения.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Natalia Krywonuk. Data rozhdeniya: dwadtsat chetvertogo oktyabrya dve tysyachi tretyego goda."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю вашу карту.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Natalia Krywonuk",
+    "birth_date": "2003-10-24"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, вы найдены в нашей базе. Сейчас проверю свободное время у ЛОР-врача во Вроцлаве.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07021",
+      "start": "2026-12-10T17:00",
+      "weekday": "Thursday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07024",
+      "start": "2026-12-10T18:00",
+      "weekday": "Thursday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07047",
+      "start": "2026-12-15T08:40",
+      "weekday": "Tuesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Есть два варианта у ЛОР-врача, доктора Петра Бжеминьского, во Вроцлаве, на Старом Мясте: сегодня, четверг, 10 декабря, в 17:00, или вторник, 15 декабря, в 8:40. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Oba warianta mne ne podkhodyat. Mne nuzhno v sredu shestnadtsatogo ili v chetverg semnadtsatogo dekabrya, posle trinadtsati chasov. Est' takoe vremya?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободное время после 13:00.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-17",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07063",
+      "start": "2026-12-16T13:00",
+      "weekday": "Wednesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07072",
+      "start": "2026-12-16T16:00",
+      "weekday": "Wednesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07078",
+      "start": "2026-12-16T18:00",
+      "weekday": "Wednesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "В среду, 16 декабря, есть время в 13:00 и в 16:00, доктор Бжеминьский, Старое Място. В четверг, 17 декабря, после 13:00 свободных визитов нет. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Srеda w trinadtsat' chasov podkhodit. Zapishite menia, pozhalujsta, na sredu shestnadtsatogo, na trinadtsat' nol'-nol'."
+  },
+  {
+   "type": "agent",
+   "text": "Записать вас в среду, 16 декабря, на 13:00, к ЛОР-врачу, доктору Бжеминьскому, в клинику Jasnolas на Старом Мясте? Подтверждаете?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Da, podtverzhdaju. Spasibo."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, записываю вас.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07063",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07063",
+    "start": "2026-12-16T13:00",
+    "weekday": "Wednesday",
+    "specialty": "ent",
+    "doctor": "lek. Piotr Brzemiński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, вы записаны к ЛОР-врачу, доктору Бжеминьскому, в среду, 16 декабря, на 13:00. Клиника Jasnolas Wrocław Stare Miasto, ulica Zielonych Klonów 14. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nyet, bol'she nichego. Spasibo bol'shoje, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0225",
+   "slot_id": "S07063"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0225"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked ent 2026-12-16 13:00, lek. Piotr Brzemiński, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Ja govoriu po-russki, ничего? Mne nuzhno zapisatsia k laryngologu, w Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, ничего, помогу записаться к ЛОР-врачу во Вроцлаве. Визит для вас или для другого человека?"
+  },
+  {
+   "who": "caller",
+   "text": "Для меня, для себя. Я уже пациентка у вас."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, помогу найти время. Назовите, пожалуйста, ваши фамилию, имя и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Data rozhdeniya: dwadtsat chetvertogo oktyabrya dve tysyachi tretyego goda."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю вашу карту."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, вы найдены в нашей базе. Сейчас проверю свободное время у ЛОР-врача во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Есть два варианта у ЛОР-врача, доктора Петра Бжеминьского, во Вроцлаве, на Старом Мясте: сегодня, четверг, 10 декабря, в 17:00, или вторник, 15 декабря, в 8:40. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Oba warianta mne ne podkhodyat. Mne nuzhno v sredu shestnadtsatogo ili v chetverg semnadtsatogo dekabrya, posle trinadtsati chasov. Est' takoe vremya?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободное время после 13:00."
+  },
+  {
+   "who": "agent",
+   "text": "В среду, 16 декабря, есть время в 13:00 и в 16:00, доктор Бжеминьский, Старое Място. В четверг, 17 декабря, после 13:00 свободных визитов нет. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Srеda w trinadtsat' chasov podkhodit. Zapishite menia, pozhalujsta, na sredu shestnadtsatogo, na trinadtsat' nol'-nol'."
+  },
+  {
+   "who": "agent",
+   "text": "Записать вас в среду, 16 декабря, на 13:00, к ЛОР-врачу, доктору Бжеминьскому, в клинику Jasnolas на Старом Мясте? Подтверждаете?"
+  },
+  {
+   "who": "caller",
+   "text": "Da, podtverzhdaju. Spasibo."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, записываю вас."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, вы записаны к ЛОР-врачу, доктору Бжеминьскому, в среду, 16 декабря, на 13:00. Клиника Jasnolas Wrocław Stare Miasto, ulica Zielonych Klonów 14. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Nyet, bol'she nichego. Spasibo bol'shoje, do widzenia!"
+  }
+ ],
+ "est_seconds": 119.2,
+ "wall_s": 64.4,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.020759,
+   "input_tokens": 131390,
+   "output_tokens": 5485
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.243044,
+   "input_tokens": 64914,
+   "output_tokens": 843
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C022/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Ja govoriu po-russki, ничего? Mne nuzhno zapisatsia k laryngologu, w Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8812,
+    "output_tokens": 128,
+    "cost_usd": 0.036524,
+    "latency_s": 4.9,
+    "api_s": 3.458
+   }
+  },
+  {
+   "key": "C022/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно, ничего, помогу записаться к ЛОР-врачу во Вроцлаве. Визит для вас или для другого человека?"
+   },
+   "usage": {
+    "input_tokens": 12159,
+    "output_tokens": 585,
+    "cost_usd": 0.001898,
+    "latency_s": 4.59,
+    "api_s": 3.545
+   }
+  },
+  {
+   "key": "C022/caller/1",
+   "raw": {
+    "say": "Для меня, для себя. Я уже пациентка у вас.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8929,
+    "output_tokens": 95,
+    "cost_usd": 0.032493,
+    "latency_s": 2.109,
+    "api_s": 1.17
+   }
+  },
+  {
+   "key": "C022/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, помогу найти время. Назовите, пожалуйста, ваши фамилию, имя и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12240,
+    "output_tokens": 330,
+    "cost_usd": 0.001787,
+    "latency_s": 3.582,
+    "api_s": 2.399
+   }
+  },
+  {
+   "key": "C022/caller/2",
+   "raw": {
+    "say": "Natalia Krywonuk. Data rozhdeniya: dwadtsat chetvertogo oktyabrya dve tysyachi tretyego goda.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9008,
+    "output_tokens": 127,
+    "cost_usd": 0.033129,
+    "latency_s": 2.469,
+    "api_s": 1.578
+   }
+  },
+  {
+   "key": "C022/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Natalia Krywonuk",
+       "birth_date": "2003-10-24"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю вашу карту."
+   },
+   "usage": {
+    "input_tokens": 12348,
+    "output_tokens": 475,
+    "cost_usd": 0.001881,
+    "latency_s": 4.046,
+    "api_s": 2.915
+   }
+  },
+  {
+   "key": "C022/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Спасибо, вы найдены в нашей базе. Сейчас проверю свободное время у ЛОР-врача во Вроцлаве."
+   },
+   "usage": {
+    "input_tokens": 12444,
+    "output_tokens": 516,
+    "cost_usd": 0.001921,
+    "latency_s": 3.905,
+    "api_s": 2.945
+   }
+  },
+  {
+   "key": "C022/agent/2/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Есть два варианта у ЛОР-врача, доктора Петра Бжеминьского, во Вроцлаве, на Старом Мясте: сегодня, четверг, 10 декабря, в 17:00, или вторник, 15 декабря, в 8:40. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13015,
+    "output_tokens": 790,
+    "cost_usd": 0.002172,
+    "latency_s": 5.639,
+    "api_s": 4.475
+   }
+  },
+  {
+   "key": "C022/caller/3",
+   "raw": {
+    "say": "Oba warianta mne ne podkhodyat. Mne nuzhno v sredu shestnadtsatogo ili v chetverg semnadtsatogo dekabrya, posle trinadtsati chasov. Est' takoe vremya?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9265,
+    "output_tokens": 155,
+    "cost_usd": 0.034437,
+    "latency_s": 4.665,
+    "api_s": 3.278
+   }
+  },
+  {
+   "key": "C022/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-17",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободное время после 13:00."
+   },
+   "usage": {
+    "input_tokens": 13210,
+    "output_tokens": 430,
+    "cost_usd": 0.002031,
+    "latency_s": 4.096,
+    "api_s": 2.963
+   }
+  },
+  {
+   "key": "C022/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "В среду, 16 декабря, есть время в 13:00 и в 16:00, доктор Бжеминьский, Старое Място. В четверг, 17 декабря, после 13:00 свободных визитов нет. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13766,
+    "output_tokens": 616,
+    "cost_usd": 0.002235,
+    "latency_s": 4.424,
+    "api_s": 3.416
+   }
+  },
+  {
+   "key": "C022/caller/4",
+   "raw": {
+    "say": "Srеda w trinadtsat' chasov podkhodit. Zapishite menia, pozhalujsta, na sredu shestnadtsatogo, na trinadtsat' nol'-nol'.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9477,
+    "output_tokens": 141,
+    "cost_usd": 0.035145,
+    "latency_s": 2.627,
+    "api_s": 1.594
+   }
+  },
+  {
+   "key": "C022/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Записать вас в среду, 16 декабря, на 13:00, к ЛОР-врачу, доктору Бжеминьскому, в клинику Jasnolas на Старом Мясте? Подтверждаете?"
+   },
+   "usage": {
+    "input_tokens": 13929,
+    "output_tokens": 847,
+    "cost_usd": 0.002383,
+    "latency_s": 5.1,
+    "api_s": 4.192
+   }
+  },
+  {
+   "key": "C022/caller/5",
+   "raw": {
+    "say": "Da, podtverzhdaju. Spasibo.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9632,
+    "output_tokens": 92,
+    "cost_usd": 0.035275,
+    "latency_s": 2.18,
+    "api_s": 1.193
+   }
+  },
+  {
+   "key": "C022/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07063",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, записываю вас."
+   },
+   "usage": {
+    "input_tokens": 14032,
+    "output_tokens": 340,
+    "cost_usd": 0.00215,
+    "latency_s": 3.132,
+    "api_s": 2.102
+   }
+  },
+  {
+   "key": "C022/agent/5/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, вы записаны к ЛОР-врачу, доктору Бжеминьскому, в среду, 16 декабря, на 13:00. Клиника Jasnolas Wrocław Stare Miasto, ulica Zielonych Klonów 14. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 14247,
+    "output_tokens": 556,
+    "cost_usd": 0.002301,
+    "latency_s": 4.664,
+    "api_s": 3.488
+   }
+  },
+  {
+   "key": "C022/caller/6",
+   "raw": {
+    "say": "Nyet, bol'she nichego. Spasibo bol'shoje, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9791,
+    "output_tokens": 105,
+    "cost_usd": 0.036041,
+    "latency_s": 2.242,
+    "api_s": 1.215
+   }
+  }
+ ]
+}

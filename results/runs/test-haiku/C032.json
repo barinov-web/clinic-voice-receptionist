@@ -1,0 +1,211 @@
+{
+ "id": "C032",
+ "run": "test-haiku",
+ "story": "new_patient_phone",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi! I'd like to book an appointment with a dermatologist in Wrocław, please. It would be my first visit to your clinic."
+  },
+  {
+   "type": "agent",
+   "text": "Of course, I can help you book a dermatologist in Wrocław. First, may I have your full name and date of birth, please?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Sure. I'm Emma Pembrose, and my date of birth is 18 December 2002."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment please, I'm checking our records.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Emma Pembrose",
+    "birth_date": "2002-12-18"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Emma, I can see you are new to our clinic. May I have a phone number where we can reach you?",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi! I'd like to book an appointment with a dermatologist in Wrocław, please. It would be my first visit to your clinic."
+  },
+  {
+   "who": "agent",
+   "text": "Of course, I can help you book a dermatologist in Wrocław. First, may I have your full name and date of birth, please?"
+  },
+  {
+   "who": "caller",
+   "text": "Sure. I'm Emma Pembrose, and my date of birth is 18 December 2002."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment please, I'm checking our records."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Emma, I can see you are new to our clinic. May I have a phone number where we can reach you?"
+  }
+ ],
+ "est_seconds": 50.8,
+ "wall_s": 17.5,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006193,
+   "input_tokens": 37384,
+   "output_tokens": 1154
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.064772,
+   "input_tokens": 17859,
+   "output_tokens": 222
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C032/caller/0",
+   "raw": {
+    "say": "Hi! I'd like to book an appointment with a dermatologist in Wrocław, please. It would be my first visit to your clinic.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8881,
+    "output_tokens": 117,
+    "cost_usd": 0.032252,
+    "latency_s": 2.615,
+    "api_s": 1.415
+   }
+  },
+  {
+   "key": "C032/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course, I can help you book a dermatologist in Wrocław. First, may I have your full name and date of birth, please?"
+   },
+   "usage": {
+    "input_tokens": 12376,
+    "output_tokens": 510,
+    "cost_usd": 0.002608,
+    "latency_s": 4.454,
+    "api_s": 3.351
+   }
+  },
+  {
+   "key": "C032/caller/1",
+   "raw": {
+    "say": "Sure. I'm Emma Pembrose, and my date of birth is 18 December 2002.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8978,
+    "output_tokens": 105,
+    "cost_usd": 0.03252,
+    "latency_s": 2.867,
+    "api_s": 1.714
+   }
+  },
+  {
+   "key": "C032/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Emma Pembrose",
+       "birth_date": "2002-12-18"
+      }
+     }
+    ],
+    "say": "Thank you, one moment please, I'm checking our records."
+   },
+   "usage": {
+    "input_tokens": 12458,
+    "output_tokens": 317,
+    "cost_usd": 0.001781,
+    "latency_s": 3.413,
+    "api_s": 2.159
+   }
+  },
+  {
+   "key": "C032/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Thank you, Emma, I can see you are new to our clinic. May I have a phone number where we can reach you?"
+   },
+   "usage": {
+    "input_tokens": 12550,
+    "output_tokens": 327,
+    "cost_usd": 0.001804,
+    "latency_s": 4.109,
+    "api_s": 2.262
+   }
+  }
+ ]
+}

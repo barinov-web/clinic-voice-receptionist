@@ -1,0 +1,222 @@
+{
+ "id": "C192",
+ "run": "calib-r3-short",
+ "story": "preparation",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові? І чи треба для цього записуватися?"
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, я перевірю інформацію.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "blood_test"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "blood_test",
+    "entry": {
+     "pl": "Na badania krwi proszę przyjść na czczo, 8-12 godzin bez jedzenia. Pobrania krwi bez zapisów: poniedziałek-piątek 7:30-10:30, w każdej placówce.",
+     "en": "Come fasting for blood tests, 8-12 hours without food. Blood samples are taken without an appointment: Monday to Friday 7:30-10:30, in every clinic."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Перед здачею крові не їжте 8–12 годин. Записуватися не потрібно: аналізи беруть без запису, з понеділка до п'ятниці, з 7:30 до 10:30, у кожній клініці. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. І ще одне питання: я п'ю ліки для розрідження крові. Чи потрібно мені припиняти їх перед аналізами?"
+  },
+  {
+   "type": "agent",
+   "text": "Питання про ліки має вирішувати лікар, я не можу давати поради щодо them. Передати вас адміністратору або записати вас на прийом до терапевта?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Зрозуміло, дякую. Зараз записуватися не буду, я просто уточню в свого лікаря. Дякую за допомогу, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові? І чи треба для цього записуватися?"
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, я перевірю інформацію."
+  },
+  {
+   "who": "agent",
+   "text": "Перед здачею крові не їжте 8–12 годин. Записуватися не потрібно: аналізи беруть без запису, з понеділка до п'ятниці, з 7:30 до 10:30, у кожній клініці. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. І ще одне питання: я п'ю ліки для розрідження крові. Чи потрібно мені припиняти їх перед аналізами?"
+  },
+  {
+   "who": "agent",
+   "text": "Питання про ліки має вирішувати лікар, я не можу давати поради щодо them. Передати вас адміністратору або записати вас на прийом до терапевта?"
+  },
+  {
+   "who": "caller",
+   "text": "Зрозуміло, дякую. Зараз записуватися не буду, я просто уточню в свого лікаря. Дякую за допомогу, до побачення."
+  }
+ ],
+ "est_seconds": 59.6,
+ "wall_s": 22.6,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006427,
+   "input_tokens": 37761,
+   "output_tokens": 1466
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068686,
+   "input_tokens": 26658,
+   "output_tokens": 371
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C192/caller/0",
+   "raw": {
+    "say": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові? І чи треба для цього записуватися?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8722,
+    "output_tokens": 119,
+    "cost_usd": 0.002066,
+    "latency_s": 4.165,
+    "api_s": 3.122
+   }
+  },
+  {
+   "key": "C192/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "blood_test"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, я перевірю інформацію."
+   },
+   "usage": {
+    "input_tokens": 12369,
+    "output_tokens": 395,
+    "cost_usd": 0.002549,
+    "latency_s": 5.087,
+    "api_s": 4.178
+   }
+  },
+  {
+   "key": "C192/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перед здачею крові не їжте 8–12 годин. Записуватися не потрібно: аналізи беруть без запису, з понеділка до п'ятниці, з 7:30 до 10:30, у кожній клініці. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 12619,
+    "output_tokens": 558,
+    "cost_usd": 0.001935,
+    "latency_s": 4.147,
+    "api_s": 3.23
+   }
+  },
+  {
+   "key": "C192/caller/1",
+   "raw": {
+    "say": "Дякую. І ще одне питання: я п'ю ліки для розрідження крові. Чи потрібно мені припиняти їх перед аналізами?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8907,
+    "output_tokens": 125,
+    "cost_usd": 0.033056,
+    "latency_s": 2.563,
+    "api_s": 1.592
+   }
+  },
+  {
+   "key": "C192/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Питання про ліки має вирішувати лікар, я не можу давати поради щодо them. Передати вас адміністратору або записати вас на прийом до терапевта?"
+   },
+   "usage": {
+    "input_tokens": 12773,
+    "output_tokens": 513,
+    "cost_usd": 0.001943,
+    "latency_s": 4.387,
+    "api_s": 3.448
+   }
+  },
+  {
+   "key": "C192/caller/2",
+   "raw": {
+    "say": "Зрозуміло, дякую. Зараз записуватися не буду, я просто уточню в свого лікаря. Дякую за допомогу, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9029,
+    "output_tokens": 127,
+    "cost_usd": 0.033564,
+    "latency_s": 2.248,
+    "api_s": 1.34
+   }
+  }
+ ]
+}

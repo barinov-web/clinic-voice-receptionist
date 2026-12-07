@@ -1,0 +1,174 @@
+{
+ "id": "C187",
+ "run": "test-sonnet",
+ "story": "price_unknown",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałam zapytać, ile u państwa kosztuje USG tarczycy?"
+  },
+  {
+   "type": "agent",
+   "text": "Niestety nie mam w cenniku ceny USG tarczycy. Mogę podać cenę USG jamy brzusznej albo połączyć z recepcją. Co Pani woli?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Oj, szkoda. A tak mniej więcej, orientacyjnie, ile to może kosztować? Chociaż w przybliżeniu."
+  },
+  {
+   "type": "agent",
+   "text": "Niestety nie podam nawet orientacyjnej ceny, bo nie mam jej w cenniku. Połączyć Panią z recepcją?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "No trudno, rozumiem. Nie, dziękuję, nie trzeba łączyć. Zadzwonię może kiedy indziej. Dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałam zapytać, ile u państwa kosztuje USG tarczycy?"
+  },
+  {
+   "who": "agent",
+   "text": "Niestety nie mam w cenniku ceny USG tarczycy. Mogę podać cenę USG jamy brzusznej albo połączyć z recepcją. Co Pani woli?"
+  },
+  {
+   "who": "caller",
+   "text": "Oj, szkoda. A tak mniej więcej, orientacyjnie, ile to może kosztować? Chociaż w przybliżeniu."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety nie podam nawet orientacyjnej ceny, bo nie mam jej w cenniku. Połączyć Panią z recepcją?"
+  },
+  {
+   "who": "caller",
+   "text": "No trudno, rozumiem. Nie, dziękuję, nie trzeba łączyć. Zadzwonię może kiedy indziej. Dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "est_seconds": 46.0,
+ "wall_s": 20.1,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.086075,
+   "input_tokens": 24888,
+   "output_tokens": 701
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068147,
+   "input_tokens": 26493,
+   "output_tokens": 375
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C187/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałam zapytać, ile u państwa kosztuje USG tarczycy?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8715,
+    "output_tokens": 111,
+    "cost_usd": 0.001985,
+    "latency_s": 3.118,
+    "api_s": 1.217
+   }
+  },
+  {
+   "key": "C187/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety nie mam w cenniku ceny USG tarczycy. Mogę podać cenę USG jamy brzusznej albo połączyć z recepcją. Co Pani woli?"
+   },
+   "usage": {
+    "input_tokens": 12381,
+    "output_tokens": 450,
+    "cost_usd": 0.051508,
+    "latency_s": 5.5,
+    "api_s": 4.172
+   }
+  },
+  {
+   "key": "C187/caller/1",
+   "raw": {
+    "say": "Oj, szkoda. A tak mniej więcej, orientacyjnie, ile to może kosztować? Chociaż w przybliżeniu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8831,
+    "output_tokens": 124,
+    "cost_usd": 0.032769,
+    "latency_s": 3.564,
+    "api_s": 1.455
+   }
+  },
+  {
+   "key": "C187/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety nie podam nawet orientacyjnej ceny, bo nie mam jej w cenniku. Połączyć Panią z recepcją?"
+   },
+   "usage": {
+    "input_tokens": 12507,
+    "output_tokens": 251,
+    "cost_usd": 0.034567,
+    "latency_s": 3.401,
+    "api_s": 2.145
+   }
+  },
+  {
+   "key": "C187/caller/2",
+   "raw": {
+    "say": "No trudno, rozumiem. Nie, dziękuję, nie trzeba łączyć. Zadzwonię może kiedy indziej. Dziękuję za pomoc, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8947,
+    "output_tokens": 140,
+    "cost_usd": 0.033393,
+    "latency_s": 4.558,
+    "api_s": 1.887
+   }
+  }
+ ]
+}

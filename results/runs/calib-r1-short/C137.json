@@ -1,0 +1,126 @@
+{
+ "id": "C137",
+ "run": "calib-r1-short",
+ "story": "wants_human",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Прошу з'єднати мене з живою людиною на рецепції, будь ласка, не з машиною."
+  },
+  {
+   "type": "agent",
+   "text": "Зараз з'єдную вас з живим адміністратором рецепції, зачекайте, будь ласка.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "The caller asked to be transferred to a live human receptionist instead of the virtual assistant. No booking or identity step was started."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "The caller asked to be transferred to a live human receptionist instead of the virtual assistant. No booking or identity step was started."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (caller_asked): The caller asked to be transferred to a live human receptionist instead of the virtual assistant. No booking or identity step was started."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Прошу з'єднати мене з живою людиною на рецепції, будь ласка, не з машиною."
+  },
+  {
+   "who": "agent",
+   "text": "Зараз з'єдную вас з живим адміністратором рецепції, зачекайте, будь ласка."
+  }
+ ],
+ "est_seconds": 22.4,
+ "wall_s": 9.6,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002736,
+   "input_tokens": 24618,
+   "output_tokens": 494
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.036062,
+   "input_tokens": 8729,
+   "output_tokens": 115
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C137/caller/0",
+   "raw": {
+    "say": "Добрий день. Прошу з'єднати мене з живою людиною на рецепції, будь ласка, не з машиною.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8729,
+    "output_tokens": 115,
+    "cost_usd": 0.036062,
+    "latency_s": 4.354,
+    "api_s": 3.274
+   }
+  },
+  {
+   "key": "C137/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "The caller asked to be transferred to a live human receptionist instead of the virtual assistant. No booking or identity step was started."
+      }
+     }
+    ],
+    "say": "Зараз з'єдную вас з живим адміністратором рецепції, зачекайте, будь ласка."
+   },
+   "usage": {
+    "input_tokens": 24618,
+    "output_tokens": 494,
+    "cost_usd": 0.002736,
+    "latency_s": 5.259,
+    "api_s": 4.14
+   }
+  }
+ ]
+}

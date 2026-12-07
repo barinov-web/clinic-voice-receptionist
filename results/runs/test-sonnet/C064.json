@@ -1,0 +1,730 @@
+{
+ "id": "C064",
+ "run": "test-sonnet",
+ "story": "reschedule",
+ "lang": "ru",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Я хотел бы перенести визит к окулисту. Он у меня в понедельник, четырнадцатого декабря, но я не смогу прийти."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, помогу перенести визит. Назовите, пожалуйста, ваше имя, фамилию и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Mykoła Łuhowynec. Родился второго октября тысяча девятьсот сорок шестого года."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Mykoła Łuhowynec",
+    "birth_date": "1946-10-02"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, смотрю ваши визиты.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A06387",
+      "start": "2026-12-14T15:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "AX004",
+      "start": "2026-12-14T17:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A04797",
+      "start": "2026-12-14T17:40",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A06566",
+      "start": "2026-12-16T12:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A03469",
+      "start": "2026-12-18T13:00",
+      "weekday": "Friday",
+      "relative_day": "in 10 days",
+      "specialty": "gynecologist",
+      "doctor": "dr n. med. Marta Nawojewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A01432",
+      "start": "2026-12-21T09:30",
+      "weekday": "Monday",
+      "relative_day": "in 13 days",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A04987",
+      "start": "2026-12-21T10:20",
+      "weekday": "Monday",
+      "relative_day": "in 13 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Agnieszka Pękalak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A03835",
+      "start": "2026-12-21T13:20",
+      "weekday": "Monday",
+      "relative_day": "in 13 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Нашла визит к окулисту в понедельник, 14 декабря, в 17:20. На какой день или время хотите перенести?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Я хотел бы перенести визит в Краков, в любую клинику Jasnolas там. Между вторником пятнадцатого и субботой девятнадцатого декабря, во второй половине дня, после тринадцати."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, ищу свободное время в Кракове.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-19",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S06609",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S06720",
+      "start": "2026-12-18T13:40",
+      "weekday": "Friday",
+      "relative_day": "in 10 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшие: вторник, 15 декабря, в 14:20 или в 17:40, доктор Петр Едлиник, клиника Краков Подгуже. Какое время подойдёт?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Первое время подойдёт, во вторник в четырнадцать двадцать. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Перенести визит к окулисту на вторник, 15 декабря, в 14:20, к доктору Петру Едлинику, в клинику Краков Подгуже, ул. Липовых Садув 19. Подтверждаете?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, переношу.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX004",
+    "new_slot_id": "S06599"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06599",
+    "start": "2026-12-15T14:20",
+    "weekday": "Tuesday",
+    "relative_day": "in 7 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Piotr Jedlinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków",
+    "moved_from": "AX004",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, визит перенесён на вторник, 15 декабря, в 14:20, в клинику Краков Подгуже. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0438",
+   "slot_id": "S06599"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX004",
+   "new_appointment_id": "AV001",
+   "patient_id": "P0438",
+   "from_slot": "S06590",
+   "to_slot": "S06599",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0438",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-08T10:15"
+  },
+  {
+   "patient_id": "P0438",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-13T14:20"
+  },
+  {
+   "patient_id": "P0438",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-15T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0438"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "ru",
+  "lines": [
+   "Booked ophthalmologist 2026-12-15 14:20, dr n. med. Piotr Jedlinik, Jasnolas Kraków Podgórze.",
+   "Moved visit AX004 to 2026-12-15 14:20, dr n. med. Piotr Jedlinik."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Я хотел бы перенести визит к окулисту. Он у меня в понедельник, четырнадцатого декабря, но я не смогу прийти."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, помогу перенести визит. Назовите, пожалуйста, ваше имя, фамилию и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Родился второго октября тысяча девятьсот сорок шестого года."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, смотрю ваши визиты."
+  },
+  {
+   "who": "agent",
+   "text": "Нашла визит к окулисту в понедельник, 14 декабря, в 17:20. На какой день или время хотите перенести?"
+  },
+  {
+   "who": "caller",
+   "text": "Я хотел бы перенести визит в Краков, в любую клинику Jasnolas там. Между вторником пятнадцатого и субботой девятнадцатого декабря, во второй половине дня, после тринадцати."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, ищу свободное время в Кракове."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшие: вторник, 15 декабря, в 14:20 или в 17:40, доктор Петр Едлиник, клиника Краков Подгуже. Какое время подойдёт?"
+  },
+  {
+   "who": "caller",
+   "text": "Первое время подойдёт, во вторник в четырнадцать двадцать. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Перенести визит к окулисту на вторник, 15 декабря, в 14:20, к доктору Петру Едлинику, в клинику Краков Подгуже, ул. Липовых Садув 19. Подтверждаете?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, переношу."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, визит перенесён на вторник, 15 декабря, в 14:20, в клинику Краков Подгуже. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "est_seconds": 94.0,
+ "wall_s": 71.6,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.383426,
+   "input_tokens": 152297,
+   "output_tokens": 2454
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.171488,
+   "input_tokens": 54993,
+   "output_tokens": 693
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C064/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Я хотел бы перенести визит к окулисту. Он у меня в понедельник, четырнадцатого декабря, но я не смогу прийти.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8820,
+    "output_tokens": 132,
+    "cost_usd": 0.002206,
+    "latency_s": 4.838,
+    "api_s": 2.166
+   }
+  },
+  {
+   "key": "C064/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, помогу перенести визит. Назовите, пожалуйста, ваше имя, фамилию и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12399,
+    "output_tokens": 182,
+    "cost_usd": 0.0489,
+    "latency_s": 3.114,
+    "api_s": 2.058
+   }
+  },
+  {
+   "key": "C064/caller/1",
+   "raw": {
+    "say": "Mykoła Łuhowynec. Родился второго октября тысяча девятьсот сорок шестого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8938,
+    "output_tokens": 111,
+    "cost_usd": 0.032658,
+    "latency_s": 8.489,
+    "api_s": 7.443
+   }
+  },
+  {
+   "key": "C064/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Mykoła Łuhowynec",
+       "birth_date": "1946-10-02"
+      }
+     }
+    ],
+    "say": "Минутку, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12493,
+    "output_tokens": 212,
+    "cost_usd": 0.034132,
+    "latency_s": 5.877,
+    "api_s": 4.295
+   }
+  },
+  {
+   "key": "C064/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Минутку, смотрю ваши визиты."
+   },
+   "usage": {
+    "input_tokens": 25263,
+    "output_tokens": 288,
+    "cost_usd": 0.036899,
+    "latency_s": 7.753,
+    "api_s": 6.95
+   }
+  },
+  {
+   "key": "C064/agent/1/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Нашла визит к окулисту в понедельник, 14 декабря, в 17:20. На какой день или время хотите перенести?"
+   },
+   "usage": {
+    "input_tokens": 13983,
+    "output_tokens": 322,
+    "cost_usd": 0.041192,
+    "latency_s": 4.888,
+    "api_s": 2.835
+   }
+  },
+  {
+   "key": "C064/caller/2",
+   "raw": {
+    "say": "Я хотел бы перенести визит в Краков, в любую клинику Jasnolas там. Между вторником пятнадцатого и субботой девятнадцатого декабря, во второй половине дня, после тринадцати.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9082,
+    "output_tokens": 147,
+    "cost_usd": 0.033594,
+    "latency_s": 2.537,
+    "api_s": 1.356
+   }
+  },
+  {
+   "key": "C064/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "say": "Минутку, ищу свободное время в Кракове.",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-19",
+       "time_from": "13:00"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 28423,
+    "output_tokens": 407,
+    "cost_usd": 0.044769,
+    "latency_s": 5.082,
+    "api_s": 3.159
+   }
+  },
+  {
+   "key": "C064/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшие: вторник, 15 декабря, в 14:20 или в 17:40, доктор Петр Едлиник, клиника Краков Подгуже. Какое время подойдёт?"
+   },
+   "usage": {
+    "input_tokens": 14731,
+    "output_tokens": 314,
+    "cost_usd": 0.044104,
+    "latency_s": 5.27,
+    "api_s": 2.667
+   }
+  },
+  {
+   "key": "C064/caller/3",
+   "raw": {
+    "say": "Первое время подойдёт, во вторник в четырнадцать двадцать. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9265,
+    "output_tokens": 107,
+    "cost_usd": 0.033926,
+    "latency_s": 3.201,
+    "api_s": 1.119
+   }
+  },
+  {
+   "key": "C064/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Перенести визит к окулисту на вторник, 15 декабря, в 14:20, к доктору Петру Едлинику, в клинику Краков Подгуже, ул. Липовых Садув 19. Подтверждаете?"
+   },
+   "usage": {
+    "input_tokens": 14842,
+    "output_tokens": 374,
+    "cost_usd": 0.045148,
+    "latency_s": 4.452,
+    "api_s": 3.058
+   }
+  },
+  {
+   "key": "C064/caller/4",
+   "raw": {
+    "say": "Да, подтверждаю. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9390,
+    "output_tokens": 91,
+    "cost_usd": 0.034266,
+    "latency_s": 4.234,
+    "api_s": 1.209
+   }
+  },
+  {
+   "key": "C064/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX004",
+       "new_slot_id": "S06599"
+      }
+     }
+    ],
+    "say": "Минутку, переношу."
+   },
+   "usage": {
+    "input_tokens": 14948,
+    "output_tokens": 202,
+    "cost_usd": 0.043852,
+    "latency_s": 4.214,
+    "api_s": 2.042
+   }
+  },
+  {
+   "key": "C064/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, визит перенесён на вторник, 15 декабря, в 14:20, в клинику Краков Подгуже. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 15215,
+    "output_tokens": 153,
+    "cost_usd": 0.04443,
+    "latency_s": 5.267,
+    "api_s": 1.799
+   }
+  },
+  {
+   "key": "C064/caller/5",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Dziękuję bardzo, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9498,
+    "output_tokens": 105,
+    "cost_usd": 0.034838,
+    "latency_s": 2.402,
+    "api_s": 1.157
+   }
+  }
+ ]
+}

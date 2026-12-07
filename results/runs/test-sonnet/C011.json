@@ -1,0 +1,511 @@
+{
+ "id": "C011",
+ "run": "test-sonnet",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Я хотел бы записаться к дерматологу во Вроцлаве, в любую клинику. Если можно, между четвергом семнадцатого и понедельником двадцать первого декабря, после часа дня."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-21",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05572",
+      "start": "2026-12-17T14:00",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S05865",
+      "start": "2026-12-17T15:40",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S05586",
+      "start": "2026-12-17T18:40",
+      "weekday": "Thursday",
+      "relative_day": "in 6 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшие: четверг, 17 декабря, в 14:00 в Ягодно, или в 15:40 в Кшиках. Какой подойдёт?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Хорошо, мне подходит четверг, семнадцатого, в четырнадцать ноль-ноль в Ягодно. Беру."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо. Назовите, пожалуйста, ваше полное имя и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, конечно. Меня зовут Дмитро Кривонюк, родился двадцать третьего января тысяча девятьсот пятьдесят второго года."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, минутку, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Дмитро Кривонюк",
+    "birth_date": "1952-01-23"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Записываю: четверг, 17 декабря, в 14:00, врач Ренata Краминик, клиника в Ягодно. Подтверждаете?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю. Всё верно, dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, записываю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05572",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05572",
+    "start": "2026-12-17T14:00",
+    "weekday": "Thursday",
+    "relative_day": "in 6 days",
+    "specialty": "dermatologist",
+    "doctor": "lek. Renata Kraminik",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-JA",
+    "clinic": "Jasnolas Wrocław Jagodno",
+    "address": "ul. Brzozowych Alej 5, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, вы записаны к дерматологу на четверг, 17 декабря, в 14:00, клиника в Ягодно. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję, до свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0648",
+   "slot_id": "S05572"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0648",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T14:00",
+   "send_at": "2026-12-11T12:28"
+  },
+  {
+   "patient_id": "P0648",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T14:00",
+   "send_at": "2026-12-15T14:00"
+  },
+  {
+   "patient_id": "P0648",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T14:00",
+   "send_at": "2026-12-17T11:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0648"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked dermatologist 2026-12-17 14:00, lek. Renata Kraminik, Jasnolas Wrocław Jagodno."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Я хотел бы записаться к дерматологу во Вроцлаве, в любую клинику. Если можно, между четвергом семнадцатого и понедельником двадцать первого декабря, после часа дня."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшие: четверг, 17 декабря, в 14:00 в Ягодно, или в 15:40 в Кшиках. Какой подойдёт?"
+  },
+  {
+   "who": "caller",
+   "text": "Хорошо, мне подходит четверг, семнадцатого, в четырнадцать ноль-ноль в Ягодно. Беру."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо. Назовите, пожалуйста, ваше полное имя и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Да, конечно. Меня зовут Дмитро Кривонюк, родился двадцать третьего января тысяча девятьсот пятьдесят второго года."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, минутку, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Записываю: четверг, 17 декабря, в 14:00, врач Ренata Краминик, клиника в Ягодно. Подтверждаете?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю. Всё верно, dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, записываю."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, вы записаны к дерматологу на четверг, 17 декабря, в 14:00, клиника в Ягодно. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję, до свидания."
+  }
+ ],
+ "est_seconds": 71.6,
+ "wall_s": 70.5,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.278135,
+   "input_tokens": 105265,
+   "output_tokens": 1799
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.136652,
+   "input_tokens": 45393,
+   "output_tokens": 596
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C011/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Я хотел бы записаться к дерматологу во Вроцлаве, в любую клинику. Если можно, между четвергом семнадцатого и понедельником двадцать первого декабря, после часа дня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8803,
+    "output_tokens": 151,
+    "cost_usd": 0.002394,
+    "latency_s": 6.077,
+    "api_s": 1.424
+   }
+  },
+  {
+   "key": "C011/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-21",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Минутку, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12383,
+    "output_tokens": 251,
+    "cost_usd": 0.049526,
+    "latency_s": 6.827,
+    "api_s": 2.905
+   }
+  },
+  {
+   "key": "C011/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшие: четверг, 17 декабря, в 14:00 в Ягодно, или в 15:40 в Кшиках. Какой подойдёт?"
+   },
+   "usage": {
+    "input_tokens": 12983,
+    "output_tokens": 273,
+    "cost_usd": 0.036839,
+    "latency_s": 5.597,
+    "api_s": 2.545
+   }
+  },
+  {
+   "key": "C011/caller/1",
+   "raw": {
+    "say": "Хорошо, мне подходит четверг, семнадцатого, в четырнадцать ноль-ноль в Ягодно. Беру.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8971,
+    "output_tokens": 121,
+    "cost_usd": 0.032956,
+    "latency_s": 5.208,
+    "api_s": 1.43
+   }
+  },
+  {
+   "key": "C011/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо. Назовите, пожалуйста, ваше полное имя и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 13097,
+    "output_tokens": 276,
+    "cost_usd": 0.037325,
+    "latency_s": 4.873,
+    "api_s": 2.869
+   }
+  },
+  {
+   "key": "C011/caller/2",
+   "raw": {
+    "say": "Да, конечно. Меня зовут Дмитро Кривонюк, родился двадцать третьего января тысяча девятьсот пятьдесят второго года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9066,
+    "output_tokens": 128,
+    "cost_usd": 0.033406,
+    "latency_s": 11.472,
+    "api_s": 2.78
+   }
+  },
+  {
+   "key": "C011/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Дмитро Кривонюк",
+       "birth_date": "1952-01-23"
+      }
+     }
+    ],
+    "say": "Спасибо, минутку, проверяю."
+   },
+   "usage": {
+    "input_tokens": 26519,
+    "output_tokens": 347,
+    "cost_usd": 0.040262,
+    "latency_s": 9.571,
+    "api_s": 4.148
+   }
+  },
+  {
+   "key": "C011/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Записываю: четверг, 17 декабря, в 14:00, врач Ренata Краминик, клиника в Ягодно. Подтверждаете?"
+   },
+   "usage": {
+    "input_tokens": 13291,
+    "output_tokens": 316,
+    "cost_usd": 0.038501,
+    "latency_s": 6.461,
+    "api_s": 2.72
+   }
+  },
+  {
+   "key": "C011/caller/3",
+   "raw": {
+    "say": "Да, подтверждаю. Всё верно, dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9219,
+    "output_tokens": 96,
+    "cost_usd": 0.033698,
+    "latency_s": 2.362,
+    "api_s": 1.18
+   }
+  },
+  {
+   "key": "C011/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05572",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Минутку, записываю."
+   },
+   "usage": {
+    "input_tokens": 13383,
+    "output_tokens": 142,
+    "cost_usd": 0.037129,
+    "latency_s": 4.925,
+    "api_s": 1.259
+   }
+  },
+  {
+   "key": "C011/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, вы записаны к дерматологу на четверг, 17 декабря, в 14:00, клиника в Ягодно. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 13609,
+    "output_tokens": 194,
+    "cost_usd": 0.038553,
+    "latency_s": 4.024,
+    "api_s": 2.333
+   }
+  },
+  {
+   "key": "C011/caller/4",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Dziękuję, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9334,
+    "output_tokens": 100,
+    "cost_usd": 0.034198,
+    "latency_s": 3.052,
+    "api_s": 1.093
+   }
+  }
+ ]
+}

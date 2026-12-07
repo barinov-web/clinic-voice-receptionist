@@ -1,0 +1,126 @@
+{
+ "id": "C118",
+ "run": "calib-r1-short",
+ "story": "prescription",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Мені потрібно продовжити рецепт на ліки для щитоподібної залози. Чи можете ви оформити його зараз?"
+  },
+  {
+   "type": "agent",
+   "text": "Рецепти я, на жаль, оформити не можу. Зараз з'єдную вас з рецепціоністом.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller (in Ukrainian) asks to renew a prescription for thyroid medication. Prescriptions are handled by a human receptionist; patient not yet identified in this call."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller (in Ukrainian) asks to renew a prescription for thyroid medication. Prescriptions are handled by a human receptionist; patient not yet identified in this call."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (prescription): Caller (in Ukrainian) asks to renew a prescription for thyroid medication. Prescriptions are handled by a human receptionist; patient not yet identified in this call."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Мені потрібно продовжити рецепт на ліки для щитоподібної залози. Чи можете ви оформити його зараз?"
+  },
+  {
+   "who": "agent",
+   "text": "Рецепти я, на жаль, оформити не можу. Зараз з'єдную вас з рецепціоністом."
+  }
+ ],
+ "est_seconds": 24.0,
+ "wall_s": 6.9,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002523,
+   "input_tokens": 12167,
+   "output_tokens": 424
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.036176,
+   "input_tokens": 8735,
+   "output_tokens": 124
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C118/caller/0",
+   "raw": {
+    "say": "Добрий день. Мені потрібно продовжити рецепт на ліки для щитоподібної залози. Чи можете ви оформити його зараз?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8735,
+    "output_tokens": 124,
+    "cost_usd": 0.036176,
+    "latency_s": 2.897,
+    "api_s": 1.687
+   }
+  },
+  {
+   "key": "C118/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller (in Ukrainian) asks to renew a prescription for thyroid medication. Prescriptions are handled by a human receptionist; patient not yet identified in this call."
+      }
+     }
+    ],
+    "say": "Рецепти я, на жаль, оформити не можу. Зараз з'єдную вас з рецепціоністом."
+   },
+   "usage": {
+    "input_tokens": 12167,
+    "output_tokens": 424,
+    "cost_usd": 0.002523,
+    "latency_s": 4.044,
+    "api_s": 2.791
+   }
+  }
+ ]
+}

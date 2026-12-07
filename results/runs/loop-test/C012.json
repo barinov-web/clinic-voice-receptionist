@@ -1,0 +1,764 @@
+{
+ "id": "C012",
+ "run": "loop-test",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Дзи добрый, хотел бы записаться к ларингологу во Врацлаве, пожалуйста, если можно, между средой 16 и воскресеньем 20 декабря.",
+   "said": "Dzień dobry. Хотел бы записаться к ларингологу во Вроцлаве, пожалуйста. Если можно, между средой шестнадцатого и воскресеньем двадцатым декабря."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободное время у ЛОР-врача во Вроцлаве.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-20"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07063",
+      "start": "2026-12-16T13:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07072",
+      "start": "2026-12-16T16:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07078",
+      "start": "2026-12-16T18:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Есть свободное время: среда, 16 декабря, в 13:00. Врач Piotr Brzemiński, клиника Jasnolas Wrocław Stare Miasto. Или в 16:00 в тот же день. Какое время вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Так, в 13.00 в среду подходит, бзикадж, запишите меня, пожалуйста.",
+   "said": "Tak, в тринадцать ноль-ноль в среду подходит, dziękuję. Запишите меня, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, среда, 16 декабря, в 13:00, к врачу Piotr Brzemiński. Назовите, пожалуйста, ваше полное имя и фамилию и дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Боден Мироззенкау родился 16 декабря 1964 года.",
+   "said": "Bohdan Myroszenko, родился шестнадцатого декабря тысяча девятьсот шестьдесят четвёртого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю вашу карту.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Боден Мироззенкау",
+    "birth_date": "1964-12-16"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Не нашла карточку с таким именем и датой рождения. Вы были у нас раньше или приходите впервые?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ни, я у вас уже был раньше, я существующий пациент. Может быть, фамилия записана немного иначе. Мой телефон плюс 48-999-992-888.",
+   "said": "Nie, я у вас уже был раньше, я существующий пациент. Может быть, фамилия записана немного иначе. Мой телефон плюс сорок восемь, девятьсот девяносто девять, девятьсот девяносто два, восемьсот восемьдесят восемь."
+  },
+  {
+   "type": "agent",
+   "text": "Поняла, попробуем ещё раз. Продиктуйте, пожалуйста, фамилию по буквам, как она записана в карточке.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, конечно. Мирозенков. М. И. Гр. О. С. З. И. Н. Т. О.",
+   "said": "Да, конечно. Myroszenko: M, Y, R, O, S, Z, E, N, K, O."
+  },
+  {
+   "type": "agent",
+   "text": "Простите, буквы фамилии я не разобрала. Продиктуйте, пожалуйста, фамилию ещё раз, медленно, по одной букве.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Долбрс, медленно. М-ыгрикарол-эс-зет-и-н-к-эй-о-мироз-зэйников.",
+   "said": "Dobrze, медленно. M. Y. R. O. S. Z. E. N. K. O. Myroszenko."
+  },
+  {
+   "type": "agent",
+   "text": "Извините, я не смогла разобрать фамилию. Назовите, пожалуйста, имя и фамилию полностью, как они записаны в карточке, медленно.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Боден Мирозенекал. Имя – Боден. Фамилия – Мирозенекал. Дата рождения – 16 декабря 1964.",
+   "said": "Bohdan Myroszenko. Имя: Bohdan. Фамилия: Myroszenko. Дата рождения: шестнадцатое декабря тысяча девятьсот шестьдесят четвёртого."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю карточку ещё раз.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Боден Мирозенекал",
+    "birth_date": "1964-12-16"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Не могу найти вашу карточку по этим данным. Сейчас передам вас administratorowi, он поможет с записью. Одну минуту.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "identity",
+    "summary": "Caller wants an ENT (laryngolog) visit in Wrocław on Wed 16 Dec at 13:00 with Piotr Brzemiński (WRO-SM) and says they are an existing patient. find_patient failed twice with the name and date of birth given (surname spelling unclear), so the caller's identity could not be confirmed."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "identity",
+  "summary": "Caller wants an ENT (laryngolog) visit in Wrocław on Wed 16 Dec at 13:00 with Piotr Brzemiński (WRO-SM) and says they are an existing patient. find_patient failed twice with the name and date of birth given (surname spelling unclear), so the caller's identity could not be confirmed."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "ru",
+  "lines": [
+   "Transferred to reception (identity): Caller wants an ENT (laryngolog) visit in Wrocław on Wed 16 Dec at 13:00 with Piotr Brzemiński (WRO-SM) and says they are an existing patient. find_patient failed twice with the name and date of birth given (surname spelling unclear), so the caller's identity could not be confirmed."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Дзи добрый, хотел бы записаться к ларингологу во Врацлаве, пожалуйста, если можно, между средой 16 и воскресеньем 20 декабря."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободное время у ЛОР-врача во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Есть свободное время: среда, 16 декабря, в 13:00. Врач Piotr Brzemiński, клиника Jasnolas Wrocław Stare Miasto. Или в 16:00 в тот же день. Какое время вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, в 13.00 в среду подходит, бзикадж, запишите меня, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, среда, 16 декабря, в 13:00, к врачу Piotr Brzemiński. Назовите, пожалуйста, ваше полное имя и фамилию и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Боден Мироззенкау родился 16 декабря 1964 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю вашу карту."
+  },
+  {
+   "who": "agent",
+   "text": "Не нашла карточку с таким именем и датой рождения. Вы были у нас раньше или приходите впервые?"
+  },
+  {
+   "who": "caller",
+   "text": "Ни, я у вас уже был раньше, я существующий пациент. Может быть, фамилия записана немного иначе. Мой телефон плюс [PHONE]."
+  },
+  {
+   "who": "agent",
+   "text": "Поняла, попробуем ещё раз. Продиктуйте, пожалуйста, фамилию по буквам, как она записана в карточке."
+  },
+  {
+   "who": "caller",
+   "text": "Да, конечно. Мирозенков. М. И. Гр. О. С. З. И. Н. Т. О."
+  },
+  {
+   "who": "agent",
+   "text": "Простите, буквы фамилии я не разобрала. Продиктуйте, пожалуйста, фамилию ещё раз, медленно, по одной букве."
+  },
+  {
+   "who": "caller",
+   "text": "Долбрс, медленно. М-ыгрикарол-эс-зет-и-н-к-эй-о-мироз-зэйников."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, я не смогла разобрать фамилию. Назовите, пожалуйста, имя и фамилию полностью, как они записаны в карточке, медленно."
+  },
+  {
+   "who": "caller",
+   "text": "Боден Мирозенекал. Имя – Боден. Фамилия – Мирозенекал. Дата рождения – 16 декабря 1964."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю карточку ещё раз."
+  },
+  {
+   "who": "agent",
+   "text": "Не могу найти вашу карточку по этим данным. Сейчас передам вас administratorowi, он поможет с записью. Одну минуту."
+  }
+ ],
+ "est_seconds": 118.4,
+ "wall_s": 99.5,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.021933,
+   "input_tokens": 133561,
+   "output_tokens": 7940
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.209948,
+   "input_tokens": 64858,
+   "output_tokens": 970
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C012/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Хотел бы записаться к ларингологу во Вроцлаве, пожалуйста. Если можно, между средой шестнадцатого и воскресеньем двадцатым декабря.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8804,
+    "output_tokens": 144,
+    "cost_usd": 0.002324,
+    "latency_s": 2.38,
+    "api_s": 1.367
+   }
+  },
+  {
+   "key": "C012/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-20"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободное время у ЛОР-врача во Вроцлаве."
+   },
+   "usage": {
+    "input_tokens": 12423,
+    "output_tokens": 517,
+    "cost_usd": 0.001868,
+    "latency_s": 5.029,
+    "api_s": 3.394
+   }
+  },
+  {
+   "key": "C012/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Есть свободное время: среда, 16 декабря, в 13:00. Врач Piotr Brzemiński, клиника Jasnolas Wrocław Stare Miasto. Или в 16:00 в тот же день. Какое время вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13020,
+    "output_tokens": 1059,
+    "cost_usd": 0.002259,
+    "latency_s": 6.668,
+    "api_s": 5.781
+   }
+  },
+  {
+   "key": "C012/caller/1",
+   "raw": {
+    "say": "Tak, в тринадцать ноль-ноль в среду подходит, dziękuję. Запишите меня, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9018,
+    "output_tokens": 118,
+    "cost_usd": 0.03311,
+    "latency_s": 2.301,
+    "api_s": 1.157
+   }
+  },
+  {
+   "key": "C012/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, среда, 16 декабря, в 13:00, к врачу Piotr Brzemiński. Назовите, пожалуйста, ваше полное имя и фамилию и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 13152,
+    "output_tokens": 729,
+    "cost_usd": 0.00212,
+    "latency_s": 5.686,
+    "api_s": 3.924
+   }
+  },
+  {
+   "key": "C012/caller/2",
+   "raw": {
+    "say": "Bohdan Myroszenko, родился шестнадцатого декабря тысяча девятьсот шестьдесят четвёртого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9146,
+    "output_tokens": 120,
+    "cost_usd": 0.033642,
+    "latency_s": 2.285,
+    "api_s": 1.148
+   }
+  },
+  {
+   "key": "C012/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Боден Мироззенкау",
+       "birth_date": "1964-12-16"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю вашу карту."
+   },
+   "usage": {
+    "input_tokens": 13257,
+    "output_tokens": 654,
+    "cost_usd": 0.002103,
+    "latency_s": 6.045,
+    "api_s": 3.809
+   }
+  },
+  {
+   "key": "C012/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Не нашла карточку с таким именем и датой рождения. Вы были у нас раньше или приходите впервые?"
+   },
+   "usage": {
+    "input_tokens": 13350,
+    "output_tokens": 769,
+    "cost_usd": 0.00218,
+    "latency_s": 5.233,
+    "api_s": 4.127
+   }
+  },
+  {
+   "key": "C012/caller/3",
+   "raw": {
+    "say": "Nie, я у вас уже был раньше, я существующий пациент. Может быть, фамилия записана немного иначе. Мой телефон плюс сорок восемь, девятьсот девяносто девять, девятьсот девяносто два, восемьсот восемьдесят восемь.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9274,
+    "output_tokens": 168,
+    "cost_usd": 0.034634,
+    "latency_s": 2.651,
+    "api_s": 1.499
+   }
+  },
+  {
+   "key": "C012/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Поняла, попробуем ещё раз. Продиктуйте, пожалуйста, фамилию по буквам, как она записана в карточке."
+   },
+   "usage": {
+    "input_tokens": 13459,
+    "output_tokens": 840,
+    "cost_usd": 0.002237,
+    "latency_s": 6.331,
+    "api_s": 4.612
+   }
+  },
+  {
+   "key": "C012/caller/4",
+   "raw": {
+    "say": "Да, конечно. Myroszenko: M, Y, R, O, S, Z, E, N, K, O.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9432,
+    "output_tokens": 160,
+    "cost_usd": 0.035186,
+    "latency_s": 2.643,
+    "api_s": 1.421
+   }
+  },
+  {
+   "key": "C012/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Простите, буквы фамилии я не разобрала. Продиктуйте, пожалуйста, фамилию ещё раз, медленно, по одной букве."
+   },
+   "usage": {
+    "input_tokens": 13558,
+    "output_tokens": 995,
+    "cost_usd": 0.002334,
+    "latency_s": 6.861,
+    "api_s": 5.303
+   }
+  },
+  {
+   "key": "C012/caller/5",
+   "raw": {
+    "say": "Dobrze, медленно. M. Y. R. O. S. Z. E. N. K. O. Myroszenko.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9537,
+    "output_tokens": 113,
+    "cost_usd": 0.035136,
+    "latency_s": 2.145,
+    "api_s": 1.101
+   }
+  },
+  {
+   "key": "C012/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, я не смогла разобрать фамилию. Назовите, пожалуйста, имя и фамилию полностью, как они записаны в карточке, медленно."
+   },
+   "usage": {
+    "input_tokens": 13670,
+    "output_tokens": 891,
+    "cost_usd": 0.002305,
+    "latency_s": 7.287,
+    "api_s": 5.307
+   }
+  },
+  {
+   "key": "C012/caller/6",
+   "raw": {
+    "say": "Bohdan Myroszenko. Имя: Bohdan. Фамилия: Myroszenko. Дата рождения: шестнадцатое декабря тысяча девятьсот шестьдесят четвёртого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9647,
+    "output_tokens": 147,
+    "cost_usd": 0.035916,
+    "latency_s": 3.427,
+    "api_s": 2.38
+   }
+  },
+  {
+   "key": "C012/agent/6/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Боден Мирозенекал",
+       "birth_date": "1964-12-16"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю карточку ещё раз."
+   },
+   "usage": {
+    "input_tokens": 13788,
+    "output_tokens": 543,
+    "cost_usd": 0.002154,
+    "latency_s": 5.072,
+    "api_s": 3.306
+   }
+  },
+  {
+   "key": "C012/agent/6/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "identity",
+       "summary": "Caller wants an ENT (laryngolog) visit in Wrocław on Wed 16 Dec at 13:00 with Piotr Brzemiński (WRO-SM) and says they are an existing patient. find_patient failed twice with the name and date of birth given (surname spelling unclear), so the caller's identity could not be confirmed."
+      }
+     }
+    ],
+    "say": "Не могу найти вашу карточку по этим данным. Сейчас передам вас administratorowi, он поможет с записью. Одну минуту."
+   },
+   "usage": {
+    "input_tokens": 13884,
+    "output_tokens": 943,
+    "cost_usd": 0.002373,
+    "latency_s": 5.929,
+    "api_s": 5.073
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Хотел бы записаться к ларингологу во Вроцлаве, пожалуйста. Если можно, между средой шестнадцатого и воскресеньем двадцатым декабря.",
+   "heard": "Дзи добрый, хотел бы записаться к ларингологу во Врацлаве, пожалуйста, если можно, между средой 16 и воскресеньем 20 декабря.",
+   "asr_s": 1.781,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 9.64,
+   "speaker": 1,
+   "tts_caller_s": 1.455
+  },
+  {
+   "turn": 1,
+   "said": "Tak, в тринадцать ноль-ноль в среду подходит, dziękuję. Запишите меня, пожалуйста.",
+   "heard": "Так, в 13.00 в среду подходит, бзикадж, запишите меня, пожалуйста.",
+   "asr_s": 1.673,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 5.83,
+   "speaker": 1,
+   "tts_caller_s": 1.394
+  },
+  {
+   "turn": 2,
+   "said": "Bohdan Myroszenko, родился шестнадцатого декабря тысяча девятьсот шестьдесят четвёртого года.",
+   "heard": "Боден Мироззенкау родился 16 декабря 1964 года.",
+   "asr_s": 1.567,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 5.93,
+   "speaker": 1,
+   "tts_caller_s": 0.873
+  },
+  {
+   "turn": 3,
+   "said": "Nie, я у вас уже был раньше, я существующий пациент. Может быть, фамилия записана немного иначе. Мой телефон плюс сорок восемь, девятьсот девяносто девять, девятьсот девяносто два, восемьсот восемьдесят восемь.",
+   "heard": "Ни, я у вас уже был раньше, я существующий пациент. Может быть, фамилия записана немного иначе. Мой телефон плюс 48-999-992-888.",
+   "asr_s": 1.734,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 14.54,
+   "speaker": 1,
+   "tts_caller_s": 1.631
+  },
+  {
+   "turn": 4,
+   "said": "Да, конечно. Myroszenko: M, Y, R, O, S, Z, E, N, K, O.",
+   "heard": "Да, конечно. Мирозенков. М. И. Гр. О. С. З. И. Н. Т. О.",
+   "asr_s": 2.067,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 7.91,
+   "speaker": 1,
+   "tts_caller_s": 1.254
+  },
+  {
+   "turn": 5,
+   "said": "Dobrze, медленно. M. Y. R. O. S. Z. E. N. K. O. Myroszenko.",
+   "heard": "Долбрс, медленно. М-ыгрикарол-эс-зет-и-н-к-эй-о-мироз-зэйников.",
+   "asr_s": 1.992,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 4.92,
+   "speaker": 1,
+   "tts_caller_s": 0.954
+  },
+  {
+   "turn": 6,
+   "said": "Bohdan Myroszenko. Имя: Bohdan. Фамилия: Myroszenko. Дата рождения: шестнадцатое декабря тысяча девятьсот шестьдесят четвёртого.",
+   "heard": "Боден Мирозенекал. Имя – Боден. Фамилия – Мирозенекал. Дата рождения – 16 декабря 1964.",
+   "asr_s": 1.346,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 9.82,
+   "speaker": 1,
+   "tts_caller_s": 0.983
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.781,
+   "model_wall_s": 5.029,
+   "model_api_s": 3.394,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.964,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.673,
+   "model_wall_s": 5.686,
+   "model_api_s": 3.924,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.197,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.567,
+   "model_wall_s": 6.045,
+   "model_api_s": 3.809,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.933,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.734,
+   "model_wall_s": 6.331,
+   "model_api_s": 4.612,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.022,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 2.067,
+   "model_wall_s": 6.861,
+   "model_api_s": 5.303,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.232,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.992,
+   "model_wall_s": 7.287,
+   "model_api_s": 5.307,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.01,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.346,
+   "model_wall_s": 5.072,
+   "model_api_s": 3.306,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.97,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

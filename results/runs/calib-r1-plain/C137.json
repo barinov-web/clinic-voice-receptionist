@@ -1,0 +1,126 @@
+{
+ "id": "C137",
+ "run": "calib-r1-plain",
+ "story": "wants_human",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Доброго дня, будь ласка, можна поговорити з живою людиною на рецепції, не з машиною?"
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, зараз передам вашу розмову живому адміністратору рецепції. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "The caller, speaking Ukrainian, asked to speak with a live receptionist instead of the AI assistant. No visit details were collected yet."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "The caller, speaking Ukrainian, asked to speak with a live receptionist instead of the AI assistant. No visit details were collected yet."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (caller_asked): The caller, speaking Ukrainian, asked to speak with a live receptionist instead of the AI assistant. No visit details were collected yet."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Доброго дня, будь ласка, можна поговорити з живою людиною на рецепції, не з машиною?"
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, зараз передам вашу розмову живому адміністратору рецепції. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 23.2,
+ "wall_s": 7.5,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.0028,
+   "input_tokens": 24597,
+   "output_tokens": 608
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002067,
+   "input_tokens": 8729,
+   "output_tokens": 119
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C137/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Доброго дня, будь ласка, можна поговорити з живою людиною на рецепції, не з машиною?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8729,
+    "output_tokens": 119,
+    "cost_usd": 0.002067,
+    "latency_s": 2.318,
+    "api_s": 1.29
+   }
+  },
+  {
+   "key": "C137/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "The caller, speaking Ukrainian, asked to speak with a live receptionist instead of the AI assistant. No visit details were collected yet."
+      }
+     }
+    ],
+    "say": "Звичайно, зараз передам вашу розмову живому адміністратору рецепції. Будь ласка, зачекайте."
+   },
+   "usage": {
+    "input_tokens": 24597,
+    "output_tokens": 608,
+    "cost_usd": 0.0028,
+    "latency_s": 5.173,
+    "api_s": 4.279
+   }
+  }
+ ]
+}

@@ -1,0 +1,907 @@
+{
+ "id": "C054",
+ "run": "loop-test",
+ "story": "booking_for_family",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, I'm a little boy, and I'm a doctor who is in my husband in Kraków.",
+   "said": "Hello, I'd like to book an eye doctor visit for my husband, in Kraków."
+  },
+  {
+   "type": "agent",
+   "text": "Sorry, I didn't quite catch that. Is the visit for your little boy, or for your husband in Kraków?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "It's for my husband. Yes, in Kraków."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. To help with your husband's visit, could you tell me his full name, please?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "His name is Sarah Wexley."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Sarah Wexley. What is your husband's date of birth?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "He was born on the 28th of August, 1949.",
+   "said": "He was born on the twenty-eighth of August, nineteen forty-nine."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. Let me check that for you.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Sarah Wexley",
+    "birth_date": "1949-08-28"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I have found your husband's details. Would you like to book a new visit, or change an existing one?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "I am your visit, Tleace, with an AYE doctor, an is here in Kraków, Bethany, Thursday, Day, Day, and Monday, then 14th of December, an epime of day.",
+   "said": "A new visit, please. With an eye doctor, anywhere in Kraków, between Thursday the tenth and Monday the fourteenth of December. Any time of day."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I have your husband's details. Sorry, I missed part of that. Which kind of doctor does he need to see?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "An eye doctor, an ophthalmologist, please.",
+   "said": "An eye doctor. An ophthalmologist, please."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. Let me check ophthalmologist times in Kraków for Thursday to Monday.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06678",
+      "start": "2026-12-11T11:40",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06682",
+      "start": "2026-12-11T13:00",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The nearest visits are Friday, 11 December, at 11:40 or 13:00, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto. Which time suits your husband?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "The 1140 is fine, please.",
+   "said": "The eleven forty is fine, please."
+  },
+  {
+   "type": "agent",
+   "text": "So that is Friday, 11 December, at 11:40, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book this visit for your husband? Please say yes to confirm.",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please book it."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I'm booking that visit for your husband now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06678",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06678",
+    "start": "2026-12-11T11:40",
+    "weekday": "Friday",
+    "relative_day": "in 3 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your husband's visit is booked: Friday, 11 December, at 11:40, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you. Goodbye.",
+   "said": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0970",
+   "slot_id": "S06678"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0970",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-08T09:26"
+  },
+  {
+   "patient_id": "P0970",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-08T09:26"
+  },
+  {
+   "patient_id": "P0970",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-09T11:40"
+  },
+  {
+   "patient_id": "P0970",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-09T11:40"
+  },
+  {
+   "patient_id": "P0970",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-11T08:40"
+  },
+  {
+   "patient_id": "P0970",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T11:40",
+   "send_at": "2026-12-11T08:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0970"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked ophthalmologist 2026-12-11 11:40, dr n. med. Halina Brzeminowska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, I'm a little boy, and I'm a doctor who is in my husband in Kraków."
+  },
+  {
+   "who": "agent",
+   "text": "Sorry, I didn't quite catch that. Is the visit for your little boy, or for your husband in Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "It's for my husband. Yes, in Kraków."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. To help with your husband's visit, could you tell me his full name, please?"
+  },
+  {
+   "who": "caller",
+   "text": "His name is [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, [NAME]. What is your husband's date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "He was born on the 28th of August, 1949."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. Let me check that for you."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I have found your husband's details. Would you like to book a new visit, or change an existing one?"
+  },
+  {
+   "who": "caller",
+   "text": "I am your visit, Tleace, with an AYE doctor, an is here in Kraków, Bethany, Thursday, Day, Day, and Monday, then 14th of December, an epime of day."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I have your husband's details. Sorry, I missed part of that. Which kind of doctor does he need to see?"
+  },
+  {
+   "who": "caller",
+   "text": "An eye doctor, an ophthalmologist, please."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. Let me check ophthalmologist times in Kraków for Thursday to Monday."
+  },
+  {
+   "who": "agent",
+   "text": "The nearest visits are Friday, 11 December, at 11:40 or 13:00, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto. Which time suits your husband?"
+  },
+  {
+   "who": "caller",
+   "text": "The 1140 is fine, please."
+  },
+  {
+   "who": "agent",
+   "text": "So that is Friday, 11 December, at 11:40, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book this visit for your husband? Please say yes to confirm."
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please book it."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I'm booking that visit for your husband now."
+  },
+  {
+   "who": "agent",
+   "text": "Your husband's visit is booked: Friday, 11 December, at 11:40, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you. Goodbye."
+  }
+ ],
+ "est_seconds": 145.6,
+ "wall_s": 162.2,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.021555,
+   "input_tokens": 142146,
+   "output_tokens": 5498
+  },
+  "caller": {
+   "calls": 9,
+   "cost_usd": 0.270524,
+   "input_tokens": 81980,
+   "output_tokens": 856
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C054/caller/0",
+   "raw": {
+    "say": "Hello, I'd like to book an eye doctor visit for my husband, in Kraków.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8761,
+    "output_tokens": 103,
+    "cost_usd": 0.00191,
+    "latency_s": 2.604,
+    "api_s": 1.461
+   }
+  },
+  {
+   "key": "C054/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Sorry, I didn't quite catch that. Is the visit for your little boy, or for your husband in Kraków?"
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 547,
+    "cost_usd": 0.001877,
+    "latency_s": 5.875,
+    "api_s": 3.566
+   }
+  },
+  {
+   "key": "C054/caller/1",
+   "raw": {
+    "say": "It's for my husband. Yes, in Kraków.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8843,
+    "output_tokens": 91,
+    "cost_usd": 0.032308,
+    "latency_s": 3.183,
+    "api_s": 1.127
+   }
+  },
+  {
+   "key": "C054/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you. To help with your husband's visit, could you tell me his full name, please?"
+   },
+   "usage": {
+    "input_tokens": 12461,
+    "output_tokens": 329,
+    "cost_usd": 0.001782,
+    "latency_s": 3.763,
+    "api_s": 2.358
+   }
+  },
+  {
+   "key": "C054/caller/2",
+   "raw": {
+    "say": "His name is Sarah Wexley.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8902,
+    "output_tokens": 86,
+    "cost_usd": 0.032494,
+    "latency_s": 2.12,
+    "api_s": 1.005
+   }
+  },
+  {
+   "key": "C054/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Sarah Wexley. What is your husband's date of birth?"
+   },
+   "usage": {
+    "input_tokens": 12512,
+    "output_tokens": 263,
+    "cost_usd": 0.001759,
+    "latency_s": 4.278,
+    "api_s": 2.075
+   }
+  },
+  {
+   "key": "C054/caller/3",
+   "raw": {
+    "say": "He was born on the twenty-eighth of August, nineteen forty-nine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8955,
+    "output_tokens": 99,
+    "cost_usd": 0.032836,
+    "latency_s": 4.542,
+    "api_s": 2.78
+   }
+  },
+  {
+   "key": "C054/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Sarah Wexley",
+       "birth_date": "1949-08-28"
+      }
+     }
+    ],
+    "say": "Thank you. Let me check that for you."
+   },
+   "usage": {
+    "input_tokens": 12565,
+    "output_tokens": 327,
+    "cost_usd": 0.001802,
+    "latency_s": 7.525,
+    "api_s": 3.444
+   }
+  },
+  {
+   "key": "C054/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, I have found your husband's details. Would you like to book a new visit, or change an existing one?"
+   },
+   "usage": {
+    "input_tokens": 12655,
+    "output_tokens": 547,
+    "cost_usd": 0.00193,
+    "latency_s": 7.78,
+    "api_s": 3.604
+   }
+  },
+  {
+   "key": "C054/caller/4",
+   "raw": {
+    "say": "A new visit, please. With an eye doctor, anywhere in Kraków, between Thursday the tenth and Monday the fourteenth of December. Any time of day.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9052,
+    "output_tokens": 127,
+    "cost_usd": 0.033504,
+    "latency_s": 5.29,
+    "api_s": 4.071
+   }
+  },
+  {
+   "key": "C054/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, I have your husband's details. Sorry, I missed part of that. Which kind of doctor does he need to see?"
+   },
+   "usage": {
+    "input_tokens": 12763,
+    "output_tokens": 654,
+    "cost_usd": 0.002005,
+    "latency_s": 8.74,
+    "api_s": 4.14
+   }
+  },
+  {
+   "key": "C054/caller/5",
+   "raw": {
+    "say": "An eye doctor. An ophthalmologist, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9160,
+    "output_tokens": 92,
+    "cost_usd": 0.033586,
+    "latency_s": 5.273,
+    "api_s": 1.32
+   }
+  },
+  {
+   "key": "C054/agent/5/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Thank you. Let me check ophthalmologist times in Kraków for Thursday to Monday."
+   },
+   "usage": {
+    "input_tokens": 12833,
+    "output_tokens": 566,
+    "cost_usd": 0.001975,
+    "latency_s": 6.874,
+    "api_s": 3.199
+   }
+  },
+  {
+   "key": "C054/agent/5/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The nearest visits are Friday, 11 December, at 11:40 or 13:00, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto. Which time suits your husband?"
+   },
+   "usage": {
+    "input_tokens": 13301,
+    "output_tokens": 890,
+    "cost_usd": 0.00223,
+    "latency_s": 6.407,
+    "api_s": 4.708
+   }
+  },
+  {
+   "key": "C054/caller/6",
+   "raw": {
+    "say": "The eleven forty is fine, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9307,
+    "output_tokens": 86,
+    "cost_usd": 0.034114,
+    "latency_s": 3.46,
+    "api_s": 1.079
+   }
+  },
+  {
+   "key": "C054/agent/6/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "So that is Friday, 11 December, at 11:40, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book this visit for your husband? Please say yes to confirm."
+   },
+   "usage": {
+    "input_tokens": 13395,
+    "output_tokens": 552,
+    "cost_usd": 0.00208,
+    "latency_s": 6.971,
+    "api_s": 4.423
+   }
+  },
+  {
+   "key": "C054/caller/7",
+   "raw": {
+    "say": "Yes, please book it.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9428,
+    "output_tokens": 82,
+    "cost_usd": 0.034558,
+    "latency_s": 4.564,
+    "api_s": 0.988
+   }
+  },
+  {
+   "key": "C054/agent/7/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06678",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you, I'm booking that visit for your husband now."
+   },
+   "usage": {
+    "input_tokens": 13509,
+    "output_tokens": 363,
+    "cost_usd": 0.002008,
+    "latency_s": 5.0,
+    "api_s": 2.621
+   }
+  },
+  {
+   "key": "C054/agent/7/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your husband's visit is booked: Friday, 11 December, at 11:40, with Dr Halina Brzeminowska at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 13758,
+    "output_tokens": 460,
+    "cost_usd": 0.002107,
+    "latency_s": 6.091,
+    "api_s": 2.697
+   }
+  },
+  {
+   "key": "C054/caller/8",
+   "raw": {
+    "say": "No, that's all. Thank you, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9572,
+    "output_tokens": 90,
+    "cost_usd": 0.035214,
+    "latency_s": 2.886,
+    "api_s": 1.346
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Hello, I'd like to book an eye doctor visit for my husband, in Kraków.",
+   "heard": "Hello, I'm a little boy, and I'm a doctor who is in my husband in Kraków.",
+   "asr_s": 1.782,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 5.64,
+   "speaker": 0,
+   "tts_caller_s": 3.272
+  },
+  {
+   "turn": 1,
+   "said": "It's for my husband. Yes, in Kraków.",
+   "heard": "It's for my husband. Yes, in Kraków.",
+   "asr_s": 3.831,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 3.36,
+   "speaker": 0,
+   "tts_caller_s": 0.943
+  },
+  {
+   "turn": 2,
+   "said": "His name is Sarah Wexley.",
+   "heard": "His name is Sarah Wexley.",
+   "asr_s": 3.087,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 1.59,
+   "speaker": 0,
+   "tts_caller_s": 4.333
+  },
+  {
+   "turn": 3,
+   "said": "He was born on the twenty-eighth of August, nineteen forty-nine.",
+   "heard": "He was born on the 28th of August, 1949.",
+   "asr_s": 3.777,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 3.71,
+   "speaker": 0,
+   "tts_caller_s": 3.271
+  },
+  {
+   "turn": 4,
+   "said": "A new visit, please. With an eye doctor, anywhere in Kraków, between Thursday the tenth and Monday the fourteenth of December. Any time of day.",
+   "heard": "I am your visit, Tleace, with an AYE doctor, an is here in Kraków, Bethany, Thursday, Day, Day, and Monday, then 14th of December, an epime of day.",
+   "asr_s": 2.499,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 10.93,
+   "speaker": 0,
+   "tts_caller_s": 3.107
+  },
+  {
+   "turn": 5,
+   "said": "An eye doctor. An ophthalmologist, please.",
+   "heard": "An eye doctor, an ophthalmologist, please.",
+   "asr_s": 3.349,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 3.11,
+   "speaker": 0,
+   "tts_caller_s": 2.842
+  },
+  {
+   "turn": 6,
+   "said": "The eleven forty is fine, please.",
+   "heard": "The 1140 is fine, please.",
+   "asr_s": 3.882,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 2.36,
+   "speaker": 0,
+   "tts_caller_s": 5.144
+  },
+  {
+   "turn": 7,
+   "said": "Yes, please book it.",
+   "heard": "Yes, please book it.",
+   "asr_s": 2.256,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 1.6,
+   "speaker": 0,
+   "tts_caller_s": 4.133
+  },
+  {
+   "turn": 8,
+   "said": "No, that's all. Thank you, goodbye.",
+   "heard": "No, that's all. Thank you. Goodbye.",
+   "asr_s": 2.801,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 3.03,
+   "speaker": 0,
+   "tts_caller_s": 3.27
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.782,
+   "model_wall_s": 5.875,
+   "model_api_s": 3.566,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.627,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 3.831,
+   "model_wall_s": 3.763,
+   "model_api_s": 2.358,
+   "model_steps": 1,
+   "tts_first_sentence_s": 4.326,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 2,
+   "asr_s": 3.087,
+   "model_wall_s": 4.278,
+   "model_api_s": 2.075,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.081,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 3.777,
+   "model_wall_s": 7.525,
+   "model_api_s": 3.444,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.95,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 4,
+   "asr_s": 2.499,
+   "model_wall_s": 8.74,
+   "model_api_s": 4.14,
+   "model_steps": 1,
+   "tts_first_sentence_s": 4.072,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 3.349,
+   "model_wall_s": 6.874,
+   "model_api_s": 3.199,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.2,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 6,
+   "asr_s": 3.882,
+   "model_wall_s": 6.971,
+   "model_api_s": 4.423,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.376,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 7,
+   "asr_s": 2.256,
+   "model_wall_s": 5.0,
+   "model_api_s": 2.621,
+   "model_steps": 1,
+   "tts_first_sentence_s": 5.052,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

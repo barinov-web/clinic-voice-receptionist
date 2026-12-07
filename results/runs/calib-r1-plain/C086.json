@@ -1,0 +1,563 @@
+{
+ "id": "C086",
+ "run": "calib-r1-plain",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać wizytę, proszę pani."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę odwołać wizytę. Najpierw muszę potwierdzić tożsamość. Proszę podać imię i nazwisko pacjenta oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, już mówię. Nazywam się Maria Tyszelczyk. Urodziłam się dziesiątego września tysiąc dziewięćset czterdziestego piątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Maria Tyszelczyk",
+    "birth_date": "1945-09-10"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, dane zostały potwierdzone. Sprawdzam nadchodzące wizyty.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A00174",
+      "start": "2026-12-08T12:45",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Józef Hulanik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A01669",
+      "start": "2026-12-08T13:30",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A03763",
+      "start": "2026-12-14T08:20",
+      "weekday": "Monday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "AX018",
+      "start": "2026-12-15T10:40",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A04539",
+      "start": "2026-12-16T18:40",
+      "weekday": "Wednesday",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A00448",
+      "start": "2026-12-22T13:00",
+      "weekday": "Tuesday",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam zasady odwoływania wizyt.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "cancellation"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "cancellation",
+    "entry": {
+     "pl": "Wizytę można bezpłatnie odwołać lub przenieść do 24 godzin przed jej terminem. Przy odwołaniu później niż 24 godziny przed wizytą albo nieprzyjściu bez odwołania naliczamy opłatę 50 zł. O zwolnieniu z opłaty w wyjątkowych sytuacjach decyduje rejestracja.",
+     "en": "A visit can be cancelled or moved free of charge up to 24 hours before it. A cancellation later than 24 hours before the visit, or not coming without cancelling, costs a fee of 50 PLN. Reception decides on waiving the fee in exceptional cases."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, dane są potwierdzone. Na dziś, wtorek, 8 grudnia, ma Pani dwie wizyty u internisty. Pierwsza: o 12:45, doktor Józef Hulanik, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Druga: o 13:30, doktor Olga Rybinewicz, Jasnolas Wrocław Jagodno, ul. Brzozowych Alej 5. Uwaga: odwołanie mniej niż 24 godziny przed wizytą wiąże się z opłatą 50 zł. O zwolnieniu z opłaty decyduje rejestracja. Którą wizytę chce Pani odwołać?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ale to chyba nie te wizyty. Ja mam wizytę na USG jamy brzusznej, we wtorek piętnastego grudnia, o dziesiątej czterdzieści. W Jasnolas Wrocław Śródmieście. Tę bym chciała odwołać."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za pomyłkę. Podałam wizyty na dziś, które nie są tymi, o które Pani pyta. Znalazłam wizytę na USG jamy brzusznej: wtorek, 15 grudnia, o 10:40, lekarz: lek. Marta Kramińska, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Ponieważ odwołuje Pani wizytę więcej niż 24 godziny przed terminem, odwołanie jest bezpłatne. Czy mam odwołać tę wizytę? Proszę odpowiedzieć: tak lub nie.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Tę proszę odwołać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, odwołuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX018",
+    "reason": "Patient requested cancellation by phone; more than 24 hours before the visit, so no fee."
+   },
+   "result": {
+    "appointment_id": "AX018",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta na USG jamy brzusznej we wtorek, 15 grudnia, o 10:40, w Jasnolas Wrocław Śródmieście, została odwołana. Opłata nie zostanie naliczona. Czy mogę pomóc w czymś jeszcze?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję pani. To wszystko. Bardzo dziękuję i do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX018",
+   "patient_id": "P0248",
+   "slot_id": "S08511",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0248",
+   "appointment_id": "AX018",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T10:40",
+   "send_at": "2026-12-08T10:40"
+  },
+  {
+   "patient_id": "P0248",
+   "appointment_id": "AX018",
+   "kind": "cancellation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T10:40",
+   "send_at": "2026-12-08T10:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0248"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX018."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać wizytę, proszę pani."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę odwołać wizytę. Najpierw muszę potwierdzić tożsamość. Proszę podać imię i nazwisko pacjenta oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, już mówię. Nazywam się [NAME]. Urodziłam się dziesiątego września tysiąc dziewięćset czterdziestego piątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, dane zostały potwierdzone. Sprawdzam nadchodzące wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam zasady odwoływania wizyt."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, dane są potwierdzone. Na dziś, wtorek, 8 grudnia, ma Pani dwie wizyty u internisty. Pierwsza: o 12:45, doktor Józef Hulanik, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Druga: o 13:30, doktor Olga Rybinewicz, Jasnolas Wrocław Jagodno, ul. Brzozowych Alej 5. Uwaga: odwołanie mniej niż 24 godziny przed wizytą wiąże się z opłatą 50 zł. O zwolnieniu z opłaty decyduje rejestracja. Którą wizytę chce Pani odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ale to chyba nie te wizyty. Ja mam wizytę na USG jamy brzusznej, we wtorek piętnastego grudnia, o dziesiątej czterdzieści. W Jasnolas Wrocław Śródmieście. Tę bym chciała odwołać."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za pomyłkę. Podałam wizyty na dziś, które nie są tymi, o które Pani pyta. Znalazłam wizytę na USG jamy brzusznej: wtorek, 15 grudnia, o 10:40, lekarz: lek. Marta Kramińska, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Ponieważ odwołuje Pani wizytę więcej niż 24 godziny przed terminem, odwołanie jest bezpłatne. Czy mam odwołać tę wizytę? Proszę odpowiedzieć: tak lub nie."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Tę proszę odwołać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, odwołuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta na USG jamy brzusznej we wtorek, 15 grudnia, o 10:40, w Jasnolas Wrocław Śródmieście, została odwołana. Opłata nie zostanie naliczona. Czy mogę pomóc w czymś jeszcze?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję pani. To wszystko. Bardzo dziękuję i do widzenia."
+  }
+ ],
+ "est_seconds": 124.0,
+ "wall_s": 47.8,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017842,
+   "input_tokens": 106467,
+   "output_tokens": 4800
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.142013,
+   "input_tokens": 46417,
+   "output_tokens": 621
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C086/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym odwołać wizytę, proszę pani.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8751,
+    "output_tokens": 103,
+    "cost_usd": 0.001909,
+    "latency_s": 2.588,
+    "api_s": 1.543
+   }
+  },
+  {
+   "key": "C086/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę odwołać wizytę. Najpierw muszę potwierdzić tożsamość. Proszę podać imię i nazwisko pacjenta oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12093,
+    "output_tokens": 356,
+    "cost_usd": 0.002474,
+    "latency_s": 3.46,
+    "api_s": 2.515
+   }
+  },
+  {
+   "key": "C086/caller/1",
+   "raw": {
+    "say": "Tak, już mówię. Nazywam się Maria Tyszelczyk. Urodziłam się dziesiątego września tysiąc dziewięćset czterdziestego piątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8866,
+    "output_tokens": 138,
+    "cost_usd": 0.032909,
+    "latency_s": 2.355,
+    "api_s": 1.292
+   }
+  },
+  {
+   "key": "C086/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Maria Tyszelczyk",
+       "birth_date": "1945-09-10"
+      }
+     }
+    ],
+    "say": "Dziękuję. Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 12240,
+    "output_tokens": 364,
+    "cost_usd": 0.001812,
+    "latency_s": 3.234,
+    "api_s": 2.095
+   }
+  },
+  {
+   "key": "C086/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, dane zostały potwierdzone. Sprawdzam nadchodzące wizyty."
+   },
+   "usage": {
+    "input_tokens": 12344,
+    "output_tokens": 552,
+    "cost_usd": 0.001926,
+    "latency_s": 4.325,
+    "api_s": 3.388
+   }
+  },
+  {
+   "key": "C086/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "cancellation"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam zasady odwoływania wizyt."
+   },
+   "usage": {
+    "input_tokens": 13341,
+    "output_tokens": 791,
+    "cost_usd": 0.002245,
+    "latency_s": 5.504,
+    "api_s": 4.475
+   }
+  },
+  {
+   "key": "C086/agent/1/3",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, dane są potwierdzone. Na dziś, wtorek, 8 grudnia, ma Pani dwie wizyty u internisty. Pierwsza: o 12:45, doktor Józef Hulanik, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Druga: o 13:30, doktor Olga Rybinewicz, Jasnolas Wrocław Jagodno, ul. Brzozowych Alej 5. Uwaga: odwołanie mniej niż 24 godziny przed wizytą wiąże się z opłatą 50 zł. O zwolnieniu z opłaty decyduje rejestracja. Którą wizytę chce Pani odwołać?"
+   },
+   "usage": {
+    "input_tokens": 13675,
+    "output_tokens": 1072,
+    "cost_usd": 0.002453,
+    "latency_s": 6.36,
+    "api_s": 5.413
+   }
+  },
+  {
+   "key": "C086/caller/2",
+   "raw": {
+    "say": "Przepraszam, ale to chyba nie te wizyty. Ja mam wizytę na USG jamy brzusznej, we wtorek piętnastego grudnia, o dziesiątej czterdzieści. W Jasnolas Wrocław Śródmieście. Tę bym chciała odwołać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9319,
+    "output_tokens": 177,
+    "cost_usd": 0.035111,
+    "latency_s": 3.201,
+    "api_s": 2.149
+   }
+  },
+  {
+   "key": "C086/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam za pomyłkę. Podałam wizyty na dziś, które nie są tymi, o które Pani pyta. Znalazłam wizytę na USG jamy brzusznej: wtorek, 15 grudnia, o 10:40, lekarz: lek. Marta Kramińska, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Ponieważ odwołuje Pani wizytę więcej niż 24 godziny przed terminem, odwołanie jest bezpłatne. Czy mam odwołać tę wizytę? Proszę odpowiedzieć: tak lub nie."
+   },
+   "usage": {
+    "input_tokens": 14043,
+    "output_tokens": 694,
+    "cost_usd": 0.002337,
+    "latency_s": 4.519,
+    "api_s": 3.583
+   }
+  },
+  {
+   "key": "C086/caller/3",
+   "raw": {
+    "say": "Tak, poproszę. Tę proszę odwołać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9660,
+    "output_tokens": 94,
+    "cost_usd": 0.035645,
+    "latency_s": 2.502,
+    "api_s": 1.455
+   }
+  },
+  {
+   "key": "C086/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX018",
+       "reason": "Patient requested cancellation by phone; more than 24 hours before the visit, so no fee."
+      }
+     }
+    ],
+    "say": "Chwileczkę, odwołuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14298,
+    "output_tokens": 408,
+    "cost_usd": 0.002245,
+    "latency_s": 3.455,
+    "api_s": 2.41
+   }
+  },
+  {
+   "key": "C086/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta na USG jamy brzusznej we wtorek, 15 grudnia, o 10:40, w Jasnolas Wrocław Śródmieście, została odwołana. Opłata nie zostanie naliczona. Czy mogę pomóc w czymś jeszcze?"
+   },
+   "usage": {
+    "input_tokens": 14433,
+    "output_tokens": 563,
+    "cost_usd": 0.00235,
+    "latency_s": 4.297,
+    "api_s": 3.333
+   }
+  },
+  {
+   "key": "C086/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję pani. To wszystko. Bardzo dziękuję i do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9821,
+    "output_tokens": 109,
+    "cost_usd": 0.036439,
+    "latency_s": 2.016,
+    "api_s": 1.129
+   }
+  }
+ ]
+}

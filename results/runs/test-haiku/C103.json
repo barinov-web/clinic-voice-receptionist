@@ -1,0 +1,701 @@
+{
+ "id": "C103",
+ "run": "test-haiku",
+ "story": "bad_line",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień … się … do … internisty, do Krakowa, … południu.",
+   "said": "Dzień dobry. Chciałbym się umówić do lekarza internisty, do Krakowa, na przyszły tydzień po południu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do internisty w Krakowie po południu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23",
+    "time_from": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00361",
+      "start": "2026-12-07T15:00",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00372",
+      "start": "2026-12-07T17:45",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00373",
+      "start": "2026-12-07T18:00",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy termin to dziś, poniedziałek, 7 grudnia, o 15:00, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy ta godzina pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, kiepsko słychać, jestem … Ten … jest … wcześnie. Ja … na przyszły tydzień, od poniedziałku czternastego do piątku osiemnastego grudnia, … godzinie trzynastej.",
+   "said": "Przepraszam, kiepsko słychać, jestem w pociągu. Ten termin jest za wcześnie. Ja chciałbym na przyszły tydzień, od poniedziałku czternastego do piątku osiemnastego grudnia, po godzinie trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, dziś za wcześnie. Chwileczkę, szukam terminów od 14 do 18 grudnia po 13:00.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-18",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00428",
+      "start": "2026-12-14T13:45",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00430",
+      "start": "2026-12-14T14:15",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00439",
+      "start": "2026-12-14T16:30",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne godziny o 13:45 albo o 14:15, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Która godzina pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Może … ta pierwsza, o czternastej piętnaście. …",
+   "said": "Może być ta pierwsza, o czternastej piętnaście. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę potwierdzić: poniedziałek, 14 grudnia, o 14:15, lekarz internista Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mam zapisać na ten termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, … zapisać.",
+   "said": "Tak, poproszę. Proszę zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zapisuję. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Zbigniew Wiecmariński. Wiecmariński, pisze się przez w, i, e, c, m, a, r, i, ń, s, k, i."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Urodziłem się piątego lipca tysiąc dziewięćset sześćdziesiątego siódmego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Zbigniew Wiecmariński",
+    "birth_date": "1967-07-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00430",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00430",
+    "start": "2026-12-14T14:15",
+    "weekday": "Monday",
+    "relative_day": "in 7 days",
+    "specialty": "internist",
+    "doctor": "lek. Damian Dobrzelak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, zapisałem Pana na poniedziałek, 14 grudnia, o 14:15. Lekarz: Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję bardzo. To wszystko, czego potrzebowałem. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0537",
+   "slot_id": "S00430"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0537",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:15",
+   "send_at": "2026-12-07T13:13"
+  },
+  {
+   "patient_id": "P0537",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:15",
+   "send_at": "2026-12-12T14:15"
+  },
+  {
+   "patient_id": "P0537",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T14:15",
+   "send_at": "2026-12-14T11:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0537"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-14 14:15, lek. Damian Dobrzelak, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień … się … do … internisty, do Krakowa, … południu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do internisty w Krakowie po południu."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy termin to dziś, poniedziałek, 7 grudnia, o 15:00, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy ta godzina pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, kiepsko słychać, jestem … Ten … jest … wcześnie. Ja … na przyszły tydzień, od poniedziałku czternastego do piątku osiemnastego grudnia, … godzinie trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, dziś za wcześnie. Chwileczkę, szukam terminów od 14 do 18 grudnia po 13:00."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne godziny o 13:45 albo o 14:15, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Która godzina pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Może … ta pierwsza, o czternastej piętnaście. …"
+  },
+  {
+   "who": "agent",
+   "text": "Proszę potwierdzić: poniedziałek, 14 grudnia, o 14:15, lekarz internista Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mam zapisać na ten termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, … zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zapisuję. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. [NAME], pisze się przez w, i, e, c, m, a, r, i, ń, s, k, i."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "Urodziłem się piątego lipca tysiąc dziewięćset sześćdziesiątego siódmego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, zapisałem Pana na poniedziałek, 14 grudnia, o 14:15. Lekarz: Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2."
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję bardzo. To wszystko, czego potrzebowałem. Do widzenia."
+  }
+ ],
+ "est_seconds": 113.2,
+ "wall_s": 59.6,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.022381,
+   "input_tokens": 137474,
+   "output_tokens": 5795
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.241372,
+   "input_tokens": 65146,
+   "output_tokens": 918
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C103/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do lekarza internisty, do Krakowa, na przyszły tydzień po południu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8782,
+    "output_tokens": 121,
+    "cost_usd": 0.032282,
+    "latency_s": 2.235,
+    "api_s": 1.251
+   }
+  },
+  {
+   "key": "C103/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23",
+       "time_from": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do internisty w Krakowie po południu."
+   },
+   "usage": {
+    "input_tokens": 12395,
+    "output_tokens": 514,
+    "cost_usd": 0.002613,
+    "latency_s": 4.024,
+    "api_s": 2.989
+   }
+  },
+  {
+   "key": "C103/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy termin to dziś, poniedziałek, 7 grudnia, o 15:00, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy ta godzina pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12981,
+    "output_tokens": 794,
+    "cost_usd": 0.002117,
+    "latency_s": 5.238,
+    "api_s": 4.276
+   }
+  },
+  {
+   "key": "C103/caller/1",
+   "raw": {
+    "say": "Przepraszam, kiepsko słychać, jestem w pociągu. Ten termin jest za wcześnie. Ja chciałbym na przyszły tydzień, od poniedziałku czternastego do piątku osiemnastego grudnia, po godzinie trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8989,
+    "output_tokens": 168,
+    "cost_usd": 0.03358,
+    "latency_s": 2.459,
+    "api_s": 1.526
+   }
+  },
+  {
+   "key": "C103/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-18",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Rozumiem, dziś za wcześnie. Chwileczkę, szukam terminów od 14 do 18 grudnia po 13:00."
+   },
+   "usage": {
+    "input_tokens": 13177,
+    "output_tokens": 370,
+    "cost_usd": 0.001944,
+    "latency_s": 3.595,
+    "api_s": 2.514
+   }
+  },
+  {
+   "key": "C103/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 14 grudnia, mam wolne godziny o 13:45 albo o 14:15, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Która godzina pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13790,
+    "output_tokens": 848,
+    "cost_usd": 0.002305,
+    "latency_s": 5.187,
+    "api_s": 4.269
+   }
+  },
+  {
+   "key": "C103/caller/2",
+   "raw": {
+    "say": "Może być ta pierwsza, o czternastej piętnaście. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9243,
+    "output_tokens": 102,
+    "cost_usd": 0.033936,
+    "latency_s": 2.65,
+    "api_s": 1.231
+   }
+  },
+  {
+   "key": "C103/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę potwierdzić: poniedziałek, 14 grudnia, o 14:15, lekarz internista Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Czy mam zapisać na ten termin?"
+   },
+   "usage": {
+    "input_tokens": 13910,
+    "output_tokens": 733,
+    "cost_usd": 0.002272,
+    "latency_s": 5.053,
+    "api_s": 4.037
+   }
+  },
+  {
+   "key": "C103/caller/3",
+   "raw": {
+    "say": "Tak, poproszę. Proszę zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9385,
+    "output_tokens": 178,
+    "cost_usd": 0.035264,
+    "latency_s": 2.712,
+    "api_s": 1.726
+   }
+  },
+  {
+   "key": "C103/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zapisuję. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 14031,
+    "output_tokens": 462,
+    "cost_usd": 0.002161,
+    "latency_s": 3.844,
+    "api_s": 2.862
+   }
+  },
+  {
+   "key": "C103/caller/4",
+   "raw": {
+    "say": "Zbigniew Wiecmariński. Wiecmariński, pisze się przez w, i, e, c, m, a, r, i, ń, s, k, i.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9451,
+    "output_tokens": 127,
+    "cost_usd": 0.035018,
+    "latency_s": 2.315,
+    "api_s": 1.243
+   }
+  },
+  {
+   "key": "C103/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 14129,
+    "output_tokens": 467,
+    "cost_usd": 0.002183,
+    "latency_s": 3.811,
+    "api_s": 2.743
+   }
+  },
+  {
+   "key": "C103/caller/5",
+   "raw": {
+    "say": "Urodziłem się piątego lipca tysiąc dziewięćset sześćdziesiątego siódmego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9546,
+    "output_tokens": 114,
+    "cost_usd": 0.035268,
+    "latency_s": 1.942,
+    "api_s": 1.089
+   }
+  },
+  {
+   "key": "C103/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Zbigniew Wiecmariński",
+       "birth_date": "1967-07-05"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 14208,
+    "output_tokens": 363,
+    "cost_usd": 0.002146,
+    "latency_s": 3.69,
+    "api_s": 2.532
+   }
+  },
+  {
+   "key": "C103/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00430",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 14312,
+    "output_tokens": 504,
+    "cost_usd": 0.002238,
+    "latency_s": 3.755,
+    "api_s": 2.947
+   }
+  },
+  {
+   "key": "C103/agent/5/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, zapisałem Pana na poniedziałek, 14 grudnia, o 14:15. Lekarz: Damian Dobrzelak, Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2."
+   },
+   "usage": {
+    "input_tokens": 14541,
+    "output_tokens": 740,
+    "cost_usd": 0.002402,
+    "latency_s": 4.923,
+    "api_s": 3.909
+   }
+  },
+  {
+   "key": "C103/caller/6",
+   "raw": {
+    "say": "Dziękuję bardzo. To wszystko, czego potrzebowałem. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9750,
+    "output_tokens": 108,
+    "cost_usd": 0.036024,
+    "latency_s": 2.195,
+    "api_s": 1.181
+   }
+  }
+ ]
+}

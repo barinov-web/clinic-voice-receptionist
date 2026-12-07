@@ -1,0 +1,558 @@
+{
+ "id": "C001",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do dermatologa we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u dermatologa we Wrocławiu. Na kiedy szukać terminu?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Między poniedziałkiem czternastego a środą szesnastego grudnia, najlepiej po trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-16",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05848",
+      "start": "2026-12-14T16:00",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05447",
+      "start": "2026-12-16T14:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05451",
+      "start": "2026-12-16T15:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to poniedziałek, 14 grudnia, o 16:00 u doktor Gostylewicz albo środa, 16 grudnia, o 14:20 u doktor Łozinik. Obie wizyty są w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poniedziałek o szesnastej będzie dobry, poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Rezerwuję poniedziałek, 14 grudnia, o 16:00, u doktor Gostylewicz, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy to się Pani zgadza?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Aby zapisać wizytę, proszę podać imię, nazwisko i datę urodzenia Pani.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Halina Chrobiliec, urodzona dziesiątego czerwca tysiąc dziewięćset osiemdziesiątego dziewiątego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam Pani dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Halina Chrobiliec",
+    "birth_date": "1989-06-10"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05848",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05848",
+    "start": "2026-12-14T16:00",
+    "weekday": "Monday",
+    "relative_day": "in 6 days",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Kamil Gostylewicz",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Pani wizyta jest zapisana: poniedziałek, 14 grudnia, o 16:00, u doktor Gostylewicz, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0961",
+   "slot_id": "S05848"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0961",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-08T12:59"
+  },
+  {
+   "patient_id": "P0961",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-12T16:00"
+  },
+  {
+   "patient_id": "P0961",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-14T13:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0961"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-14 16:00, dr n. med. Kamil Gostylewicz, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do dermatologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u dermatologa we Wrocławiu. Na kiedy szukać terminu?"
+  },
+  {
+   "who": "caller",
+   "text": "Między poniedziałkiem czternastego a środą szesnastego grudnia, najlepiej po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to poniedziałek, 14 grudnia, o 16:00 u doktor Gostylewicz albo środa, 16 grudnia, o 14:20 u doktor Łozinik. Obie wizyty są w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Poniedziałek o szesnastej będzie dobry, poproszę ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Rezerwuję poniedziałek, 14 grudnia, o 16:00, u doktor Gostylewicz, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy to się Pani zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Aby zapisać wizytę, proszę podać imię, nazwisko i datę urodzenia Pani."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona dziesiątego czerwca tysiąc dziewięćset osiemdziesiątego dziewiątego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam Pani dane."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Pani wizyta jest zapisana: poniedziałek, 14 grudnia, o 16:00, u doktor Gostylewicz, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 87.2,
+ "wall_s": 48.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017085,
+   "input_tokens": 105660,
+   "output_tokens": 4399
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.20111,
+   "input_tokens": 54863,
+   "output_tokens": 630
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C001/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do dermatologa we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8795,
+    "output_tokens": 107,
+    "cost_usd": 0.032143,
+    "latency_s": 2.503,
+    "api_s": 1.178
+   }
+  },
+  {
+   "key": "C001/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę u dermatologa we Wrocławiu. Na kiedy szukać terminu?"
+   },
+   "usage": {
+    "input_tokens": 12395,
+    "output_tokens": 468,
+    "cost_usd": 0.00259,
+    "latency_s": 4.597,
+    "api_s": 3.512
+   }
+  },
+  {
+   "key": "C001/caller/1",
+   "raw": {
+    "say": "Między poniedziałkiem czternastego a środą szesnastego grudnia, najlepiej po trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8890,
+    "output_tokens": 113,
+    "cost_usd": 0.032583,
+    "latency_s": 2.283,
+    "api_s": 1.327
+   }
+  },
+  {
+   "key": "C001/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-16",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u dermatologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12493,
+    "output_tokens": 474,
+    "cost_usd": 0.001861,
+    "latency_s": 3.903,
+    "api_s": 2.811
+   }
+  },
+  {
+   "key": "C001/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to poniedziałek, 14 grudnia, o 16:00 u doktor Gostylewicz albo środa, 16 grudnia, o 14:20 u doktor Łozinik. Obie wizyty są w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13132,
+    "output_tokens": 851,
+    "cost_usd": 0.002177,
+    "latency_s": 5.39,
+    "api_s": 4.336
+   }
+  },
+  {
+   "key": "C001/caller/2",
+   "raw": {
+    "say": "Poniedziałek o szesnastej będzie dobry, poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9101,
+    "output_tokens": 103,
+    "cost_usd": 0.033327,
+    "latency_s": 2.258,
+    "api_s": 1.23
+   }
+  },
+  {
+   "key": "C001/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rezerwuję poniedziałek, 14 grudnia, o 16:00, u doktor Gostylewicz, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy to się Pani zgadza?"
+   },
+   "usage": {
+    "input_tokens": 13284,
+    "output_tokens": 688,
+    "cost_usd": 0.002126,
+    "latency_s": 4.641,
+    "api_s": 3.71
+   }
+  },
+  {
+   "key": "C001/caller/3",
+   "raw": {
+    "say": "Tak, zgadza się.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9235,
+    "output_tokens": 84,
+    "cost_usd": 0.033673,
+    "latency_s": 2.067,
+    "api_s": 1.21
+   }
+  },
+  {
+   "key": "C001/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Aby zapisać wizytę, proszę podać imię, nazwisko i datę urodzenia Pani."
+   },
+   "usage": {
+    "input_tokens": 13396,
+    "output_tokens": 507,
+    "cost_usd": 0.002058,
+    "latency_s": 4.157,
+    "api_s": 3.094
+   }
+  },
+  {
+   "key": "C001/caller/4",
+   "raw": {
+    "say": "Halina Chrobiliec, urodzona dziesiątego czerwca tysiąc dziewięćset osiemdziesiątego dziewiątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9305,
+    "output_tokens": 126,
+    "cost_usd": 0.034373,
+    "latency_s": 2.256,
+    "api_s": 1.332
+   }
+  },
+  {
+   "key": "C001/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Halina Chrobiliec",
+       "birth_date": "1989-06-10"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam Pani dane."
+   },
+   "usage": {
+    "input_tokens": 13505,
+    "output_tokens": 361,
+    "cost_usd": 0.002007,
+    "latency_s": 3.408,
+    "api_s": 2.218
+   }
+  },
+  {
+   "key": "C001/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05848",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13604,
+    "output_tokens": 438,
+    "cost_usd": 0.002065,
+    "latency_s": 3.78,
+    "api_s": 2.836
+   }
+  },
+  {
+   "key": "C001/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Pani wizyta jest zapisana: poniedziałek, 14 grudnia, o 16:00, u doktor Gostylewicz, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13851,
+    "output_tokens": 612,
+    "cost_usd": 0.002201,
+    "latency_s": 4.431,
+    "api_s": 3.362
+   }
+  },
+  {
+   "key": "C001/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9537,
+    "output_tokens": 97,
+    "cost_usd": 0.035011,
+    "latency_s": 2.78,
+    "api_s": 1.084
+   }
+  }
+ ]
+}

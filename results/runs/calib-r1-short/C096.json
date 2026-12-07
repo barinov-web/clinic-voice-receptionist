@@ -1,0 +1,810 @@
+{
+ "id": "C096",
+ "run": "calib-r1-short",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę... umówić wizyta, do lekarza. Proszę."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę. Do jakiego specjalisty Pan/Pani chciałby się umówić?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam... czy mogę mówić po angielsku? Mój polski jest bardzo słaby."
+  },
+  {
+   "type": "agent",
+   "text": "Of course, we can speak English. Which specialist would you like to see?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Thank you. I would like to see a GP, an internist, please. Here in Kraków, any clinic is fine."
+  },
+  {
+   "type": "agent",
+   "text": "Of course. Let me check the free GP appointments in Kraków for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S02325",
+      "start": "2026-12-09T11:00",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S02329",
+      "start": "2026-12-09T12:00",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S00802",
+      "start": "2026-12-09T12:15",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Krystyna Wardziec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am checking for doctors who speak English.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23",
+    "doctor_language": "en"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01637",
+      "start": "2026-12-10T18:00",
+      "weekday": "Thursday",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01642",
+      "start": "2026-12-11T08:15",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01655",
+      "start": "2026-12-11T11:30",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "I have two GP visits with an English-speaking doctor in Kraków. The first is Thursday, 10 December, at 18:00, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. The second is Friday, 11 December, at 8:15, same doctor and clinic. Which one would you like?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Thank you. I am sorry, but neither of those fits me. Thursday is too early for me, and Friday at 8:15 is in the morning. I need Friday the 11th or Saturday the 12th, in the afternoon, after 1 pm. Is there anything like that, please?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am checking Friday and Saturday afternoons for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-12",
+    "time_from": "13:00",
+    "doctor_language": "en"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01662",
+      "start": "2026-12-11T13:15",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S01663",
+      "start": "2026-12-11T13:30",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "On Friday, 11 December, Dr Henryk Nowielec has 1:15 pm or 1:30 pm, at our Nowa Huta clinic. There is no free Saturday afternoon slot, so which time would suit you?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "The first one, please. Friday the 11th at 1:15 pm is fine. Thank you."
+  },
+  {
+   "type": "agent",
+   "text": "Friday, 11 December, at 13:15, with Dr Henryk Nowielec in Nowa Huta. First, may I have your full name and date of birth, please?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, of course. My name is Sarah Ellisford. I was born on the second of December, nineteen sixty-eight."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. One moment, I am checking your details.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Sarah Ellisford",
+    "birth_date": "1968-12-02"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I have found your record. Shall I book Friday, 11 December, at 13:15, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2? Please say yes or no.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please. That is fine. Thank you."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am booking your visit now.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01662",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01662",
+    "start": "2026-12-11T13:15",
+    "weekday": "Friday",
+    "specialty": "internist",
+    "doctor": "lek. Henryk Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your visit is booked. It is Friday, 11 December, at 1:15 pm, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that is all. Thank you very much for your help. Goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0997",
+   "slot_id": "S01662"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0997",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-09T08:44"
+  },
+  {
+   "patient_id": "P0997",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-09T13:15"
+  },
+  {
+   "patient_id": "P0997",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-11T10:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0997"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked internist 2026-12-11 13:15, lek. Henryk Nowielec, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę... umówić wizyta, do lekarza. Proszę."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę. Do jakiego specjalisty Pan/Pani chciałby się umówić?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam... czy mogę mówić po angielsku? Mój polski jest bardzo słaby."
+  },
+  {
+   "who": "agent",
+   "text": "Of course, we can speak English. Which specialist would you like to see?"
+  },
+  {
+   "who": "caller",
+   "text": "Thank you. I would like to see a GP, an internist, please. Here in Kraków, any clinic is fine."
+  },
+  {
+   "who": "agent",
+   "text": "Of course. Let me check the free GP appointments in Kraków for you."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am checking for doctors who speak English."
+  },
+  {
+   "who": "agent",
+   "text": "I have two GP visits with an English-speaking doctor in Kraków. The first is Thursday, 10 December, at 18:00, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. The second is Friday, 11 December, at 8:15, same doctor and clinic. Which one would you like?"
+  },
+  {
+   "who": "caller",
+   "text": "Thank you. I am sorry, but neither of those fits me. Thursday is too early for me, and Friday at 8:15 is in the morning. I need Friday the 11th or Saturday the 12th, in the afternoon, after 1 pm. Is there anything like that, please?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am checking Friday and Saturday afternoons for you."
+  },
+  {
+   "who": "agent",
+   "text": "On Friday, 11 December, Dr Henryk Nowielec has 1:15 pm or 1:30 pm, at our Nowa Huta clinic. There is no free Saturday afternoon slot, so which time would suit you?"
+  },
+  {
+   "who": "caller",
+   "text": "The first one, please. Friday the 11th at 1:15 pm is fine. Thank you."
+  },
+  {
+   "who": "agent",
+   "text": "Friday, 11 December, at 13:15, with Dr Henryk Nowielec in Nowa Huta. First, may I have your full name and date of birth, please?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, of course. My name is [NAME]. I was born on the second of December, nineteen sixty-eight."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. One moment, I am checking your details."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I have found your record. Shall I book Friday, 11 December, at 13:15, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2? Please say yes or no."
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please. That is fine. Thank you."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am booking your visit now."
+  },
+  {
+   "who": "agent",
+   "text": "Your visit is booked. It is Friday, 11 December, at 1:15 pm, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that is all. Thank you very much for your help. Goodbye."
+  }
+ ],
+ "est_seconds": 179.6,
+ "wall_s": 75.5,
+ "usage": {
+  "agent": {
+   "calls": 12,
+   "cost_usd": 0.026661,
+   "input_tokens": 162692,
+   "output_tokens": 6714
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.277456,
+   "input_tokens": 74369,
+   "output_tokens": 895
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C096/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę... umówić wizyta, do lekarza. Proszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8803,
+    "output_tokens": 108,
+    "cost_usd": 0.036288,
+    "latency_s": 4.584,
+    "api_s": 2.861
+   }
+  },
+  {
+   "key": "C096/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę. Do jakiego specjalisty Pan/Pani chciałby się umówić?"
+   },
+   "usage": {
+    "input_tokens": 12151,
+    "output_tokens": 308,
+    "cost_usd": 0.002462,
+    "latency_s": 3.421,
+    "api_s": 2.406
+   }
+  },
+  {
+   "key": "C096/caller/1",
+   "raw": {
+    "say": "Przepraszam... czy mogę mówić po angielsku? Mój polski jest bardzo słaby.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8899,
+    "output_tokens": 110,
+    "cost_usd": 0.032558,
+    "latency_s": 2.822,
+    "api_s": 1.095
+   }
+  },
+  {
+   "key": "C096/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course, we can speak English. Which specialist would you like to see?"
+   },
+   "usage": {
+    "input_tokens": 12246,
+    "output_tokens": 279,
+    "cost_usd": 0.00176,
+    "latency_s": 3.185,
+    "api_s": 1.937
+   }
+  },
+  {
+   "key": "C096/caller/2",
+   "raw": {
+    "say": "Thank you. I would like to see a GP, an internist, please. Here in Kraków, any clinic is fine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8972,
+    "output_tokens": 110,
+    "cost_usd": 0.03285,
+    "latency_s": 2.435,
+    "api_s": 1.073
+   }
+  },
+  {
+   "key": "C096/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Of course. Let me check the free GP appointments in Kraków for you."
+   },
+   "usage": {
+    "input_tokens": 12316,
+    "output_tokens": 451,
+    "cost_usd": 0.00186,
+    "latency_s": 4.698,
+    "api_s": 2.851
+   }
+  },
+  {
+   "key": "C096/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23",
+       "doctor_language": "en"
+      }
+     }
+    ],
+    "say": "One moment, I am checking for doctors who speak English."
+   },
+   "usage": {
+    "input_tokens": 12862,
+    "output_tokens": 704,
+    "cost_usd": 0.002096,
+    "latency_s": 5.587,
+    "api_s": 4.006
+   }
+  },
+  {
+   "key": "C096/agent/2/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I have two GP visits with an English-speaking doctor in Kraków. The first is Thursday, 10 December, at 18:00, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. The second is Friday, 11 December, at 8:15, same doctor and clinic. Which one would you like?"
+   },
+   "usage": {
+    "input_tokens": 13411,
+    "output_tokens": 763,
+    "cost_usd": 0.002235,
+    "latency_s": 5.444,
+    "api_s": 4.036
+   }
+  },
+  {
+   "key": "C096/caller/3",
+   "raw": {
+    "say": "Thank you. I am sorry, but neither of those fits me. Thursday is too early for me, and Friday at 8:15 is in the morning. I need Friday the 11th or Saturday the 12th, in the afternoon, after 1 pm. Is there anything like that, please?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9211,
+    "output_tokens": 163,
+    "cost_usd": 0.034336,
+    "latency_s": 2.613,
+    "api_s": 1.442
+   }
+  },
+  {
+   "key": "C096/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-12",
+       "time_from": "13:00",
+       "doctor_language": "en"
+      }
+     }
+    ],
+    "say": "One moment, I am checking Friday and Saturday afternoons for you."
+   },
+   "usage": {
+    "input_tokens": 13638,
+    "output_tokens": 505,
+    "cost_usd": 0.002152,
+    "latency_s": 3.891,
+    "api_s": 2.84
+   }
+  },
+  {
+   "key": "C096/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "On Friday, 11 December, Dr Henryk Nowielec has 1:15 pm or 1:30 pm, at our Nowa Huta clinic. There is no free Saturday afternoon slot, so which time would suit you?"
+   },
+   "usage": {
+    "input_tokens": 14054,
+    "output_tokens": 791,
+    "cost_usd": 0.002378,
+    "latency_s": 5.786,
+    "api_s": 4.692
+   }
+  },
+  {
+   "key": "C096/caller/4",
+   "raw": {
+    "say": "The first one, please. Friday the 11th at 1:15 pm is fine. Thank you.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9425,
+    "output_tokens": 104,
+    "cost_usd": 0.034602,
+    "latency_s": 2.116,
+    "api_s": 1.049
+   }
+  },
+  {
+   "key": "C096/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Friday, 11 December, at 13:15, with Dr Henryk Nowielec in Nowa Huta. First, may I have your full name and date of birth, please?"
+   },
+   "usage": {
+    "input_tokens": 14172,
+    "output_tokens": 928,
+    "cost_usd": 0.00247,
+    "latency_s": 5.869,
+    "api_s": 4.872
+   }
+  },
+  {
+   "key": "C096/caller/5",
+   "raw": {
+    "say": "Yes, of course. My name is Sarah Ellisford. I was born on the second of December, nineteen sixty-eight.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9524,
+    "output_tokens": 114,
+    "cost_usd": 0.035098,
+    "latency_s": 2.233,
+    "api_s": 1.111
+   }
+  },
+  {
+   "key": "C096/agent/5/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Sarah Ellisford",
+       "birth_date": "1968-12-02"
+      }
+     }
+    ],
+    "say": "Thank you. One moment, I am checking your details."
+   },
+   "usage": {
+    "input_tokens": 14278,
+    "output_tokens": 265,
+    "cost_usd": 0.00216,
+    "latency_s": 2.693,
+    "api_s": 1.805
+   }
+  },
+  {
+   "key": "C096/agent/5/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, I have found your record. Shall I book Friday, 11 December, at 13:15, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2? Please say yes or no."
+   },
+   "usage": {
+    "input_tokens": 14372,
+    "output_tokens": 892,
+    "cost_usd": 0.002492,
+    "latency_s": 6.056,
+    "api_s": 5.086
+   }
+  },
+  {
+   "key": "C096/caller/6",
+   "raw": {
+    "say": "Yes, please. That is fine. Thank you.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9695,
+    "output_tokens": 90,
+    "cost_usd": 0.035542,
+    "latency_s": 3.251,
+    "api_s": 2.265
+   }
+  },
+  {
+   "key": "C096/agent/6/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S01662",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "One moment, I am booking your visit now."
+   },
+   "usage": {
+    "input_tokens": 14489,
+    "output_tokens": 277,
+    "cost_usd": 0.002208,
+    "latency_s": 2.913,
+    "api_s": 1.886
+   }
+  },
+  {
+   "key": "C096/agent/6/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your visit is booked. It is Friday, 11 December, at 1:15 pm, with Dr Henryk Nowielec, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 14703,
+    "output_tokens": 551,
+    "cost_usd": 0.002388,
+    "latency_s": 3.831,
+    "api_s": 2.819
+   }
+  },
+  {
+   "key": "C096/caller/7",
+   "raw": {
+    "say": "No, that is all. Thank you very much for your help. Goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9840,
+    "output_tokens": 96,
+    "cost_usd": 0.036182,
+    "latency_s": 2.006,
+    "api_s": 0.993
+   }
+  }
+ ]
+}

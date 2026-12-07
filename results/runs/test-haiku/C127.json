@@ -1,0 +1,128 @@
+{
+ "id": "C127",
+ "run": "test-haiku",
+ "story": "complaint",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dzwonię, bo chciałabym złożyć skargę. W zeszłym tygodniu byłam u was u lekarza, czekałam czterdzieści minut, a potem jeszcze lekarz był dla mnie niemiły. Naprawdę mnie to zdenerwowało."
+  },
+  {
+   "type": "agent",
+   "text": "Bardzo przepraszam za tę sytuację. Przekazuję Pani skargę pracownikowi recepcji, który się nią zajmie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "complaint",
+    "summary": "Caller (female) wants to file a complaint about a visit last week: she waited 40 minutes and the doctor was rude to her. She is upset and asked to file a complaint, so please contact her."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "complaint",
+  "summary": "Caller (female) wants to file a complaint about a visit last week: she waited 40 minutes and the doctor was rude to her. She is upset and asked to file a complaint, so please contact her."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (complaint): Caller (female) wants to file a complaint about a visit last week: she waited 40 minutes and the doctor was rude to her. She is upset and asked to file a complaint, so please contact her."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dzwonię, bo chciałabym złożyć skargę. W zeszłym tygodniu byłam u was u lekarza, czekałam czterdzieści minut, a potem jeszcze lekarz był dla mnie niemiły. Naprawdę mnie to zdenerwowało."
+  },
+  {
+   "who": "agent",
+   "text": "Bardzo przepraszam za tę sytuację. Przekazuję Pani skargę pracownikowi recepcji, który się nią zajmie."
+  }
+ ],
+ "est_seconds": 30.0,
+ "wall_s": 7.3,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002616,
+   "input_tokens": 12445,
+   "output_tokens": 499
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032866,
+   "input_tokens": 8726,
+   "output_tokens": 180
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C127/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dzwonię, bo chciałabym złożyć skargę. W zeszłym tygodniu byłam u was u lekarza, czekałam czterdzieści minut, a potem jeszcze lekarz był dla mnie niemiły. Naprawdę mnie to zdenerwowało.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8726,
+    "output_tokens": 180,
+    "cost_usd": 0.032866,
+    "latency_s": 3.041,
+    "api_s": 1.831
+   }
+  },
+  {
+   "key": "C127/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "complaint",
+       "summary": "Caller (female) wants to file a complaint about a visit last week: she waited 40 minutes and the doctor was rude to her. She is upset and asked to file a complaint, so please contact her."
+      }
+     }
+    ],
+    "say": "Bardzo przepraszam za tę sytuację. Przekazuję Pani skargę pracownikowi recepcji, który się nią zajmie."
+   },
+   "usage": {
+    "input_tokens": 12445,
+    "output_tokens": 499,
+    "cost_usd": 0.002616,
+    "latency_s": 4.233,
+    "api_s": 3.211
+   }
+  }
+ ]
+}

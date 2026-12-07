@@ -1,0 +1,178 @@
+{
+ "id": "C195",
+ "run": "test-sonnet",
+ "story": "preparation",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dzwonię z pytaniem, jak się przygotować do USG jamy brzusznej. I czy przed badaniem mam odstawić lek na rozrzedzenie krwi?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "usg_abdomen"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "usg_abdomen",
+    "entry": {
+     "pl": "Na USG jamy brzusznej proszę przyjść na czczo: 6 godzin bez jedzenia. Można pić niegazowaną wodę. Leki przyjmowane na stałe można wziąć z małą ilością wody.",
+     "en": "Come fasting for an abdominal ultrasound: no food for 6 hours. Still water is fine. Regular medicines can be taken with a little water."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Na USG proszę przyjść na czczo, 6 godzin bez jedzenia, można pić niegazowaną wodę. Pytania o leki są do lekarza. Czy przełączyć do recepcji?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, o lek zapytam lekarza prowadzącego. Za informację dziękuję, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dzwonię z pytaniem, jak się przygotować do USG jamy brzusznej. I czy przed badaniem mam odstawić lek na rozrzedzenie krwi?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Na USG proszę przyjść na czczo, 6 godzin bez jedzenia, można pić niegazowaną wodę. Pytania o leki są do lekarza. Czy przełączyć do recepcji?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, o lek zapytam lekarza prowadzącego. Za informację dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 38.0,
+ "wall_s": 21.3,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.088659,
+   "input_tokens": 37466,
+   "output_tokens": 735
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.037024,
+   "input_tokens": 17619,
+   "output_tokens": 435
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C195/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dzwonię z pytaniem, jak się przygotować do USG jamy brzusznej. I czy przed badaniem mam odstawić lek na rozrzedzenie krwi?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8718,
+    "output_tokens": 144,
+    "cost_usd": 0.002316,
+    "latency_s": 2.572,
+    "api_s": 1.329
+   }
+  },
+  {
+   "key": "C195/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "usg_abdomen"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 24855,
+    "output_tokens": 305,
+    "cost_usd": 0.051715,
+    "latency_s": 5.624,
+    "api_s": 3.096
+   }
+  },
+  {
+   "key": "C195/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Na USG proszę przyjść na czczo, 6 godzin bez jedzenia, można pić niegazowaną wodę. Pytania o leki są do lekarza. Czy przełączyć do recepcji?"
+   },
+   "usage": {
+    "input_tokens": 12611,
+    "output_tokens": 430,
+    "cost_usd": 0.036944,
+    "latency_s": 6.641,
+    "api_s": 5.424
+   }
+  },
+  {
+   "key": "C195/caller/1",
+   "raw": {
+    "say": "Nie, dziękuję, o lek zapytam lekarza prowadzącego. Za informację dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8901,
+    "output_tokens": 291,
+    "cost_usd": 0.034708,
+    "latency_s": 6.419,
+    "api_s": 2.37
+   }
+  }
+ ]
+}

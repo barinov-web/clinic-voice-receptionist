@@ -1,0 +1,167 @@
+{
+ "id": "C193",
+ "run": "test-ivr",
+ "story": "preparation",
+ "lang": "en",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "English, please."
+  },
+  {
+   "type": "agent",
+   "text": "Please say what you are calling about: book a visit, cancel a visit, prices, addresses and opening hours, or consultant.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Hi. I have a question about preparing for an MRI. I have a pacemaker, so I'd like to know if that's a problem. I think it's the consultant, please."
+  },
+  {
+   "type": "agent",
+   "text": "Sorry, I did not recognise that. Please say what you are calling about: book a visit, cancel a visit, prices, addresses and opening hours, or consultant.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Consultant, please."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "not_understood"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Sorry, I did not recognise that. Connecting you to reception. Please hold.",
+   "lang": "en",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "not_understood",
+  "summary": "IVR: caller not understood at step menu"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "en",
+  "lines": [
+   "Transferred to reception (not_understood): IVR: caller not understood at step menu"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "English, please."
+  },
+  {
+   "who": "agent",
+   "text": "Please say what you are calling about: book a visit, cancel a visit, prices, addresses and opening hours, or consultant."
+  },
+  {
+   "who": "caller",
+   "text": "Hi. I have a question about preparing for an MRI. I have a pacemaker, so I'd like to know if that's a problem. I think it's the consultant, please."
+  },
+  {
+   "who": "agent",
+   "text": "Sorry, I did not recognise that. Please say what you are calling about: book a visit, cancel a visit, prices, addresses and opening hours, or consultant."
+  },
+  {
+   "who": "caller",
+   "text": "Consultant, please."
+  },
+  {
+   "who": "agent",
+   "text": "Sorry, I did not recognise that. Connecting you to reception. Please hold."
+  }
+ ],
+ "est_seconds": 57.2,
+ "wall_s": 6.3,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.005511,
+   "input_tokens": 26497,
+   "output_tokens": 285
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C193/caller/0",
+   "raw": {
+    "say": "English, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8753,
+    "output_tokens": 78,
+    "cost_usd": 0.001659,
+    "latency_s": 1.899,
+    "api_s": 0.982
+   }
+  },
+  {
+   "key": "C193/caller/1",
+   "raw": {
+    "say": "Hi. I have a question about preparing for an MRI. I have a pacemaker, so I'd like to know if that's a problem. I think it's the consultant, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8812,
+    "output_tokens": 126,
+    "cost_usd": 0.002145,
+    "latency_s": 2.176,
+    "api_s": 1.165
+   }
+  },
+  {
+   "key": "C193/caller/2",
+   "raw": {
+    "say": "Consultant, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8932,
+    "output_tokens": 81,
+    "cost_usd": 0.001707,
+    "latency_s": 2.239,
+    "api_s": 1.273
+   }
+  }
+ ]
+}

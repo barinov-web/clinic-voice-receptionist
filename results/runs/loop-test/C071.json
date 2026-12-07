@@ -1,0 +1,1155 @@
+{
+ "id": "C071",
+ "run": "loop-test",
+ "story": "reschedule",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, I need to move an appointment, please. I have a visit with an Ent doctor on Friday the 11th of December.",
+   "said": "Hello. I need to move an appointment, please. I have a visit with an ENT doctor on Friday the eleventh of December."
+  },
+  {
+   "type": "agent",
+   "text": "I can help you move that visit. First, please tell me the patient's full name and date of birth.",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Daniel Thornwick, born March 26, 1955.",
+   "said": "Daniel Thornwick. Born 26 March 1955."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment while I check that.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Daniel Thornwick",
+    "birth_date": "1955-03-26"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment, I am checking your visits.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A01864",
+      "start": "2026-12-09T09:15",
+      "weekday": "Wednesday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A01115",
+      "start": "2026-12-09T13:30",
+      "weekday": "Wednesday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "AX011",
+      "start": "2026-12-11T12:40",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A01221",
+      "start": "2026-12-21T14:30",
+      "weekday": "Monday",
+      "relative_day": "in 13 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A04483",
+      "start": "2026-12-23T16:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 15 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I found your ENT visit on Friday, 11 December, at 12:40. What day and time would you like to move it to?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "In the afternoon, 1 minute or later.",
+   "said": "I need to move it to Wrocław, please. Any clinic there. Tuesday the fifteenth or Wednesday the sixteenth of December, in the afternoon, 1 PM or later."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, let me check afternoon times at that clinic.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "clinic_id": "KRK-SM",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06932",
+      "start": "2026-12-14T17:20",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06933",
+      "start": "2026-12-14T17:40",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06952",
+      "start": "2026-12-18T13:00",
+      "weekday": "Friday",
+      "relative_day": "in 10 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Tomasz Kwielinec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The nearest afternoon ENT slots at our Kraków Stare Miasto clinic are Monday, 14 December, at 17:20 or 17:40. Which one would you like?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's Kraków and Monday. In the end of the day, on Tuesday, the 15th or Wednesday, the 16th, from 1 minute. Is anything available to you?",
+   "said": "No, that's Kraków and Monday. I need Wrocław, on Tuesday the fifteenth or Wednesday the sixteenth, from 1 PM. Is anything available there?"
+  },
+  {
+   "type": "agent",
+   "text": "Of course, let me check Tuesday and Wednesday at that clinic.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "clinic_id": "KRK-SM",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "12:41"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "clinic_id": "KRK-SM",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "16:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Sorry, there are no free ENT slots on Tuesday or Wednesday at our Kraków Stare Miasto clinic. The nearest options are Monday, 14 December, at 17:20, or Friday, 18 December, at 13:00. Which would you prefer?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "I will see you in the next one.",
+   "said": "Neither works. I need Wrocław, not Kraków. Can you check any clinic in Wrocław for Tuesday the fifteenth or Wednesday the sixteenth, after 1 PM?"
+  },
+  {
+   "type": "agent",
+   "text": "Do you mean Friday, 18 December, at 13:00 at our Kraków Stare Miasto clinic?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "No, it don't want three days, and it don't want crack off. And it's a clinic in Wroclaw, and it's a day that's it and it's a day that's it and, after 1 minute. If there's nothing there, you look at me all visit.",
+   "said": "No. I don't want Friday, and I don't want Kraków. I need a clinic in Wrocław, on Tuesday the fifteenth or Wednesday the sixteenth, after 1 PM. If there's nothing there, I'll keep my old visit."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I will check a Wrocław clinic on Tuesday or Wednesday, after 1 p.m.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07190",
+      "start": "2026-12-15T13:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07193",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07202",
+      "start": "2026-12-15T17:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "In Wrocław, we have ENT visits on Tuesday, 15 December, at 13:20 or 14:20, with Dr Krystyna Leszmarska at Jasnolas Wrocław Stare Miasto. Which time would you like, and should I move your visit from Kraków to this one?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Yes, the 1320 on Tuesday the 15th work. Please move my visit there.",
+   "said": "Yes, the 13:20 on Tuesday the fifteenth works. Please move my visit there."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am moving your visit now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX011",
+    "new_slot_id": "S07190"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07190",
+    "start": "2026-12-15T13:20",
+    "weekday": "Tuesday",
+    "relative_day": "in 7 days",
+    "specialty": "ent",
+    "doctor": "dr n. med. Krystyna Leszmarska",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław",
+    "moved_from": "AX011",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your ENT visit is moved to Tuesday, 15 December, at 13:20, with Dr Krystyna Leszmarska at Jasnolas Wrocław Stare Miasto, with no change fee. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you. Goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0571",
+   "slot_id": "S07190"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX011",
+   "new_appointment_id": "AV001",
+   "patient_id": "P0571",
+   "from_slot": "S06915",
+   "to_slot": "S07190",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0571",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-08T14:22"
+  },
+  {
+   "patient_id": "P0571",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-08T14:22"
+  },
+  {
+   "patient_id": "P0571",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-13T13:20"
+  },
+  {
+   "patient_id": "P0571",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-13T13:20"
+  },
+  {
+   "patient_id": "P0571",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-15T10:20"
+  },
+  {
+   "patient_id": "P0571",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:20",
+   "send_at": "2026-12-15T10:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0571"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "en",
+  "lines": [
+   "Booked ent 2026-12-15 13:20, dr n. med. Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto.",
+   "Moved visit AX011 to 2026-12-15 13:20, dr n. med. Krystyna Leszmarska."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, I need to move an appointment, please. I have a visit with an Ent doctor on Friday the 11th of December."
+  },
+  {
+   "who": "agent",
+   "text": "I can help you move that visit. First, please tell me the patient's full name and date of birth."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], born March 26, 1955."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment while I check that."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment, I am checking your visits."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I found your ENT visit on Friday, 11 December, at 12:40. What day and time would you like to move it to?"
+  },
+  {
+   "who": "caller",
+   "text": "In the afternoon, 1 minute or later."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, let me check afternoon times at that clinic."
+  },
+  {
+   "who": "agent",
+   "text": "The nearest afternoon ENT slots at our Kraków Stare Miasto clinic are Monday, 14 December, at 17:20 or 17:40. Which one would you like?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's Kraków and Monday. In the end of the day, on Tuesday, the 15th or Wednesday, the 16th, from 1 minute. Is anything available to you?"
+  },
+  {
+   "who": "agent",
+   "text": "Of course, let me check Tuesday and Wednesday at that clinic."
+  },
+  {
+   "who": "agent",
+   "text": "Sorry, there are no free ENT slots on Tuesday or Wednesday at our Kraków Stare Miasto clinic. The nearest options are Monday, 14 December, at 17:20, or Friday, 18 December, at 13:00. Which would you prefer?"
+  },
+  {
+   "who": "caller",
+   "text": "I will see you in the next one."
+  },
+  {
+   "who": "agent",
+   "text": "Do you mean Friday, 18 December, at 13:00 at our Kraków Stare Miasto clinic?"
+  },
+  {
+   "who": "caller",
+   "text": "No, it don't want three days, and it don't want crack off. And it's a clinic in Wroclaw, and it's a day that's it and it's a day that's it and, after 1 minute. If there's nothing there, you look at me all visit."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I will check a Wrocław clinic on Tuesday or Wednesday, after 1 p.m."
+  },
+  {
+   "who": "agent",
+   "text": "In Wrocław, we have ENT visits on Tuesday, 15 December, at 13:20 or 14:20, with Dr Krystyna Leszmarska at Jasnolas Wrocław Stare Miasto. Which time would you like, and should I move your visit from Kraków to this one?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, the 1320 on Tuesday the 15th work. Please move my visit there."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am moving your visit now."
+  },
+  {
+   "who": "agent",
+   "text": "Your ENT visit is moved to Tuesday, 15 December, at 13:20, with Dr Krystyna Leszmarska at Jasnolas Wrocław Stare Miasto, with no change fee. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you. Goodbye."
+  }
+ ],
+ "est_seconds": 180.8,
+ "wall_s": 153.2,
+ "usage": {
+  "agent": {
+   "calls": 13,
+   "cost_usd": 0.030013,
+   "input_tokens": 195730,
+   "output_tokens": 9215
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.244032,
+   "input_tokens": 74528,
+   "output_tokens": 971
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C071/caller/0",
+   "raw": {
+    "say": "Hello. I need to move an appointment, please. I have a visit with an ENT doctor on Friday the eleventh of December.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8819,
+    "output_tokens": 114,
+    "cost_usd": 0.002026,
+    "latency_s": 3.162,
+    "api_s": 1.743
+   }
+  },
+  {
+   "key": "C071/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I can help you move that visit. First, please tell me the patient's full name and date of birth."
+   },
+   "usage": {
+    "input_tokens": 12401,
+    "output_tokens": 327,
+    "cost_usd": 0.001769,
+    "latency_s": 3.946,
+    "api_s": 2.338
+   }
+  },
+  {
+   "key": "C071/caller/1",
+   "raw": {
+    "say": "Daniel Thornwick. Born 26 March 1955.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8902,
+    "output_tokens": 94,
+    "cost_usd": 0.032348,
+    "latency_s": 3.511,
+    "api_s": 1.158
+   }
+  },
+  {
+   "key": "C071/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Daniel Thornwick",
+       "birth_date": "1955-03-26"
+      }
+     }
+    ],
+    "say": "Thank you, one moment while I check that."
+   },
+   "usage": {
+    "input_tokens": 25259,
+    "output_tokens": 483,
+    "cost_usd": 0.002051,
+    "latency_s": 5.746,
+    "api_s": 3.501
+   }
+  },
+  {
+   "key": "C071/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you, one moment, I am checking your visits."
+   },
+   "usage": {
+    "input_tokens": 12551,
+    "output_tokens": 201,
+    "cost_usd": 0.001736,
+    "latency_s": 2.672,
+    "api_s": 1.482
+   }
+  },
+  {
+   "key": "C071/agent/1/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, I found your ENT visit on Friday, 11 December, at 12:40. What day and time would you like to move it to?"
+   },
+   "usage": {
+    "input_tokens": 13438,
+    "output_tokens": 703,
+    "cost_usd": 0.002164,
+    "latency_s": 6.491,
+    "api_s": 3.928
+   }
+  },
+  {
+   "key": "C071/caller/2",
+   "raw": {
+    "say": "I need to move it to Wrocław, please. Any clinic there. Tuesday the fifteenth or Wednesday the sixteenth of December, in the afternoon, 1 PM or later.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9031,
+    "output_tokens": 136,
+    "cost_usd": 0.033284,
+    "latency_s": 3.623,
+    "api_s": 2.131
+   }
+  },
+  {
+   "key": "C071/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "clinic_id": "KRK-SM",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Thank you, let me check afternoon times at that clinic."
+   },
+   "usage": {
+    "input_tokens": 13507,
+    "output_tokens": 561,
+    "cost_usd": 0.002107,
+    "latency_s": 4.883,
+    "api_s": 2.921
+   }
+  },
+  {
+   "key": "C071/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The nearest afternoon ENT slots at our Kraków Stare Miasto clinic are Monday, 14 December, at 17:20 or 17:40. Which one would you like?"
+   },
+   "usage": {
+    "input_tokens": 14117,
+    "output_tokens": 855,
+    "cost_usd": 0.002376,
+    "latency_s": 6.059,
+    "api_s": 4.373
+   }
+  },
+  {
+   "key": "C071/caller/3",
+   "raw": {
+    "say": "No, that's Kraków and Monday. I need Wrocław, on Tuesday the fifteenth or Wednesday the sixteenth, from 1 PM. Is anything available there?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9197,
+    "output_tokens": 134,
+    "cost_usd": 0.033928,
+    "latency_s": 2.919,
+    "api_s": 1.449
+   }
+  },
+  {
+   "key": "C071/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "clinic_id": "KRK-SM",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "12:41"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "clinic_id": "KRK-SM",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "16:00"
+      }
+     }
+    ],
+    "say": "Of course, let me check Tuesday and Wednesday at that clinic."
+   },
+   "usage": {
+    "input_tokens": 14246,
+    "output_tokens": 1166,
+    "cost_usd": 0.002557,
+    "latency_s": 8.069,
+    "api_s": 6.139
+   }
+  },
+  {
+   "key": "C071/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Sorry, there are no free ENT slots on Tuesday or Wednesday at our Kraków Stare Miasto clinic. The nearest options are Monday, 14 December, at 17:20, or Friday, 18 December, at 13:00. Which would you prefer?"
+   },
+   "usage": {
+    "input_tokens": 14451,
+    "output_tokens": 1039,
+    "cost_usd": 0.002535,
+    "latency_s": 7.697,
+    "api_s": 5.254
+   }
+  },
+  {
+   "key": "C071/caller/4",
+   "raw": {
+    "say": "Neither works. I need Wrocław, not Kraków. Can you check any clinic in Wrocław for Tuesday the fifteenth or Wednesday the sixteenth, after 1 PM?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9396,
+    "output_tokens": 139,
+    "cost_usd": 0.034774,
+    "latency_s": 3.325,
+    "api_s": 1.634
+   }
+  },
+  {
+   "key": "C071/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Do you mean Friday, 18 December, at 13:00 at our Kraków Stare Miasto clinic?"
+   },
+   "usage": {
+    "input_tokens": 14561,
+    "output_tokens": 705,
+    "cost_usd": 0.00239,
+    "latency_s": 5.031,
+    "api_s": 3.694
+   }
+  },
+  {
+   "key": "C071/caller/5",
+   "raw": {
+    "say": "No. I don't want Friday, and I don't want Kraków. I need a clinic in Wrocław, on Tuesday the fifteenth or Wednesday the sixteenth, after 1 PM. If there's nothing there, I'll keep my old visit.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9514,
+    "output_tokens": 157,
+    "cost_usd": 0.035426,
+    "latency_s": 3.628,
+    "api_s": 1.399
+   }
+  },
+  {
+   "key": "C071/agent/5/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Thank you, I will check a Wrocław clinic on Tuesday or Wednesday, after 1 p.m."
+   },
+   "usage": {
+    "input_tokens": 14685,
+    "output_tokens": 953,
+    "cost_usd": 0.002539,
+    "latency_s": 6.279,
+    "api_s": 4.916
+   }
+  },
+  {
+   "key": "C071/agent/5/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "In Wrocław, we have ENT visits on Tuesday, 15 December, at 13:20 or 14:20, with Dr Krystyna Leszmarska at Jasnolas Wrocław Stare Miasto. Which time would you like, and should I move your visit from Kraków to this one?"
+   },
+   "usage": {
+    "input_tokens": 15321,
+    "output_tokens": 872,
+    "cost_usd": 0.002625,
+    "latency_s": 6.158,
+    "api_s": 4.33
+   }
+  },
+  {
+   "key": "C071/caller/6",
+   "raw": {
+    "say": "Yes, the 13:20 on Tuesday the fifteenth works. Please move my visit there.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9758,
+    "output_tokens": 106,
+    "cost_usd": 0.035892,
+    "latency_s": 3.985,
+    "api_s": 1.377
+   }
+  },
+  {
+   "key": "C071/agent/6/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX011",
+       "new_slot_id": "S07190"
+      }
+     }
+    ],
+    "say": "One moment, I am moving your visit now."
+   },
+   "usage": {
+    "input_tokens": 15459,
+    "output_tokens": 478,
+    "cost_usd": 0.002456,
+    "latency_s": 8.361,
+    "api_s": 2.893
+   }
+  },
+  {
+   "key": "C071/agent/6/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your ENT visit is moved to Tuesday, 15 December, at 13:20, with Dr Krystyna Leszmarska at Jasnolas Wrocław Stare Miasto, with no change fee. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 15734,
+    "output_tokens": 872,
+    "cost_usd": 0.002708,
+    "latency_s": 9.538,
+    "api_s": 4.3
+   }
+  },
+  {
+   "key": "C071/caller/7",
+   "raw": {
+    "say": "No, that's all. Thank you. Goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9911,
+    "output_tokens": 91,
+    "cost_usd": 0.036354,
+    "latency_s": 2.724,
+    "api_s": 1.088
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Hello. I need to move an appointment, please. I have a visit with an ENT doctor on Friday the eleventh of December.",
+   "heard": "Hello, I need to move an appointment, please. I have a visit with an Ent doctor on Friday the 11th of December.",
+   "asr_s": 2.351,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 6.81,
+   "speaker": 0,
+   "tts_caller_s": 4.956
+  },
+  {
+   "turn": 1,
+   "said": "Daniel Thornwick. Born 26 March 1955.",
+   "heard": "Daniel Thornwick, born March 26, 1955.",
+   "asr_s": 2.894,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 4.34,
+   "speaker": 0,
+   "tts_caller_s": 2.671
+  },
+  {
+   "turn": 2,
+   "said": "I need to move it to Wrocław, please. Any clinic there. Tuesday the fifteenth or Wednesday the sixteenth of December, in the afternoon, 1 PM or later.",
+   "heard": "In the afternoon, 1 minute or later.",
+   "asr_s": 1.433,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 11.22,
+   "speaker": 0,
+   "tts_caller_s": 2.556
+  },
+  {
+   "turn": 3,
+   "said": "No, that's Kraków and Monday. I need Wrocław, on Tuesday the fifteenth or Wednesday the sixteenth, from 1 PM. Is anything available there?",
+   "heard": "No, that's Kraków and Monday. In the end of the day, on Tuesday, the 15th or Wednesday, the 16th, from 1 minute. Is anything available to you?",
+   "asr_s": 3.447,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 10.39,
+   "speaker": 0,
+   "tts_caller_s": 1.711
+  },
+  {
+   "turn": 4,
+   "said": "Neither works. I need Wrocław, not Kraków. Can you check any clinic in Wrocław for Tuesday the fifteenth or Wednesday the sixteenth, after 1 PM?",
+   "heard": "I will see you in the next one.",
+   "asr_s": 1.485,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 11.29,
+   "speaker": 0,
+   "tts_caller_s": 2.289
+  },
+  {
+   "turn": 5,
+   "said": "No. I don't want Friday, and I don't want Kraków. I need a clinic in Wrocław, on Tuesday the fifteenth or Wednesday the sixteenth, after 1 PM. If there's nothing there, I'll keep my old visit.",
+   "heard": "No, it don't want three days, and it don't want crack off. And it's a clinic in Wroclaw, and it's a day that's it and it's a day that's it and, after 1 minute. If there's nothing there, you look at me all visit.",
+   "asr_s": 3.828,
+   "hint": "en",
+   "voice_lang": "pl",
+   "detected": "en",
+   "audio_s": 14.09,
+   "speaker": 0,
+   "tts_caller_s": 3.282
+  },
+  {
+   "turn": 6,
+   "said": "Yes, the 13:20 on Tuesday the fifteenth works. Please move my visit there.",
+   "heard": "Yes, the 1320 on Tuesday the 15th work. Please move my visit there.",
+   "asr_s": 3.324,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 5.15,
+   "speaker": 0,
+   "tts_caller_s": 2.268
+  },
+  {
+   "turn": 7,
+   "said": "No, that's all. Thank you. Goodbye.",
+   "heard": "No, that's all. Thank you. Goodbye.",
+   "asr_s": 1.762,
+   "hint": "en",
+   "voice_lang": "en",
+   "detected": "en",
+   "audio_s": 3.05,
+   "speaker": 0,
+   "tts_caller_s": 4.179
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 2.351,
+   "model_wall_s": 3.946,
+   "model_api_s": 2.338,
+   "model_steps": 1,
+   "tts_first_sentence_s": 5.155,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 2.894,
+   "model_wall_s": 5.746,
+   "model_api_s": 3.501,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.073,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.433,
+   "model_wall_s": 4.883,
+   "model_api_s": 2.921,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.418,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 3,
+   "asr_s": 3.447,
+   "model_wall_s": 8.069,
+   "model_api_s": 6.139,
+   "model_steps": 1,
+   "tts_first_sentence_s": 4.362,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 4,
+   "asr_s": 1.485,
+   "model_wall_s": 5.031,
+   "model_api_s": 3.694,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.148,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 3.828,
+   "model_wall_s": 6.279,
+   "model_api_s": 4.916,
+   "model_steps": 1,
+   "tts_first_sentence_s": 4.278,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 6,
+   "asr_s": 3.324,
+   "model_wall_s": 8.361,
+   "model_api_s": 2.893,
+   "model_steps": 1,
+   "tts_first_sentence_s": 4.002,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

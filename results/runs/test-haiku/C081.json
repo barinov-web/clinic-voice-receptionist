@@ -1,0 +1,570 @@
+{
+ "id": "C081",
+ "run": "test-haiku",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym odwołać wizytę u laryngologa, we wtorek piętnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę. Proszę podać imię i nazwisko pacjenta oraz jego datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Adam Jaromik, urodzony czwartego lutego tysiąc dziewięćset siedemdziesiątego pierwszego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Adam Jaromik",
+    "birth_date": "1971-02-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wizyty.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A06328",
+      "start": "2026-12-07T18:40",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A00037",
+      "start": "2026-12-08T16:30",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A06499",
+      "start": "2026-12-09T10:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A00347",
+      "start": "2026-12-09T17:30",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A07398",
+      "start": "2026-12-11T08:40",
+      "weekday": "Friday",
+      "relative_day": "in 4 days",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A03428",
+      "start": "2026-12-11T12:40",
+      "weekday": "Friday",
+      "relative_day": "in 4 days",
+      "specialty": "gynecologist",
+      "doctor": "dr n. med. Marta Nawojewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A04269",
+      "start": "2026-12-11T14:40",
+      "weekday": "Friday",
+      "relative_day": "in 4 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A06393",
+      "start": "2026-12-14T17:20",
+      "weekday": "Monday",
+      "relative_day": "in 7 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "AX013",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A04664",
+      "start": "2026-12-15T16:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A05958",
+      "start": "2026-12-17T09:20",
+      "weekday": "Thursday",
+      "relative_day": "in 10 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A03955",
+      "start": "2026-12-18T13:00",
+      "weekday": "Friday",
+      "relative_day": "in 11 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A00445",
+      "start": "2026-12-22T11:45",
+      "weekday": "Tuesday",
+      "relative_day": "in 15 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Znalazłem wizytę: wtorek, 15 grudnia, o 14:20, laryngolog, dr Krystyna Leszmarska, Wrocław Stare Miasto. Czy mam ją odwołać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę odwołać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, odwołuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX013",
+    "reason": "Patient requested cancellation by phone"
+   },
+   "result": {
+    "appointment_id": "AX013",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u laryngologa we wtorek, 15 grudnia, o 14:20, została odwołana. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX013",
+   "patient_id": "P0695",
+   "slot_id": "S07193",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0695",
+   "appointment_id": "AX013",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-07T11:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0695"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX013."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym odwołać wizytę u laryngologa, we wtorek piętnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę. Proszę podać imię i nazwisko pacjenta oraz jego datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony czwartego lutego tysiąc dziewięćset siedemdziesiątego pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Znalazłem wizytę: wtorek, 15 grudnia, o 14:20, laryngolog, dr Krystyna Leszmarska, Wrocław Stare Miasto. Czy mam ją odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę odwołać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, odwołuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u laryngologa we wtorek, 15 grudnia, o 14:20, została odwołana. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 53.2,
+ "wall_s": 34.8,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.013586,
+   "input_tokens": 82328,
+   "output_tokens": 3254
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.131787,
+   "input_tokens": 35818,
+   "output_tokens": 421
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C081/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym odwołać wizytę u laryngologa, we wtorek piętnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8748,
+    "output_tokens": 118,
+    "cost_usd": 0.032248,
+    "latency_s": 2.308,
+    "api_s": 1.163
+   }
+  },
+  {
+   "key": "C081/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę. Proszę podać imię i nazwisko pacjenta oraz jego datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12415,
+    "output_tokens": 354,
+    "cost_usd": 0.002537,
+    "latency_s": 3.441,
+    "api_s": 2.322
+   }
+  },
+  {
+   "key": "C081/caller/1",
+   "raw": {
+    "say": "Adam Jaromik, urodzony czwartego lutego tysiąc dziewięćset siedemdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8852,
+    "output_tokens": 120,
+    "cost_usd": 0.032684,
+    "latency_s": 2.298,
+    "api_s": 1.18
+   }
+  },
+  {
+   "key": "C081/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Adam Jaromik",
+       "birth_date": "1971-02-04"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12518,
+    "output_tokens": 279,
+    "cost_usd": 0.001766,
+    "latency_s": 2.73,
+    "api_s": 1.815
+   }
+  },
+  {
+   "key": "C081/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wizyty."
+   },
+   "usage": {
+    "input_tokens": 12617,
+    "output_tokens": 330,
+    "cost_usd": 0.001812,
+    "latency_s": 3.104,
+    "api_s": 2.136
+   }
+  },
+  {
+   "key": "C081/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Znalazłem wizytę: wtorek, 15 grudnia, o 14:20, laryngolog, dr Krystyna Leszmarska, Wrocław Stare Miasto. Czy mam ją odwołać?"
+   },
+   "usage": {
+    "input_tokens": 14820,
+    "output_tokens": 1216,
+    "cost_usd": 0.002695,
+    "latency_s": 6.792,
+    "api_s": 5.953
+   }
+  },
+  {
+   "key": "C081/caller/2",
+   "raw": {
+    "say": "Tak, proszę odwołać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9052,
+    "output_tokens": 86,
+    "cost_usd": 0.033145,
+    "latency_s": 2.228,
+    "api_s": 1.194
+   }
+  },
+  {
+   "key": "C081/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX013",
+       "reason": "Patient requested cancellation by phone"
+      }
+     }
+    ],
+    "say": "Chwileczkę, odwołuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14920,
+    "output_tokens": 453,
+    "cost_usd": 0.002334,
+    "latency_s": 3.942,
+    "api_s": 2.994
+   }
+  },
+  {
+   "key": "C081/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u laryngologa we wtorek, 15 grudnia, o 14:20, została odwołana. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15038,
+    "output_tokens": 622,
+    "cost_usd": 0.002442,
+    "latency_s": 5.946,
+    "api_s": 5.144
+   }
+  },
+  {
+   "key": "C081/caller/3",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9166,
+    "output_tokens": 97,
+    "cost_usd": 0.03371,
+    "latency_s": 2.027,
+    "api_s": 1.03
+   }
+  }
+ ]
+}

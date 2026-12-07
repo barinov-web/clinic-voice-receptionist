@@ -1,0 +1,588 @@
+{
+ "id": "C221",
+ "run": "calib-r1-short",
+ "story": "elderly_slow",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry... chciałbym się umówić do kardiologa. We Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę u kardiologa we Wrocławiu. Na kiedy Pan/Pani chciałby się umówić?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yyy... w przyszłym tygodniu... od środy szesnastego do piątku osiemnastego grudnia. Po południu, po trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u kardiologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-18",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04901",
+      "start": "2026-12-17T13:20",
+      "weekday": "Thursday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S04902",
+      "start": "2026-12-17T13:40",
+      "weekday": "Thursday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S04919",
+      "start": "2026-12-18T13:20",
+      "weekday": "Friday",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolny termin: czwartek, 17 grudnia, o 13:20, u lekarza Wiklinińskiego, na Psim Polu. Czy ten termin Panu/Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam... może pani powtórzyć datę? Nie dosłyszałem."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście. Czwartek, 17 grudnia, o 13:20, na Psim Polu, ul. Sosnowej Polany 8. Czy ten termin Panu/Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak... czwartek siedemnastego o trzynastej dwadzieścia... ten termin mi odpowiada."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, dziękuję. Żeby zarezerwować ten termin, proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Bartosz Zduneliński."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Szesnasty sierpnia... tysiąc dziewięćset czterdziesty ósmy."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Bartosz Zduneliński",
+    "birth_date": "1948-08-16"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Bartoszu. Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04901",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04901",
+    "start": "2026-12-17T13:20",
+    "weekday": "Thursday",
+    "specialty": "cardiologist",
+    "doctor": "lek. Andrzej Wikliniński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: czwartek, 17 grudnia, o 13:20, u kardiologa lekarza Andrzeja Wiklińskiego, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie... dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0330",
+   "slot_id": "S04901"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0330",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:20",
+   "send_at": "2026-12-08T08:55"
+  },
+  {
+   "patient_id": "P0330",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:20",
+   "send_at": "2026-12-15T13:20"
+  },
+  {
+   "patient_id": "P0330",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T13:20",
+   "send_at": "2026-12-17T10:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0330"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked cardiologist 2026-12-17 13:20, lek. Andrzej Wikliniński, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry... chciałbym się umówić do kardiologa. We Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę u kardiologa we Wrocławiu. Na kiedy Pan/Pani chciałby się umówić?"
+  },
+  {
+   "who": "caller",
+   "text": "Yyy... w przyszłym tygodniu... od środy szesnastego do piątku osiemnastego grudnia. Po południu, po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u kardiologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolny termin: czwartek, 17 grudnia, o 13:20, u lekarza Wiklinińskiego, na Psim Polu. Czy ten termin Panu/Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam... może pani powtórzyć datę? Nie dosłyszałem."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście. Czwartek, 17 grudnia, o 13:20, na Psim Polu, ul. Sosnowej Polany 8. Czy ten termin Panu/Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak... czwartek siedemnastego o trzynastej dwadzieścia... ten termin mi odpowiada."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, dziękuję. Żeby zarezerwować ten termin, proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane."
+  },
+  {
+   "who": "caller",
+   "text": "Szesnasty sierpnia... tysiąc dziewięćset czterdziesty ósmy."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Bartoszu. Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: czwartek, 17 grudnia, o 13:20, u kardiologa lekarza Andrzeja Wiklińskiego, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie... dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 92.4,
+ "wall_s": 59.4,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.019532,
+   "input_tokens": 130358,
+   "output_tokens": 5488
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.240212,
+   "input_tokens": 64178,
+   "output_tokens": 796
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C221/caller/0",
+   "raw": {
+    "say": "Dzień dobry... chciałbym się umówić do kardiologa. We Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8787,
+    "output_tokens": 107,
+    "cost_usd": 0.036214,
+    "latency_s": 3.612,
+    "api_s": 2.641
+   }
+  },
+  {
+   "key": "C221/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę u kardiologa we Wrocławiu. Na kiedy Pan/Pani chciałby się umówić?"
+   },
+   "usage": {
+    "input_tokens": 12161,
+    "output_tokens": 438,
+    "cost_usd": 0.002529,
+    "latency_s": 3.952,
+    "api_s": 2.91
+   }
+  },
+  {
+   "key": "C221/caller/1",
+   "raw": {
+    "say": "Yyy... w przyszłym tygodniu... od środy szesnastego do piątku osiemnastego grudnia. Po południu, po trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8887,
+    "output_tokens": 126,
+    "cost_usd": 0.032732,
+    "latency_s": 2.26,
+    "api_s": 1.279
+   }
+  },
+  {
+   "key": "C221/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-18",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u kardiologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12277,
+    "output_tokens": 333,
+    "cost_usd": 0.001791,
+    "latency_s": 2.871,
+    "api_s": 1.729
+   }
+  },
+  {
+   "key": "C221/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolny termin: czwartek, 17 grudnia, o 13:20, u lekarza Wiklinińskiego, na Psim Polu. Czy ten termin Panu/Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12855,
+    "output_tokens": 728,
+    "cost_usd": 0.002105,
+    "latency_s": 5.137,
+    "api_s": 4.173
+   }
+  },
+  {
+   "key": "C221/caller/2",
+   "raw": {
+    "say": "Przepraszam... może pani powtórzyć datę? Nie dosłyszałem.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9072,
+    "output_tokens": 158,
+    "cost_usd": 0.033792,
+    "latency_s": 2.484,
+    "api_s": 1.397
+   }
+  },
+  {
+   "key": "C221/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście. Czwartek, 17 grudnia, o 13:20, na Psim Polu, ul. Sosnowej Polany 8. Czy ten termin Panu/Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12969,
+    "output_tokens": 497,
+    "cost_usd": 0.002012,
+    "latency_s": 3.771,
+    "api_s": 2.771
+   }
+  },
+  {
+   "key": "C221/caller/3",
+   "raw": {
+    "say": "Tak... czwartek siedemnastego o trzynastej dwadzieścia... ten termin mi odpowiada.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9188,
+    "output_tokens": 114,
+    "cost_usd": 0.033816,
+    "latency_s": 2.249,
+    "api_s": 1.191
+   }
+  },
+  {
+   "key": "C221/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, dziękuję. Żeby zarezerwować ten termin, proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13092,
+    "output_tokens": 590,
+    "cost_usd": 0.002083,
+    "latency_s": 4.626,
+    "api_s": 3.508
+   }
+  },
+  {
+   "key": "C221/caller/4",
+   "raw": {
+    "say": "Bartosz Zduneliński.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9290,
+    "output_tokens": 86,
+    "cost_usd": 0.033944,
+    "latency_s": 2.196,
+    "api_s": 1.069
+   }
+  },
+  {
+   "key": "C221/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane."
+   },
+   "usage": {
+    "input_tokens": 13163,
+    "output_tokens": 462,
+    "cost_usd": 0.002033,
+    "latency_s": 4.16,
+    "api_s": 3.103
+   }
+  },
+  {
+   "key": "C221/caller/5",
+   "raw": {
+    "say": "Szesnasty sierpnia... tysiąc dziewięćset czterdziesty ósmy.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9359,
+    "output_tokens": 108,
+    "cost_usd": 0.03444,
+    "latency_s": 3.339,
+    "api_s": 2.381
+   }
+  },
+  {
+   "key": "C221/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Bartosz Zduneliński",
+       "birth_date": "1948-08-16"
+      }
+     }
+    ],
+    "say": "Dziękuję, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 26899,
+    "output_tokens": 570,
+    "cost_usd": 0.002317,
+    "latency_s": 4.826,
+    "api_s": 3.772
+   }
+  },
+  {
+   "key": "C221/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04901",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, Panie Bartoszu. Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 13352,
+    "output_tokens": 859,
+    "cost_usd": 0.002269,
+    "latency_s": 5.807,
+    "api_s": 4.735
+   }
+  },
+  {
+   "key": "C221/agent/5/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: czwartek, 17 grudnia, o 13:20, u kardiologa lekarza Andrzeja Wiklińskiego, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13590,
+    "output_tokens": 1011,
+    "cost_usd": 0.002393,
+    "latency_s": 5.859,
+    "api_s": 4.934
+   }
+  },
+  {
+   "key": "C221/caller/6",
+   "raw": {
+    "say": "Nie... dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9595,
+    "output_tokens": 97,
+    "cost_usd": 0.035274,
+    "latency_s": 2.19,
+    "api_s": 1.107
+   }
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "id": "C194",
+ "run": "test-sonnet",
+ "story": "preparation",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałem zapytać, czy do EKG trzeba się jakoś przygotować?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "ekg"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "ekg",
+    "entry": {
+     "pl": "EKG nie wymaga przygotowania. Badanie trwa około 10 minut.",
+     "en": "An ECG needs no preparation. It takes about 10 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "EKG nie wymaga żadnego przygotowania, a samo badanie trwa około 10 minut. Czy chce Pan umówić wizytę?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Na razie nie umawiam. Dziękuję za informację, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałem zapytać, czy do EKG trzeba się jakoś przygotować?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "EKG nie wymaga żadnego przygotowania, a samo badanie trwa około 10 minut. Czy chce Pan umówić wizytę?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Na razie nie umawiam. Dziękuję za informację, do widzenia."
+  }
+ ],
+ "est_seconds": 30.4,
+ "wall_s": 12.3,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.082045,
+   "input_tokens": 24881,
+   "output_tokens": 293
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03469,
+   "input_tokens": 17511,
+   "output_tokens": 223
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C194/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałem zapytać, czy do EKG trzeba się jakoś przygotować?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8690,
+    "output_tokens": 112,
+    "cost_usd": 0.001993,
+    "latency_s": 2.997,
+    "api_s": 1.496
+   }
+  },
+  {
+   "key": "C194/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "ekg"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12362,
+    "output_tokens": 144,
+    "cost_usd": 0.048372,
+    "latency_s": 3.48,
+    "api_s": 1.896
+   }
+  },
+  {
+   "key": "C194/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "EKG nie wymaga żadnego przygotowania, a samo badanie trwa około 10 minut. Czy chce Pan umówić wizytę?"
+   },
+   "usage": {
+    "input_tokens": 12519,
+    "output_tokens": 149,
+    "cost_usd": 0.033673,
+    "latency_s": 2.633,
+    "api_s": 1.382
+   }
+  },
+  {
+   "key": "C194/caller/1",
+   "raw": {
+    "say": "Nie, dziękuję. Na razie nie umawiam. Dziękuję za informację, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8821,
+    "output_tokens": 111,
+    "cost_usd": 0.032697,
+    "latency_s": 3.178,
+    "api_s": 1.229
+   }
+  }
+ ]
+}

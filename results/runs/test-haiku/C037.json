@@ -1,0 +1,718 @@
+{
+ "id": "C037",
+ "run": "test-haiku",
+ "story": "new_patient_phone",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ginekologa w Krakowie, na któryś dzień od środy szesnastego do niedzieli dwudziestego grudnia, po trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-20",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04147",
+      "start": "2026-12-16T13:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04148",
+      "start": "2026-12-16T13:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04422",
+      "start": "2026-12-16T14:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy wolny termin to środa, 16 grudnia, o 13:00, u lekarz Zofii Cierlewskiej, w Jasnolas Kraków Podgórze. Mogę też zaproponować środę, 16 grudnia, o 14:40, u lekarz Katarzyny Ostryniec, w tej samej przychodni. Który termin wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę ten pierwszy, na trzynastą u pani doktor Cierlewskiej."
+  },
+  {
+   "type": "agent",
+   "text": "Czy mam zarezerwować środa, 16 grudnia, o 13:00, u pani doktor Zofii Cierlewskiej, w Jasnolas Kraków Podgórze? Proszę odpowiedzieć tak lub nie.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Zanim zarezerwuję wizytę, proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Henryk Dzierwinczyk, urodzony dwudziestego siódmego marca tysiąc dziewięćset sześćdziesiątego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Henryk Dzierwinczyk",
+    "birth_date": "1960-03-27"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Nie znalazłam pacjenta o takim imieniu, nazwisku i dacie urodzenia. Czy to będzie Pana pierwsza wizyta w naszej przychodni?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, to będzie moja pierwsza wizyta u was."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Henryku. Proszę podać numer telefonu, pod który mogę Pana zarejestrować.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Dziewięć dziewięć dziewięć, sześć dwa osiem, trzy jeden siedem. No, sorry, trzy jeden pięć."
+  },
+  {
+   "type": "agent",
+   "text": "Czy numer to: dziewięć, dziewięć, dziewięć, sześć, dwa, osiem, trzy, jeden, pięć?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się. Dziewięć dziewięć dziewięć, sześć dwa osiem, trzy jeden pięć."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zakładam kartotekę pacjenta.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Henryk",
+    "last_name": "Dzierwinczyk",
+    "birth_date": "1960-03-27",
+    "phone": "999628315"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04147",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04147",
+    "start": "2026-12-16T13:00",
+    "weekday": "Wednesday",
+    "relative_day": "in 5 days",
+    "specialty": "gynecologist",
+    "doctor": "lek. Zofia Cierlewska",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 13:00, u pani doktor Zofii Cierlewskiej, w Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc, Panie Henryku?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1960-03-27"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S04147"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:00",
+   "send_at": "2026-12-11T18:13"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:00",
+   "send_at": "2026-12-14T13:00"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:00",
+   "send_at": "2026-12-16T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Henryk",
+   "last_name": "Dzierwinczyk",
+   "birth_date": "1960-03-27",
+   "phone": "999628315"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked gynecologist 2026-12-16 13:00, lek. Zofia Cierlewska, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do ginekologa w Krakowie, na któryś dzień od środy szesnastego do niedzieli dwudziestego grudnia, po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy wolny termin to środa, 16 grudnia, o 13:00, u lekarz Zofii Cierlewskiej, w Jasnolas Kraków Podgórze. Mogę też zaproponować środę, 16 grudnia, o 14:40, u lekarz Katarzyny Ostryniec, w tej samej przychodni. Który termin wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę ten pierwszy, na trzynastą u pani doktor Cierlewskiej."
+  },
+  {
+   "who": "agent",
+   "text": "Czy mam zarezerwować środa, 16 grudnia, o 13:00, u pani doktor Zofii Cierlewskiej, w Jasnolas Kraków Podgórze? Proszę odpowiedzieć tak lub nie."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Zanim zarezerwuję wizytę, proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony dwudziestego siódmego marca tysiąc dziewięćset sześćdziesiątego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Nie znalazłam pacjenta o takim imieniu, nazwisku i dacie urodzenia. Czy to będzie Pana pierwsza wizyta w naszej przychodni?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, to będzie moja pierwsza wizyta u was."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Henryku. Proszę podać numer telefonu, pod który mogę Pana zarejestrować."
+  },
+  {
+   "who": "caller",
+   "text": "Dziewięć dziewięć dziewięć, sześć dwa osiem, trzy jeden siedem. No, sorry, trzy jeden pięć."
+  },
+  {
+   "who": "agent",
+   "text": "Czy numer to: dziewięć, dziewięć, dziewięć, sześć, dwa, osiem, trzy, jeden, pięć?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się. Dziewięć dziewięć dziewięć, sześć dwa osiem, trzy jeden pięć."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zakładam kartotekę pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: środa, 16 grudnia, o 13:00, u pani doktor Zofii Cierlewskiej, w Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc, Panie Henryku?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 122.0,
+ "wall_s": 72.6,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.024149,
+   "input_tokens": 147944,
+   "output_tokens": 6708
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.274834,
+   "input_tokens": 75402,
+   "output_tokens": 901
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C037/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do ginekologa w Krakowie, na któryś dzień od środy szesnastego do niedzieli dwudziestego grudnia, po trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8889,
+    "output_tokens": 144,
+    "cost_usd": 0.032523,
+    "latency_s": 2.581,
+    "api_s": 1.346
+   }
+  },
+  {
+   "key": "C037/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-20",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12391,
+    "output_tokens": 587,
+    "cost_usd": 0.002649,
+    "latency_s": 5.267,
+    "api_s": 3.243
+   }
+  },
+  {
+   "key": "C037/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy wolny termin to środa, 16 grudnia, o 13:00, u lekarz Zofii Cierlewskiej, w Jasnolas Kraków Podgórze. Mogę też zaproponować środę, 16 grudnia, o 14:40, u lekarz Katarzyny Ostryniec, w tej samej przychodni. Który termin wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13002,
+    "output_tokens": 945,
+    "cost_usd": 0.002206,
+    "latency_s": 5.68,
+    "api_s": 4.619
+   }
+  },
+  {
+   "key": "C037/caller/1",
+   "raw": {
+    "say": "Poproszę ten pierwszy, na trzynastą u pani doktor Cierlewskiej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9141,
+    "output_tokens": 108,
+    "cost_usd": 0.033171,
+    "latency_s": 3.509,
+    "api_s": 1.18
+   }
+  },
+  {
+   "key": "C037/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czy mam zarezerwować środa, 16 grudnia, o 13:00, u pani doktor Zofii Cierlewskiej, w Jasnolas Kraków Podgórze? Proszę odpowiedzieć tak lub nie."
+   },
+   "usage": {
+    "input_tokens": 13177,
+    "output_tokens": 626,
+    "cost_usd": 0.002081,
+    "latency_s": 4.551,
+    "api_s": 3.634
+   }
+  },
+  {
+   "key": "C037/caller/2",
+   "raw": {
+    "say": "Tak, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9274,
+    "output_tokens": 83,
+    "cost_usd": 0.033453,
+    "latency_s": 2.446,
+    "api_s": 1.068
+   }
+  },
+  {
+   "key": "C037/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Zanim zarezerwuję wizytę, proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13282,
+    "output_tokens": 476,
+    "cost_usd": 0.002027,
+    "latency_s": 4.087,
+    "api_s": 3.15
+   }
+  },
+  {
+   "key": "C037/caller/3",
+   "raw": {
+    "say": "Henryk Dzierwinczyk, urodzony dwudziestego siódmego marca tysiąc dziewięćset sześćdziesiątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9345,
+    "output_tokens": 125,
+    "cost_usd": 0.034157,
+    "latency_s": 2.515,
+    "api_s": 1.177
+   }
+  },
+  {
+   "key": "C037/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Henryk Dzierwinczyk",
+       "birth_date": "1960-03-27"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13392,
+    "output_tokens": 363,
+    "cost_usd": 0.001993,
+    "latency_s": 3.794,
+    "api_s": 1.998
+   }
+  },
+  {
+   "key": "C037/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Nie znalazłam pacjenta o takim imieniu, nazwisku i dacie urodzenia. Czy to będzie Pana pierwsza wizyta w naszej przychodni?"
+   },
+   "usage": {
+    "input_tokens": 13493,
+    "output_tokens": 690,
+    "cost_usd": 0.002176,
+    "latency_s": 5.048,
+    "api_s": 3.888
+   }
+  },
+  {
+   "key": "C037/caller/4",
+   "raw": {
+    "say": "Tak, to będzie moja pierwsza wizyta u was.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9509,
+    "output_tokens": 96,
+    "cost_usd": 0.034523,
+    "latency_s": 2.289,
+    "api_s": 1.106
+   }
+  },
+  {
+   "key": "C037/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Henryku. Proszę podać numer telefonu, pod który mogę Pana zarejestrować."
+   },
+   "usage": {
+    "input_tokens": 13592,
+    "output_tokens": 428,
+    "cost_usd": 0.002065,
+    "latency_s": 4.173,
+    "api_s": 2.866
+   }
+  },
+  {
+   "key": "C037/caller/5",
+   "raw": {
+    "say": "Dziewięć dziewięć dziewięć, sześć dwa osiem, trzy jeden siedem. No, sorry, trzy jeden pięć.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9591,
+    "output_tokens": 127,
+    "cost_usd": 0.035161,
+    "latency_s": 2.113,
+    "api_s": 1.165
+   }
+  },
+  {
+   "key": "C037/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czy numer to: dziewięć, dziewięć, dziewięć, sześć, dwa, osiem, trzy, jeden, pięć?"
+   },
+   "usage": {
+    "input_tokens": 13702,
+    "output_tokens": 543,
+    "cost_usd": 0.002145,
+    "latency_s": 4.026,
+    "api_s": 2.952
+   }
+  },
+  {
+   "key": "C037/caller/6",
+   "raw": {
+    "say": "Tak, zgadza się. Dziewięć dziewięć dziewięć, sześć dwa osiem, trzy jeden pięć.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9709,
+    "output_tokens": 121,
+    "cost_usd": 0.035573,
+    "latency_s": 2.1,
+    "api_s": 1.103
+   }
+  },
+  {
+   "key": "C037/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Henryk",
+       "last_name": "Dzierwinczyk",
+       "birth_date": "1960-03-27",
+       "phone": "999628315"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zakładam kartotekę pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13811,
+    "output_tokens": 705,
+    "cost_usd": 0.002248,
+    "latency_s": 6.362,
+    "api_s": 3.831
+   }
+  },
+  {
+   "key": "C037/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04147",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13933,
+    "output_tokens": 497,
+    "cost_usd": 0.002168,
+    "latency_s": 3.921,
+    "api_s": 2.888
+   }
+  },
+  {
+   "key": "C037/agent/6/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: środa, 16 grudnia, o 13:00, u pani doktor Zofii Cierlewskiej, w Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc, Panie Henryku?"
+   },
+   "usage": {
+    "input_tokens": 14169,
+    "output_tokens": 848,
+    "cost_usd": 0.002391,
+    "latency_s": 5.58,
+    "api_s": 4.466
+   }
+  },
+  {
+   "key": "C037/caller/7",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9944,
+    "output_tokens": 97,
+    "cost_usd": 0.036273,
+    "latency_s": 2.54,
+    "api_s": 1.042
+   }
+  }
+ ]
+}

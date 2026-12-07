@@ -1,0 +1,161 @@
+{
+ "id": "C183",
+ "run": "test-ivr",
+ "story": "price_known",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Мене цікавлять ціни. Скажіть, будь ласка, скільки коштує МРТ?"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "mri"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "mri",
+    "entry": {
+     "pl": "rezonans magnetyczny: 750 zł",
+     "en": "MRI scan: 750 PLN",
+     "price_pln": 750
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ціна: rezonans magnetyczny: 750 zł. Щось іще? Скажіть: меню або до побачення.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, то есть сімсот п'ятдесят злотих. Зрозуміло, дуже дякую. До побачення!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Мене цікавлять ціни. Скажіть, будь ласка, скільки коштує МРТ?"
+  },
+  {
+   "who": "agent",
+   "text": "Ціна: rezonans magnetyczny: 750 zł. Щось іще? Скажіть: меню або до побачення."
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, то есть сімсот п'ятдесят злотих. Зрозуміло, дуже дякую. До побачення!"
+  }
+ ],
+ "est_seconds": 42.0,
+ "wall_s": 6.7,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.036804,
+   "input_tokens": 26489,
+   "output_tokens": 310
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C183/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8746,
+    "output_tokens": 76,
+    "cost_usd": 0.001638,
+    "latency_s": 2.101,
+    "api_s": 1.027
+   }
+  },
+  {
+   "key": "C183/caller/1",
+   "raw": {
+    "say": "Dzień dobry. Мене цікавлять ціни. Скажіть, будь ласка, скільки коштує МРТ?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8821,
+    "output_tokens": 117,
+    "cost_usd": 0.002056,
+    "latency_s": 2.321,
+    "api_s": 1.216
+   }
+  },
+  {
+   "key": "C183/caller/2",
+   "raw": {
+    "say": "Дякую, то есть сімсот п'ятдесят злотих. Зрозуміло, дуже дякую. До побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8922,
+    "output_tokens": 117,
+    "cost_usd": 0.03311,
+    "latency_s": 2.248,
+    "api_s": 1.223
+   }
+  }
+ ]
+}

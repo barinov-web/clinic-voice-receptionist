@@ -1,0 +1,469 @@
+{
+ "id": "C081",
+ "run": "test-ivr",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym odwołać wizytę."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Czwartego lutego tysiąc dziewięćset siedemdziesiątego pierwszego."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1971-02-04"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: poniedziałek 7 grudnia, 18:40, lekarz: lek. Joanna Hajdowska, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: wtorek 8 grudnia, 16:30, lekarz: lek. Barbara Kubalowska, placówka Wrocław Psie Pole. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: środa 9 grudnia, 10:20, lekarz: lek. Anna Grominik, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: środa 9 grudnia, 17:30, lekarz: lek. Damian Dobrzelak, placówka Kraków Podgórze. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: piątek 11 grudnia, 08:40, lekarz: Wojciech Sowinik, placówka Wrocław Psie Pole. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: piątek 11 grudnia, 12:40, lekarz: dr n. med. Marta Nawojewicz, placówka Kraków Bronowice. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: piątek 11 grudnia, 14:40, lekarz: lek. Renata Jaromska, placówka Kraków Podgórze. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: poniedziałek 14 grudnia, 17:20, lekarz: lek. Joanna Hajdowska, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dalej."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: wtorek 15 grudnia, 14:20, lekarz: dr n. med. Krystyna Leszmarska, placówka Wrocław Stare Miasto. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak."
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX013"
+   },
+   "result": {
+    "appointment_id": "AX013",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta odwołana. Do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX013",
+   "patient_id": "P0695",
+   "slot_id": "S07193",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0695",
+   "appointment_id": "AX013",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T14:20",
+   "send_at": "2026-12-07T11:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0695"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX013."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym odwołać wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Czwartego lutego tysiąc dziewięćset siedemdziesiątego pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: poniedziałek 7 grudnia, 18:40, lekarz: lek. Joanna Hajdowska, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: wtorek 8 grudnia, 16:30, lekarz: lek. Barbara Kubalowska, placówka Wrocław Psie Pole. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: środa 9 grudnia, 10:20, lekarz: lek. Anna Grominik, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: środa 9 grudnia, 17:30, lekarz: lek. Damian Dobrzelak, placówka Kraków Podgórze. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: piątek 11 grudnia, 08:40, lekarz: Wojciech Sowinik, placówka Wrocław Psie Pole. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: piątek 11 grudnia, 12:40, lekarz: dr n. med. Marta Nawojewicz, placówka Kraków Bronowice. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: piątek 11 grudnia, 14:40, lekarz: lek. Renata Jaromska, placówka Kraków Podgórze. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: poniedziałek 14 grudnia, 17:20, lekarz: lek. Joanna Hajdowska, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Dalej."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: wtorek 15 grudnia, 14:20, lekarz: dr n. med. Krystyna Leszmarska, placówka Wrocław Stare Miasto. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta odwołana. Do widzenia."
+  }
+ ],
+ "est_seconds": 117.6,
+ "wall_s": 24.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 11,
+   "cost_usd": 0.344593,
+   "input_tokens": 102240,
+   "output_tokens": 915
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C081/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym odwołać wizytę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8791,
+    "output_tokens": 97,
+    "cost_usd": 0.001853,
+    "latency_s": 1.949,
+    "api_s": 1.005
+   }
+  },
+  {
+   "key": "C081/caller/1",
+   "raw": {
+    "say": "Czwartego lutego tysiąc dziewięćset siedemdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8862,
+    "output_tokens": 108,
+    "cost_usd": 0.032604,
+    "latency_s": 2.003,
+    "api_s": 1.154
+   }
+  },
+  {
+   "key": "C081/caller/2",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8996,
+    "output_tokens": 79,
+    "cost_usd": 0.03285,
+    "latency_s": 2.008,
+    "api_s": 1.007
+   }
+  },
+  {
+   "key": "C081/caller/3",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9099,
+    "output_tokens": 79,
+    "cost_usd": 0.033263,
+    "latency_s": 2.131,
+    "api_s": 1.008
+   }
+  },
+  {
+   "key": "C081/caller/4",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9197,
+    "output_tokens": 79,
+    "cost_usd": 0.033654,
+    "latency_s": 2.912,
+    "api_s": 0.989
+   }
+  },
+  {
+   "key": "C081/caller/5",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9296,
+    "output_tokens": 79,
+    "cost_usd": 0.03405,
+    "latency_s": 1.952,
+    "api_s": 0.967
+   }
+  },
+  {
+   "key": "C081/caller/6",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9395,
+    "output_tokens": 79,
+    "cost_usd": 0.034446,
+    "latency_s": 2.176,
+    "api_s": 1.022
+   }
+  },
+  {
+   "key": "C081/caller/7",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9498,
+    "output_tokens": 79,
+    "cost_usd": 0.034859,
+    "latency_s": 2.313,
+    "api_s": 1.226
+   }
+  },
+  {
+   "key": "C081/caller/8",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9596,
+    "output_tokens": 79,
+    "cost_usd": 0.03525,
+    "latency_s": 2.153,
+    "api_s": 1.007
+   }
+  },
+  {
+   "key": "C081/caller/9",
+   "raw": {
+    "say": "Dalej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9701,
+    "output_tokens": 79,
+    "cost_usd": 0.035671,
+    "latency_s": 2.711,
+    "api_s": 1.056
+   }
+  },
+  {
+   "key": "C081/caller/10",
+   "raw": {
+    "say": "Tak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9809,
+    "output_tokens": 78,
+    "cost_usd": 0.036093,
+    "latency_s": 2.289,
+    "api_s": 1.186
+   }
+  }
+ ]
+}

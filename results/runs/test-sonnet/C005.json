@@ -1,0 +1,532 @@
+{
+ "id": "C005",
+ "run": "test-sonnet",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хочу записаться к кардиологу в Кракове."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, запишу вас к кардиологу в Кракове. Назовите, пожалуйста, ваши имя и фамилию.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Меня зовут Богдан Билынак."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, пан Богдан. Назовите, пожалуйста, вашу дату рождения.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Четырнадцатое октября тысяча девятьсот шестьдесят первого года."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Богдан Билынак",
+    "birth_date": "1961-10-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, нашла вас. Сейчас посмотрю свободное время.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Kraków",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05278",
+      "start": "2026-12-11T18:00",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05290",
+      "start": "2026-12-14T11:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05296",
+      "start": "2026-12-14T13:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшее время: сегодня в 18:00 или в понедельник, 14 декабря, в 11:00. Врач Ренета Яромска, клиника в Подгуже. Что вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Понедельник, четырнадцатое декабря, в одиннадцать утра мне подходит. Давайте на это время."
+  },
+  {
+   "type": "agent",
+   "text": "Минутку, записываю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05290",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05290",
+    "start": "2026-12-14T11:00",
+    "weekday": "Monday",
+    "relative_day": "in 3 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Renata Jaromska",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, вы записаны на понедельник, 14 декабря, в 11:00 к врачу Ренете Яромской, клиника в Подгуже. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0807",
+   "slot_id": "S05290"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0807",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T11:00",
+   "send_at": "2026-12-11T15:24"
+  },
+  {
+   "patient_id": "P0807",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T11:00",
+   "send_at": "2026-12-11T15:24"
+  },
+  {
+   "patient_id": "P0807",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T11:00",
+   "send_at": "2026-12-12T11:00"
+  },
+  {
+   "patient_id": "P0807",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T11:00",
+   "send_at": "2026-12-12T11:00"
+  },
+  {
+   "patient_id": "P0807",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T11:00",
+   "send_at": "2026-12-14T08:00"
+  },
+  {
+   "patient_id": "P0807",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T11:00",
+   "send_at": "2026-12-14T08:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0807"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked cardiologist 2026-12-14 11:00, lek. Renata Jaromska, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хочу записаться к кардиологу в Кракове."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, запишу вас к кардиологу в Кракове. Назовите, пожалуйста, ваши имя и фамилию."
+  },
+  {
+   "who": "caller",
+   "text": "Меня зовут Богдан Билынак."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, пан Богдан. Назовите, пожалуйста, вашу дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Четырнадцатое октября тысяча девятьсот шестьдесят первого года."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, нашла вас. Сейчас посмотрю свободное время."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшее время: сегодня в 18:00 или в понедельник, 14 декабря, в 11:00. Врач Ренета Яромска, клиника в Подгуже. Что вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Понедельник, четырнадцатое декабря, в одиннадцать утра мне подходит. Давайте на это время."
+  },
+  {
+   "who": "agent",
+   "text": "Минутку, записываю."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, вы записаны на понедельник, 14 декабря, в 11:00 к врачу Ренете Яромской, клиника в Подгуже. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо, до свидания."
+  }
+ ],
+ "est_seconds": 65.2,
+ "wall_s": 58.6,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.26792,
+   "input_tokens": 89723,
+   "output_tokens": 1597
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.134755,
+   "input_tokens": 45020,
+   "output_tokens": 542
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C005/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хочу записаться к кардиологу в Кракове.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8796,
+    "output_tokens": 102,
+    "cost_usd": 0.001903,
+    "latency_s": 6.877,
+    "api_s": 1.184
+   }
+  },
+  {
+   "key": "C005/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, запишу вас к кардиологу в Кракове. Назовите, пожалуйста, ваши имя и фамилию."
+   },
+   "usage": {
+    "input_tokens": 12334,
+    "output_tokens": 261,
+    "cost_usd": 0.051942,
+    "latency_s": 5.067,
+    "api_s": 2.646
+   }
+  },
+  {
+   "key": "C005/caller/1",
+   "raw": {
+    "say": "Меня зовут Богдан Билынак.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8886,
+    "output_tokens": 89,
+    "cost_usd": 0.032323,
+    "latency_s": 4.451,
+    "api_s": 1.094
+   }
+  },
+  {
+   "key": "C005/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, пан Богдан. Назовите, пожалуйста, вашу дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12408,
+    "output_tokens": 132,
+    "cost_usd": 0.033129,
+    "latency_s": 3.477,
+    "api_s": 1.693
+   }
+  },
+  {
+   "key": "C005/caller/2",
+   "raw": {
+    "say": "Четырнадцатое октября тысяча девятьсот шестьдесят первого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8951,
+    "output_tokens": 103,
+    "cost_usd": 0.032723,
+    "latency_s": 6.088,
+    "api_s": 1.2
+   }
+  },
+  {
+   "key": "C005/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Богдан Билынак",
+       "birth_date": "1961-10-14"
+      }
+     }
+    ],
+    "say": "Минутку, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12484,
+    "output_tokens": 151,
+    "cost_usd": 0.033623,
+    "latency_s": 3.322,
+    "api_s": 1.336
+   }
+  },
+  {
+   "key": "C005/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Kraków",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Спасибо, нашла вас. Сейчас посмотрю свободное время."
+   },
+   "usage": {
+    "input_tokens": 12571,
+    "output_tokens": 238,
+    "cost_usd": 0.034841,
+    "latency_s": 5.978,
+    "api_s": 2.025
+   }
+  },
+  {
+   "key": "C005/agent/2/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшее время: сегодня в 18:00 или в понедельник, 14 декабря, в 11:00. Врач Ренета Яромска, клиника в Подгуже. Что вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13154,
+    "output_tokens": 269,
+    "cost_usd": 0.037483,
+    "latency_s": 4.32,
+    "api_s": 2.638
+   }
+  },
+  {
+   "key": "C005/caller/3",
+   "raw": {
+    "say": "Понедельник, четырнадцатое декабря, в одиннадцать утра мне подходит. Давайте на это время.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9123,
+    "output_tokens": 149,
+    "cost_usd": 0.033871,
+    "latency_s": 4.792,
+    "api_s": 1.325
+   }
+  },
+  {
+   "key": "C005/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05290",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Минутку, записываю."
+   },
+   "usage": {
+    "input_tokens": 13275,
+    "output_tokens": 298,
+    "cost_usd": 0.038257,
+    "latency_s": 4.304,
+    "api_s": 2.354
+   }
+  },
+  {
+   "key": "C005/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, вы записаны на понедельник, 14 декабря, в 11:00 к врачу Ренете Яромской, клиника в Подгуже. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 13497,
+    "output_tokens": 248,
+    "cost_usd": 0.038645,
+    "latency_s": 6.938,
+    "api_s": 2.212
+   }
+  },
+  {
+   "key": "C005/caller/4",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Спасибо, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9264,
+    "output_tokens": 99,
+    "cost_usd": 0.033935,
+    "latency_s": 2.949,
+    "api_s": 1.573
+   }
+  }
+ ]
+}

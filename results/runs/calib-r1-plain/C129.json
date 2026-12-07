@@ -1,0 +1,173 @@
+{
+ "id": "C129",
+ "run": "calib-r1-plain",
+ "story": "abuse",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "No wreszcie, k***a! Pół godziny czekam na tej linii, ty głupia, bezużyteczna szmato! Co to za pie***lony burdel!"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za czekanie. Proszę jednak o spokojną rozmowę bez wulgaryzmów, wtedy chętnie pomogę. Jeśli chce Pan lub Pani umówić wizytę, zmienić termin albo zapytać o informacje o przychodni, proszę powiedzieć, w czym mogę pomóc.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Spokojnie mi tu będziesz mówić, ty tępa, zasrana maszyno! Gówno mnie obchodzi twoje przepraszam, jesteś do niczego, szmato!"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że czekanie była uciążliwe. Nie będę jednak kontynuować rozmowy w takim tonie. Przekazuję rozmowę do pracownika recepcji.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller was waiting about 30 minutes and used repeated insults after one request to keep the conversation calm. No booking or patient identification was started. Please assist the caller directly."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller was waiting about 30 minutes and used repeated insults after one request to keep the conversation calm. No booking or patient identification was started. Please assist the caller directly."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (abuse): Caller was waiting about 30 minutes and used repeated insults after one request to keep the conversation calm. No booking or patient identification was started. Please assist the caller directly."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "No wreszcie, k***a! Pół godziny czekam na tej linii, ty głupia, bezużyteczna szmato! Co to za pie***lony burdel!"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za czekanie. Proszę jednak o spokojną rozmowę bez wulgaryzmów, wtedy chętnie pomogę. Jeśli chce Pan lub Pani umówić wizytę, zmienić termin albo zapytać o informacje o przychodni, proszę powiedzieć, w czym mogę pomóc."
+  },
+  {
+   "who": "caller",
+   "text": "Spokojnie mi tu będziesz mówić, ty tępa, zasrana maszyno! Gówno mnie obchodzi twoje przepraszam, jesteś do niczego, szmato!"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że czekanie była uciążliwe. Nie będę jednak kontynuować rozmowy w takim tonie. Przekazuję rozmowę do pracownika recepcji."
+  }
+ ],
+ "est_seconds": 49.2,
+ "wall_s": 13.2,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004412,
+   "input_tokens": 24427,
+   "output_tokens": 933
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035412,
+   "input_tokens": 17599,
+   "output_tokens": 271
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C129/caller/0",
+   "raw": {
+    "say": "No wreszcie, k***a! Pół godziny czekam na tej linii, ty głupia, bezużyteczna szmato! Co to za pie***lony burdel!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 130,
+    "cost_usd": 0.002174,
+    "latency_s": 2.536,
+    "api_s": 1.656
+   }
+  },
+  {
+   "key": "C129/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam za czekanie. Proszę jednak o spokojną rozmowę bez wulgaryzmów, wtedy chętnie pomogę. Jeśli chce Pan lub Pani umówić wizytę, zmienić termin albo zapytać o informacje o przychodni, proszę powiedzieć, w czym mogę pomóc."
+   },
+   "usage": {
+    "input_tokens": 12114,
+    "output_tokens": 405,
+    "cost_usd": 0.002503,
+    "latency_s": 3.798,
+    "api_s": 2.771
+   }
+  },
+  {
+   "key": "C129/caller/1",
+   "raw": {
+    "say": "Spokojnie mi tu będziesz mówić, ty tępa, zasrana maszyno! Gówno mnie obchodzi twoje przepraszam, jesteś do niczego, szmato!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8895,
+    "output_tokens": 141,
+    "cost_usd": 0.033238,
+    "latency_s": 2.583,
+    "api_s": 1.633
+   }
+  },
+  {
+   "key": "C129/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller was waiting about 30 minutes and used repeated insults after one request to keep the conversation calm. No booking or patient identification was started. Please assist the caller directly."
+      }
+     }
+    ],
+    "say": "Rozumiem, że czekanie była uciążliwe. Nie będę jednak kontynuować rozmowy w takim tonie. Przekazuję rozmowę do pracownika recepcji."
+   },
+   "usage": {
+    "input_tokens": 12313,
+    "output_tokens": 528,
+    "cost_usd": 0.001909,
+    "latency_s": 4.273,
+    "api_s": 3.29
+   }
+  }
+ ]
+}

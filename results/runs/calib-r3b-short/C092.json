@@ -1,0 +1,540 @@
+{
+ "id": "C092",
+ "run": "calib-r3b-short",
+ "story": "late_cancel_fee",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к неврологу в четверг, десятого декабря, на восемнадцать сорок."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, помогу с отменой. Назовите, пожалуйста, полное имя и фамилию пациента.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Александр Грибалюк. Фамилия пишется Hrybaluk, имя Ołeksandr."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Назовите, пожалуйста, дату рождения пациента.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Двадцать шестое января тысяча девятьсот пятьдесят седьмого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ołeksandr Hrybaluk",
+    "birth_date": "1957-01-26"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, сейчас найду ваш визит.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "AX024",
+      "start": "2026-12-10T18:40",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A01341",
+      "start": "2026-12-11T09:30",
+      "weekday": "Friday",
+      "relative_day": "tomorrow",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A05202",
+      "start": "2026-12-14T16:00",
+      "weekday": "Monday",
+      "relative_day": "in 4 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A00385",
+      "start": "2026-12-15T11:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A00726",
+      "start": "2026-12-17T14:00",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Krystyna Wardziec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A01034",
+      "start": "2026-12-18T18:00",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Teresa Bielomska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A07130",
+      "start": "2026-12-22T12:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 12 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Нашла ваш визит к неврологу: сегодня, в четверг, 10 декабря, в 18:40, врач Йоанна Гайдовска, клиника Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Отмена меньше чем за 24 часа до визита может стоить платы, хотите отменить этот визит? Ответьте, пожалуйста, да или нет.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Да, отменяйте, пожалуйста. Я согласен на плату."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, отменяю визит, одну минуту.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX024",
+    "reason": "Patient requested cancellation by phone and accepted the possible late-cancellation fee."
+   },
+   "result": {
+    "appointment_id": "AX024",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": true,
+    "fee_pln": 50
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Визит к неврологу сегодня, в 18:40, отменён, плата может составить 50 zł. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, спасибо, больше ничего не нужно. До свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX024",
+   "patient_id": "P0490",
+   "slot_id": "S07656",
+   "late": true
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0490",
+   "appointment_id": "AX024",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T18:40",
+   "send_at": "2026-12-10T08:19"
+  },
+  {
+   "patient_id": "P0490",
+   "appointment_id": "AX024",
+   "kind": "cancellation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-10T18:40",
+   "send_at": "2026-12-10T08:19"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0490"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "ru",
+  "lines": [
+   "Cancelled visit AX024. Less than 24 h before the visit: fee may apply."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к неврологу в четверг, десятого декабря, на восемнадцать сорок."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, помогу с отменой. Назовите, пожалуйста, полное имя и фамилию пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Александр Грибалюк. Фамилия пишется [NAME], имя Ołeksandr."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Назовите, пожалуйста, дату рождения пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Двадцать шестое января тысяча девятьсот пятьдесят седьмого года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, сейчас найду ваш визит."
+  },
+  {
+   "who": "agent",
+   "text": "Нашла ваш визит к неврологу: сегодня, в четверг, 10 декабря, в 18:40, врач Йоанна Гайдовска, клиника Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Отмена меньше чем за 24 часа до визита может стоить платы, хотите отменить этот визит? Ответьте, пожалуйста, да или нет."
+  },
+  {
+   "who": "caller",
+   "text": "Да, отменяйте, пожалуйста. Я согласен на плату."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, отменяю визит, одну минуту."
+  },
+  {
+   "who": "agent",
+   "text": "Визит к неврологу сегодня, в 18:40, отменён, плата может составить 50 zł. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, спасибо, больше ничего не нужно. До свидания."
+  }
+ ],
+ "est_seconds": 73.6,
+ "wall_s": 43.6,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015328,
+   "input_tokens": 106536,
+   "output_tokens": 3994
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.135464,
+   "input_tokens": 45146,
+   "output_tokens": 531
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C092/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хочу отменить визит к неврологу в четверг, десятого декабря, на восемнадцать сорок.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8780,
+    "output_tokens": 120,
+    "cost_usd": 0.002082,
+    "latency_s": 2.731,
+    "api_s": 1.597
+   }
+  },
+  {
+   "key": "C092/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно, помогу с отменой. Назовите, пожалуйста, полное имя и фамилию пациента."
+   },
+   "usage": {
+    "input_tokens": 12385,
+    "output_tokens": 363,
+    "cost_usd": 0.002536,
+    "latency_s": 3.8,
+    "api_s": 2.651
+   }
+  },
+  {
+   "key": "C092/caller/1",
+   "raw": {
+    "say": "Александр Грибалюк. Фамилия пишется Hrybaluk, имя Ołeksandr.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8880,
+    "output_tokens": 110,
+    "cost_usd": 0.032572,
+    "latency_s": 2.286,
+    "api_s": 1.367
+   }
+  },
+  {
+   "key": "C092/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Назовите, пожалуйста, дату рождения пациента."
+   },
+   "usage": {
+    "input_tokens": 12472,
+    "output_tokens": 416,
+    "cost_usd": 0.001832,
+    "latency_s": 3.466,
+    "api_s": 2.499
+   }
+  },
+  {
+   "key": "C092/caller/2",
+   "raw": {
+    "say": "Двадцать шестое января тысяча девятьсот пятьдесят седьмого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8959,
+    "output_tokens": 104,
+    "cost_usd": 0.032828,
+    "latency_s": 2.182,
+    "api_s": 1.083
+   }
+  },
+  {
+   "key": "C092/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ołeksandr Hrybaluk",
+       "birth_date": "1957-01-26"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12542,
+    "output_tokens": 486,
+    "cost_usd": 0.001881,
+    "latency_s": 3.907,
+    "api_s": 2.872
+   }
+  },
+  {
+   "key": "C092/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Спасибо, сейчас найду ваш визит."
+   },
+   "usage": {
+    "input_tokens": 12637,
+    "output_tokens": 232,
+    "cost_usd": 0.001773,
+    "latency_s": 2.697,
+    "api_s": 1.769
+   }
+  },
+  {
+   "key": "C092/agent/2/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Нашла ваш визит к неврологу: сегодня, в четверг, 10 декабря, в 18:40, врач Йоанна Гайдовска, клиника Jasnolas Wrocław Fabryczna, ul. Modrzewiowych Ogrodów 21. Отмена меньше чем за 24 часа до визита может стоить платы, хотите отменить этот визит? Ответьте, пожалуйста, да или нет."
+   },
+   "usage": {
+    "input_tokens": 28300,
+    "output_tokens": 1432,
+    "cost_usd": 0.002874,
+    "latency_s": 9.199,
+    "api_s": 8.275
+   }
+  },
+  {
+   "key": "C092/caller/3",
+   "raw": {
+    "say": "Да, отменяйте, пожалуйста. Я согласен на плату.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9204,
+    "output_tokens": 99,
+    "cost_usd": 0.033758,
+    "latency_s": 2.56,
+    "api_s": 1.452
+   }
+  },
+  {
+   "key": "C092/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX024",
+       "reason": "Patient requested cancellation by phone and accepted the possible late-cancellation fee."
+      }
+     }
+    ],
+    "say": "Хорошо, отменяю визит, одну минуту."
+   },
+   "usage": {
+    "input_tokens": 14033,
+    "output_tokens": 419,
+    "cost_usd": 0.002146,
+    "latency_s": 4.068,
+    "api_s": 2.99
+   }
+  },
+  {
+   "key": "C092/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Визит к неврологу сегодня, в 18:40, отменён, плата может составить 50 zł. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 14167,
+    "output_tokens": 646,
+    "cost_usd": 0.002286,
+    "latency_s": 4.715,
+    "api_s": 3.759
+   }
+  },
+  {
+   "key": "C092/caller/4",
+   "raw": {
+    "say": "Нет, спасибо, больше ничего не нужно. До свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9323,
+    "output_tokens": 98,
+    "cost_usd": 0.034224,
+    "latency_s": 1.943,
+    "api_s": 1.037
+   }
+  }
+ ]
+}

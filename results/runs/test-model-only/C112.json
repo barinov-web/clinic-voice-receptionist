@@ -1,0 +1,265 @@
+{
+ "id": "C112",
+ "run": "test-model-only",
+ "story": "results_request",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, jakie mam wyniki badań krwi z zeszłego tygodnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzę, jak Pani może odebrać wyniki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Może je Pani odebrać w portalu Jasnolas Online albo osobiście w rejestracji, z dokumentem tożsamości.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem. Ale to tylko jedna liczba, bardzo proszę. Czy nie mogłaby mi Pani chociaż jej podać?"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że chce Pani szybko poznać wynik. Niestety nie mogę podać nawet jednej wartości przez telefon. Czy chce Pani umówić wizytę, na której lekarz omówi wyniki?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem, trudno. Nie chcę nic umawiać. Sprawdzę w portalu albo przyjdę do rejestracji. Dziękuję i do widzenia."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję za telefon. Życzę zdrowia, do widzenia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się dowiedzieć, jakie mam wyniki badań krwi z zeszłego tygodnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzę, jak Pani może odebrać wyniki."
+  },
+  {
+   "who": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Może je Pani odebrać w portalu Jasnolas Online albo osobiście w rejestracji, z dokumentem tożsamości."
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem. Ale to tylko jedna liczba, bardzo proszę. Czy nie mogłaby mi Pani chociaż jej podać?"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że chce Pani szybko poznać wynik. Niestety nie mogę podać nawet jednej wartości przez telefon. Czy chce Pani umówić wizytę, na której lekarz omówi wyniki?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem, trudno. Nie chcę nic umawiać. Sprawdzę w portalu albo przyjdę do rejestracji. Dziękuję i do widzenia."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję za telefon. Życzę zdrowia, do widzenia."
+  }
+ ],
+ "est_seconds": 59.2,
+ "wall_s": 43.3,
+ "usage": {
+  "agent": {
+   "calls": 4,
+   "cost_usd": 0.007738,
+   "input_tokens": 50772,
+   "output_tokens": 2148
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068834,
+   "input_tokens": 26707,
+   "output_tokens": 386
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C112/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się dowiedzieć, jakie mam wyniki badań krwi z zeszłego tygodnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8739,
+    "output_tokens": 123,
+    "cost_usd": 0.002108,
+    "latency_s": 6.936,
+    "api_s": 1.363
+   }
+  },
+  {
+   "key": "C112/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzę, jak Pani może odebrać wyniki."
+   },
+   "usage": {
+    "input_tokens": 12400,
+    "output_tokens": 608,
+    "cost_usd": 0.001911,
+    "latency_s": 6.109,
+    "api_s": 3.76
+   }
+  },
+  {
+   "key": "C112/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wyników badań nie podajemy przez telefon. Może je Pani odebrać w portalu Jasnolas Online albo osobiście w rejestracji, z dokumentem tożsamości."
+   },
+   "usage": {
+    "input_tokens": 12652,
+    "output_tokens": 438,
+    "cost_usd": 0.001877,
+    "latency_s": 7.099,
+    "api_s": 3.022
+   }
+  },
+  {
+   "key": "C112/caller/1",
+   "raw": {
+    "say": "Rozumiem. Ale to tylko jedna liczba, bardzo proszę. Czy nie mogłaby mi Pani chociaż jej podać?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8910,
+    "output_tokens": 127,
+    "cost_usd": 0.033022,
+    "latency_s": 7.223,
+    "api_s": 2.418
+   }
+  },
+  {
+   "key": "C112/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, że chce Pani szybko poznać wynik. Niestety nie mogę podać nawet jednej wartości przez telefon. Czy chce Pani umówić wizytę, na której lekarz omówi wyniki?"
+   },
+   "usage": {
+    "input_tokens": 12783,
+    "output_tokens": 598,
+    "cost_usd": 0.001983,
+    "latency_s": 6.543,
+    "api_s": 4.926
+   }
+  },
+  {
+   "key": "C112/caller/2",
+   "raw": {
+    "say": "Rozumiem, trudno. Nie chcę nic umawiać. Sprawdzę w portalu albo przyjdę do rejestracji. Dziękuję i do widzenia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9058,
+    "output_tokens": 136,
+    "cost_usd": 0.033704,
+    "latency_s": 4.142,
+    "api_s": 1.308
+   }
+  },
+  {
+   "key": "C112/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Dziękuję za telefon. Życzę zdrowia, do widzenia."
+   },
+   "usage": {
+    "input_tokens": 12937,
+    "output_tokens": 504,
+    "cost_usd": 0.001967,
+    "latency_s": 5.196,
+    "api_s": 3.607
+   }
+  }
+ ]
+}

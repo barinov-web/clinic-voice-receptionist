@@ -1,0 +1,605 @@
+{
+ "id": "C022",
+ "run": "calib-r1-plain",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Я говорю по-русски, ничего? Хотела бы записаться к лaringологу во Вроцлаве."
+  },
+  {
+   "type": "agent",
+   "text": "Да, конечно, могу помочь на русском языке. Сейчас проверю свободные время у ЛОР-врача во Вроцлаве.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07021",
+      "start": "2026-12-10T17:00",
+      "weekday": "Thursday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07024",
+      "start": "2026-12-10T18:00",
+      "weekday": "Thursday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07047",
+      "start": "2026-12-15T08:40",
+      "weekday": "Tuesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Да, у ЛОР-врача во Вроцлаве есть свободное время. Врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Врач принимает только на польском языке. Есть два варианта: сегодня, в четверг, 10 грудня, в 17:00, или во вторник, 15 грудня, в 8:40. Какой вариант вам подходит? И скажите, пожалуйста, визит для взрослого?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Спасибо, но эти варианты мне не подходят. Мне нужно в среду шестнадцатого или в четверг семнадцатого декабря, после тринадцати часов. Да, визит для взрослого. Есть что-то в эти дни?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободное время.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-17",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07063",
+      "start": "2026-12-16T13:00",
+      "weekday": "Wednesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07072",
+      "start": "2026-12-16T16:00",
+      "weekday": "Wednesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07078",
+      "start": "2026-12-16T18:00",
+      "weekday": "Wednesday",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "К сожалению, в четверг, 17 декабря, после 13:00 свободного времени нет. В среду, 16 декабря, есть два варианта: в 13:00 или в 16:00. Оба у доктора Петра Бжеминьского в клинике Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Врач принимает только на польском языке. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Хорошо, тринадцать ноль-ноль в среду, шестнадцатого, мне подходит. Беру это время, dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо. Среда, 16 декабря, в 13:00, врач Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Чтобы записать вас, назовите, пожалуйста, ваше полное имя и фамилию и дату рождения.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Natalia Krywonuk. Родилась двадцать четвёртого октября две тысячи третьего года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю данные.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Natalia Krywonuk",
+    "birth_date": "2003-10-24"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, данные проверила. Итак, запись: среда, 16 декабря, в 13:00, ЛОР-врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Врач принимает на польском языке. Подтверждаете запись? Скажите, пожалуйста, да или нет.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, оформляю запись.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07063",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07063",
+    "start": "2026-12-16T13:00",
+    "weekday": "Wednesday",
+    "specialty": "ent",
+    "doctor": "lek. Piotr Brzemiński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запись подтверждена: среда, 16 декабря, в 13:00. ЛОР-врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Врач принимает на польском языке. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0225",
+   "slot_id": "S07063"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0225"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked ent 2026-12-16 13:00, lek. Piotr Brzemiński, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Я говорю по-русски, ничего? Хотела бы записаться к лaringологу во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Да, конечно, могу помочь на русском языке. Сейчас проверю свободные время у ЛОР-врача во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Да, у ЛОР-врача во Вроцлаве есть свободное время. Врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Врач принимает только на польском языке. Есть два варианта: сегодня, в четверг, 10 грудня, в 17:00, или во вторник, 15 грудня, в 8:40. Какой вариант вам подходит? И скажите, пожалуйста, визит для взрослого?"
+  },
+  {
+   "who": "caller",
+   "text": "Спасибо, но эти варианты мне не подходят. Мне нужно в среду шестнадцатого или в четверг семнадцатого декабря, после тринадцати часов. Да, визит для взрослого. Есть что-то в эти дни?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободное время."
+  },
+  {
+   "who": "agent",
+   "text": "К сожалению, в четверг, 17 декабря, после 13:00 свободного времени нет. В среду, 16 декабря, есть два варианта: в 13:00 или в 16:00. Оба у доктора Петра Бжеминьского в клинике Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Врач принимает только на польском языке. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Хорошо, тринадцать ноль-ноль в среду, шестнадцатого, мне подходит. Беру это время, dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо. Среда, 16 декабря, в 13:00, врач Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Чтобы записать вас, назовите, пожалуйста, ваше полное имя и фамилию и дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Родилась двадцать четвёртого октября две тысячи третьего года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю данные."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, данные проверила. Итак, запись: среда, 16 декабря, в 13:00, ЛОР-врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Врач принимает на польском языке. Подтверждаете запись? Скажите, пожалуйста, да или нет."
+  },
+  {
+   "who": "caller",
+   "text": "Да, подтверждаю."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, оформляю запись."
+  },
+  {
+   "who": "agent",
+   "text": "Запись подтверждена: среда, 16 декабря, в 13:00. ЛОР-врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Врач принимает на польском языке. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Dziękuję, do widzenia!"
+  }
+ ],
+ "est_seconds": 143.2,
+ "wall_s": 56.3,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020562,
+   "input_tokens": 121054,
+   "output_tokens": 5969
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.177982,
+   "input_tokens": 56570,
+   "output_tokens": 693
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C022/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Я говорю по-русски, ничего? Хотела бы записаться к лaringологу во Вроцлаве.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8812,
+    "output_tokens": 120,
+    "cost_usd": 0.002085,
+    "latency_s": 2.526,
+    "api_s": 1.224
+   }
+  },
+  {
+   "key": "C022/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Да, конечно, могу помочь на русском языке. Сейчас проверю свободные время у ЛОР-врача во Вроцлаве."
+   },
+   "usage": {
+    "input_tokens": 12087,
+    "output_tokens": 456,
+    "cost_usd": 0.002523,
+    "latency_s": 3.921,
+    "api_s": 2.879
+   }
+  },
+  {
+   "key": "C022/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Да, у ЛОР-врача во Вроцлаве есть свободное время. Врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Врач принимает только на польском языке. Есть два варианта: сегодня, в четверг, 10 грудня, в 17:00, или во вторник, 15 грудня, в 8:40. Какой вариант вам подходит? И скажите, пожалуйста, визит для взрослого?"
+   },
+   "usage": {
+    "input_tokens": 12658,
+    "output_tokens": 1224,
+    "cost_usd": 0.00233,
+    "latency_s": 6.924,
+    "api_s": 6.096
+   }
+  },
+  {
+   "key": "C022/caller/1",
+   "raw": {
+    "say": "Спасибо, но эти варианты мне не подходят. Мне нужно в среду шестнадцатого или в четверг семнадцатого декабря, после тринадцати часов. Да, визит для взрослого. Есть что-то в эти дни?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9110,
+    "output_tokens": 156,
+    "cost_usd": 0.033827,
+    "latency_s": 2.622,
+    "api_s": 1.63
+   }
+  },
+  {
+   "key": "C022/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-17",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободное время."
+   },
+   "usage": {
+    "input_tokens": 12930,
+    "output_tokens": 306,
+    "cost_usd": 0.001925,
+    "latency_s": 3.029,
+    "api_s": 1.902
+   }
+  },
+  {
+   "key": "C022/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "К сожалению, в четверг, 17 декабря, после 13:00 свободного времени нет. В среду, 16 декабря, есть два варианта: в 13:00 или в 16:00. Оба у доктора Петра Бжеминьского в клинике Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Врач принимает только на польском языке. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13481,
+    "output_tokens": 968,
+    "cost_usd": 0.002366,
+    "latency_s": 5.807,
+    "api_s": 4.758
+   }
+  },
+  {
+   "key": "C022/caller/2",
+   "raw": {
+    "say": "Хорошо, тринадцать ноль-ноль в среду, шестнадцатого, мне подходит. Беру это время, dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9378,
+    "output_tokens": 122,
+    "cost_usd": 0.034559,
+    "latency_s": 2.368,
+    "api_s": 1.251
+   }
+  },
+  {
+   "key": "C022/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо. Среда, 16 декабря, в 13:00, врач Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Чтобы записать вас, назовите, пожалуйста, ваше полное имя и фамилию и дату рождения."
+   },
+   "usage": {
+    "input_tokens": 13685,
+    "output_tokens": 1105,
+    "cost_usd": 0.002476,
+    "latency_s": 6.556,
+    "api_s": 5.538
+   }
+  },
+  {
+   "key": "C022/caller/3",
+   "raw": {
+    "say": "Natalia Krywonuk. Родилась двадцать четвёртого октября две тысячи третьего года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9556,
+    "output_tokens": 110,
+    "cost_usd": 0.035151,
+    "latency_s": 2.286,
+    "api_s": 1.222
+   }
+  },
+  {
+   "key": "C022/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Natalia Krywonuk",
+       "birth_date": "2003-10-24"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю данные."
+   },
+   "usage": {
+    "input_tokens": 13848,
+    "output_tokens": 340,
+    "cost_usd": 0.002126,
+    "latency_s": 3.122,
+    "api_s": 2.097
+   }
+  },
+  {
+   "key": "C022/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, данные проверила. Итак, запись: среда, 16 декабря, в 13:00, ЛОР-врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Врач принимает на польском языке. Подтверждаете запись? Скажите, пожалуйста, да или нет."
+   },
+   "usage": {
+    "input_tokens": 13941,
+    "output_tokens": 701,
+    "cost_usd": 0.002325,
+    "latency_s": 4.624,
+    "api_s": 3.711
+   }
+  },
+  {
+   "key": "C022/caller/4",
+   "raw": {
+    "say": "Да, подтверждаю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9773,
+    "output_tokens": 84,
+    "cost_usd": 0.035759,
+    "latency_s": 2.492,
+    "api_s": 1.622
+   }
+  },
+  {
+   "key": "C022/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07063",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, оформляю запись."
+   },
+   "usage": {
+    "input_tokens": 14104,
+    "output_tokens": 287,
+    "cost_usd": 0.00215,
+    "latency_s": 3.095,
+    "api_s": 2.043
+   }
+  },
+  {
+   "key": "C022/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Запись подтверждена: среда, 16 декабря, в 13:00. ЛОР-врач доктор Пётр Бжеминьский, клиника Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14, Wrocław. Врач принимает на польском языке. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 14320,
+    "output_tokens": 582,
+    "cost_usd": 0.002341,
+    "latency_s": 4.07,
+    "api_s": 3.032
+   }
+  },
+  {
+   "key": "C022/caller/5",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Dziękuję, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9941,
+    "output_tokens": 101,
+    "cost_usd": 0.036601,
+    "latency_s": 2.847,
+    "api_s": 1.79
+   }
+  }
+ ]
+}

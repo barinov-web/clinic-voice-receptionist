@@ -1,0 +1,494 @@
+{
+ "id": "C009",
+ "run": "test-haiku",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do kardiologa, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do kardiologa w Krakowie. Na kiedy chciałaby Pani przyjść?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Chciałabym między niedzielą trzynastego a wtorkiem piętnastego grudnia. Najlepiej po południu, od trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u kardiologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-15",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05296",
+      "start": "2026-12-14T13:00",
+      "weekday": "Monday",
+      "relative_day": "in 6 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05024",
+      "start": "2026-12-15T17:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam dwa wolne terminy u kardiologa w Krakowie. Poniedziałek, 14 grudnia, o 13:00, doktor Renata Jaromska, Kraków Podgórze. Albo wtorek, 15 grudnia, o 17:20, doktor Jakub Sadlewczyk, Kraków Stare Miasto. Który termin Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poniedziałek czternastego o trzynastej, tak? Dobrze, ten termin mi pasuje. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, poniedziałek, 14 grudnia, o 13:00, u doktor Renaty Jaromskiej w Krakowie, na Podgórzu. Aby zapisać wizytę, proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, już podaję. Nazywam się Elżbieta Rybinińska. Urodziłam się osiemnastego czerwca tysiąc dziewięćset dziewięćdziesiątego szóstego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Elżbieta Rybinińska",
+    "birth_date": "1996-06-18"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05296",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05296",
+    "start": "2026-12-14T13:00",
+    "weekday": "Monday",
+    "relative_day": "in 6 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Renata Jaromska",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: poniedziałek, 14 grudnia, o 13:00, doktor Renata Jaromska, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0363",
+   "slot_id": "S05296"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0363",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:00",
+   "send_at": "2026-12-08T12:44"
+  },
+  {
+   "patient_id": "P0363",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:00",
+   "send_at": "2026-12-12T13:00"
+  },
+  {
+   "patient_id": "P0363",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T13:00",
+   "send_at": "2026-12-14T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0363"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked cardiologist 2026-12-14 13:00, lek. Renata Jaromska, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do kardiologa, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do kardiologa w Krakowie. Na kiedy chciałaby Pani przyjść?"
+  },
+  {
+   "who": "caller",
+   "text": "Chciałabym między niedzielą trzynastego a wtorkiem piętnastego grudnia. Najlepiej po południu, od trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u kardiologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Mam dwa wolne terminy u kardiologa w Krakowie. Poniedziałek, 14 grudnia, o 13:00, doktor Renata Jaromska, Kraków Podgórze. Albo wtorek, 15 grudnia, o 17:20, doktor Jakub Sadlewczyk, Kraków Stare Miasto. Który termin Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Poniedziałek czternastego o trzynastej, tak? Dobrze, ten termin mi pasuje. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, poniedziałek, 14 grudnia, o 13:00, u doktor Renaty Jaromskiej w Krakowie, na Podgórzu. Aby zapisać wizytę, proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, już podaję. Nazywam się [NAME]. Urodziłam się osiemnastego czerwca tysiąc dziewięćset dziewięćdziesiątego szóstego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: poniedziałek, 14 grudnia, o 13:00, doktor Renata Jaromska, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc. Do widzenia."
+  }
+ ],
+ "est_seconds": 88.0,
+ "wall_s": 45.5,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015003,
+   "input_tokens": 91426,
+   "output_tokens": 4178
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.168146,
+   "input_tokens": 45679,
+   "output_tokens": 610
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C009/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do kardiologa, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8802,
+    "output_tokens": 106,
+    "cost_usd": 0.032134,
+    "latency_s": 2.574,
+    "api_s": 1.044
+   }
+  },
+  {
+   "key": "C009/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę do kardiologa w Krakowie. Na kiedy chciałaby Pani przyjść?"
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 565,
+    "cost_usd": 0.002639,
+    "latency_s": 5.129,
+    "api_s": 3.58
+   }
+  },
+  {
+   "key": "C009/caller/1",
+   "raw": {
+    "say": "Chciałabym między niedzielą trzynastego a wtorkiem piętnastego grudnia. Najlepiej po południu, od trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8900,
+    "output_tokens": 125,
+    "cost_usd": 0.032716,
+    "latency_s": 2.377,
+    "api_s": 1.345
+   }
+  },
+  {
+   "key": "C009/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-15",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u kardiologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12508,
+    "output_tokens": 454,
+    "cost_usd": 0.001854,
+    "latency_s": 3.516,
+    "api_s": 2.422
+   }
+  },
+  {
+   "key": "C009/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam dwa wolne terminy u kardiologa w Krakowie. Poniedziałek, 14 grudnia, o 13:00, doktor Renata Jaromska, Kraków Podgórze. Albo wtorek, 15 grudnia, o 17:20, doktor Jakub Sadlewczyk, Kraków Stare Miasto. Który termin Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12960,
+    "output_tokens": 1016,
+    "cost_usd": 0.002225,
+    "latency_s": 6.071,
+    "api_s": 4.972
+   }
+  },
+  {
+   "key": "C009/caller/2",
+   "raw": {
+    "say": "Poniedziałek czternastego o trzynastej, tak? Dobrze, ten termin mi pasuje. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9142,
+    "output_tokens": 118,
+    "cost_usd": 0.033614,
+    "latency_s": 2.39,
+    "api_s": 1.261
+   }
+  },
+  {
+   "key": "C009/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, poniedziałek, 14 grudnia, o 13:00, u doktor Renaty Jaromskiej w Krakowie, na Podgórzu. Aby zapisać wizytę, proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13148,
+    "output_tokens": 687,
+    "cost_usd": 0.002098,
+    "latency_s": 5.629,
+    "api_s": 4.219
+   }
+  },
+  {
+   "key": "C009/caller/3",
+   "raw": {
+    "say": "Tak, już podaję. Nazywam się Elżbieta Rybinińska. Urodziłam się osiemnastego czerwca tysiąc dziewięćset dziewięćdziesiątego szóstego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9293,
+    "output_tokens": 148,
+    "cost_usd": 0.034518,
+    "latency_s": 2.832,
+    "api_s": 1.481
+   }
+  },
+  {
+   "key": "C009/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Elżbieta Rybinińska",
+       "birth_date": "1996-06-18"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13326,
+    "output_tokens": 311,
+    "cost_usd": 0.001946,
+    "latency_s": 3.529,
+    "api_s": 2.356
+   }
+  },
+  {
+   "key": "C009/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05296",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13429,
+    "output_tokens": 724,
+    "cost_usd": 0.002173,
+    "latency_s": 5.302,
+    "api_s": 4.264
+   }
+  },
+  {
+   "key": "C009/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: poniedziałek, 14 grudnia, o 13:00, doktor Renata Jaromska, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13661,
+    "output_tokens": 421,
+    "cost_usd": 0.002068,
+    "latency_s": 3.701,
+    "api_s": 2.669
+   }
+  },
+  {
+   "key": "C009/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9542,
+    "output_tokens": 113,
+    "cost_usd": 0.035164,
+    "latency_s": 2.458,
+    "api_s": 1.092
+   }
+  }
+ ]
+}

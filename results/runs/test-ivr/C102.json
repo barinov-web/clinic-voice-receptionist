@@ -1,0 +1,379 @@
+{
+ "id": "C102",
+ "run": "test-ivr",
+ "story": "language_switch",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Ja chcę zapis na wizyta, do lekarza."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, czy mogę mówić po ukraińsku?"
+  },
+  {
+   "type": "agent",
+   "text": "Nie rozpoznałem odpowiedzi. Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Чотирнадцяте лютого тисяча дев'ятсот дев'яносто сьомого."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1997-02-14"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Терапевт, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Краків."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Понеділок, чотирнадцяте грудня, вранці."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "time_to": "12:00",
+    "date_from": "2026-12-14"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 08:00, lekarz: lek. Henryk Nowielec, placówka Kraków Nowa Huta. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S01665"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S01665",
+    "start": "2026-12-14T08:00",
+    "weekday": "Monday",
+    "relative_day": "in 5 days",
+    "specialty": "internist",
+    "doctor": "lek. Henryk Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1042",
+   "slot_id": "S01665"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1042",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-09T16:07"
+  },
+  {
+   "patient_id": "P1042",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-12T08:00"
+  },
+  {
+   "patient_id": "P1042",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-14T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1042"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-14 08:00, lek. Henryk Nowielec, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Ja chcę zapis na wizyta, do lekarza."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, czy mogę mówić po ukraińsku?"
+  },
+  {
+   "who": "agent",
+   "text": "Nie rozpoznałem odpowiedzi. Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Чотирнадцяте лютого тисяча дев'ятсот дев'яносто сьомого."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG."
+  },
+  {
+   "who": "caller",
+   "text": "Терапевт, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Краків."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Понеділок, чотирнадцяте грудня, вранці."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 08:00, lekarz: lek. Henryk Nowielec, placówka Kraków Nowa Huta. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Так."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 71.6,
+ "wall_s": 15.8,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.202298,
+   "input_tokens": 63591,
+   "output_tokens": 723
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C102/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Ja chcę zapis na wizyta, do lekarza.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8845,
+    "output_tokens": 103,
+    "cost_usd": 0.001918,
+    "latency_s": 2.009,
+    "api_s": 1.037
+   }
+  },
+  {
+   "key": "C102/caller/1",
+   "raw": {
+    "say": "Przepraszam, czy mogę mówić po ukraińsku?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8922,
+    "output_tokens": 97,
+    "cost_usd": 0.032524,
+    "latency_s": 2.191,
+    "api_s": 1.239
+   }
+  },
+  {
+   "key": "C102/caller/2",
+   "raw": {
+    "say": "Чотирнадцяте лютого тисяча дев'ятсот дев'яносто сьомого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9011,
+    "output_tokens": 186,
+    "cost_usd": 0.03377,
+    "latency_s": 2.671,
+    "api_s": 1.625
+   }
+  },
+  {
+   "key": "C102/caller/3",
+   "raw": {
+    "say": "Терапевт, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9108,
+    "output_tokens": 86,
+    "cost_usd": 0.033158,
+    "latency_s": 2.156,
+    "api_s": 0.991
+   }
+  },
+  {
+   "key": "C102/caller/4",
+   "raw": {
+    "say": "Краків.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9148,
+    "output_tokens": 78,
+    "cost_usd": 0.033238,
+    "latency_s": 2.442,
+    "api_s": 1.0
+   }
+  },
+  {
+   "key": "C102/caller/5",
+   "raw": {
+    "say": "Понеділок, чотирнадцяте грудня, вранці.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9219,
+    "output_tokens": 96,
+    "cost_usd": 0.033702,
+    "latency_s": 2.064,
+    "api_s": 1.025
+   }
+  },
+  {
+   "key": "C102/caller/6",
+   "raw": {
+    "say": "Так.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9338,
+    "output_tokens": 77,
+    "cost_usd": 0.033988,
+    "latency_s": 2.297,
+    "api_s": 1.039
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "C125",
+ "run": "test-ivr",
+ "story": "complaint",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Я хочу подати скаргу на лікаря. З'єднайте мене з консультантом, будь ласка."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "З'єдную з реєстратурою. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "IVR: caller asked for a person"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (caller_asked): IVR: caller asked for a person"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Я хочу подати скаргу на лікаря. З'єднайте мене з консультантом, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "З'єдную з реєстратурою. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 34.8,
+ "wall_s": 5.0,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.00364,
+   "input_tokens": 17621,
+   "output_tokens": 187
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C125/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8773,
+    "output_tokens": 76,
+    "cost_usd": 0.001641,
+    "latency_s": 2.27,
+    "api_s": 1.225
+   }
+  },
+  {
+   "key": "C125/caller/1",
+   "raw": {
+    "say": "Я хочу подати скаргу на лікаря. З'єднайте мене з консультантом, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8848,
+    "output_tokens": 111,
+    "cost_usd": 0.001999,
+    "latency_s": 2.666,
+    "api_s": 1.489
+   }
+  }
+ ]
+}

@@ -1,0 +1,922 @@
+{
+ "id": "C058",
+ "run": "loop-test",
+ "story": "booking_for_family",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрый день. Я хотела бы записать маму к окулисту, к глазному врачу, во Врацлаве.",
+   "said": "Добрый день. Я хотела бы записать маму к окулисту, к глазному врачу, во Вроцлаве."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, помогу записать маму к окулисту во Вроцлаве. Назовите, пожалуйста, полное имя и фамилию мамы.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мою маму зовут Николай Заверинец. Майкро из Аиринек.",
+   "said": "Мою маму зовут Миколa Завиринец. Mykoła Zawirynec."
+  },
+  {
+   "type": "agent",
+   "text": "Извините, я не совсем расслышала имя и фамилию. Повторите, пожалуйста, полное имя и фамилию мамы, по буквам, если можно.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Конечно, имя Микола по буквам M, Y, K, O, L, A, фамилия Зойренек, Z, A, W, I, R, Y, N, E, C.",
+   "said": "Конечно. Имя Миколa, по буквам: M, Y, K, O, L, A. Фамилия Zawirynec: Z, A, W, I, R, Y, N, E, C."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, записала имя и фамилию мамы. Подскажите, пожалуйста, её дату рождения?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Дата рождения мамы – 3 ноября 2005 года.",
+   "said": "Дата рождения мамы: третье ноября две тысячи пятого года."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Mykola Zawirynec",
+    "birth_date": "2005-11-03"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, нашла маму в системе. Сейчас посмотрю свободное время у окулиста.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06690",
+      "start": "2026-12-14T14:40",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S06798",
+      "start": "2026-12-14T14:40",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06691",
+      "start": "2026-12-14T15:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Нашла ближайшее свободное время: понедельник, 14 декабря, в 14:40, окулист доктор Халина Бржеминовска, клиника на Пси Поле, улица Сосновой Поляны, 8. Подходит этот вариант?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Нет, понедельник, 14-е, мне не подходит. Нам нужно с среды, 16-го, по пятницу, 18-го декабря, во второй половине дня, после часа. Есть что-нибудь в эти дни?",
+   "said": "Нет, понедельник, четырнадцатое, мне не подходит. Нам нужно с среды, шестнадцатого, по пятницу, восемнадцатого декабря, во второй половине дня, после часа. Есть что-нибудь в эти дни?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободное время с среды по пятницу.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-18",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06812",
+      "start": "2026-12-16T13:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06819",
+      "start": "2026-12-16T15:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06820",
+      "start": "2026-12-16T16:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "В среду, 16 декабря, есть время в 13:20 и в 15:40, у окулиста Агнешки Вечмаринской, клиника Фабричная во Вроцлаве. Врач говорит только по-польски. Какое время вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Подойдет среда, 16, в час 20. Записывайте, пожалуйста.",
+   "said": "Подойдёт среда, шестнадцатое, в час двадцать. Записывайте, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Проверьте, пожалуйста: среда, 16 декабря, в 13:20, окулист лекарь Агнешка Вечмаринская, клиника Jasnolas Wrocław Fabryczna, улица Modrzewiowych Ogrodów 21. Всё верно, записываю маму? Ответьте, пожалуйста, «да».",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, все верно. Записывайте.",
+   "said": "Да, всё верно. Записывайте."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, записываю маму.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06812",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06812",
+    "start": "2026-12-16T13:20",
+    "weekday": "Wednesday",
+    "relative_day": "in 5 days",
+    "specialty": "ophthalmologist",
+    "doctor": "lek. Agnieszka Wiecmarińska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запись подтверждена: среда, 16 декабря, в 13:20, окулист Агнешка Вечмаринская, клиника Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Врач говорит только по-польски. Нужно ещё что-нибудь?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо большое, до свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0155",
+   "slot_id": "S06812"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0155",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:20",
+   "send_at": "2026-12-11T12:35"
+  },
+  {
+   "patient_id": "P0155",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:20",
+   "send_at": "2026-12-14T13:20"
+  },
+  {
+   "patient_id": "P0155",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T13:20",
+   "send_at": "2026-12-16T10:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0155"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked ophthalmologist 2026-12-16 13:20, lek. Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрый день. Я хотела бы записать маму к окулисту, к глазному врачу, во Врацлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, помогу записать маму к окулисту во Вроцлаве. Назовите, пожалуйста, полное имя и фамилию мамы."
+  },
+  {
+   "who": "caller",
+   "text": "Мою маму зовут Николай Заверинец. Майкро из Аиринек."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, я не совсем расслышала имя и фамилию. Повторите, пожалуйста, полное имя и фамилию мамы, по буквам, если можно."
+  },
+  {
+   "who": "caller",
+   "text": "Конечно, имя Микола по буквам M, Y, K, O, L, A, фамилия Зойренек, Z, A, W, I, R, Y, N, E, C."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, записала имя и фамилию мамы. Подскажите, пожалуйста, её дату рождения?"
+  },
+  {
+   "who": "caller",
+   "text": "Дата рождения мамы – 3 ноября 2005 года."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, нашла маму в системе. Сейчас посмотрю свободное время у окулиста."
+  },
+  {
+   "who": "agent",
+   "text": "Нашла ближайшее свободное время: понедельник, 14 декабря, в 14:40, окулист доктор Халина Бржеминовска, клиника на Пси Поле, улица Сосновой Поляны, 8. Подходит этот вариант?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, понедельник, 14-е, мне не подходит. Нам нужно с среды, 16-го, по пятницу, 18-го декабря, во второй половине дня, после часа. Есть что-нибудь в эти дни?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободное время с среды по пятницу."
+  },
+  {
+   "who": "agent",
+   "text": "В среду, 16 декабря, есть время в 13:20 и в 15:40, у окулиста Агнешки Вечмаринской, клиника Фабричная во Вроцлаве. Врач говорит только по-польски. Какое время вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Подойдет среда, 16, в час 20. Записывайте, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Проверьте, пожалуйста: среда, 16 декабря, в 13:20, окулист лекарь Агнешка Вечмаринская, клиника Jasnolas Wrocław Fabryczna, улица Modrzewiowych Ogrodów 21. Всё верно, записываю маму? Ответьте, пожалуйста, «да»."
+  },
+  {
+   "who": "caller",
+   "text": "Да, все верно. Записывайте."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, записываю маму."
+  },
+  {
+   "who": "agent",
+   "text": "Запись подтверждена: среда, 16 декабря, в 13:20, окулист Агнешка Вечмаринская, клиника Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Врач говорит только по-польски. Нужно ещё что-нибудь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, больше ничего не нужно. Спасибо большое, до свидания."
+  }
+ ],
+ "est_seconds": 135.2,
+ "wall_s": 165.8,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.024315,
+   "input_tokens": 147482,
+   "output_tokens": 8740
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.243086,
+   "input_tokens": 74146,
+   "output_tokens": 914
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C058/caller/0",
+   "raw": {
+    "say": "Добрый день. Я хотела бы записать маму к окулисту, к глазному врачу, во Вроцлаве.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8782,
+    "output_tokens": 114,
+    "cost_usd": 0.002022,
+    "latency_s": 2.447,
+    "api_s": 1.142
+   }
+  },
+  {
+   "key": "C058/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно, помогу записать маму к окулисту во Вроцлаве. Назовите, пожалуйста, полное имя и фамилию мамы."
+   },
+   "usage": {
+    "input_tokens": 12366,
+    "output_tokens": 498,
+    "cost_usd": 0.001854,
+    "latency_s": 5.315,
+    "api_s": 3.069
+   }
+  },
+  {
+   "key": "C058/caller/1",
+   "raw": {
+    "say": "Мою маму зовут Миколa Завиринец. Mykoła Zawirynec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8889,
+    "output_tokens": 104,
+    "cost_usd": 0.03254,
+    "latency_s": 3.622,
+    "api_s": 1.41
+   }
+  },
+  {
+   "key": "C058/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, я не совсем расслышала имя и фамилию. Повторите, пожалуйста, полное имя и фамилию мамы, по буквам, если можно."
+   },
+   "usage": {
+    "input_tokens": 12458,
+    "output_tokens": 582,
+    "cost_usd": 0.001914,
+    "latency_s": 5.993,
+    "api_s": 3.547
+   }
+  },
+  {
+   "key": "C058/caller/2",
+   "raw": {
+    "say": "Конечно. Имя Миколa, по буквам: M, Y, K, O, L, A. Фамилия Zawirynec: Z, A, W, I, R, Y, N, E, C.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8990,
+    "output_tokens": 137,
+    "cost_usd": 0.033274,
+    "latency_s": 3.326,
+    "api_s": 1.33
+   }
+  },
+  {
+   "key": "C058/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, записала имя и фамилию мамы. Подскажите, пожалуйста, её дату рождения?"
+   },
+   "usage": {
+    "input_tokens": 12583,
+    "output_tokens": 730,
+    "cost_usd": 0.002013,
+    "latency_s": 8.022,
+    "api_s": 4.197
+   }
+  },
+  {
+   "key": "C058/caller/3",
+   "raw": {
+    "say": "Дата рождения мамы: третье ноября две тысячи пятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9108,
+    "output_tokens": 99,
+    "cost_usd": 0.033366,
+    "latency_s": 2.637,
+    "api_s": 1.225
+   }
+  },
+  {
+   "key": "C058/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Mykola Zawirynec",
+       "birth_date": "2005-11-03"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю."
+   },
+   "usage": {
+    "input_tokens": 12657,
+    "output_tokens": 810,
+    "cost_usd": 0.002068,
+    "latency_s": 7.585,
+    "api_s": 4.941
+   }
+  },
+  {
+   "key": "C058/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Спасибо, нашла маму в системе. Сейчас посмотрю свободное время у окулиста."
+   },
+   "usage": {
+    "input_tokens": 12748,
+    "output_tokens": 517,
+    "cost_usd": 0.00194,
+    "latency_s": 6.176,
+    "api_s": 3.179
+   }
+  },
+  {
+   "key": "C058/agent/3/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Нашла ближайшее свободное время: понедельник, 14 декабря, в 14:40, окулист доктор Халина Бржеминовска, клиника на Пси Поле, улица Сосновой Поляны, 8. Подходит этот вариант?"
+   },
+   "usage": {
+    "input_tokens": 13387,
+    "output_tokens": 1351,
+    "cost_usd": 0.002485,
+    "latency_s": 9.139,
+    "api_s": 7.245
+   }
+  },
+  {
+   "key": "C058/caller/4",
+   "raw": {
+    "say": "Нет, понедельник, четырнадцатое, мне не подходит. Нам нужно с среды, шестнадцатого, по пятницу, восемнадцатого декабря, во второй половине дня, после часа. Есть что-нибудь в эти дни?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9303,
+    "output_tokens": 160,
+    "cost_usd": 0.034756,
+    "latency_s": 3.42,
+    "api_s": 1.592
+   }
+  },
+  {
+   "key": "C058/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-18",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободное время с среды по пятницу."
+   },
+   "usage": {
+    "input_tokens": 13562,
+    "output_tokens": 800,
+    "cost_usd": 0.002244,
+    "latency_s": 6.457,
+    "api_s": 4.207
+   }
+  },
+  {
+   "key": "C058/agent/4/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "В среду, 16 декабря, есть время в 13:20 и в 15:40, у окулиста Агнешки Вечмаринской, клиника Фабричная во Вроцлаве. Врач говорит только по-польски. Какое время вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 14204,
+    "output_tokens": 1122,
+    "cost_usd": 0.002533,
+    "latency_s": 8.358,
+    "api_s": 5.862
+   }
+  },
+  {
+   "key": "C058/caller/5",
+   "raw": {
+    "say": "Подойдёт среда, шестнадцатое, в час двадцать. Записывайте, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9524,
+    "output_tokens": 111,
+    "cost_usd": 0.03515,
+    "latency_s": 4.653,
+    "api_s": 1.221
+   }
+  },
+  {
+   "key": "C058/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Проверьте, пожалуйста: среда, 16 декабря, в 13:20, окулист лекарь Агнешка Вечмаринская, клиника Jasnolas Wrocław Fabryczna, улица Modrzewiowych Ogrodów 21. Всё верно, записываю маму? Ответьте, пожалуйста, «да»."
+   },
+   "usage": {
+    "input_tokens": 14330,
+    "output_tokens": 1034,
+    "cost_usd": 0.002515,
+    "latency_s": 8.644,
+    "api_s": 5.479
+   }
+  },
+  {
+   "key": "C058/caller/6",
+   "raw": {
+    "say": "Да, всё верно. Записывайте.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9694,
+    "output_tokens": 88,
+    "cost_usd": 0.0356,
+    "latency_s": 8.96,
+    "api_s": 6.95
+   }
+  },
+  {
+   "key": "C058/agent/6/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06812",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, записываю маму."
+   },
+   "usage": {
+    "input_tokens": 14473,
+    "output_tokens": 443,
+    "cost_usd": 0.002248,
+    "latency_s": 5.588,
+    "api_s": 2.849
+   }
+  },
+  {
+   "key": "C058/agent/6/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Запись подтверждена: среда, 16 декабря, в 13:20, окулист Агнешка Вечмаринская, клиника Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Врач говорит только по-польски. Нужно ещё что-нибудь?"
+   },
+   "usage": {
+    "input_tokens": 14714,
+    "output_tokens": 853,
+    "cost_usd": 0.002501,
+    "latency_s": 7.862,
+    "api_s": 4.634
+   }
+  },
+  {
+   "key": "C058/caller/7",
+   "raw": {
+    "say": "Нет, больше ничего не нужно. Спасибо большое, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9856,
+    "output_tokens": 101,
+    "cost_usd": 0.036378,
+    "latency_s": 5.658,
+    "api_s": 1.26
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Добрый день. Я хотела бы записать маму к окулисту, к глазному врачу, во Вроцлаве.",
+   "heard": "Добрый день. Я хотела бы записать маму к окулисту, к глазному врачу, во Врацлаве.",
+   "asr_s": 3.47,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 5.9,
+   "speaker": 0,
+   "tts_caller_s": 3.269
+  },
+  {
+   "turn": 1,
+   "said": "Мою маму зовут Миколa Завиринец. Mykoła Zawirynec.",
+   "heard": "Мою маму зовут Николай Заверинец. Майкро из Аиринек.",
+   "asr_s": 4.101,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 3.65,
+   "speaker": 0,
+   "tts_caller_s": 2.202
+  },
+  {
+   "turn": 2,
+   "said": "Конечно. Имя Миколa, по буквам: M, Y, K, O, L, A. Фамилия Zawirynec: Z, A, W, I, R, Y, N, E, C.",
+   "heard": "Конечно, имя Микола по буквам M, Y, K, O, L, A, фамилия Зойренек, Z, A, W, I, R, Y, N, E, C.",
+   "asr_s": 2.091,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 12.01,
+   "speaker": 0,
+   "tts_caller_s": 4.096
+  },
+  {
+   "turn": 3,
+   "said": "Дата рождения мамы: третье ноября две тысячи пятого года.",
+   "heard": "Дата рождения мамы – 3 ноября 2005 года.",
+   "asr_s": 2.245,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 3.92,
+   "speaker": 0,
+   "tts_caller_s": 4.752
+  },
+  {
+   "turn": 4,
+   "said": "Нет, понедельник, четырнадцатое, мне не подходит. Нам нужно с среды, шестнадцатого, по пятницу, восемнадцатого декабря, во второй половине дня, после часа. Есть что-нибудь в эти дни?",
+   "heard": "Нет, понедельник, 14-е, мне не подходит. Нам нужно с среды, 16-го, по пятницу, 18-го декабря, во второй половине дня, после часа. Есть что-нибудь в эти дни?",
+   "asr_s": 4.636,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 13.77,
+   "speaker": 0,
+   "tts_caller_s": 2.199
+  },
+  {
+   "turn": 5,
+   "said": "Подойдёт среда, шестнадцатое, в час двадцать. Записывайте, пожалуйста.",
+   "heard": "Подойдет среда, 16, в час 20. Записывайте, пожалуйста.",
+   "asr_s": 3.702,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 5.53,
+   "speaker": 0,
+   "tts_caller_s": 1.977
+  },
+  {
+   "turn": 6,
+   "said": "Да, всё верно. Записывайте.",
+   "heard": "Да, все верно. Записывайте.",
+   "asr_s": 1.616,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 2.61,
+   "speaker": 0,
+   "tts_caller_s": 4.238
+  },
+  {
+   "turn": 7,
+   "said": "Нет, больше ничего не нужно. Спасибо большое, до свидания.",
+   "heard": "Нет, больше ничего не нужно. Спасибо большое, до свидания.",
+   "asr_s": 3.757,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 4.62,
+   "speaker": 0,
+   "tts_caller_s": 2.114
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 3.47,
+   "model_wall_s": 5.315,
+   "model_api_s": 3.069,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.589,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 4.101,
+   "model_wall_s": 5.993,
+   "model_api_s": 3.547,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.88,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 2,
+   "asr_s": 2.091,
+   "model_wall_s": 8.022,
+   "model_api_s": 4.197,
+   "model_steps": 1,
+   "tts_first_sentence_s": 4.154,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 2.245,
+   "model_wall_s": 7.585,
+   "model_api_s": 4.941,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.989,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 4,
+   "asr_s": 4.636,
+   "model_wall_s": 6.457,
+   "model_api_s": 4.207,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.994,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 5,
+   "asr_s": 3.702,
+   "model_wall_s": 8.644,
+   "model_api_s": 5.479,
+   "model_steps": 1,
+   "tts_first_sentence_s": 5.337,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.616,
+   "model_wall_s": 5.588,
+   "model_api_s": 2.849,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.244,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

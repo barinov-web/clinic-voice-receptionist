@@ -1,0 +1,103 @@
+{
+ "id": "C140",
+ "run": "test-ivr",
+ "story": "wants_human",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałbym rozmawiać z prawdziwą osobą w recepcji, nie z maszyną. Poproszę konsultanta."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Łączę z rejestracją. Proszę czekać na połączenie.",
+   "lang": "pl",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "IVR: caller asked for a person"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (caller_asked): IVR: caller asked for a person"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałbym rozmawiać z prawdziwą osobą w recepcji, nie z maszyną. Poproszę konsultanta."
+  },
+  {
+   "who": "agent",
+   "text": "Łączę z rejestracją. Proszę czekać na połączenie."
+  }
+ ],
+ "est_seconds": 26.0,
+ "wall_s": 2.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.00216,
+   "input_tokens": 8758,
+   "output_tokens": 128
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C140/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałbym rozmawiać z prawdziwą osobą w recepcji, nie z maszyną. Poproszę konsultanta.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8758,
+    "output_tokens": 128,
+    "cost_usd": 0.00216,
+    "latency_s": 2.599,
+    "api_s": 1.399
+   }
+  }
+ ]
+}

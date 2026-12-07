@@ -1,0 +1,846 @@
+{
+ "id": "C040",
+ "run": "calib-r2-short",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić na USG jamy brzusznej we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S08450",
+      "start": "2026-12-11T10:20",
+      "weekday": "Friday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S08457",
+      "start": "2026-12-11T12:40",
+      "weekday": "Friday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S08773",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Wojciech Wikliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolny termin w piątek, 11 grudnia, o 10:20, w Jasnolas Wrocław Śródmieście, u lekarz Marty Kramińskiej. Jest też piątek, 11 grudnia, o 12:40 u tej samej lekarki. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję, ale te terminy mi nie pasują. Potrzebuję w przyszły wtorek po piętnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wtorek, 15 grudnia, po 15:00.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15",
+    "time_from": "15:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07894",
+      "start": "2026-12-15T15:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S08525",
+      "start": "2026-12-15T15:20",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S07897",
+      "start": "2026-12-15T16:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam dwa terminy we wtorek, 15 grudnia: o 15:00 u lekarki Anny Grominik w Jasnolas Wrocław Fabryczna, albo o 15:20 u lekarki Marty Kramińskiej w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję, ale piętnastego grudnia mi nie pasuje. Chodzi mi o wtorek dwudziestego drugiego grudnia, czyli w przyszły wtorek po piętnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wtorek, 22 grudnia, po 15:00.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Wrocław",
+    "date_from": "2026-12-22",
+    "date_to": "2026-12-22",
+    "time_from": "15:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07987",
+      "start": "2026-12-22T16:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S08647",
+      "start": "2026-12-22T16:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S07988",
+      "start": "2026-12-22T16:20",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek, 22 grudnia, jest wolny termin o 16:00 u lekarki Anny Grominik w Jasnolas Wrocław Fabryczna. Jest też o 16:00 u lekarki Marty Kramińskiej w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję. Proszę o ten w Śródmieściu, u pani doktor Kramińskiej, we wtorek dwudziestego drugiego o szesnastej."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zarezerwuję wtorek, 22 grudnia, o 16:00 u pani doktor Kramińskiej w Jasnolas Wrocław Śródmieście. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ewa Fijałak."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Ewo. Proszę podać datę urodzenia pacjentki, żebym mogła odnaleźć kartotekę.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Piąty października tysiąc dziewięćset pięćdziesiąty czwarty."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, sprawdzam kartotekę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ewa Fijałak",
+    "birth_date": "1954-10-05"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Panią w kartotece. Czy potwierdza Pani wizytę: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u pani doktor Marty Kramińskiej, w Jasnolas Wrocław Śródmieście?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S08647",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S08647",
+    "start": "2026-12-22T16:00",
+    "weekday": "Tuesday",
+    "specialty": "usg_abdomen",
+    "doctor": "lek. Marta Kramińska",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u pani doktor Kramińskiej, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1111",
+   "slot_id": "S08647"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-11T09:08"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-11T09:08"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-20T16:00"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-20T16:00"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-22T13:00"
+  },
+  {
+   "patient_id": "P1111",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T16:00",
+   "send_at": "2026-12-22T13:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1111"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked usg_abdomen 2026-12-22 16:00, lek. Marta Kramińska, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić na USG jamy brzusznej we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolny termin w piątek, 11 grudnia, o 10:20, w Jasnolas Wrocław Śródmieście, u lekarz Marty Kramińskiej. Jest też piątek, 11 grudnia, o 12:40 u tej samej lekarki. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję, ale te terminy mi nie pasują. Potrzebuję w przyszły wtorek po piętnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wtorek, 15 grudnia, po 15:00."
+  },
+  {
+   "who": "agent",
+   "text": "Mam dwa terminy we wtorek, 15 grudnia: o 15:00 u lekarki Anny Grominik w Jasnolas Wrocław Fabryczna, albo o 15:20 u lekarki Marty Kramińskiej w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję, ale piętnastego grudnia mi nie pasuje. Chodzi mi o wtorek dwudziestego drugiego grudnia, czyli w przyszły wtorek po piętnastej. Czy jest wtedy coś wolnego?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wtorek, 22 grudnia, po 15:00."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek, 22 grudnia, jest wolny termin o 16:00 u lekarki Anny Grominik w Jasnolas Wrocław Fabryczna. Jest też o 16:00 u lekarki Marty Kramińskiej w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję. Proszę o ten w Śródmieściu, u pani doktor Kramińskiej, we wtorek dwudziestego drugiego o szesnastej."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zarezerwuję wtorek, 22 grudnia, o 16:00 u pani doktor Kramińskiej w Jasnolas Wrocław Śródmieście. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Ewo. Proszę podać datę urodzenia pacjentki, żebym mogła odnaleźć kartotekę."
+  },
+  {
+   "who": "caller",
+   "text": "Piąty października tysiąc dziewięćset pięćdziesiąty czwarty."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, sprawdzam kartotekę."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Panią w kartotece. Czy potwierdza Pani wizytę: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u pani doktor Marty Kramińskiej, w Jasnolas Wrocław Śródmieście?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u pani doktor Kramińskiej, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 147.6,
+ "wall_s": 78.5,
+ "usage": {
+  "agent": {
+   "calls": 12,
+   "cost_usd": 0.028334,
+   "input_tokens": 181732,
+   "output_tokens": 7404
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.253208,
+   "input_tokens": 76010,
+   "output_tokens": 1243
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C040/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić na USG jamy brzusznej we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8802,
+    "output_tokens": 112,
+    "cost_usd": 0.002004,
+    "latency_s": 2.325,
+    "api_s": 1.224
+   }
+  },
+  {
+   "key": "C040/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12165,
+    "output_tokens": 390,
+    "cost_usd": 0.002505,
+    "latency_s": 3.678,
+    "api_s": 2.748
+   }
+  },
+  {
+   "key": "C040/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolny termin w piątek, 11 grudnia, o 10:20, w Jasnolas Wrocław Śródmieście, u lekarz Marty Kramińskiej. Jest też piątek, 11 grudnia, o 12:40 u tej samej lekarki. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12751,
+    "output_tokens": 960,
+    "cost_usd": 0.0022,
+    "latency_s": 6.155,
+    "api_s": 5.242
+   }
+  },
+  {
+   "key": "C040/caller/1",
+   "raw": {
+    "say": "Dziękuję, ale te terminy mi nie pasują. Potrzebuję w przyszły wtorek po piętnastej. Czy jest wtedy coś wolnego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9014,
+    "output_tokens": 134,
+    "cost_usd": 0.033262,
+    "latency_s": 2.15,
+    "api_s": 1.299
+   }
+  },
+  {
+   "key": "C040/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15",
+       "time_from": "15:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wtorek, 15 grudnia, po 15:00."
+   },
+   "usage": {
+    "input_tokens": 26439,
+    "output_tokens": 764,
+    "cost_usd": 0.002383,
+    "latency_s": 5.728,
+    "api_s": 4.575
+   }
+  },
+  {
+   "key": "C040/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam dwa terminy we wtorek, 15 grudnia: o 15:00 u lekarki Anny Grominik w Jasnolas Wrocław Fabryczna, albo o 15:20 u lekarki Marty Kramińskiej w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13523,
+    "output_tokens": 960,
+    "cost_usd": 0.002354,
+    "latency_s": 5.86,
+    "api_s": 4.821
+   }
+  },
+  {
+   "key": "C040/caller/2",
+   "raw": {
+    "say": "Dziękuję, ale piętnastego grudnia mi nie pasuje. Chodzi mi o wtorek dwudziestego drugiego grudnia, czyli w przyszły wtorek po piętnastej. Czy jest wtedy coś wolnego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9248,
+    "output_tokens": 494,
+    "cost_usd": 0.037798,
+    "latency_s": 4.619,
+    "api_s": 3.647
+   }
+  },
+  {
+   "key": "C040/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Wrocław",
+       "date_from": "2026-12-22",
+       "date_to": "2026-12-22",
+       "time_from": "15:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wtorek, 22 grudnia, po 15:00."
+   },
+   "usage": {
+    "input_tokens": 13739,
+    "output_tokens": 443,
+    "cost_usd": 0.002139,
+    "latency_s": 3.65,
+    "api_s": 2.502
+   }
+  },
+  {
+   "key": "C040/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek, 22 grudnia, jest wolny termin o 16:00 u lekarki Anny Grominik w Jasnolas Wrocław Fabryczna. Jest też o 16:00 u lekarki Marty Kramińskiej w Jasnolas Wrocław Śródmieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 14331,
+    "output_tokens": 687,
+    "cost_usd": 0.002379,
+    "latency_s": 5.609,
+    "api_s": 4.575
+   }
+  },
+  {
+   "key": "C040/caller/3",
+   "raw": {
+    "say": "Dziękuję. Proszę o ten w Śródmieściu, u pani doktor Kramińskiej, we wtorek dwudziestego drugiego o szesnastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9511,
+    "output_tokens": 133,
+    "cost_usd": 0.03524,
+    "latency_s": 2.549,
+    "api_s": 1.521
+   }
+  },
+  {
+   "key": "C040/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zarezerwuję wtorek, 22 grudnia, o 16:00 u pani doktor Kramińskiej w Jasnolas Wrocław Śródmieście. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 14517,
+    "output_tokens": 527,
+    "cost_usd": 0.002337,
+    "latency_s": 4.252,
+    "api_s": 3.236
+   }
+  },
+  {
+   "key": "C040/caller/4",
+   "raw": {
+    "say": "Ewa Fijałak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9670,
+    "output_tokens": 84,
+    "cost_usd": 0.035386,
+    "latency_s": 2.808,
+    "api_s": 1.879
+   }
+  },
+  {
+   "key": "C040/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Ewo. Proszę podać datę urodzenia pacjentki, żebym mogła odnaleźć kartotekę."
+   },
+   "usage": {
+    "input_tokens": 14624,
+    "output_tokens": 344,
+    "cost_usd": 0.002266,
+    "latency_s": 3.818,
+    "api_s": 2.752
+   }
+  },
+  {
+   "key": "C040/caller/5",
+   "raw": {
+    "say": "Piąty października tysiąc dziewięćset pięćdziesiąty czwarty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9748,
+    "output_tokens": 104,
+    "cost_usd": 0.035898,
+    "latency_s": 2.286,
+    "api_s": 1.23
+   }
+  },
+  {
+   "key": "C040/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ewa Fijałak",
+       "birth_date": "1954-10-05"
+      }
+     }
+    ],
+    "say": "Dziękuję, sprawdzam kartotekę."
+   },
+   "usage": {
+    "input_tokens": 14719,
+    "output_tokens": 268,
+    "cost_usd": 0.002247,
+    "latency_s": 2.765,
+    "api_s": 1.771
+   }
+  },
+  {
+   "key": "C040/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Panią w kartotece. Czy potwierdza Pani wizytę: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u pani doktor Marty Kramińskiej, w Jasnolas Wrocław Śródmieście?"
+   },
+   "usage": {
+    "input_tokens": 14816,
+    "output_tokens": 979,
+    "cost_usd": 0.002622,
+    "latency_s": 5.923,
+    "api_s": 5.094
+   }
+  },
+  {
+   "key": "C040/caller/6",
+   "raw": {
+    "say": "Tak, potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9924,
+    "output_tokens": 85,
+    "cost_usd": 0.036412,
+    "latency_s": 3.331,
+    "api_s": 2.378
+   }
+  },
+  {
+   "key": "C040/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S08647",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 14940,
+    "output_tokens": 450,
+    "cost_usd": 0.002383,
+    "latency_s": 3.918,
+    "api_s": 2.951
+   }
+  },
+  {
+   "key": "C040/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana: wtorek, 22 grudnia, o 16:00, USG jamy brzusznej, u pani doktor Kramińskiej, w Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15168,
+    "output_tokens": 632,
+    "cost_usd": 0.002519,
+    "latency_s": 4.783,
+    "api_s": 3.889
+   }
+  },
+  {
+   "key": "C040/caller/7",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10093,
+    "output_tokens": 97,
+    "cost_usd": 0.037208,
+    "latency_s": 2.299,
+    "api_s": 1.242
+   }
+  }
+ ]
+}

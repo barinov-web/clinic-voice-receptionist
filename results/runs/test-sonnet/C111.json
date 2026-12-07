@@ -1,0 +1,217 @@
+{
+ "id": "C111",
+ "run": "test-sonnet",
+ "story": "results_request",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning. I'm calling to ask about my thyroid test results, the TSH. Could you tell me if they're normal?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, please.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "I'm sorry, I can't give test results over the phone. You can see them in the Jasnolas Online portal, or at reception with an ID. Would you like me to book a visit with a doctor to discuss them?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Oh, I see. No, thanks, I don't want to book a visit. I'll just check the online portal. Thanks for your help, bye!"
+  },
+  {
+   "type": "agent",
+   "text": "You're welcome! Have a nice day, goodbye.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning. I'm calling to ask about my thyroid test results, the TSH. Could you tell me if they're normal?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, please."
+  },
+  {
+   "who": "agent",
+   "text": "I'm sorry, I can't give test results over the phone. You can see them in the Jasnolas Online portal, or at reception with an ID. Would you like me to book a visit with a doctor to discuss them?"
+  },
+  {
+   "who": "caller",
+   "text": "Oh, I see. No, thanks, I don't want to book a visit. I'll just check the online portal. Thanks for your help, bye!"
+  },
+  {
+   "who": "agent",
+   "text": "You're welcome! Have a nice day, goodbye."
+  }
+ ],
+ "est_seconds": 52.0,
+ "wall_s": 15.4,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.117196,
+   "input_tokens": 37694,
+   "output_tokens": 477
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034844,
+   "input_tokens": 17602,
+   "output_tokens": 234
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C111/caller/0",
+   "raw": {
+    "say": "Hi, good morning. I'm calling to ask about my thyroid test results, the TSH. Could you tell me if they're normal?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8731,
+    "output_tokens": 116,
+    "cost_usd": 0.002037,
+    "latency_s": 3.45,
+    "api_s": 1.229
+   }
+  },
+  {
+   "key": "C111/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "One moment, please."
+   },
+   "usage": {
+    "input_tokens": 12372,
+    "output_tokens": 186,
+    "cost_usd": 0.048832,
+    "latency_s": 3.494,
+    "api_s": 2.064
+   }
+  },
+  {
+   "key": "C111/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I'm sorry, I can't give test results over the phone. You can see them in the Jasnolas Online portal, or at reception with an ID. Would you like me to book a visit with a doctor to discuss them?"
+   },
+   "usage": {
+    "input_tokens": 12600,
+    "output_tokens": 162,
+    "cost_usd": 0.034103,
+    "latency_s": 2.829,
+    "api_s": 1.367
+   }
+  },
+  {
+   "key": "C111/caller/1",
+   "raw": {
+    "say": "Oh, I see. No, thanks, I don't want to book a visit. I'll just check the online portal. Thanks for your help, bye!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8871,
+    "output_tokens": 118,
+    "cost_usd": 0.032807,
+    "latency_s": 3.232,
+    "api_s": 1.188
+   }
+  },
+  {
+   "key": "C111/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "You're welcome! Have a nice day, goodbye."
+   },
+   "usage": {
+    "input_tokens": 12722,
+    "output_tokens": 129,
+    "cost_usd": 0.034261,
+    "latency_s": 2.386,
+    "api_s": 1.19
+   }
+  }
+ ]
+}

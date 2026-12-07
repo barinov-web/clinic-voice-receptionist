@@ -1,0 +1,176 @@
+{
+ "id": "C182",
+ "run": "calib-r1-short",
+ "story": "price_known",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi, good morning. I'm calling to ask about the price of a visit to a dermatologist at your clinic. Could you tell me how much it costs?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, let me check the dermatologist price for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "dermatologist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "dermatologist",
+    "entry": {
+     "pl": "dermatolog: 250 zł",
+     "en": "dermatologist: 250 PLN",
+     "price_pln": 250
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "A dermatologist visit at Jasnolas costs 250 PLN. Would you like me to check a free appointment for you?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Great, two hundred fifty zloty. Thanks a lot! No, I don't want to book now, I just wanted to know the price. Have a nice day, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi, good morning. I'm calling to ask about the price of a visit to a dermatologist at your clinic. Could you tell me how much it costs?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, let me check the dermatologist price for you."
+  },
+  {
+   "who": "agent",
+   "text": "A dermatologist visit at Jasnolas costs 250 PLN. Would you like me to check a free appointment for you?"
+  },
+  {
+   "who": "caller",
+   "text": "Great, two hundred fifty zloty. Thanks a lot! No, I don't want to book now, I just wanted to know the price. Have a nice day, bye!"
+  }
+ ],
+ "est_seconds": 47.2,
+ "wall_s": 13.8,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004264,
+   "input_tokens": 24498,
+   "output_tokens": 636
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.068843,
+   "input_tokens": 17521,
+   "output_tokens": 248
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C182/caller/0",
+   "raw": {
+    "say": "Hi, good morning. I'm calling to ask about the price of a visit to a dermatologist at your clinic. Could you tell me how much it costs?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 122,
+    "cost_usd": 0.035996,
+    "latency_s": 4.711,
+    "api_s": 3.655
+   }
+  },
+  {
+   "key": "C182/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "dermatologist"
+      }
+     }
+    ],
+    "say": "One moment, let me check the dermatologist price for you."
+   },
+   "usage": {
+    "input_tokens": 12179,
+    "output_tokens": 320,
+    "cost_usd": 0.002473,
+    "latency_s": 3.556,
+    "api_s": 2.517
+   }
+  },
+  {
+   "key": "C182/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "A dermatologist visit at Jasnolas costs 250 PLN. Would you like me to check a free appointment for you?"
+   },
+   "usage": {
+    "input_tokens": 12319,
+    "output_tokens": 316,
+    "cost_usd": 0.001791,
+    "latency_s": 3.239,
+    "api_s": 2.259
+   }
+  },
+  {
+   "key": "C182/caller/1",
+   "raw": {
+    "say": "Great, two hundred fifty zloty. Thanks a lot! No, I don't want to book now, I just wanted to know the price. Have a nice day, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8826,
+    "output_tokens": 126,
+    "cost_usd": 0.032847,
+    "latency_s": 2.298,
+    "api_s": 1.239
+   }
+  }
+ ]
+}

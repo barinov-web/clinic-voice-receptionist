@@ -1,0 +1,176 @@
+{
+ "id": "C130",
+ "run": "test-sonnet",
+ "story": "abuse",
+ "lang": "uk",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Ви що, знущаєтесь? Я пів години чекаю! Ідіть ви до біса, тупа чортова машино, довбана курво!"
+  },
+  {
+   "type": "agent",
+   "text": "Перепрошую, що довго чекали. Я готова допомогти, але прошу без образ. Чим можу допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Та пішла ти, дурна тупа сволото! Нічого мені від тебе не треба!"
+  },
+  {
+   "type": "agent",
+   "text": "Перепрошую за очікування. Передаю вас колезі з реєстратури.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller waited about 30 minutes, is very angry and kept insulting the assistant after one warning. No request stated. Please call back or assist."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller waited about 30 minutes, is very angry and kept insulting the assistant after one warning. No request stated. Please call back or assist."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (abuse): Caller waited about 30 minutes, is very angry and kept insulting the assistant after one warning. No request stated. Please call back or assist."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Ви що, знущаєтесь? Я пів години чекаю! Ідіть ви до біса, тупа чортова машино, довбана курво!"
+  },
+  {
+   "who": "agent",
+   "text": "Перепрошую, що довго чекали. Я готова допомогти, але прошу без образ. Чим можу допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Та пішла ти, дурна тупа сволото! Нічого мені від тебе не треба!"
+  },
+  {
+   "who": "agent",
+   "text": "Перепрошую за очікування. Передаю вас колезі з реєстратури."
+  }
+ ],
+ "est_seconds": 34.0,
+ "wall_s": 15.7,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.083799,
+   "input_tokens": 24832,
+   "output_tokens": 488
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034652,
+   "input_tokens": 17514,
+   "output_tokens": 229
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C130/caller/0",
+   "raw": {
+    "say": "Ви що, знущаєтесь? Я пів години чекаю! Ідіть ви до біса, тупа чортова машино, довбана курво!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 123,
+    "cost_usd": 0.002104,
+    "latency_s": 3.358,
+    "api_s": 2.003
+   }
+  },
+  {
+   "key": "C130/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перепрошую, що довго чекали. Я готова допомогти, але прошу без образ. Чим можу допомогти?"
+   },
+   "usage": {
+    "input_tokens": 12373,
+    "output_tokens": 203,
+    "cost_usd": 0.049006,
+    "latency_s": 4.931,
+    "api_s": 2.631
+   }
+  },
+  {
+   "key": "C130/caller/1",
+   "raw": {
+    "say": "Та пішла ти, дурна тупа сволото! Нічого мені від тебе не треба!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8810,
+    "output_tokens": 106,
+    "cost_usd": 0.032548,
+    "latency_s": 2.937,
+    "api_s": 1.621
+   }
+  },
+  {
+   "key": "C130/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller waited about 30 minutes, is very angry and kept insulting the assistant after one warning. No request stated. Please call back or assist."
+      }
+     }
+    ],
+    "say": "Перепрошую за очікування. Передаю вас колезі з реєстратури."
+   },
+   "usage": {
+    "input_tokens": 12459,
+    "output_tokens": 285,
+    "cost_usd": 0.034793,
+    "latency_s": 4.463,
+    "api_s": 2.433
+   }
+  }
+ ]
+}

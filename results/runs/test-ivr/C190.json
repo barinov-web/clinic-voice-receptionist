@@ -1,0 +1,199 @@
+{
+ "id": "C190",
+ "run": "test-ivr",
+ "story": "price_unknown",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ціни."
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Профілактичний огляд у стоматолога. Скільки він коштує?"
+  },
+  {
+   "type": "agent",
+   "text": "Не вдалося розпізнати відповідь. Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Стоматолог."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "not_understood"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Не вдалося розпізнати відповідь. З'єдную з реєстратурою. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "not_understood",
+  "summary": "IVR: caller not understood at step price"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (not_understood): IVR: caller not understood at step price"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Ціни."
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД."
+  },
+  {
+   "who": "caller",
+   "text": "Профілактичний огляд у стоматолога. Скільки він коштує?"
+  },
+  {
+   "who": "agent",
+   "text": "Не вдалося розпізнати відповідь. Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД."
+  },
+  {
+   "who": "caller",
+   "text": "Стоматолог."
+  },
+  {
+   "who": "agent",
+   "text": "Не вдалося розпізнати відповідь. З'єдную з реєстратурою. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 49.6,
+ "wall_s": 9.2,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.006908,
+   "input_tokens": 35441,
+   "output_tokens": 335
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C190/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8747,
+    "output_tokens": 76,
+    "cost_usd": 0.001638,
+    "latency_s": 2.041,
+    "api_s": 1.032
+   }
+  },
+  {
+   "key": "C190/caller/1",
+   "raw": {
+    "say": "Ціни.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8822,
+    "output_tokens": 79,
+    "cost_usd": 0.001676,
+    "latency_s": 2.814,
+    "api_s": 1.608
+   }
+  },
+  {
+   "key": "C190/caller/2",
+   "raw": {
+    "say": "Профілактичний огляд у стоматолога. Скільки він коштує?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8886,
+    "output_tokens": 99,
+    "cost_usd": 0.001882,
+    "latency_s": 2.272,
+    "api_s": 1.025
+   }
+  },
+  {
+   "key": "C190/caller/3",
+   "raw": {
+    "say": "Стоматолог.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8986,
+    "output_tokens": 81,
+    "cost_usd": 0.001712,
+    "latency_s": 2.056,
+    "api_s": 0.978
+   }
+  }
+ ]
+}

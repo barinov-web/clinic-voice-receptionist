@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -96,9 +97,17 @@ class Whisper:
 
 # ---------- measures
 def words(text: str, lang: str) -> list[str]:
+    """Normalised words; a run of number tokens counts as one word, so "nineteen forty-nine" (19 49),
+    "1949" and "thirteen twenty" / "13:20" are the same word on both sides."""
     from .numwords import normalize
 
-    return normalize(text, lang).split()
+    out: list[str] = []
+    for tok in normalize(text, lang).split():
+        if tok.isdigit() and out and out[-1].isdigit():
+            out[-1] += tok
+        else:
+            out.append(tok)
+    return out
 
 
 def wer(ref: list[str], hyp: list[str]) -> tuple[int, int]:
@@ -112,15 +121,25 @@ def wer(ref: list[str], hyp: list[str]) -> tuple[int, int]:
     return prev[-1], len(ref)
 
 
+def _digits(text: str, lang: str) -> list[str]:
+    """Number tokens for the entity check. Written forms of the same time count the same:
+    "16.00" / "16:00" = "szesnastej" (16), "1.40pm" = "1:40 PM"."""
+    from .numwords import numbers
+
+    text = re.sub(r"(?<=\d)(?=[^\W\d_])", " ", text)                       # 40pm -> 40 pm
+    text = re.sub(r"\b(\d{1,2})[:.]00\b", r"\1", text)                     # 16.00 -> 16
+    return numbers(text, lang)
+
+
 def entity_checks(truth: str, hyp: str, lang: str, facts: dict) -> dict:
     """Did the names, numbers (dates, times, phone digits) of the caller's words survive the line and ASR?"""
-    from .numwords import numbers
     from .textnorm import name_close, plain
 
     out = {}
-    tn, hn = numbers(truth, lang), numbers(hyp, lang)
+    tn, hn = _digits(truth, lang), _digits(hyp, lang)
     if tn:
-        out["numbers"] = tn == hn
+        # compared as one digit sequence: "19 49" and "1949", "8:45" and "845" are the same digits
+        out["numbers"] = "".join(tn) == "".join(hn)
     phone = facts.get("phone_digits")
     if phone and phone[:3] in "".join(tn) and len("".join(tn)) >= 6:
         out["phone"] = "".join(tn) == "".join(hn)

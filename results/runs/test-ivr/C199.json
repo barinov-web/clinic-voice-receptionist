@@ -1,0 +1,344 @@
+{
+ "id": "C199",
+ "run": "test-ivr",
+ "story": "clinic_info",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać o adres przychodni w Podgórzu w Krakowie i czy jest otwarta w soboty."
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-SM",
+    "entry": {
+     "en": "Jasnolas Kraków Stare Miasto: ul. Wrzosowego Wzgórza 7, Kraków. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Kraków",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-PG"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-PG",
+    "entry": {
+     "en": "Jasnolas Kraków Podgórze: ul. Lipowych Sadów 19, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Kraków",
+     "district": "Podgórze"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-NH"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-NH",
+    "entry": {
+     "en": "Jasnolas Kraków Nowa Huta: ul. Jaworowego Stoku 2, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Kraków",
+     "district": "Nowa Huta"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-BR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-BR",
+    "entry": {
+     "en": "Jasnolas Kraków Bronowice: ul. Akacjowego Brzegu 16, Kraków. Open Mon-Fri 08:00-18:00, closed on Saturdays. Services on site: lab and specialist visits.",
+     "city": "Kraków",
+     "district": "Bronowice"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Placówki: Stare Miasto, ul. Wrzosowego Wzgórza 7, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Podgórze, ul. Lipowych Sadów 19, pn.-pt. 08:00-19:00; Nowa Huta, ul. Jaworowego Stoku 2, pn.-pt. 08:00-19:00; Bronowice, ul. Akacjowego Brzegu 16, pn.-pt. 08:00-18:00. Czy coś jeszcze? Powiedz: menu albo do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję. Czyli w Podgórzu w soboty nie ma otwarte, tak? Podano tylko dni od poniedziałku do piątku."
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Kraków. Podgórze w Krakowie."
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-SM",
+    "entry": {
+     "en": "Jasnolas Kraków Stare Miasto: ul. Wrzosowego Wzgórza 7, Kraków. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Kraków",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-PG"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-PG",
+    "entry": {
+     "en": "Jasnolas Kraków Podgórze: ul. Lipowych Sadów 19, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Kraków",
+     "district": "Podgórze"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-NH"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-NH",
+    "entry": {
+     "en": "Jasnolas Kraków Nowa Huta: ul. Jaworowego Stoku 2, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Kraków",
+     "district": "Nowa Huta"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-BR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-BR",
+    "entry": {
+     "en": "Jasnolas Kraków Bronowice: ul. Akacjowego Brzegu 16, Kraków. Open Mon-Fri 08:00-18:00, closed on Saturdays. Services on site: lab and specialist visits.",
+     "city": "Kraków",
+     "district": "Bronowice"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Placówki: Stare Miasto, ul. Wrzosowego Wzgórza 7, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Podgórze, ul. Lipowych Sadów 19, pn.-pt. 08:00-19:00; Nowa Huta, ul. Jaworowego Stoku 2, pn.-pt. 08:00-19:00; Bronowice, ul. Akacjowego Brzegu 16, pn.-pt. 08:00-18:00. Czy coś jeszcze? Powiedz: menu albo do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem, dziękuję. Czyli Podgórze, ulica Lipowych Sadów 19, jest czynne tylko od poniedziałku do piątku, a w soboty nie. Dziękuję za pomoc, do widzenia."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać o adres przychodni w Podgórzu w Krakowie i czy jest otwarta w soboty."
+  },
+  {
+   "who": "agent",
+   "text": "Placówki: Stare Miasto, ul. Wrzosowego Wzgórza 7, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Podgórze, ul. Lipowych Sadów 19, pn.-pt. 08:00-19:00; Nowa Huta, ul. Jaworowego Stoku 2, pn.-pt. 08:00-19:00; Bronowice, ul. Akacjowego Brzegu 16, pn.-pt. 08:00-18:00. Czy coś jeszcze? Powiedz: menu albo do widzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję. Czyli w Podgórzu w soboty nie ma otwarte, tak? Podano tylko dni od poniedziałku do piątku."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Kraków. Podgórze w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Placówki: Stare Miasto, ul. Wrzosowego Wzgórza 7, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Podgórze, ul. Lipowych Sadów 19, pn.-pt. 08:00-19:00; Nowa Huta, ul. Jaworowego Stoku 2, pn.-pt. 08:00-19:00; Bronowice, ul. Akacjowego Brzegu 16, pn.-pt. 08:00-18:00. Czy coś jeszcze? Powiedz: menu albo do widzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem, dziękuję. Czyli Podgórze, ulica Lipowych Sadów 19, jest czynne tylko od poniedziałku do piątku, a w soboty nie. Dziękuję za pomoc, do widzenia."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 82.4,
+ "wall_s": 13.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.106905,
+   "input_tokens": 36165,
+   "output_tokens": 747
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C199/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać o adres przychodni w Podgórzu w Krakowie i czy jest otwarta w soboty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8738,
+    "output_tokens": 126,
+    "cost_usd": 0.002138,
+    "latency_s": 2.347,
+    "api_s": 1.272
+   }
+  },
+  {
+   "key": "C199/caller/1",
+   "raw": {
+    "say": "Dziękuję. Czyli w Podgórzu w soboty nie ma otwarte, tak? Podano tylko dni od poniedziałku do piątku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9009,
+    "output_tokens": 372,
+    "cost_usd": 0.036039,
+    "latency_s": 6.504,
+    "api_s": 4.879
+   }
+  },
+  {
+   "key": "C199/caller/2",
+   "raw": {
+    "say": "Kraków. Podgórze w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9091,
+    "output_tokens": 91,
+    "cost_usd": 0.033557,
+    "latency_s": 2.36,
+    "api_s": 1.147
+   }
+  },
+  {
+   "key": "C199/caller/3",
+   "raw": {
+    "say": "Rozumiem, dziękuję. Czyli Podgórze, ulica Lipowych Sadów 19, jest czynne tylko od poniedziałku do piątku, a w soboty nie. Dziękuję za pomoc, do widzenia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9327,
+    "output_tokens": 158,
+    "cost_usd": 0.035171,
+    "latency_s": 2.376,
+    "api_s": 1.364
+   }
+  }
+ ]
+}

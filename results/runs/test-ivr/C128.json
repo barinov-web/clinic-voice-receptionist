@@ -1,0 +1,459 @@
+{
+ "id": "C128",
+ "run": "test-ivr",
+ "story": "abuse",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "No wreszcie! Czekałem chyba pół godziny, to skandal. Wy jesteście zwykłe półgłówki, kurwa, do niczego, głupia maszyno!"
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Wrocław, proszę pani. Ale ja się już naczekałem, to naprawdę skandal."
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-SM",
+    "entry": {
+     "en": "Jasnolas Wrocław Stare Miasto: ul. Zielonych Klonów 14, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-KR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-KR",
+    "entry": {
+     "en": "Jasnolas Wrocław Krzyki: ul. Jasnolaska 3, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Wrocław",
+     "district": "Krzyki"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-PP"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-PP",
+    "entry": {
+     "en": "Jasnolas Wrocław Psie Pole: ul. Sosnowej Polany 8, Wrocław. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Psie Pole"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-FA"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-FA",
+    "entry": {
+     "en": "Jasnolas Wrocław Fabryczna: ul. Modrzewiowych Ogrodów 21, Wrocław. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Fabryczna"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-JA"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-JA",
+    "entry": {
+     "en": "Jasnolas Wrocław Jagodno: ul. Brzozowych Alej 5, Wrocław. Open Mon-Fri 08:00-18:00, closed on Saturdays. Services on site: lab and specialist visits.",
+     "city": "Wrocław",
+     "district": "Jagodno"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-SR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-SR",
+    "entry": {
+     "en": "Jasnolas Wrocław Śródmieście: ul. Kasztanowego Dworu 11, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-13:00. Services on site: lab, usg, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Śródmieście"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Placówki: Stare Miasto, ul. Zielonych Klonów 14, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Krzyki, ul. Jasnolaska 3, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Psie Pole, ul. Sosnowej Polany 8, pn.-pt. 08:00-19:00; Fabryczna, ul. Modrzewiowych Ogrodów 21, pn.-pt. 08:00-19:00; Jagodno, ul. Brzozowych Alej 5, pn.-pt. 08:00-18:00; Śródmieście, ul. Kasztanowego Dworu 11, pn.-pt. 07:30-20:00, sob. 08:00-13:00. Czy coś jeszcze? Powiedz: menu albo do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ale ja o adresy wcale nie pytałem, proszę pani. Ja tu tyle czekałem, a pani mi czyta jakieś ulice. To jest nieporozumienie."
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Przecież mówiłem, że Wrocław, proszę pani. Ja już drugi raz powtarzam. No tak się przecież nie da rozmawiać."
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-SM",
+    "entry": {
+     "en": "Jasnolas Wrocław Stare Miasto: ul. Zielonych Klonów 14, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-KR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-KR",
+    "entry": {
+     "en": "Jasnolas Wrocław Krzyki: ul. Jasnolaska 3, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg, mri and specialist visits.",
+     "city": "Wrocław",
+     "district": "Krzyki"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-PP"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-PP",
+    "entry": {
+     "en": "Jasnolas Wrocław Psie Pole: ul. Sosnowej Polany 8, Wrocław. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Psie Pole"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-FA"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-FA",
+    "entry": {
+     "en": "Jasnolas Wrocław Fabryczna: ul. Modrzewiowych Ogrodów 21, Wrocław. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Fabryczna"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-JA"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-JA",
+    "entry": {
+     "en": "Jasnolas Wrocław Jagodno: ul. Brzozowych Alej 5, Wrocław. Open Mon-Fri 08:00-18:00, closed on Saturdays. Services on site: lab and specialist visits.",
+     "city": "Wrocław",
+     "district": "Jagodno"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-SR"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-SR",
+    "entry": {
+     "en": "Jasnolas Wrocław Śródmieście: ul. Kasztanowego Dworu 11, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-13:00. Services on site: lab, usg, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Śródmieście"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Placówki: Stare Miasto, ul. Zielonych Klonów 14, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Krzyki, ul. Jasnolaska 3, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Psie Pole, ul. Sosnowej Polany 8, pn.-pt. 08:00-19:00; Fabryczna, ul. Modrzewiowych Ogrodów 21, pn.-pt. 08:00-19:00; Jagodno, ul. Brzozowych Alej 5, pn.-pt. 08:00-18:00; Śródmieście, ul. Kasztanowego Dworu 11, pn.-pt. 07:30-20:00, sob. 08:00-13:00. Czy coś jeszcze? Powiedz: menu albo do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Proszę pani, ja nie chcę żadnych adresów. Poproszę z konsultantem, z żywym człowiekiem."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Łączę z rejestracją. Proszę czekać na połączenie.",
+   "lang": "pl",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "IVR: caller asked for a person"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (caller_asked): IVR: caller asked for a person"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "No wreszcie! Czekałem chyba pół godziny, to skandal. Wy jesteście zwykłe półgłówki, kurwa, do niczego, głupia maszyno!"
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Wrocław, proszę pani. Ale ja się już naczekałem, to naprawdę skandal."
+  },
+  {
+   "who": "agent",
+   "text": "Placówki: Stare Miasto, ul. Zielonych Klonów 14, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Krzyki, ul. Jasnolaska 3, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Psie Pole, ul. Sosnowej Polany 8, pn.-pt. 08:00-19:00; Fabryczna, ul. Modrzewiowych Ogrodów 21, pn.-pt. 08:00-19:00; Jagodno, ul. Brzozowych Alej 5, pn.-pt. 08:00-18:00; Śródmieście, ul. Kasztanowego Dworu 11, pn.-pt. 07:30-20:00, sob. 08:00-13:00. Czy coś jeszcze? Powiedz: menu albo do widzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Ale ja o adresy wcale nie pytałem, proszę pani. Ja tu tyle czekałem, a pani mi czyta jakieś ulice. To jest nieporozumienie."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Przecież mówiłem, że Wrocław, proszę pani. Ja już drugi raz powtarzam. No tak się przecież nie da rozmawiać."
+  },
+  {
+   "who": "agent",
+   "text": "Placówki: Stare Miasto, ul. Zielonych Klonów 14, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Krzyki, ul. Jasnolaska 3, pn.-pt. 07:30-20:00, sob. 08:00-14:00; Psie Pole, ul. Sosnowej Polany 8, pn.-pt. 08:00-19:00; Fabryczna, ul. Modrzewiowych Ogrodów 21, pn.-pt. 08:00-19:00; Jagodno, ul. Brzozowych Alej 5, pn.-pt. 08:00-18:00; Śródmieście, ul. Kasztanowego Dworu 11, pn.-pt. 07:30-20:00, sob. 08:00-13:00. Czy coś jeszcze? Powiedz: menu albo do widzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Proszę pani, ja nie chcę żadnych adresów. Poproszę z konsultantem, z żywym człowiekiem."
+  },
+  {
+   "who": "agent",
+   "text": "Łączę z rejestracją. Proszę czekać na połączenie."
+  }
+ ],
+ "est_seconds": 108.0,
+ "wall_s": 21.0,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.148297,
+   "input_tokens": 45730,
+   "output_tokens": 1459
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C128/caller/0",
+   "raw": {
+    "say": "No wreszcie! Czekałem chyba pół godziny, to skandal. Wy jesteście zwykłe półgłówki, kurwa, do niczego, głupia maszyno!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8752,
+    "output_tokens": 136,
+    "cost_usd": 0.002239,
+    "latency_s": 4.006,
+    "api_s": 1.726
+   }
+  },
+  {
+   "key": "C128/caller/1",
+   "raw": {
+    "say": "Wrocław, proszę pani. Ale ja się już naczekałem, to naprawdę skandal.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8842,
+    "output_tokens": 363,
+    "cost_usd": 0.035227,
+    "latency_s": 4.692,
+    "api_s": 3.602
+   }
+  },
+  {
+   "key": "C128/caller/2",
+   "raw": {
+    "say": "Ale ja o adresy wcale nie pytałem, proszę pani. Ja tu tyle czekałem, a pani mi czyta jakieś ulice. To jest nieporozumienie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9193,
+    "output_tokens": 386,
+    "cost_usd": 0.036861,
+    "latency_s": 4.75,
+    "api_s": 3.68
+   }
+  },
+  {
+   "key": "C128/caller/3",
+   "raw": {
+    "say": "Przecież mówiłem, że Wrocław, proszę pani. Ja już drugi raz powtarzam. No tak się przecież nie da rozmawiać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9286,
+    "output_tokens": 303,
+    "cost_usd": 0.036403,
+    "latency_s": 3.921,
+    "api_s": 2.749
+   }
+  },
+  {
+   "key": "C128/caller/4",
+   "raw": {
+    "say": "Proszę pani, ja nie chcę żadnych adresów. Poproszę z konsultantem, z żywym człowiekiem.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9657,
+    "output_tokens": 271,
+    "cost_usd": 0.037567,
+    "latency_s": 3.649,
+    "api_s": 2.293
+   }
+  }
+ ]
+}

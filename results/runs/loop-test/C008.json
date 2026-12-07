@@ -1,0 +1,974 @@
+{
+ "id": "C008",
+ "run": "loop-test",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте, я хотел бы записаться к неврологу во Врацлаве.",
+   "said": "Здравствуйте. Я хотел бы записаться к неврологу во Вроцлаве."
+  },
+  {
+   "type": "agent",
+   "text": "Хорошо, запишу вас к неврологу во Вроцлаве. Когда вам удобнее прийти?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Мне подойдет с четверга, 10 декабря, до понедельника, 14 декабря, в любое время дня.",
+   "said": "Мне подойдёт с четверга, десятого декабря, до понедельника, четырнадцатого декабря. В любое время дня."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минутку, проверяю свободное время.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-14"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07641",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S07656",
+      "start": "2026-12-10T18:40",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S07526",
+      "start": "2026-12-11T17:20",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшее время: в четверг, 10 декабря, в 13:40, у врача Иоанны Гайдовской, в клинике Фабричная. Или в четверг, 10 декабря, в 18:40, у того же врача. Какой вариант вам подходит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Подойдет первый вариант в четверг, 10 декабря в 13.40.",
+   "said": "Подойдёт первый вариант, в четверг, десятого декабря, в тринадцать сорок."
+  },
+  {
+   "type": "agent",
+   "text": "Итак, четверг, 10 декабря, в 13:40, невролог Иоанна Гайдовская, клиника Фабричная, улица Модржевиовых Огродов 21. Всё верно, подтверждаете?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Да, все верно, подтверждаю.",
+   "said": "Да, всё верно, подтверждаю."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, подтверждаю. Чтобы записать вас, назовите, пожалуйста, ваше полное имя и фамилию.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Николай Луговинец, Майкл И. Хауинек.",
+   "said": "Николай Луговинец. Mykoła Łuhowynec."
+  },
+  {
+   "type": "agent",
+   "text": "Я услышала два имени. Назовите, пожалуйста, одно полное имя и фамилию пациента, как в документе.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Простите, как в документе, Майкл Юхауэнек.",
+   "said": "Простите. Как в документе: Mykoła Łuhowynec."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, Майкл Юхауэнек. Назовите, пожалуйста, дату рождения пациента.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Меня зовут не Майкл, а Майкл Илхауэнек. Дата рождения – 4 июля 1978 года.",
+   "said": "Меня зовут не Майкл, а Mykoła Łuhowynec. Дата рождения: четвёртое июля тысяча девятьсот семьдесят восьмого года."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, сейчас проверю вашу карточку.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Michael Ilhauenek",
+    "birth_date": "1978-07-04"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Не могу найти карточку с этим именем и датой рождения. Продиктуйте, пожалуйста, фамилию по буквам, как в документе.",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Фамилия Юхауинек по буквам с чертой U-H-O-W-Y-N-E-C.",
+   "said": "Фамилия Łuhowynec. По буквам: Ł с чертой, U, H, O, W, Y, N, E, C."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, проверяю ещё раз.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Michael Uhowynec",
+    "birth_date": "1978-07-04"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Извините, карточку с таким именем и датой рождения не нашла. Вы уже были у нас раньше или это будет первый визит?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Да, я уже был у вас раньше. Я существующий пациент. Номер телефона в карточке, плюс 48-999-797-411.",
+   "said": "Да, я уже был у вас раньше. Я существующий пациент. Номер телефона в карточке: плюс сорок восемь, девятьсот девяносто девять, семьсот девяносто семь, четыреста одиннадцать."
+  },
+  {
+   "type": "agent",
+   "text": "Извините, я не могу найти вашу карточку с этим именем и датой рождения. Продиктуйте, пожалуйста, имя и фамилию ещё раз, точно как в документе, или хотите, чтобы я передала вас администратору?",
+   "lang": "ru",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Имя – Майкауэ. Фамилия – Юхауэнек. Если карточку не найти, передайте меня, пожалуйста, администратору.",
+   "said": "Имя: Mykoła. Фамилия: Łuhowynec. Если карточку не найти, передайте меня, пожалуйста, администратору."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, сейчас передам вас администратору. Одну минуту, пожалуйста.",
+   "lang": "ru",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "Caller wants a neurologist visit in Wrocław on Thu 10 Dec 2026 at 13:40 (Fabryczna, Dr Joanna Hajdowska), not yet booked. Patient search failed twice (name and DOB 1978-07-04 not found), and the caller asked for a human receptionist."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "Caller wants a neurologist visit in Wrocław on Thu 10 Dec 2026 at 13:40 (Fabryczna, Dr Joanna Hajdowska), not yet booked. Patient search failed twice (name and DOB 1978-07-04 not found), and the caller asked for a human receptionist."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "ru",
+  "lines": [
+   "Transferred to reception (caller_asked): Caller wants a neurologist visit in Wrocław on Thu 10 Dec 2026 at 13:40 (Fabryczna, Dr Joanna Hajdowska), not yet booked. Patient search failed twice (name and DOB 1978-07-04 not found), and the caller asked for a human receptionist."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте, я хотел бы записаться к неврологу во Врацлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Хорошо, запишу вас к неврологу во Вроцлаве. Когда вам удобнее прийти?"
+  },
+  {
+   "who": "caller",
+   "text": "Мне подойдет с четверга, 10 декабря, до понедельника, 14 декабря, в любое время дня."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минутку, проверяю свободное время."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшее время: в четверг, 10 декабря, в 13:40, у врача Иоанны Гайдовской, в клинике Фабричная. Или в четверг, 10 декабря, в 18:40, у того же врача. Какой вариант вам подходит?"
+  },
+  {
+   "who": "caller",
+   "text": "Подойдет первый вариант в четверг, 10 декабря в 13.40."
+  },
+  {
+   "who": "agent",
+   "text": "Итак, четверг, 10 декабря, в 13:40, невролог Иоанна Гайдовская, клиника Фабричная, улица Модржевиовых Огродов 21. Всё верно, подтверждаете?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, все верно, подтверждаю."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, подтверждаю. Чтобы записать вас, назовите, пожалуйста, ваше полное имя и фамилию."
+  },
+  {
+   "who": "caller",
+   "text": "Николай Луговинец, Майкл И. Хауинек."
+  },
+  {
+   "who": "agent",
+   "text": "Я услышала два имени. Назовите, пожалуйста, одно полное имя и фамилию пациента, как в документе."
+  },
+  {
+   "who": "caller",
+   "text": "Простите, как в документе, Майкл Юхауэнек."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, Майкл Юхауэнек. Назовите, пожалуйста, дату рождения пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Меня зовут не Майкл, а Майкл Илхауэнек. Дата рождения – 4 июля 1978 года."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, сейчас проверю вашу карточку."
+  },
+  {
+   "who": "agent",
+   "text": "Не могу найти карточку с этим именем и датой рождения. Продиктуйте, пожалуйста, фамилию по буквам, как в документе."
+  },
+  {
+   "who": "caller",
+   "text": "Фамилия Юхауинек по буквам с чертой U-H-O-W-Y-N-E-C."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, проверяю ещё раз."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, карточку с таким именем и датой рождения не нашла. Вы уже были у нас раньше или это будет первый визит?"
+  },
+  {
+   "who": "caller",
+   "text": "Да, я уже был у вас раньше. Я существующий пациент. Номер телефона в карточке, плюс [PHONE]."
+  },
+  {
+   "who": "agent",
+   "text": "Извините, я не могу найти вашу карточку с этим именем и датой рождения. Продиктуйте, пожалуйста, имя и фамилию ещё раз, точно как в документе, или хотите, чтобы я передала вас администратору?"
+  },
+  {
+   "who": "caller",
+   "text": "Имя – Майкауэ. Фамилия – Юхауэнек. Если карточку не найти, передайте меня, пожалуйста, администратору."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, сейчас передам вас администратору. Одну минуту, пожалуйста."
+  }
+ ],
+ "est_seconds": 142.8,
+ "wall_s": 114.4,
+ "usage": {
+  "agent": {
+   "calls": 13,
+   "cost_usd": 0.027477,
+   "input_tokens": 174163,
+   "output_tokens": 8038
+  },
+  "caller": {
+   "calls": 10,
+   "cost_usd": 0.313544,
+   "input_tokens": 93031,
+   "output_tokens": 1248
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C008/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хотел бы записаться к неврологу во Вроцлаве.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8790,
+    "output_tokens": 106,
+    "cost_usd": 0.001943,
+    "latency_s": 2.17,
+    "api_s": 1.165
+   }
+  },
+  {
+   "key": "C008/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Хорошо, запишу вас к неврологу во Вроцлаве. Когда вам удобнее прийти?"
+   },
+   "usage": {
+    "input_tokens": 12392,
+    "output_tokens": 400,
+    "cost_usd": 0.001803,
+    "latency_s": 4.122,
+    "api_s": 2.716
+   }
+  },
+  {
+   "key": "C008/caller/1",
+   "raw": {
+    "say": "Мне подойдёт с четверга, десятого декабря, до понедельника, четырнадцатого декабря. В любое время дня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8876,
+    "output_tokens": 118,
+    "cost_usd": 0.032597,
+    "latency_s": 2.143,
+    "api_s": 1.117
+   }
+  },
+  {
+   "key": "C008/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-14"
+      }
+     }
+    ],
+    "say": "Одну минутку, проверяю свободное время."
+   },
+   "usage": {
+    "input_tokens": 12482,
+    "output_tokens": 392,
+    "cost_usd": 0.001817,
+    "latency_s": 3.657,
+    "api_s": 2.447
+   }
+  },
+  {
+   "key": "C008/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшее время: в четверг, 10 декабря, в 13:40, у врача Иоанны Гайдовской, в клинике Фабричная. Или в четверг, 10 декабря, в 18:40, у того же врача. Какой вариант вам подходит?"
+   },
+   "usage": {
+    "input_tokens": 13077,
+    "output_tokens": 851,
+    "cost_usd": 0.002166,
+    "latency_s": 5.341,
+    "api_s": 4.484
+   }
+  },
+  {
+   "key": "C008/caller/2",
+   "raw": {
+    "say": "Подойдёт первый вариант, в четверг, десятого декабря, в тринадцать сорок.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9052,
+    "output_tokens": 108,
+    "cost_usd": 0.033201,
+    "latency_s": 2.111,
+    "api_s": 1.129
+   }
+  },
+  {
+   "key": "C008/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Итак, четверг, 10 декабря, в 13:40, невролог Иоанна Гайдовская, клиника Фабричная, улица Модржевиовых Огродов 21. Всё верно, подтверждаете?"
+   },
+   "usage": {
+    "input_tokens": 13206,
+    "output_tokens": 659,
+    "cost_usd": 0.002096,
+    "latency_s": 5.053,
+    "api_s": 3.826
+   }
+  },
+  {
+   "key": "C008/caller/3",
+   "raw": {
+    "say": "Да, всё верно, подтверждаю.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9176,
+    "output_tokens": 89,
+    "cost_usd": 0.033507,
+    "latency_s": 2.25,
+    "api_s": 1.101
+   }
+  },
+  {
+   "key": "C008/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, подтверждаю. Чтобы записать вас, назовите, пожалуйста, ваше полное имя и фамилию."
+   },
+   "usage": {
+    "input_tokens": 13307,
+    "output_tokens": 555,
+    "cost_usd": 0.002064,
+    "latency_s": 4.579,
+    "api_s": 3.294
+   }
+  },
+  {
+   "key": "C008/caller/4",
+   "raw": {
+    "say": "Николай Луговинец. Mykoła Łuhowynec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9254,
+    "output_tokens": 96,
+    "cost_usd": 0.033889,
+    "latency_s": 2.163,
+    "api_s": 1.037
+   }
+  },
+  {
+   "key": "C008/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Я услышала два имени. Назовите, пожалуйста, одно полное имя и фамилию пациента, как в документе."
+   },
+   "usage": {
+    "input_tokens": 13388,
+    "output_tokens": 624,
+    "cost_usd": 0.002115,
+    "latency_s": 4.552,
+    "api_s": 3.485
+   }
+  },
+  {
+   "key": "C008/caller/5",
+   "raw": {
+    "say": "Простите. Как в документе: Mykoła Łuhowynec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9333,
+    "output_tokens": 97,
+    "cost_usd": 0.034215,
+    "latency_s": 2.869,
+    "api_s": 1.927
+   }
+  },
+  {
+   "key": "C008/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, Майкл Юхауэнек. Назовите, пожалуйста, дату рождения пациента."
+   },
+   "usage": {
+    "input_tokens": 13463,
+    "output_tokens": 492,
+    "cost_usd": 0.002064,
+    "latency_s": 4.339,
+    "api_s": 3.114
+   }
+  },
+  {
+   "key": "C008/caller/6",
+   "raw": {
+    "say": "Меня зовут не Майкл, а Mykoła Łuhowynec. Дата рождения: четвёртое июля тысяча девятьсот семьдесят восьмого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9411,
+    "output_tokens": 134,
+    "cost_usd": 0.034897,
+    "latency_s": 1.948,
+    "api_s": 1.096
+   }
+  },
+  {
+   "key": "C008/agent/6/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Michael Ilhauenek",
+       "birth_date": "1978-07-04"
+      }
+     }
+    ],
+    "say": "Спасибо, сейчас проверю вашу карточку."
+   },
+   "usage": {
+    "input_tokens": 13558,
+    "output_tokens": 753,
+    "cost_usd": 0.002213,
+    "latency_s": 5.183,
+    "api_s": 3.98
+   }
+  },
+  {
+   "key": "C008/agent/6/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Не могу найти карточку с этим именем и датой рождения. Продиктуйте, пожалуйста, фамилию по буквам, как в документе."
+   },
+   "usage": {
+    "input_tokens": 13654,
+    "output_tokens": 489,
+    "cost_usd": 0.0021,
+    "latency_s": 5.657,
+    "api_s": 4.393
+   }
+  },
+  {
+   "key": "C008/caller/7",
+   "raw": {
+    "say": "Фамилия Łuhowynec. По буквам: Ł с чертой, U, H, O, W, Y, N, E, C.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9568,
+    "output_tokens": 224,
+    "cost_usd": 0.036425,
+    "latency_s": 3.535,
+    "api_s": 2.569
+   }
+  },
+  {
+   "key": "C008/agent/7/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Michael Uhowynec",
+       "birth_date": "1978-07-04"
+      }
+     }
+    ],
+    "say": "Спасибо, проверяю ещё раз."
+   },
+   "usage": {
+    "input_tokens": 13753,
+    "output_tokens": 658,
+    "cost_usd": 0.002205,
+    "latency_s": 5.654,
+    "api_s": 3.807
+   }
+  },
+  {
+   "key": "C008/agent/7/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, карточку с таким именем и датой рождения не нашла. Вы уже были у нас раньше или это будет первый визит?"
+   },
+   "usage": {
+    "input_tokens": 13844,
+    "output_tokens": 749,
+    "cost_usd": 0.002268,
+    "latency_s": 5.947,
+    "api_s": 5.012
+   }
+  },
+  {
+   "key": "C008/caller/8",
+   "raw": {
+    "say": "Да, я уже был у вас раньше. Я существующий пациент. Номер телефона в карточке: плюс сорок восемь, девятьсот девяносто девять, семьсот девяносто семь, четыреста одиннадцать.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9698,
+    "output_tokens": 152,
+    "cost_usd": 0.036225,
+    "latency_s": 2.857,
+    "api_s": 1.823
+   }
+  },
+  {
+   "key": "C008/agent/8/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Извините, я не могу найти вашу карточку с этим именем и датой рождения. Продиктуйте, пожалуйста, имя и фамилию ещё раз, точно как в документе, или хотите, чтобы я передала вас администратору?"
+   },
+   "usage": {
+    "input_tokens": 13947,
+    "output_tokens": 867,
+    "cost_usd": 0.002348,
+    "latency_s": 6.442,
+    "api_s": 5.053
+   }
+  },
+  {
+   "key": "C008/caller/9",
+   "raw": {
+    "say": "Имя: Mykoła. Фамилия: Łuhowynec. Если карточку не найти, передайте меня, пожалуйста, администратору.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9873,
+    "output_tokens": 124,
+    "cost_usd": 0.036645,
+    "latency_s": 2.242,
+    "api_s": 1.2
+   }
+  },
+  {
+   "key": "C008/agent/9/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "Caller wants a neurologist visit in Wrocław on Thu 10 Dec 2026 at 13:40 (Fabryczna, Dr Joanna Hajdowska), not yet booked. Patient search failed twice (name and DOB 1978-07-04 not found), and the caller asked for a human receptionist."
+      }
+     }
+    ],
+    "say": "Конечно, сейчас передам вас администратору. Одну минуту, пожалуйста."
+   },
+   "usage": {
+    "input_tokens": 14092,
+    "output_tokens": 549,
+    "cost_usd": 0.002218,
+    "latency_s": 5.008,
+    "api_s": 3.458
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Здравствуйте. Я хотел бы записаться к неврологу во Вроцлаве.",
+   "heard": "Здравствуйте, я хотел бы записаться к неврологу во Врацлаве.",
+   "asr_s": 1.095,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 4.1,
+   "speaker": 0,
+   "tts_caller_s": 1.073
+  },
+  {
+   "turn": 1,
+   "said": "Мне подойдёт с четверга, десятого декабря, до понедельника, четырнадцатого декабря. В любое время дня.",
+   "heard": "Мне подойдет с четверга, 10 декабря, до понедельника, 14 декабря, в любое время дня.",
+   "asr_s": 1.338,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 7.21,
+   "speaker": 0,
+   "tts_caller_s": 0.868
+  },
+  {
+   "turn": 2,
+   "said": "Подойдёт первый вариант, в четверг, десятого декабря, в тринадцать сорок.",
+   "heard": "Подойдет первый вариант в четверг, 10 декабря в 13.40.",
+   "asr_s": 1.124,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 5.09,
+   "speaker": 0,
+   "tts_caller_s": 0.718
+  },
+  {
+   "turn": 3,
+   "said": "Да, всё верно, подтверждаю.",
+   "heard": "Да, все верно, подтверждаю.",
+   "asr_s": 1.181,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 2.46,
+   "speaker": 0,
+   "tts_caller_s": 1.374
+  },
+  {
+   "turn": 4,
+   "said": "Николай Луговинец. Mykoła Łuhowynec.",
+   "heard": "Николай Луговинец, Майкл И. Хауинек.",
+   "asr_s": 1.142,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 2.86,
+   "speaker": 0,
+   "tts_caller_s": 0.847
+  },
+  {
+   "turn": 5,
+   "said": "Простите. Как в документе: Mykoła Łuhowynec.",
+   "heard": "Простите, как в документе, Майкл Юхауэнек.",
+   "asr_s": 1.106,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 3.6,
+   "speaker": 0,
+   "tts_caller_s": 0.915
+  },
+  {
+   "turn": 6,
+   "said": "Меня зовут не Майкл, а Mykoła Łuhowynec. Дата рождения: четвёртое июля тысяча девятьсот семьдесят восьмого года.",
+   "heard": "Меня зовут не Майкл, а Майкл Илхауэнек. Дата рождения – 4 июля 1978 года.",
+   "asr_s": 1.349,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 7.76,
+   "speaker": 0,
+   "tts_caller_s": 1.013
+  },
+  {
+   "turn": 7,
+   "said": "Фамилия Łuhowynec. По буквам: Ł с чертой, U, H, O, W, Y, N, E, C.",
+   "heard": "Фамилия Юхауинек по буквам с чертой U-H-O-W-Y-N-E-C.",
+   "asr_s": 1.415,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 7.85,
+   "speaker": 0,
+   "tts_caller_s": 1.04
+  },
+  {
+   "turn": 8,
+   "said": "Да, я уже был у вас раньше. Я существующий пациент. Номер телефона в карточке: плюс сорок восемь, девятьсот девяносто девять, семьсот девяносто семь, четыреста одиннадцать.",
+   "heard": "Да, я уже был у вас раньше. Я существующий пациент. Номер телефона в карточке, плюс 48-999-797-411.",
+   "asr_s": 1.57,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 12.1,
+   "speaker": 0,
+   "tts_caller_s": 1.416
+  },
+  {
+   "turn": 9,
+   "said": "Имя: Mykoła. Фамилия: Łuhowynec. Если карточку не найти, передайте меня, пожалуйста, администратору.",
+   "heard": "Имя – Майкауэ. Фамилия – Юхауэнек. Если карточку не найти, передайте меня, пожалуйста, администратору.",
+   "asr_s": 2.203,
+   "hint": "ru",
+   "voice_lang": "ru",
+   "detected": "ru",
+   "audio_s": 8.15,
+   "speaker": 0,
+   "tts_caller_s": 0.851
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.095,
+   "model_wall_s": 4.122,
+   "model_api_s": 2.716,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.276,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.338,
+   "model_wall_s": 3.657,
+   "model_api_s": 2.447,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.834,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.124,
+   "model_wall_s": 5.053,
+   "model_api_s": 3.826,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.513,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.181,
+   "model_wall_s": 4.579,
+   "model_api_s": 3.294,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.719,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 1.142,
+   "model_wall_s": 4.552,
+   "model_api_s": 3.485,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.409,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 5,
+   "asr_s": 1.106,
+   "model_wall_s": 4.339,
+   "model_api_s": 3.114,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.403,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 6,
+   "asr_s": 1.349,
+   "model_wall_s": 5.183,
+   "model_api_s": 3.98,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.186,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 7,
+   "asr_s": 1.415,
+   "model_wall_s": 5.654,
+   "model_api_s": 3.807,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.009,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 8,
+   "asr_s": 1.57,
+   "model_wall_s": 6.442,
+   "model_api_s": 5.053,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.286,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 9,
+   "asr_s": 2.203,
+   "model_wall_s": 5.008,
+   "model_api_s": 3.458,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.05,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

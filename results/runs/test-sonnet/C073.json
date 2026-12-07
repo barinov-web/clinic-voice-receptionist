@@ -1,0 +1,551 @@
+{
+ "id": "C073",
+ "run": "test-sonnet",
+ "story": "no_slot_waitlist",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u dermatologa we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05803",
+      "start": "2026-12-10T13:00",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S05821",
+      "start": "2026-12-11T08:00",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S05827",
+      "start": "2026-12-11T10:00",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to czwartek, 10 grudnia, o 13:00 albo piątek, 11 grudnia, o 8:00. Oba u doktora Kamila Gostylewicza w Krzykach. Który Pani pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Niestety, żaden z tych terminów mi nie pasuje. Potrzebuję wtorku piętnastego albo środy szesnastego grudnia, rano, przed dwunastą. Czy jest coś takiego?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Niestety, na wtorek i środę rano nie ma wolnych terminów. Czy mam wpisać Panią na listę oczekujących na te dni?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Proszę wpisać mnie na listę oczekujących na wtorek i środę rano."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Natalia Gostylowska, urodzona dwudziestego stycznia tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Natalia Gostylowska",
+    "birth_date": "1981-01-20"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, już wpisuję Panią na listę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wpisałam Panią na listę oczekujących na wtorek i środę rano, do 12:00. Dostanie Pani SMS, gdy zwolni się termin. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0144",
+   "specialty": "dermatologist"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0144",
+   "specialty": "dermatologist",
+   "city": "Wrocław",
+   "date_from": "2026-12-15",
+   "date_to": "2026-12-16",
+   "time_from": "00:00",
+   "time_to": "12:00",
+   "created_at": "2026-12-08T16:51",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0144"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "pl",
+  "lines": [
+   "Waiting list: dermatologist, Wrocław, 2026-12-15 to 2026-12-16."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u dermatologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to czwartek, 10 grudnia, o 13:00 albo piątek, 11 grudnia, o 8:00. Oba u doktora Kamila Gostylewicza w Krzykach. Który Pani pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Niestety, żaden z tych terminów mi nie pasuje. Potrzebuję wtorku piętnastego albo środy szesnastego grudnia, rano, przed dwunastą. Czy jest coś takiego?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety, na wtorek i środę rano nie ma wolnych terminów. Czy mam wpisać Panią na listę oczekujących na te dni?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Proszę wpisać mnie na listę oczekujących na wtorek i środę rano."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona dwudziestego stycznia tysiąc dziewięćset osiemdziesiątego pierwszego."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, chwileczkę."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, już wpisuję Panią na listę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wpisałam Panią na listę oczekujących na wtorek i środę rano, do 12:00. Dostanie Pani SMS, gdy zwolni się termin. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Dziękuję bardzo, do widzenia."
+  }
+ ],
+ "est_seconds": 82.0,
+ "wall_s": 48.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.327377,
+   "input_tokens": 145840,
+   "output_tokens": 2475
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.137334,
+   "input_tokens": 45451,
+   "output_tokens": 598
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C073/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u dermatologa we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 110,
+    "cost_usd": 0.001982,
+    "latency_s": 2.981,
+    "api_s": 1.111
+   }
+  },
+  {
+   "key": "C073/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy."
+   },
+   "usage": {
+    "input_tokens": 25054,
+    "output_tokens": 492,
+    "cost_usd": 0.054354,
+    "latency_s": 6.402,
+    "api_s": 4.593
+   }
+  },
+  {
+   "key": "C073/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to czwartek, 10 grudnia, o 13:00 albo piątek, 11 grudnia, o 8:00. Oba u doktora Kamila Gostylewicza w Krzykach. Który Pani pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12987,
+    "output_tokens": 307,
+    "cost_usd": 0.037058,
+    "latency_s": 4.723,
+    "api_s": 2.338
+   }
+  },
+  {
+   "key": "C073/caller/1",
+   "raw": {
+    "say": "Niestety, żaden z tych terminów mi nie pasuje. Potrzebuję wtorku piętnastego albo środy szesnastego grudnia, rano, przed dwunastą. Czy jest coś takiego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8946,
+    "output_tokens": 149,
+    "cost_usd": 0.033222,
+    "latency_s": 3.5,
+    "api_s": 1.522
+   }
+  },
+  {
+   "key": "C073/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 26541,
+    "output_tokens": 401,
+    "cost_usd": 0.040898,
+    "latency_s": 3.981,
+    "api_s": 2.971
+   }
+  },
+  {
+   "key": "C073/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety, na wtorek i środę rano nie ma wolnych terminów. Czy mam wpisać Panią na listę oczekujących na te dni?"
+   },
+   "usage": {
+    "input_tokens": 13276,
+    "output_tokens": 240,
+    "cost_usd": 0.037544,
+    "latency_s": 3.478,
+    "api_s": 2.188
+   }
+  },
+  {
+   "key": "C073/caller/2",
+   "raw": {
+    "say": "Tak, poproszę. Proszę wpisać mnie na listę oczekujących na wtorek i środę rano.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9115,
+    "output_tokens": 113,
+    "cost_usd": 0.033538,
+    "latency_s": 2.874,
+    "api_s": 1.3
+   }
+  },
+  {
+   "key": "C073/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13380,
+    "output_tokens": 203,
+    "cost_usd": 0.03759,
+    "latency_s": 3.432,
+    "api_s": 1.742
+   }
+  },
+  {
+   "key": "C073/caller/3",
+   "raw": {
+    "say": "Natalia Gostylowska, urodzona dwudziestego stycznia tysiąc dziewięćset osiemdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9202,
+    "output_tokens": 125,
+    "cost_usd": 0.034006,
+    "latency_s": 2.638,
+    "api_s": 1.153
+   }
+  },
+  {
+   "key": "C073/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Natalia Gostylowska",
+       "birth_date": "1981-01-20"
+      }
+     }
+    ],
+    "say": "Dziękuję, chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 13476,
+    "output_tokens": 157,
+    "cost_usd": 0.037514,
+    "latency_s": 2.968,
+    "api_s": 1.22
+   }
+  },
+  {
+   "key": "C073/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "say": "Dziękuję, już wpisuję Panią na listę.",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 27397,
+    "output_tokens": 495,
+    "cost_usd": 0.043663,
+    "latency_s": 5.102,
+    "api_s": 3.763
+   }
+  },
+  {
+   "key": "C073/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wpisałam Panią na listę oczekujących na wtorek i środę rano, do 12:00. Dostanie Pani SMS, gdy zwolni się termin. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13729,
+    "output_tokens": 180,
+    "cost_usd": 0.038756,
+    "latency_s": 3.653,
+    "api_s": 1.759
+   }
+  },
+  {
+   "key": "C073/caller/4",
+   "raw": {
+    "say": "Nie, to wszystko. Dziękuję bardzo, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9407,
+    "output_tokens": 101,
+    "cost_usd": 0.034586,
+    "latency_s": 2.712,
+    "api_s": 1.282
+   }
+  }
+ ]
+}

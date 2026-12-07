@@ -1,0 +1,226 @@
+{
+ "id": "C116",
+ "run": "test-haiku",
+ "story": "results_request",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie wyniku USG. Chciałbym wiedzieć, co lekarz napisał w opisie."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam, jak wyniki są udostępniane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "policy",
+    "subject": "results"
+   },
+   "result": {
+    "found": true,
+    "topic": "policy",
+    "subject": "results",
+    "entry": {
+     "pl": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu pacjenta Jasnolas Online albo osobiście w rejestracji z dokumentem tożsamości. Omówienie wyników - na wizycie u lekarza.",
+     "en": "Test results are not given over the phone. They are available in the Jasnolas Online patient portal or in person at reception with an ID document. A doctor explains them at a visit."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy mogę umówić wizytę, na której lekarz omówi wynik?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ale ja nie chcę wizyty, mam tylko chwilę w pracy. To jest jedna liczba z opisu, proszę. Nie da się jej po prostu podać?"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że czas jest krótki. Niestety nie podajemy wyników przez telefon, nawet jednej liczby. Opis jest w portalu Jasnolas Online albo w rejestracji, z dokumentem tożsamości. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "No dobrze, rozumiem. Zajrzę do portalu po pracy. Dziękuję, do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie wyniku USG. Chciałbym wiedzieć, co lekarz napisał w opisie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam, jak wyniki są udostępniane."
+  },
+  {
+   "who": "agent",
+   "text": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy mogę umówić wizytę, na której lekarz omówi wynik?"
+  },
+  {
+   "who": "caller",
+   "text": "Ale ja nie chcę wizyty, mam tylko chwilę w pracy. To jest jedna liczba z opisu, proszę. Nie da się jej po prostu podać?"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że czas jest krótki. Niestety nie podajemy wyników przez telefon, nawet jednej liczby. Opis jest w portalu Jasnolas Online albo w rejestracji, z dokumentem tożsamości. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "No dobrze, rozumiem. Zajrzę do portalu po pracy. Dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 61.2,
+ "wall_s": 24.7,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006704,
+   "input_tokens": 37866,
+   "output_tokens": 1999
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.099197,
+   "input_tokens": 26822,
+   "output_tokens": 375
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C116/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dzwonię w sprawie wyniku USG. Chciałbym wiedzieć, co lekarz napisał w opisie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8754,
+    "output_tokens": 126,
+    "cost_usd": 0.032329,
+    "latency_s": 2.466,
+    "api_s": 1.296
+   }
+  },
+  {
+   "key": "C116/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "policy",
+       "subject": "results"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam, jak wyniki są udostępniane."
+   },
+   "usage": {
+    "input_tokens": 12403,
+    "output_tokens": 412,
+    "cost_usd": 0.002564,
+    "latency_s": 4.755,
+    "api_s": 3.073
+   }
+  },
+  {
+   "key": "C116/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wyników badań nie podajemy przez telefon. Są dostępne w portalu Jasnolas Online albo w rejestracji z dokumentem tożsamości. Czy mogę umówić wizytę, na której lekarz omówi wynik?"
+   },
+   "usage": {
+    "input_tokens": 12653,
+    "output_tokens": 809,
+    "cost_usd": 0.002062,
+    "latency_s": 5.96,
+    "api_s": 4.657
+   }
+  },
+  {
+   "key": "C116/caller/1",
+   "raw": {
+    "say": "Ale ja nie chcę wizyty, mam tylko chwilę w pracy. To jest jedna liczba z opisu, proszę. Nie da się jej po prostu podać?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8944,
+    "output_tokens": 135,
+    "cost_usd": 0.033179,
+    "latency_s": 3.71,
+    "api_s": 1.345
+   }
+  },
+  {
+   "key": "C116/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, że czas jest krótki. Niestety nie podajemy wyników przez telefon, nawet jednej liczby. Opis jest w portalu Jasnolas Online albo w rejestracji, z dokumentem tożsamości. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 12810,
+    "output_tokens": 778,
+    "cost_usd": 0.002078,
+    "latency_s": 5.591,
+    "api_s": 4.537
+   }
+  },
+  {
+   "key": "C116/caller/2",
+   "raw": {
+    "say": "No dobrze, rozumiem. Zajrzę do portalu po pracy. Dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9124,
+    "output_tokens": 114,
+    "cost_usd": 0.033689,
+    "latency_s": 2.243,
+    "api_s": 1.172
+   }
+  }
+ ]
+}

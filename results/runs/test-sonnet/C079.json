@@ -1,0 +1,573 @@
+{
+ "id": "C079",
+ "run": "test-sonnet",
+ "story": "no_slot_waitlist",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, good morning. I'd like to book an MRI scan in Kraków, please. Wednesday the ninth of December, in the afternoon."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-09",
+    "time_from": "12:00",
+    "time_to": "20:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "No afternoon slots that day. Let me check other times.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-09"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S10573",
+      "start": "2026-12-09T08:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "mri",
+      "doctor": "lek. Andrzej Ulanczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S10574",
+      "start": "2026-12-09T08:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "mri",
+      "doctor": "lek. Andrzej Ulanczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S10576",
+      "start": "2026-12-09T10:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "mri",
+      "doctor": "lek. Andrzej Ulanczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "mri",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-16",
+    "time_from": "12:00",
+    "time_to": "20:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S10594",
+      "start": "2026-12-10T12:00",
+      "weekday": "Thursday",
+      "relative_day": "in 3 days",
+      "specialty": "mri",
+      "doctor": "lek. Andrzej Ulanczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S10597",
+      "start": "2026-12-10T14:00",
+      "weekday": "Thursday",
+      "relative_day": "in 3 days",
+      "specialty": "mri",
+      "doctor": "lek. Andrzej Ulanczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S10721",
+      "start": "2026-12-15T16:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wednesday afternoon is full. The nearest are Wednesday at 8:00 in the morning, or Thursday, December 10, at 12:00, both at Kraków Stare Miasto. Which suits you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "I'm sorry, but I can't do the morning, and Thursday at twelve is too early too. I can only do Wednesday the ninth after one in the afternoon, because of work. Is there a waiting list I could join for that afternoon?"
+  },
+  {
+   "type": "agent",
+   "text": "Yes, I can add you to the waiting list. May I have your full name and date of birth?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Yes, of course. My name is Olivia Ashcombe, and my date of birth is the fifteenth of August, 1991."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm checking.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Olivia Ashcombe",
+    "birth_date": "1991-08-15"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm adding you to the list.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "mri",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-09",
+    "time_from": "13:00",
+    "time_to": "20:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "You're on the waiting list for an MRI in Kraków, Wednesday, December 9, after 1 p.m. You'll get an SMS if a slot opens. Anything else?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "No, that's everything. Thank you very much, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0681",
+   "specialty": "mri"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0681",
+   "specialty": "mri",
+   "city": "Kraków",
+   "date_from": "2026-12-09",
+   "date_to": "2026-12-09",
+   "time_from": "13:00",
+   "time_to": "20:00",
+   "created_at": "2026-12-07T14:56",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0681"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "en",
+  "lines": [
+   "Waiting list: mri, Kraków, 2026-12-09 to 2026-12-09."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, good morning. I'd like to book an MRI scan in Kraków, please. Wednesday the ninth of December, in the afternoon."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "No afternoon slots that day. Let me check other times."
+  },
+  {
+   "who": "agent",
+   "text": "Wednesday afternoon is full. The nearest are Wednesday at 8:00 in the morning, or Thursday, December 10, at 12:00, both at Kraków Stare Miasto. Which suits you?"
+  },
+  {
+   "who": "caller",
+   "text": "I'm sorry, but I can't do the morning, and Thursday at twelve is too early too. I can only do Wednesday the ninth after one in the afternoon, because of work. Is there a waiting list I could join for that afternoon?"
+  },
+  {
+   "who": "agent",
+   "text": "Yes, I can add you to the waiting list. May I have your full name and date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, of course. My name is [NAME], and my date of birth is the fifteenth of August, 1991."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm checking."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm adding you to the list."
+  },
+  {
+   "who": "agent",
+   "text": "You're on the waiting list for an MRI in Kraków, Wednesday, December 9, after 1 p.m. You'll get an SMS if a slot opens. Anything else?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's everything. Thank you very much, goodbye."
+  }
+ ],
+ "est_seconds": 94.8,
+ "wall_s": 46.5,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.29537,
+   "input_tokens": 107480,
+   "output_tokens": 2428
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.102616,
+   "input_tokens": 36061,
+   "output_tokens": 477
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C079/caller/0",
+   "raw": {
+    "say": "Hello, good morning. I'd like to book an MRI scan in Kraków, please. Wednesday the ninth of December, in the afternoon.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 121,
+    "cost_usd": 0.002092,
+    "latency_s": 3.703,
+    "api_s": 1.215
+   }
+  },
+  {
+   "key": "C079/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-09",
+       "time_from": "12:00",
+       "time_to": "20:00"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 25275,
+    "output_tokens": 621,
+    "cost_usd": 0.05645,
+    "latency_s": 6.013,
+    "api_s": 4.604
+   }
+  },
+  {
+   "key": "C079/agent/0/1",
+   "raw": {
+    "language": "en",
+    "say": "No afternoon slots that day. Let me check other times.",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-09"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "mri",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-16",
+       "time_from": "12:00",
+       "time_to": "20:00"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 12505,
+    "output_tokens": 513,
+    "cost_usd": 0.037155,
+    "latency_s": 6.533,
+    "api_s": 4.941
+   }
+  },
+  {
+   "key": "C079/agent/0/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Wednesday afternoon is full. The nearest are Wednesday at 8:00 in the morning, or Thursday, December 10, at 12:00, both at Kraków Stare Miasto. Which suits you?"
+   },
+   "usage": {
+    "input_tokens": 13701,
+    "output_tokens": 515,
+    "cost_usd": 0.041959,
+    "latency_s": 5.423,
+    "api_s": 3.982
+   }
+  },
+  {
+   "key": "C079/caller/1",
+   "raw": {
+    "say": "I'm sorry, but I can't do the morning, and Thursday at twelve is too early too. I can only do Wednesday the ninth after one in the afternoon, because of work. Is there a waiting list I could join for that afternoon?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8962,
+    "output_tokens": 148,
+    "cost_usd": 0.033276,
+    "latency_s": 3.24,
+    "api_s": 1.589
+   }
+  },
+  {
+   "key": "C079/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Yes, I can add you to the waiting list. May I have your full name and date of birth?"
+   },
+   "usage": {
+    "input_tokens": 13857,
+    "output_tokens": 189,
+    "cost_usd": 0.039323,
+    "latency_s": 3.893,
+    "api_s": 1.895
+   }
+  },
+  {
+   "key": "C079/caller/2",
+   "raw": {
+    "say": "Yes, of course. My name is Olivia Ashcombe, and my date of birth is the fifteenth of August, 1991.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9079,
+    "output_tokens": 115,
+    "cost_usd": 0.033414,
+    "latency_s": 3.423,
+    "api_s": 1.146
+   }
+  },
+  {
+   "key": "C079/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Olivia Ashcombe",
+       "birth_date": "1991-08-15"
+      }
+     }
+    ],
+    "say": "One moment, I'm checking."
+   },
+   "usage": {
+    "input_tokens": 13938,
+    "output_tokens": 152,
+    "cost_usd": 0.039277,
+    "latency_s": 2.802,
+    "api_s": 1.316
+   }
+  },
+  {
+   "key": "C079/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "mri",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-09",
+       "time_from": "13:00",
+       "time_to": "20:00"
+      }
+     }
+    ],
+    "say": "One moment, I'm adding you to the list."
+   },
+   "usage": {
+    "input_tokens": 14027,
+    "output_tokens": 284,
+    "cost_usd": 0.040953,
+    "latency_s": 5.356,
+    "api_s": 2.192
+   }
+  },
+  {
+   "key": "C079/agent/2/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "You're on the waiting list for an MRI in Kraków, Wednesday, December 9, after 1 p.m. You'll get an SMS if a slot opens. Anything else?"
+   },
+   "usage": {
+    "input_tokens": 14177,
+    "output_tokens": 154,
+    "cost_usd": 0.040253,
+    "latency_s": 2.86,
+    "api_s": 1.566
+   }
+  },
+  {
+   "key": "C079/caller/3",
+   "raw": {
+    "say": "No, that's everything. Thank you very much, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9239,
+    "output_tokens": 93,
+    "cost_usd": 0.033834,
+    "latency_s": 3.192,
+    "api_s": 1.096
+   }
+  }
+ ]
+}

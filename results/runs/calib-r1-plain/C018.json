@@ -1,0 +1,614 @@
+{
+ "id": "C018",
+ "run": "calib-r1-plain",
+ "story": "booking_simple",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, good morning. I'd like to book an appointment with a gynaecologist in Kraków, please."
+  },
+  {
+   "type": "agent",
+   "text": "Good morning. Of course, I can help you book a gynaecologist in Kraków. Let me check the free times for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04654",
+      "start": "2026-12-09T09:00",
+      "weekday": "Wednesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S04086",
+      "start": "2026-12-09T16:40",
+      "weekday": "Wednesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04088",
+      "start": "2026-12-09T17:20",
+      "weekday": "Wednesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "I have two free times with a gynaecologist in Kraków tomorrow. Option one: Wednesday, 9 December, at 9:00, with Dr Marta Chrobilik, who speaks English, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Option two: Wednesday, 9 December, at 16:40, with Dr Zofia Cierlewska, who also speaks English, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Which one would you like?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Thank you, but those don't fit. I need an afternoon appointment, from 1 PM or later, between Sunday the 13th and Thursday the 17th of December. Do you have anything like that in Kraków?"
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. Let me check for afternoon times from 1 PM between Sunday 13 and Thursday 17 December.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "gynecologist",
+    "city": "Kraków",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-17",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04414",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S04543",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Halina Pramilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S04705",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Marta Chrobilik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Yes, I found two afternoon options in Kraków on Tuesday, 15 December, at 13:00. Option one: Dr Katarzyna Ostryniec, who speaks English, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Option two: Dr Halina Pramilczyk, who also speaks English, at Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Which one would you like?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "The first one, please. Doctor Ostryniec on Tuesday the 15th at one o'clock. Sorry if I say the name wrong."
+  },
+  {
+   "type": "agent",
+   "text": "No problem at all. Here is the appointment: Tuesday, 15 December, at 13:00, with Dr Katarzyna Ostryniec, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Shall I book this? Please answer yes or no. Then please tell me the patient's full name and date of birth.",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please book it. The patient is Emma Harbridge, born the third of February, 1943."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. Let me check the patient record first.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Emma Harbridge",
+    "birth_date": "1943-02-03"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you. I am booking it now.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S04414",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04414",
+    "start": "2026-12-15T13:00",
+    "weekday": "Tuesday",
+    "specialty": "gynecologist",
+    "doctor": "lek. Katarzyna Ostryniec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your appointment is booked. It is with Dr Katarzyna Ostryniec, a gynaecologist, on Tuesday, 15 December, at 13:00, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19, Kraków. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you very much, goodbye!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0041",
+   "slot_id": "S04414"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0041",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-08T18:55"
+  },
+  {
+   "patient_id": "P0041",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-08T18:55"
+  },
+  {
+   "patient_id": "P0041",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-13T13:00"
+  },
+  {
+   "patient_id": "P0041",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-13T13:00"
+  },
+  {
+   "patient_id": "P0041",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-15T10:00"
+  },
+  {
+   "patient_id": "P0041",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-15T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0041"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked gynecologist 2026-12-15 13:00, lek. Katarzyna Ostryniec, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, good morning. I'd like to book an appointment with a gynaecologist in Kraków, please."
+  },
+  {
+   "who": "agent",
+   "text": "Good morning. Of course, I can help you book a gynaecologist in Kraków. Let me check the free times for you."
+  },
+  {
+   "who": "agent",
+   "text": "I have two free times with a gynaecologist in Kraków tomorrow. Option one: Wednesday, 9 December, at 9:00, with Dr Marta Chrobilik, who speaks English, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Option two: Wednesday, 9 December, at 16:40, with Dr Zofia Cierlewska, who also speaks English, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Which one would you like?"
+  },
+  {
+   "who": "caller",
+   "text": "Thank you, but those don't fit. I need an afternoon appointment, from 1 PM or later, between Sunday the 13th and Thursday the 17th of December. Do you have anything like that in Kraków?"
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. Let me check for afternoon times from 1 PM between Sunday 13 and Thursday 17 December."
+  },
+  {
+   "who": "agent",
+   "text": "Yes, I found two afternoon options in Kraków on Tuesday, 15 December, at 13:00. Option one: Dr Katarzyna Ostryniec, who speaks English, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Option two: Dr Halina Pramilczyk, who also speaks English, at Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Which one would you like?"
+  },
+  {
+   "who": "caller",
+   "text": "The first one, please. Doctor Ostryniec on Tuesday the 15th at one o'clock. Sorry if I say the name wrong."
+  },
+  {
+   "who": "agent",
+   "text": "No problem at all. Here is the appointment: Tuesday, 15 December, at 13:00, with Dr Katarzyna Ostryniec, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Shall I book this? Please answer yes or no. Then please tell me the patient's full name and date of birth."
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please book it. The patient is [NAME], born the third of February, 1943."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. Let me check the patient record first."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you. I am booking it now."
+  },
+  {
+   "who": "agent",
+   "text": "Your appointment is booked. It is with Dr Katarzyna Ostryniec, a gynaecologist, on Tuesday, 15 December, at 13:00, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19, Kraków. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you very much, goodbye!"
+  }
+ ],
+ "est_seconds": 158.4,
+ "wall_s": 55.5,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017795,
+   "input_tokens": 107048,
+   "output_tokens": 4473
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.141028,
+   "input_tokens": 46547,
+   "output_tokens": 566
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C018/caller/0",
+   "raw": {
+    "say": "Hello, good morning. I'd like to book an appointment with a gynaecologist in Kraków, please.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8800,
+    "output_tokens": 108,
+    "cost_usd": 0.001964,
+    "latency_s": 2.351,
+    "api_s": 1.114
+   }
+  },
+  {
+   "key": "C018/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Good morning. Of course, I can help you book a gynaecologist in Kraków. Let me check the free times for you."
+   },
+   "usage": {
+    "input_tokens": 12098,
+    "output_tokens": 572,
+    "cost_usd": 0.002583,
+    "latency_s": 4.62,
+    "api_s": 3.68
+   }
+  },
+  {
+   "key": "C018/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I have two free times with a gynaecologist in Kraków tomorrow. Option one: Wednesday, 9 December, at 9:00, with Dr Marta Chrobilik, who speaks English, at Jasnolas Kraków Nowa Huta, ul. Jaworowego Stoku 2. Option two: Wednesday, 9 December, at 16:40, with Dr Zofia Cierlewska, who also speaks English, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Which one would you like?"
+   },
+   "usage": {
+    "input_tokens": 12670,
+    "output_tokens": 566,
+    "cost_usd": 0.001999,
+    "latency_s": 4.151,
+    "api_s": 2.976
+   }
+  },
+  {
+   "key": "C018/caller/1",
+   "raw": {
+    "say": "Thank you, but those don't fit. I need an afternoon appointment, from 1 PM or later, between Sunday the 13th and Thursday the 17th of December. Do you have anything like that in Kraków?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9080,
+    "output_tokens": 141,
+    "cost_usd": 0.033604,
+    "latency_s": 5.728,
+    "api_s": 4.764
+   }
+  },
+  {
+   "key": "C018/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "gynecologist",
+       "city": "Kraków",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-17",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Thank you. Let me check for afternoon times from 1 PM between Sunday 13 and Thursday 17 December."
+   },
+   "usage": {
+    "input_tokens": 12932,
+    "output_tokens": 476,
+    "cost_usd": 0.002006,
+    "latency_s": 3.728,
+    "api_s": 2.736
+   }
+  },
+  {
+   "key": "C018/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Yes, I found two afternoon options in Kraków on Tuesday, 15 December, at 13:00. Option one: Dr Katarzyna Ostryniec, who speaks English, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Option two: Dr Halina Pramilczyk, who also speaks English, at Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Which one would you like?"
+   },
+   "usage": {
+    "input_tokens": 13520,
+    "output_tokens": 600,
+    "cost_usd": 0.002186,
+    "latency_s": 4.23,
+    "api_s": 3.29
+   }
+  },
+  {
+   "key": "C018/caller/2",
+   "raw": {
+    "say": "The first one, please. Doctor Ostryniec on Tuesday the 15th at one o'clock. Sorry if I say the name wrong.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9372,
+    "output_tokens": 120,
+    "cost_usd": 0.034562,
+    "latency_s": 6.349,
+    "api_s": 5.438
+   }
+  },
+  {
+   "key": "C018/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "No problem at all. Here is the appointment: Tuesday, 15 December, at 13:00, with Dr Katarzyna Ostryniec, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Shall I book this? Please answer yes or no. Then please tell me the patient's full name and date of birth."
+   },
+   "usage": {
+    "input_tokens": 13738,
+    "output_tokens": 784,
+    "cost_usd": 0.002321,
+    "latency_s": 6.034,
+    "api_s": 5.224
+   }
+  },
+  {
+   "key": "C018/caller/3",
+   "raw": {
+    "say": "Yes, please book it. The patient is Emma Harbridge, born the third of February, 1943.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9548,
+    "output_tokens": 105,
+    "cost_usd": 0.035116,
+    "latency_s": 4.574,
+    "api_s": 3.374
+   }
+  },
+  {
+   "key": "C018/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Emma Harbridge",
+       "birth_date": "1943-02-03"
+      }
+     }
+    ],
+    "say": "Thank you. Let me check the patient record first."
+   },
+   "usage": {
+    "input_tokens": 13896,
+    "output_tokens": 614,
+    "cost_usd": 0.002268,
+    "latency_s": 4.616,
+    "api_s": 3.494
+   }
+  },
+  {
+   "key": "C018/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S04414",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you. I am booking it now."
+   },
+   "usage": {
+    "input_tokens": 13988,
+    "output_tokens": 322,
+    "cost_usd": 0.00214,
+    "latency_s": 2.981,
+    "api_s": 2.001
+   }
+  },
+  {
+   "key": "C018/agent/3/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your appointment is booked. It is with Dr Katarzyna Ostryniec, a gynaecologist, on Tuesday, 15 December, at 13:00, at Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19, Kraków. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 14206,
+    "output_tokens": 539,
+    "cost_usd": 0.002292,
+    "latency_s": 4.016,
+    "api_s": 2.903
+   }
+  },
+  {
+   "key": "C018/caller/4",
+   "raw": {
+    "say": "No, that's all. Thank you very much, goodbye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9747,
+    "output_tokens": 92,
+    "cost_usd": 0.035782,
+    "latency_s": 2.09,
+    "api_s": 1.127
+   }
+  }
+ ]
+}

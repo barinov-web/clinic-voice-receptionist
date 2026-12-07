@@ -1,0 +1,511 @@
+{
+ "id": "C050",
+ "run": "test-sonnet",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić na badanie EKG w Krakowie, w ten piątek, przed południem."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ekg",
+    "city": "Kraków",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-11",
+    "time_from": "07:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S09433",
+      "start": "2026-12-11T08:00",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ekg",
+      "doctor": "Renata Jaskrowik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S09434",
+      "start": "2026-12-11T08:10",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ekg",
+      "doctor": "Renata Jaskrowik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S10335",
+      "start": "2026-12-11T08:20",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliżej jest w piątek, 11 grudnia, o 8:00 w Nowej Hucie, przy ulicy Jaworowego Stoku 2. Albo o 8:20 na Starym Mieście. Który termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Poproszę ten o ósmej w Nowej Hucie, w piątek."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Damian Sadlewczyk, czternasty maja tysiąc dziewięćset dziewięćdziesiąty dziewiąty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Damian Sadlewczyk",
+    "birth_date": "1999-05-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Potwierdzam: EKG w piątek, 11 grudnia, o 8:00, u doktor Renaty Jaskrowik, w Nowej Hucie. Czy zapisać Pana?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę mnie zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S09433",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S09433",
+    "start": "2026-12-11T08:00",
+    "weekday": "Friday",
+    "relative_day": "in 3 days",
+    "specialty": "ekg",
+    "doctor": "Renata Jaskrowik",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Zapisałam Pana na EKG w piątek, 11 grudnia, o 8:00 w Nowej Hucie. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0860",
+   "slot_id": "S09433"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0860",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:00",
+   "send_at": "2026-12-08T08:55"
+  },
+  {
+   "patient_id": "P0860",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:00",
+   "send_at": "2026-12-09T08:00"
+  },
+  {
+   "patient_id": "P0860",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T08:00",
+   "send_at": "2026-12-11T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0860"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ekg 2026-12-11 08:00, Renata Jaskrowik, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić na badanie EKG w Krakowie, w ten piątek, przed południem."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliżej jest w piątek, 11 grudnia, o 8:00 w Nowej Hucie, przy ulicy Jaworowego Stoku 2. Albo o 8:20 na Starym Mieście. Który termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Poproszę ten o ósmej w Nowej Hucie, w piątek."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], czternasty maja tysiąc dziewięćset dziewięćdziesiąty dziewiąty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Potwierdzam: EKG w piątek, 11 grudnia, o 8:00, u doktor Renaty Jaskrowik, w Nowej Hucie. Czy zapisać Pana?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę mnie zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Zapisałam Pana na EKG w piątek, 11 grudnia, o 8:00 w Nowej Hucie. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 68.8,
+ "wall_s": 49.6,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.275846,
+   "input_tokens": 105284,
+   "output_tokens": 1645
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.135843,
+   "input_tokens": 45302,
+   "output_tokens": 526
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C050/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić na badanie EKG w Krakowie, w ten piątek, przed południem.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8790,
+    "output_tokens": 118,
+    "cost_usd": 0.002063,
+    "latency_s": 2.964,
+    "api_s": 1.173
+   }
+  },
+  {
+   "key": "C050/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ekg",
+       "city": "Kraków",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-11",
+       "time_from": "07:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12385,
+    "output_tokens": 248,
+    "cost_usd": 0.049504,
+    "latency_s": 3.596,
+    "api_s": 2.311
+   }
+  },
+  {
+   "key": "C050/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliżej jest w piątek, 11 grudnia, o 8:00 w Nowej Hucie, przy ulicy Jaworowego Stoku 2. Albo o 8:20 na Starym Mieście. Który termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12979,
+    "output_tokens": 349,
+    "cost_usd": 0.037446,
+    "latency_s": 6.489,
+    "api_s": 3.933
+   }
+  },
+  {
+   "key": "C050/caller/1",
+   "raw": {
+    "say": "Poproszę ten o ósmej w Nowej Hucie, w piątek.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8963,
+    "output_tokens": 101,
+    "cost_usd": 0.032775,
+    "latency_s": 3.045,
+    "api_s": 1.378
+   }
+  },
+  {
+   "key": "C050/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13106,
+    "output_tokens": 156,
+    "cost_usd": 0.036024,
+    "latency_s": 3.764,
+    "api_s": 1.366
+   }
+  },
+  {
+   "key": "C050/caller/2",
+   "raw": {
+    "say": "Damian Sadlewczyk, czternasty maja tysiąc dziewięćset dziewięćdziesiąty dziewiąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9037,
+    "output_tokens": 121,
+    "cost_usd": 0.033271,
+    "latency_s": 3.537,
+    "api_s": 1.207
+   }
+  },
+  {
+   "key": "C050/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Damian Sadlewczyk",
+       "birth_date": "1999-05-14"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 26513,
+    "output_tokens": 303,
+    "cost_usd": 0.039658,
+    "latency_s": 5.627,
+    "api_s": 3.134
+   }
+  },
+  {
+   "key": "C050/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Potwierdzam: EKG w piątek, 11 grudnia, o 8:00, u doktor Renaty Jaskrowik, w Nowej Hucie. Czy zapisać Pana?"
+   },
+   "usage": {
+    "input_tokens": 13292,
+    "output_tokens": 242,
+    "cost_usd": 0.037628,
+    "latency_s": 3.261,
+    "api_s": 1.96
+   }
+  },
+  {
+   "key": "C050/caller/3",
+   "raw": {
+    "say": "Tak, proszę mnie zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9200,
+    "output_tokens": 89,
+    "cost_usd": 0.033603,
+    "latency_s": 5.065,
+    "api_s": 1.08
+   }
+  },
+  {
+   "key": "C050/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S09433",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 13394,
+    "output_tokens": 141,
+    "cost_usd": 0.037026,
+    "latency_s": 3.791,
+    "api_s": 1.163
+   }
+  },
+  {
+   "key": "C050/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Zapisałam Pana na EKG w piątek, 11 grudnia, o 8:00 w Nowej Hucie. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13615,
+    "output_tokens": 206,
+    "cost_usd": 0.03856,
+    "latency_s": 3.954,
+    "api_s": 1.775
+   }
+  },
+  {
+   "key": "C050/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9312,
+    "output_tokens": 97,
+    "cost_usd": 0.034131,
+    "latency_s": 4.449,
+    "api_s": 1.165
+   }
+  }
+ ]
+}

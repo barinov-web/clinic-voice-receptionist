@@ -1,0 +1,179 @@
+{
+ "id": "C183",
+ "run": "test-haiku",
+ "story": "price_known",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Скажіть, будь ласка, скільки коштує МРТ у вашій клініці?"
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю ціну, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "mri"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "mri",
+    "entry": {
+     "pl": "rezonans magnetyczny: 750 zł",
+     "en": "MRI scan: 750 PLN",
+     "price_pln": 750
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "МРТ, тобто магнітно-резонансна томографія, у нашій клініці коштує 750 зł. Чим ще можу допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Дякую красненько, то все, що я хотів знати. Do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Скажіть, будь ласка, скільки коштує МРТ у вашій клініці?"
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю ціну, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "МРТ, тобто магнітно-резонансна томографія, у нашій клініці коштує 750 зł. Чим ще можу допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую красненько, то все, що я хотів знати. Do widzenia!"
+  }
+ ],
+ "est_seconds": 30.0,
+ "wall_s": 12.0,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004315,
+   "input_tokens": 24856,
+   "output_tokens": 666
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.064756,
+   "input_tokens": 17538,
+   "output_tokens": 210
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C183/caller/0",
+   "raw": {
+    "say": "Добрий день! Скажіть, будь ласка, скільки коштує МРТ у вашій клініці?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8703,
+    "output_tokens": 110,
+    "cost_usd": 0.032164,
+    "latency_s": 2.32,
+    "api_s": 1.291
+   }
+  },
+  {
+   "key": "C183/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "mri"
+      }
+     }
+    ],
+    "say": "Зараз перевірю ціну, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 12357,
+    "output_tokens": 322,
+    "cost_usd": 0.00251,
+    "latency_s": 4.082,
+    "api_s": 2.961
+   }
+  },
+  {
+   "key": "C183/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "МРТ, тобто магнітно-резонансна томографія, у нашій клініці коштує 750 зł. Чим ще можу допомогти?"
+   },
+   "usage": {
+    "input_tokens": 12499,
+    "output_tokens": 344,
+    "cost_usd": 0.001805,
+    "latency_s": 3.302,
+    "api_s": 2.299
+   }
+  },
+  {
+   "key": "C183/caller/1",
+   "raw": {
+    "say": "Дякую красненько, то все, що я хотів знати. Do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8835,
+    "output_tokens": 100,
+    "cost_usd": 0.032592,
+    "latency_s": 2.275,
+    "api_s": 1.277
+   }
+  }
+ ]
+}

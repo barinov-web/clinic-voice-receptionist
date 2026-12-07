@@ -1,0 +1,531 @@
+{
+ "id": "C060",
+ "run": "calib-r2-short",
+ "story": "booking_for_family",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym umówić wizytę do okulisty w Wrocławiu, dla mojego ojca."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do okulisty. Proszę podać imię i nazwisko Pana ojca.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Szymon Wichrewicz."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia Pana ojca.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Siedemnasty marca tysiąc dziewięćset siedemdziesiąty pierwszy."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Szymon Wichrewicz",
+    "birth_date": "1971-03-17"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam dane Pana ojca. Chwileczkę, sprawdzam wolne terminy u okulisty we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06779",
+      "start": "2026-12-10T14:20",
+      "weekday": "Thursday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06786",
+      "start": "2026-12-10T16:40",
+      "weekday": "Thursday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "slot_id": "S06791",
+      "start": "2026-12-10T18:20",
+      "weekday": "Thursday",
+      "specialty": "ophthalmologist",
+      "doctor": "lek. Agnieszka Wiecmarińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy w czwartek, 10 grudnia, o 14:20 albo o 16:40, u lek. Agnieszki Wiecmarińskiej, w Jasnolas Wrocław Fabryczna. Który termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Czternasta dwadzieścia poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Czwartek, 10 grudnia, o 14:20, u lek. Agnieszki Wiecmarińskiej, w Jasnolas Wrocław Fabryczna. Czy mam zarezerwować ten termin dla Pana ojca?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06779",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06779",
+    "start": "2026-12-10T14:20",
+    "weekday": "Thursday",
+    "specialty": "ophthalmologist",
+    "doctor": "lek. Agnieszka Wiecmarińska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-FA",
+    "clinic": "Jasnolas Wrocław Fabryczna",
+    "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u okulisty dla Pana ojca jest zarezerwowana: czwartek, 10 grudnia, o 14:20. Lekarz to lek. Agnieszka Wiecmarińska, w Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0658",
+   "slot_id": "S06779"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0658",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T14:20",
+   "send_at": "2026-12-09T13:05"
+  },
+  {
+   "patient_id": "P0658",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-10T14:20",
+   "send_at": "2026-12-10T11:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0658"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ophthalmologist 2026-12-10 14:20, lek. Agnieszka Wiecmarińska, Jasnolas Wrocław Fabryczna."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym umówić wizytę do okulisty w Wrocławiu, dla mojego ojca."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do okulisty. Proszę podać imię i nazwisko Pana ojca."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia Pana ojca."
+  },
+  {
+   "who": "caller",
+   "text": "Siedemnasty marca tysiąc dziewięćset siedemdziesiąty pierwszy."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam dane Pana ojca. Chwileczkę, sprawdzam wolne terminy u okulisty we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy w czwartek, 10 grudnia, o 14:20 albo o 16:40, u lek. Agnieszki Wiecmarińskiej, w Jasnolas Wrocław Fabryczna. Który termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Czternasta dwadzieścia poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Czwartek, 10 grudnia, o 14:20, u lek. Agnieszki Wiecmarińskiej, w Jasnolas Wrocław Fabryczna. Czy mam zarezerwować ten termin dla Pana ojca?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u okulisty dla Pana ojca jest zarezerwowana: czwartek, 10 grudnia, o 14:20. Lekarz to lek. Agnieszka Wiecmarińska, w Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 80.8,
+ "wall_s": 48.0,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.016545,
+   "input_tokens": 102260,
+   "output_tokens": 4117
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.169514,
+   "input_tokens": 54532,
+   "output_tokens": 584
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C060/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym umówić wizytę do okulisty w Wrocławiu, dla mojego ojca.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8779,
+    "output_tokens": 118,
+    "cost_usd": 0.002062,
+    "latency_s": 2.253,
+    "api_s": 1.133
+   }
+  },
+  {
+   "key": "C060/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę do okulisty. Proszę podać imię i nazwisko Pana ojca."
+   },
+   "usage": {
+    "input_tokens": 12195,
+    "output_tokens": 495,
+    "cost_usd": 0.002564,
+    "latency_s": 4.407,
+    "api_s": 3.451
+   }
+  },
+  {
+   "key": "C060/caller/1",
+   "raw": {
+    "say": "Szymon Wichrewicz.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8884,
+    "output_tokens": 86,
+    "cost_usd": 0.032352,
+    "latency_s": 2.146,
+    "api_s": 1.044
+   }
+  },
+  {
+   "key": "C060/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia Pana ojca."
+   },
+   "usage": {
+    "input_tokens": 12265,
+    "output_tokens": 311,
+    "cost_usd": 0.001774,
+    "latency_s": 4.171,
+    "api_s": 3.297
+   }
+  },
+  {
+   "key": "C060/caller/2",
+   "raw": {
+    "say": "Siedemnasty marca tysiąc dziewięćset siedemdziesiąty pierwszy.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8939,
+    "output_tokens": 109,
+    "cost_usd": 0.032802,
+    "latency_s": 2.086,
+    "api_s": 1.224
+   }
+  },
+  {
+   "key": "C060/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Szymon Wichrewicz",
+       "birth_date": "1971-03-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 12340,
+    "output_tokens": 347,
+    "cost_usd": 0.001807,
+    "latency_s": 3.319,
+    "api_s": 2.25
+   }
+  },
+  {
+   "key": "C060/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Dziękuję, mam dane Pana ojca. Chwileczkę, sprawdzam wolne terminy u okulisty we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12437,
+    "output_tokens": 497,
+    "cost_usd": 0.001901,
+    "latency_s": 3.852,
+    "api_s": 2.94
+   }
+  },
+  {
+   "key": "C060/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy w czwartek, 10 grudnia, o 14:20 albo o 16:40, u lek. Agnieszki Wiecmarińskiej, w Jasnolas Wrocław Fabryczna. Który termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13055,
+    "output_tokens": 885,
+    "cost_usd": 0.002219,
+    "latency_s": 5.582,
+    "api_s": 4.581
+   }
+  },
+  {
+   "key": "C060/caller/3",
+   "raw": {
+    "say": "Czternasta dwadzieścia poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9171,
+    "output_tokens": 91,
+    "cost_usd": 0.03355,
+    "latency_s": 2.167,
+    "api_s": 1.103
+   }
+  },
+  {
+   "key": "C060/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czwartek, 10 grudnia, o 14:20, u lek. Agnieszki Wiecmarińskiej, w Jasnolas Wrocław Fabryczna. Czy mam zarezerwować ten termin dla Pana ojca?"
+   },
+   "usage": {
+    "input_tokens": 13175,
+    "output_tokens": 576,
+    "cost_usd": 0.002088,
+    "latency_s": 4.135,
+    "api_s": 3.186
+   }
+  },
+  {
+   "key": "C060/caller/4",
+   "raw": {
+    "say": "Tak, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9288,
+    "output_tokens": 83,
+    "cost_usd": 0.033938,
+    "latency_s": 2.153,
+    "api_s": 0.956
+   }
+  },
+  {
+   "key": "C060/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06779",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 13281,
+    "output_tokens": 351,
+    "cost_usd": 0.001997,
+    "latency_s": 3.407,
+    "api_s": 2.478
+   }
+  },
+  {
+   "key": "C060/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u okulisty dla Pana ojca jest zarezerwowana: czwartek, 10 grudnia, o 14:20. Lekarz to lek. Agnieszka Wiecmarińska, w Jasnolas Wrocław Fabryczna, ulica Modrzewiowych Ogrodów 21. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13512,
+    "output_tokens": 655,
+    "cost_usd": 0.002195,
+    "latency_s": 4.476,
+    "api_s": 3.443
+   }
+  },
+  {
+   "key": "C060/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9471,
+    "output_tokens": 97,
+    "cost_usd": 0.03481,
+    "latency_s": 3.796,
+    "api_s": 2.741
+   }
+  }
+ ]
+}

@@ -1,0 +1,714 @@
+{
+ "id": "C067",
+ "run": "test-sonnet",
+ "story": "reschedule",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałabym przełożyć wizytę u kardiologa. Mam ją w poniedziałek czternastego grudnia, a nie dam rady."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę. Proszę o imię i nazwisko oraz datę urodzenia pacjentki.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Joanna Jedlińska, czwartego marca dwa tysiące piątego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Joanna Jedlińska",
+    "birth_date": "2005-03-04"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, sprawdzam wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A06214",
+      "start": "2026-12-09T17:40",
+      "weekday": "Wednesday",
+      "relative_day": "today",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A07397",
+      "start": "2026-12-11T08:10",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "AX007",
+      "start": "2026-12-14T12:20",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "appointment_id": "A01163",
+      "start": "2026-12-14T17:00",
+      "weekday": "Monday",
+      "relative_day": "in 5 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A01170",
+      "start": "2026-12-15T09:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 6 days",
+      "specialty": "internist",
+      "doctor": "lek. Marek Sadlewowski",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A07058",
+      "start": "2026-12-16T10:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Marta Kramińska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A04827",
+      "start": "2026-12-18T11:20",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Widzę wizytę u kardiologa w poniedziałek, 14 grudnia, o 12:20. Na kiedy chciałaby Pani ją przełożyć?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Na czwartek, siedemnastego grudnia. O dowolnej porze, byle we Wrocławiu, może być każda przychodnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-17"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04886",
+      "start": "2026-12-17T08:20",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S04887",
+      "start": "2026-12-17T08:40",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S05184",
+      "start": "2026-12-17T11:40",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Magdalena Jaromak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to czwartek, 17 grudnia, o 8:20 lub o 8:40, u lekarza Andrzeja Wiklinińskiego na Psim Polu. Który Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Może być ósma dwadzieścia, biorę pierwszy termin."
+  },
+  {
+   "type": "agent",
+   "text": "Przełożę wizytę z poniedziałku na czwartek, 17 grudnia, o 8:20, do lekarza Andrzeja Wiklinińskiego, Psie Pole. Potwierdza Pani?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Już przekładam wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX007",
+    "new_slot_id": "S04886"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S04886",
+    "start": "2026-12-17T08:20",
+    "weekday": "Thursday",
+    "relative_day": "in 8 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Andrzej Wikliniński",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław",
+    "moved_from": "AX007",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta u kardiologa jest przełożona na czwartek, 17 grudnia, na 8:20 na Psim Polu. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Dziękuję, do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0411",
+   "slot_id": "S04886"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX007",
+   "new_appointment_id": "AV001",
+   "patient_id": "P0411",
+   "from_slot": "S04880",
+   "to_slot": "S04886",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0411",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:20",
+   "send_at": "2026-12-09T17:17"
+  },
+  {
+   "patient_id": "P0411",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:20",
+   "send_at": "2026-12-15T08:20"
+  },
+  {
+   "patient_id": "P0411",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:20",
+   "send_at": "2026-12-17T05:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0411"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "pl",
+  "lines": [
+   "Booked cardiologist 2026-12-17 08:20, lek. Andrzej Wikliniński, Jasnolas Wrocław Psie Pole.",
+   "Moved visit AX007 to 2026-12-17 08:20, lek. Andrzej Wikliniński."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałabym przełożyć wizytę u kardiologa. Mam ją w poniedziałek czternastego grudnia, a nie dam rady."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę. Proszę o imię i nazwisko oraz datę urodzenia pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], czwartego marca dwa tysiące piątego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, sprawdzam wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Widzę wizytę u kardiologa w poniedziałek, 14 grudnia, o 12:20. Na kiedy chciałaby Pani ją przełożyć?"
+  },
+  {
+   "who": "caller",
+   "text": "Na czwartek, siedemnastego grudnia. O dowolnej porze, byle we Wrocławiu, może być każda przychodnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to czwartek, 17 grudnia, o 8:20 lub o 8:40, u lekarza Andrzeja Wiklinińskiego na Psim Polu. Który Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Może być ósma dwadzieścia, biorę pierwszy termin."
+  },
+  {
+   "who": "agent",
+   "text": "Przełożę wizytę z poniedziałku na czwartek, 17 grudnia, o 8:20, do lekarza Andrzeja Wiklinińskiego, Psie Pole. Potwierdza Pani?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Już przekładam wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta u kardiologa jest przełożona na czwartek, 17 grudnia, na 8:20 na Psim Polu. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 83.2,
+ "wall_s": 64.2,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.382216,
+   "input_tokens": 163190,
+   "output_tokens": 2713
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.17086,
+   "input_tokens": 54859,
+   "output_tokens": 637
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C067/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałabym przełożyć wizytę u kardiologa. Mam ją w poniedziałek czternastego grudnia, a nie dam rady.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8800,
+    "output_tokens": 132,
+    "cost_usd": 0.002204,
+    "latency_s": 4.52,
+    "api_s": 2.906
+   }
+  },
+  {
+   "key": "C067/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę. Proszę o imię i nazwisko oraz datę urodzenia pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12388,
+    "output_tokens": 139,
+    "cost_usd": 0.048426,
+    "latency_s": 4.224,
+    "api_s": 2.302
+   }
+  },
+  {
+   "key": "C067/caller/1",
+   "raw": {
+    "say": "Joanna Jedlińska, czwartego marca dwa tysiące piątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8915,
+    "output_tokens": 102,
+    "cost_usd": 0.032554,
+    "latency_s": 3.327,
+    "api_s": 1.198
+   }
+  },
+  {
+   "key": "C067/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Joanna Jedlińska",
+       "birth_date": "2005-03-04"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 25066,
+    "output_tokens": 286,
+    "cost_usd": 0.036578,
+    "latency_s": 4.25,
+    "api_s": 2.997
+   }
+  },
+  {
+   "key": "C067/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, sprawdzam wizytę."
+   },
+   "usage": {
+    "input_tokens": 25223,
+    "output_tokens": 301,
+    "cost_usd": 0.03699,
+    "latency_s": 5.821,
+    "api_s": 3.691
+   }
+  },
+  {
+   "key": "C067/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Widzę wizytę u kardiologa w poniedziałek, 14 grudnia, o 12:20. Na kiedy chciałaby Pani ją przełożyć?"
+   },
+   "usage": {
+    "input_tokens": 13779,
+    "output_tokens": 362,
+    "cost_usd": 0.040819,
+    "latency_s": 5.856,
+    "api_s": 3.255
+   }
+  },
+  {
+   "key": "C067/caller/2",
+   "raw": {
+    "say": "Na czwartek, siedemnastego grudnia. O dowolnej porze, byle we Wrocławiu, może być każda przychodnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9072,
+    "output_tokens": 122,
+    "cost_usd": 0.033382,
+    "latency_s": 3.134,
+    "api_s": 1.703
+   }
+  },
+  {
+   "key": "C067/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy."
+   },
+   "usage": {
+    "input_tokens": 27969,
+    "output_tokens": 398,
+    "cost_usd": 0.043741,
+    "latency_s": 6.632,
+    "api_s": 3.386
+   }
+  },
+  {
+   "key": "C067/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to czwartek, 17 grudnia, o 8:20 lub o 8:40, u lekarza Andrzeja Wiklinińskiego na Psim Polu. Który Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 14490,
+    "output_tokens": 353,
+    "cost_usd": 0.043573,
+    "latency_s": 5.666,
+    "api_s": 4.093
+   }
+  },
+  {
+   "key": "C067/caller/3",
+   "raw": {
+    "say": "Może być ósma dwadzieścia, biorę pierwszy termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9241,
+    "output_tokens": 99,
+    "cost_usd": 0.033828,
+    "latency_s": 3.076,
+    "api_s": 1.129
+   }
+  },
+  {
+   "key": "C067/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przełożę wizytę z poniedziałku na czwartek, 17 grudnia, o 8:20, do lekarza Andrzeja Wiklinińskiego, Psie Pole. Potwierdza Pani?"
+   },
+   "usage": {
+    "input_tokens": 14604,
+    "output_tokens": 500,
+    "cost_usd": 0.045499,
+    "latency_s": 5.528,
+    "api_s": 4.282
+   }
+  },
+  {
+   "key": "C067/caller/4",
+   "raw": {
+    "say": "Tak, potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9356,
+    "output_tokens": 85,
+    "cost_usd": 0.034148,
+    "latency_s": 2.615,
+    "api_s": 1.054
+   }
+  },
+  {
+   "key": "C067/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX007",
+       "new_slot_id": "S04886"
+      }
+     }
+    ],
+    "say": "Już przekładam wizytę."
+   },
+   "usage": {
+    "input_tokens": 14702,
+    "output_tokens": 206,
+    "cost_usd": 0.042951,
+    "latency_s": 3.721,
+    "api_s": 1.771
+   }
+  },
+  {
+   "key": "C067/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta u kardiologa jest przełożona na czwartek, 17 grudnia, na 8:20 na Psim Polu. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14969,
+    "output_tokens": 168,
+    "cost_usd": 0.043639,
+    "latency_s": 3.363,
+    "api_s": 2.102
+   }
+  },
+  {
+   "key": "C067/caller/5",
+   "raw": {
+    "say": "Nie, to wszystko. Dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9475,
+    "output_tokens": 97,
+    "cost_usd": 0.034744,
+    "latency_s": 2.423,
+    "api_s": 1.167
+   }
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "id": "C201",
+ "run": "test-sonnet",
+ "story": "clinic_info",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałam zapytać o godziny otwarcia waszej przychodni Stare Miasto. Do której czynna, w jakie dni, bo tak się zastanawiam, kiedy najlepiej wpaść."
+  },
+  {
+   "type": "agent",
+   "text": "Mamy przychodnię Stare Miasto we Wrocławiu i w Krakowie. O którą chodzi?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "A, to ta we Wrocławiu, poproszę. Wrocław."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "WRO-SM"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "WRO-SM",
+    "entry": {
+     "en": "Jasnolas Wrocław Stare Miasto: ul. Zielonych Klonów 14, Wrocław. Open Mon-Fri 07:30-20:00, Sat 08:00-14:00. Services on site: lab, usg, ekg and specialist visits.",
+     "city": "Wrocław",
+     "district": "Stare Miasto"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Przychodnia Stare Miasto we Wrocławiu jest czynna od poniedziałku do piątku od 7:30 do 20:00, a w sobotę od 8:00 do 14:00. W niedziele jest zamknięta. Czy mogę pomóc w czymś jeszcze?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Super, bardzo dziękuję! To mi wystarczy, w sobotę rano wpadnę. Nie, to wszystko. Miłego dnia, do widzenia!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałam zapytać o godziny otwarcia waszej przychodni Stare Miasto. Do której czynna, w jakie dni, bo tak się zastanawiam, kiedy najlepiej wpaść."
+  },
+  {
+   "who": "agent",
+   "text": "Mamy przychodnię Stare Miasto we Wrocławiu i w Krakowie. O którą chodzi?"
+  },
+  {
+   "who": "caller",
+   "text": "A, to ta we Wrocławiu, poproszę. Wrocław."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Przychodnia Stare Miasto we Wrocławiu jest czynna od poniedziałku do piątku od 7:30 do 20:00, a w sobotę od 8:00 do 14:00. W niedziele jest zamknięta. Czy mogę pomóc w czymś jeszcze?"
+  },
+  {
+   "who": "caller",
+   "text": "Super, bardzo dziękuję! To mi wystarczy, w sobotę rano wpadnę. Nie, to wszystko. Miłego dnia, do widzenia!"
+  }
+ ],
+ "est_seconds": 53.2,
+ "wall_s": 27.3,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.117471,
+   "input_tokens": 37555,
+   "output_tokens": 546
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068636,
+   "input_tokens": 26553,
+   "output_tokens": 387
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C201/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałam zapytać o godziny otwarcia waszej przychodni Stare Miasto. Do której czynna, w jakie dni, bo tak się zastanawiam, kiedy najlepiej wpaść.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8704,
+    "output_tokens": 155,
+    "cost_usd": 0.002424,
+    "latency_s": 2.992,
+    "api_s": 1.565
+   }
+  },
+  {
+   "key": "C201/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mamy przychodnię Stare Miasto we Wrocławiu i w Krakowie. O którą chodzi?"
+   },
+   "usage": {
+    "input_tokens": 12393,
+    "output_tokens": 201,
+    "cost_usd": 0.049066,
+    "latency_s": 8.042,
+    "api_s": 2.351
+   }
+  },
+  {
+   "key": "C201/caller/1",
+   "raw": {
+    "say": "A, to ta we Wrocławiu, poproszę. Wrocław.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8841,
+    "output_tokens": 99,
+    "cost_usd": 0.032602,
+    "latency_s": 2.829,
+    "api_s": 1.19
+   }
+  },
+  {
+   "key": "C201/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "WRO-SM"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12471,
+    "output_tokens": 147,
+    "cost_usd": 0.033508,
+    "latency_s": 6.151,
+    "api_s": 1.21
+   }
+  },
+  {
+   "key": "C201/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przychodnia Stare Miasto we Wrocławiu jest czynna od poniedziałku do piątku od 7:30 do 20:00, a w sobotę od 8:00 do 14:00. W niedziele jest zamknięta. Czy mogę pomóc w czymś jeszcze?"
+   },
+   "usage": {
+    "input_tokens": 12691,
+    "output_tokens": 198,
+    "cost_usd": 0.034897,
+    "latency_s": 2.937,
+    "api_s": 1.506
+   }
+  },
+  {
+   "key": "C201/caller/2",
+   "raw": {
+    "say": "Super, bardzo dziękuję! To mi wystarczy, w sobotę rano wpadnę. Nie, to wszystko. Miłego dnia, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9008,
+    "output_tokens": 133,
+    "cost_usd": 0.03361,
+    "latency_s": 4.296,
+    "api_s": 2.045
+   }
+  }
+ ]
+}

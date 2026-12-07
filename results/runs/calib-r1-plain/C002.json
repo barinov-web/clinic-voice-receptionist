@@ -1,0 +1,543 @@
+{
+ "id": "C002",
+ "run": "calib-r1-plain",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałabym się umówić na EKG, we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Dzień dobry, oczywiście. Umówię Panią na EKG we Wrocławiu. Proszę powiedzieć, w którym dniu i o jakiej porze byłoby Pani najwygodniej. Jeśli ma Pani preferowaną dzielnicę, też proszę powiedzieć.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Najlepiej w środę szesnastego albo w czwartek siedemnastego grudnia. Pora dnia mi obojętna. Dzielnica też bez znaczenia, jakakolwiek przychodnia we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na EKG we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ekg",
+    "city": "Wrocław",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-17"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S09074",
+      "start": "2026-12-16T08:10",
+      "weekday": "Wednesday",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S10035",
+      "start": "2026-12-16T08:20",
+      "weekday": "Wednesday",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S09076",
+      "start": "2026-12-16T08:30",
+      "weekday": "Wednesday",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy na EKG we Wrocławiu w środę, 16 grudnia. Pierwszy to godzina 8:10, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, lekarz Wojciech Sowinik. Drugi to godzina 8:20, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, lekarz Barbara Marchelczyk. Który termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ten pierwszy, ósma dziesięć, na Psim Polu. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, wybrała Pani termin w środę, 16 grudnia, o 8:10, w Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, u lekarza Wojciecha Sowinika. Aby zarezerwować wizytę, proszę podać pełne imię i nazwisko osoby, która będzie na badaniu, oraz jej datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Małgorzata Sowinak, urodzona dwudziestego grudnia tysiąc dziewięćset osiemdziesiątego drugiego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Małgorzata Sowinak",
+    "birth_date": "1982-12-20"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, osoba została odnaleziona w systemie. Proszę o potwierdzenie wizyty: EKG, w środę, 16 grudnia, o 8:10, lekarz Wojciech Sowinik, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mam zarezerwować ten termin? Proszę odpowiedzieć: tak albo nie.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S09074",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S09074",
+    "start": "2026-12-16T08:10",
+    "weekday": "Wednesday",
+    "specialty": "ekg",
+    "doctor": "Wojciech Sowinik",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zarezerwowana. EKG w środę, 16 grudnia, o 8:10, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, lekarz Wojciech Sowinik. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1001",
+   "slot_id": "S09074"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:10",
+   "send_at": "2026-12-09T15:11"
+  },
+  {
+   "patient_id": "P1001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:10",
+   "send_at": "2026-12-14T08:10"
+  },
+  {
+   "patient_id": "P1001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:10",
+   "send_at": "2026-12-16T05:10"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1001"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ekg 2026-12-16 08:10, Wojciech Sowinik, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałabym się umówić na EKG, we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Dzień dobry, oczywiście. Umówię Panią na EKG we Wrocławiu. Proszę powiedzieć, w którym dniu i o jakiej porze byłoby Pani najwygodniej. Jeśli ma Pani preferowaną dzielnicę, też proszę powiedzieć."
+  },
+  {
+   "who": "caller",
+   "text": "Najlepiej w środę szesnastego albo w czwartek siedemnastego grudnia. Pora dnia mi obojętna. Dzielnica też bez znaczenia, jakakolwiek przychodnia we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na EKG we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy na EKG we Wrocławiu w środę, 16 grudnia. Pierwszy to godzina 8:10, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, lekarz Wojciech Sowinik. Drugi to godzina 8:20, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, lekarz Barbara Marchelczyk. Który termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Ten pierwszy, ósma dziesięć, na Psim Polu. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, wybrała Pani termin w środę, 16 grudnia, o 8:10, w Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, u lekarza Wojciecha Sowinika. Aby zarezerwować wizytę, proszę podać pełne imię i nazwisko osoby, która będzie na badaniu, oraz jej datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona dwudziestego grudnia tysiąc dziewięćset osiemdziesiątego drugiego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, osoba została odnaleziona w systemie. Proszę o potwierdzenie wizyty: EKG, w środę, 16 grudnia, o 8:10, lekarz Wojciech Sowinik, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mam zarezerwować ten termin? Proszę odpowiedzieć: tak albo nie."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zarezerwowana. EKG w środę, 16 grudnia, o 8:10, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, lekarz Wojciech Sowinik. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 120.4,
+ "wall_s": 56.9,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017231,
+   "input_tokens": 104145,
+   "output_tokens": 4476
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.17577,
+   "input_tokens": 55961,
+   "output_tokens": 671
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C002/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałabym się umówić na EKG, we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8793,
+    "output_tokens": 105,
+    "cost_usd": 0.001933,
+    "latency_s": 3.31,
+    "api_s": 1.95
+   }
+  },
+  {
+   "key": "C002/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dzień dobry, oczywiście. Umówię Panią na EKG we Wrocławiu. Proszę powiedzieć, w którym dniu i o jakiej porze byłoby Pani najwygodniej. Jeśli ma Pani preferowaną dzielnicę, też proszę powiedzieć."
+   },
+   "usage": {
+    "input_tokens": 12084,
+    "output_tokens": 505,
+    "cost_usd": 0.002547,
+    "latency_s": 4.43,
+    "api_s": 3.286
+   }
+  },
+  {
+   "key": "C002/caller/1",
+   "raw": {
+    "say": "Najlepiej w środę szesnastego albo w czwartek siedemnastego grudnia. Pora dnia mi obojętna. Dzielnica też bez znaczenia, jakakolwiek przychodnia we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8946,
+    "output_tokens": 155,
+    "cost_usd": 0.033235,
+    "latency_s": 4.13,
+    "api_s": 3.235
+   }
+  },
+  {
+   "key": "C002/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ekg",
+       "city": "Wrocław",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy na EKG we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12284,
+    "output_tokens": 331,
+    "cost_usd": 0.001806,
+    "latency_s": 2.914,
+    "api_s": 2.115
+   }
+  },
+  {
+   "key": "C002/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy na EKG we Wrocławiu w środę, 16 grudnia. Pierwszy to godzina 8:10, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, lekarz Wojciech Sowinik. Drugi to godzina 8:20, Jasnolas Wrocław Krzyki, ul. Jasnolaska 3, lekarz Barbara Marchelczyk. Który termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12842,
+    "output_tokens": 832,
+    "cost_usd": 0.002168,
+    "latency_s": 4.976,
+    "api_s": 4.043
+   }
+  },
+  {
+   "key": "C002/caller/2",
+   "raw": {
+    "say": "Ten pierwszy, ósma dziesięć, na Psim Polu. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9255,
+    "output_tokens": 106,
+    "cost_usd": 0.033981,
+    "latency_s": 2.435,
+    "api_s": 1.445
+   }
+  },
+  {
+   "key": "C002/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, wybrała Pani termin w środę, 16 grudnia, o 8:10, w Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, u lekarza Wojciecha Sowinika. Aby zarezerwować wizytę, proszę podać pełne imię i nazwisko osoby, która będzie na badaniu, oraz jej datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13055,
+    "output_tokens": 790,
+    "cost_usd": 0.00219,
+    "latency_s": 5.322,
+    "api_s": 4.221
+   }
+  },
+  {
+   "key": "C002/caller/3",
+   "raw": {
+    "say": "Małgorzata Sowinak, urodzona dwudziestego grudnia tysiąc dziewięćset osiemdziesiątego drugiego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9444,
+    "output_tokens": 125,
+    "cost_usd": 0.034927,
+    "latency_s": 4.33,
+    "api_s": 3.096
+   }
+  },
+  {
+   "key": "C002/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Małgorzata Sowinak",
+       "birth_date": "1982-12-20"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 13260,
+    "output_tokens": 408,
+    "cost_usd": 0.00204,
+    "latency_s": 3.308,
+    "api_s": 2.25
+   }
+  },
+  {
+   "key": "C002/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, osoba została odnaleziona w systemie. Proszę o potwierdzenie wizyty: EKG, w środę, 16 grudnia, o 8:10, lekarz Wojciech Sowinik, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8. Czy mam zarezerwować ten termin? Proszę odpowiedzieć: tak albo nie."
+   },
+   "usage": {
+    "input_tokens": 13355,
+    "output_tokens": 781,
+    "cost_usd": 0.002245,
+    "latency_s": 5.333,
+    "api_s": 4.277
+   }
+  },
+  {
+   "key": "C002/caller/4",
+   "raw": {
+    "say": "Tak, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9682,
+    "output_tokens": 83,
+    "cost_usd": 0.035459,
+    "latency_s": 4.716,
+    "api_s": 3.634
+   }
+  },
+  {
+   "key": "C002/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S09074",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13522,
+    "output_tokens": 360,
+    "cost_usd": 0.002068,
+    "latency_s": 3.172,
+    "api_s": 2.138
+   }
+  },
+  {
+   "key": "C002/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zarezerwowana. EKG w środę, 16 grudnia, o 8:10, Jasnolas Wrocław Psie Pole, ul. Sosnowej Polany 8, lekarz Wojciech Sowinik. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13743,
+    "output_tokens": 469,
+    "cost_usd": 0.002167,
+    "latency_s": 3.477,
+    "api_s": 2.508
+   }
+  },
+  {
+   "key": "C002/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9841,
+    "output_tokens": 97,
+    "cost_usd": 0.036235,
+    "latency_s": 5.057,
+    "api_s": 4.239
+   }
+  }
+ ]
+}

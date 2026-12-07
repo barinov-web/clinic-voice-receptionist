@@ -1,0 +1,738 @@
+{
+ "id": "C029",
+ "run": "test-haiku",
+ "story": "new_patient_phone",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałabym się umówić do dermatologa, w Krakowie. To będzie moja pierwsza wizyta u was, więc jeszcze nigdy nie byłam waszą pacjentką."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, umówię wizytę do dermatologa w Krakowie. Proszę podać imię i nazwisko.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Ewa Drabiniec. Urodziłam się dwudziestego trzeciego listopada tysiąc dziewięćset dziewięćdziesiątego szóstego, gdyby było potrzebne."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dostępne terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Ewa Drabiniec",
+    "birth_date": "1996-11-23"
+   },
+   "result": {
+    "found": false,
+    "note": "no single patient with this name and date of birth"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05521",
+      "start": "2026-12-09T15:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05531",
+      "start": "2026-12-09T18:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05429",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to środa, 9 grudnia, o 15:00 albo o 18:20, u lek. Renaty Kraminik w Krakowie, na Starym Mieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Oj, dziewiąty grudnia to dla mnie za wcześnie, niestety. Ja szukam terminu między wtorkiem piętnastym a sobotą dziewiętnastym grudnia, po trzynastej. Czy w tych dniach coś by się znalazło, w Krakowie, u dowolnego dermatologa?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy po trzynastej.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-19",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05695",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05561",
+      "start": "2026-12-16T16:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 9 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05563",
+      "start": "2026-12-16T17:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 9 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Po trzynastej znalazłam dwa terminy: wtorek, 15 grudnia, o 13:00, u dr. Rafała Nowielca na Podgórzu, albo środa, 16 grudnia, o 16:20, u lek. Renaty Kraminik na Starym Mieście. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "O, wtorek piętnastego o trzynastej, super, to pasuje! Biorę ten termin, u pana doktora Nowielca na Podgórzu."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, zapisuję wtorek, 15 grudnia, o 13:00, u dr. Rafała Nowielca na Podgórzu. Żeby założyć Pani kartę nowej pacjentki, proszę podać numer telefonu.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, jasne. Mój numer to dziewięćset dziewięćdziesiąt dziewięć, osiemset trzydzieści, sześćset siedem. Nie, przepraszam, sześćset pięć."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę sprawdzić, czy numer jest poprawny: dziewięć, dziewięć, dziewięć, osiem, trzy, zero, sześć, zero, pięć. Czy to się zgadza?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, wszystko się zgadza. Dziewięć, dziewięć, dziewięć, osiem, trzy, zero, sześć, zero, pięć. Dokładnie tak."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zakładam kartę pacjentki i rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "register_patient",
+   "args": {
+    "first_name": "Ewa",
+    "last_name": "Drabiniec",
+    "birth_date": "1996-11-23",
+    "phone": "999830605"
+   },
+   "result": {
+    "registered": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05695",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05695",
+    "start": "2026-12-15T13:00",
+    "weekday": "Tuesday",
+    "relative_day": "in 8 days",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Rafał Nowielec",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Pani Ewo, wizyta jest zapisana: wtorek, 15 grudnia, o 13:00, dr Rafał Nowielec, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "patient_created",
+   "patient_id": "PN001",
+   "birth_date": "1996-11-23"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "PN001",
+   "slot_id": "S05695"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-07T15:07"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-13T13:00"
+  },
+  {
+   "patient_id": "PN001",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-15T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "PN001"
+ ],
+ "outcome": "booked",
+ "new_patients": {
+  "PN001": {
+   "first_name": "Ewa",
+   "last_name": "Drabiniec",
+   "birth_date": "1996-11-23",
+   "phone": "999830605"
+  }
+ },
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "New patient registered by phone: check ID and PESEL at the first visit.",
+   "Booked dermatologist 2026-12-15 13:00, dr n. med. Rafał Nowielec, Jasnolas Kraków Podgórze."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałabym się umówić do dermatologa, w Krakowie. To będzie moja pierwsza wizyta u was, więc jeszcze nigdy nie byłam waszą pacjentką."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, umówię wizytę do dermatologa w Krakowie. Proszę podać imię i nazwisko."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Urodziłam się dwudziestego trzeciego listopada tysiąc dziewięćset dziewięćdziesiątego szóstego, gdyby było potrzebne."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dostępne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to środa, 9 grudnia, o 15:00 albo o 18:20, u lek. Renaty Kraminik w Krakowie, na Starym Mieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Oj, dziewiąty grudnia to dla mnie za wcześnie, niestety. Ja szukam terminu między wtorkiem piętnastym a sobotą dziewiętnastym grudnia, po trzynastej. Czy w tych dniach coś by się znalazło, w Krakowie, u dowolnego dermatologa?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy po trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Po trzynastej znalazłam dwa terminy: wtorek, 15 grudnia, o 13:00, u dr. Rafała Nowielca na Podgórzu, albo środa, 16 grudnia, o 16:20, u lek. Renaty Kraminik na Starym Mieście. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "O, wtorek piętnastego o trzynastej, super, to pasuje! Biorę ten termin, u pana doktora Nowielca na Podgórzu."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, zapisuję wtorek, 15 grudnia, o 13:00, u dr. Rafała Nowielca na Podgórzu. Żeby założyć Pani kartę nowej pacjentki, proszę podać numer telefonu."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, jasne. Mój numer to dziewięćset dziewięćdziesiąt dziewięć, osiemset trzydzieści, sześćset siedem. Nie, przepraszam, sześćset pięć."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę sprawdzić, czy numer jest poprawny: dziewięć, dziewięć, dziewięć, osiem, trzy, zero, sześć, zero, pięć. Czy to się zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, wszystko się zgadza. Dziewięć, dziewięć, dziewięć, osiem, trzy, zero, sześć, zero, pięć. Dokładnie tak."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zakładam kartę pacjentki i rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Pani Ewo, wizyta jest zapisana: wtorek, 15 grudnia, o 13:00, dr Rafał Nowielec, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "est_seconds": 138.0,
+ "wall_s": 72.2,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.023322,
+   "input_tokens": 138610,
+   "output_tokens": 7204
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.243273,
+   "input_tokens": 66056,
+   "output_tokens": 1001
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C029/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałabym się umówić do dermatologa, w Krakowie. To będzie moja pierwsza wizyta u was, więc jeszcze nigdy nie byłam waszą pacjentką.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8876,
+    "output_tokens": 149,
+    "cost_usd": 0.032571,
+    "latency_s": 2.423,
+    "api_s": 1.362
+   }
+  },
+  {
+   "key": "C029/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, umówię wizytę do dermatologa w Krakowie. Proszę podać imię i nazwisko."
+   },
+   "usage": {
+    "input_tokens": 12440,
+    "output_tokens": 534,
+    "cost_usd": 0.002632,
+    "latency_s": 5.937,
+    "api_s": 4.88
+   }
+  },
+  {
+   "key": "C029/caller/1",
+   "raw": {
+    "say": "Ewa Drabiniec. Urodziłam się dwudziestego trzeciego listopada tysiąc dziewięćset dziewięćdziesiątego szóstego, gdyby było potrzebne.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9009,
+    "output_tokens": 144,
+    "cost_usd": 0.033053,
+    "latency_s": 2.289,
+    "api_s": 1.302
+   }
+  },
+  {
+   "key": "C029/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Ewa Drabiniec",
+       "birth_date": "1996-11-23"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dostępne terminy."
+   },
+   "usage": {
+    "input_tokens": 12565,
+    "output_tokens": 543,
+    "cost_usd": 0.001909,
+    "latency_s": 4.246,
+    "api_s": 3.199
+   }
+  },
+  {
+   "key": "C029/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to środa, 9 grudnia, o 15:00 albo o 18:20, u lek. Renaty Kraminik w Krakowie, na Starym Mieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13244,
+    "output_tokens": 1189,
+    "cost_usd": 0.002368,
+    "latency_s": 8.054,
+    "api_s": 6.307
+   }
+  },
+  {
+   "key": "C029/caller/2",
+   "raw": {
+    "say": "Oj, dziewiąty grudnia to dla mnie za wcześnie, niestety. Ja szukam terminu między wtorkiem piętnastym a sobotą dziewiętnastym grudnia, po trzynastej. Czy w tych dniach coś by się znalazło, w Krakowie, u dowolnego dermatologa?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9204,
+    "output_tokens": 188,
+    "cost_usd": 0.034273,
+    "latency_s": 3.062,
+    "api_s": 1.733
+   }
+  },
+  {
+   "key": "C029/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-19",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy po trzynastej."
+   },
+   "usage": {
+    "input_tokens": 13447,
+    "output_tokens": 368,
+    "cost_usd": 0.001998,
+    "latency_s": 3.63,
+    "api_s": 2.426
+   }
+  },
+  {
+   "key": "C029/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Po trzynastej znalazłam dwa terminy: wtorek, 15 grudnia, o 13:00, u dr. Rafała Nowielca na Podgórzu, albo środa, 16 grudnia, o 16:20, u lek. Renaty Kraminik na Starym Mieście. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 14065,
+    "output_tokens": 978,
+    "cost_usd": 0.002426,
+    "latency_s": 6.335,
+    "api_s": 5.248
+   }
+  },
+  {
+   "key": "C029/caller/3",
+   "raw": {
+    "say": "O, wtorek piętnastego o trzynastej, super, to pasuje! Biorę ten termin, u pana doktora Nowielca na Podgórzu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9481,
+    "output_tokens": 128,
+    "cost_usd": 0.034781,
+    "latency_s": 2.38,
+    "api_s": 1.412
+   }
+  },
+  {
+   "key": "C029/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, zapisuję wtorek, 15 grudnia, o 13:00, u dr. Rafała Nowielca na Podgórzu. Żeby założyć Pani kartę nowej pacjentki, proszę podać numer telefonu."
+   },
+   "usage": {
+    "input_tokens": 14244,
+    "output_tokens": 858,
+    "cost_usd": 0.002402,
+    "latency_s": 6.051,
+    "api_s": 4.854
+   }
+  },
+  {
+   "key": "C029/caller/4",
+   "raw": {
+    "say": "Tak, jasne. Mój numer to dziewięćset dziewięćdziesiąt dziewięć, osiemset trzydzieści, sześćset siedem. Nie, przepraszam, sześćset pięć.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9636,
+    "output_tokens": 148,
+    "cost_usd": 0.035601,
+    "latency_s": 2.722,
+    "api_s": 1.774
+   }
+  },
+  {
+   "key": "C029/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę sprawdzić, czy numer jest poprawny: dziewięć, dziewięć, dziewięć, osiem, trzy, zero, sześć, zero, pięć. Czy to się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 14416,
+    "output_tokens": 842,
+    "cost_usd": 0.002429,
+    "latency_s": 5.77,
+    "api_s": 4.804
+   }
+  },
+  {
+   "key": "C029/caller/5",
+   "raw": {
+    "say": "Tak, wszystko się zgadza. Dziewięć, dziewięć, dziewięć, osiem, trzy, zero, sześć, zero, pięć. Dokładnie tak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9798,
+    "output_tokens": 138,
+    "cost_usd": 0.036149,
+    "latency_s": 2.198,
+    "api_s": 1.244
+   }
+  },
+  {
+   "key": "C029/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "register_patient",
+      "args": {
+       "first_name": "Ewa",
+       "last_name": "Drabiniec",
+       "birth_date": "1996-11-23",
+       "phone": "999830605"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zakładam kartę pacjentki i rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14565,
+    "output_tokens": 813,
+    "cost_usd": 0.002444,
+    "latency_s": 5.447,
+    "api_s": 4.288
+   }
+  },
+  {
+   "key": "C029/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05695",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14693,
+    "output_tokens": 495,
+    "cost_usd": 0.002311,
+    "latency_s": 3.78,
+    "api_s": 2.737
+   }
+  },
+  {
+   "key": "C029/agent/5/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Pani Ewo, wizyta jest zapisana: wtorek, 15 grudnia, o 13:00, dr Rafał Nowielec, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14931,
+    "output_tokens": 584,
+    "cost_usd": 0.002403,
+    "latency_s": 4.492,
+    "api_s": 3.32
+   }
+  },
+  {
+   "key": "C029/caller/6",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 10052,
+    "output_tokens": 106,
+    "cost_usd": 0.036845,
+    "latency_s": 3.328,
+    "api_s": 1.032
+   }
+  }
+ ]
+}

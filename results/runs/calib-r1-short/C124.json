@@ -1,0 +1,126 @@
+{
+ "id": "C124",
+ "run": "calib-r1-short",
+ "story": "complaint",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym złożyć skargę. W zeszłym tygodniu lekarz u państwa spóźnił się czterdzieści minut i był dla mnie niegrzeczny."
+  },
+  {
+   "type": "agent",
+   "text": "Przykro mi, że wizyta tak wyglądała. Przekażę skargę osobie z recepcji, proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "complaint",
+    "summary": "Caller wants to file a complaint: a doctor was 40 minutes late last week and was rude to them. Please contact the caller about the complaint."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "complaint",
+  "summary": "Caller wants to file a complaint: a doctor was 40 minutes late last week and was rude to them. Please contact the caller about the complaint."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (complaint): Caller wants to file a complaint: a doctor was 40 minutes late last week and was rude to them. Please contact the caller about the complaint."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym złożyć skargę. W zeszłym tygodniu lekarz u państwa spóźnił się czterdzieści minut i był dla mnie niegrzeczny."
+  },
+  {
+   "who": "agent",
+   "text": "Przykro mi, że wizyta tak wyglądała. Przekażę skargę osobie z recepcji, proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 26.0,
+ "wall_s": 7.8,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002543,
+   "input_tokens": 12163,
+   "output_tokens": 466
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.036376,
+   "input_tokens": 8735,
+   "output_tokens": 144
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C124/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym złożyć skargę. W zeszłym tygodniu lekarz u państwa spóźnił się czterdzieści minut i był dla mnie niegrzeczny.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8735,
+    "output_tokens": 144,
+    "cost_usd": 0.036376,
+    "latency_s": 3.947,
+    "api_s": 2.832
+   }
+  },
+  {
+   "key": "C124/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "complaint",
+       "summary": "Caller wants to file a complaint: a doctor was 40 minutes late last week and was rude to them. Please contact the caller about the complaint."
+      }
+     }
+    ],
+    "say": "Przykro mi, że wizyta tak wyglądała. Przekażę skargę osobie z recepcji, proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12163,
+    "output_tokens": 466,
+    "cost_usd": 0.002543,
+    "latency_s": 3.894,
+    "api_s": 2.963
+   }
+  }
+ ]
+}

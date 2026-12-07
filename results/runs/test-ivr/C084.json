@@ -1,0 +1,245 @@
+{
+ "id": "C084",
+ "run": "test-ivr",
+ "story": "cancel",
+ "lang": "ru",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к врачу."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Тринадцатое июня тысяча девятьсот сорок девятого года."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1949-06-13"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: środa 9 grudnia, 16:40, lekarz: lek. Anna Grominik, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, это не мой визит. Мне нужен эндокринолог, вторник, пятнадцатое декабря, в тринадцать часов. Дальше."
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta: wtorek 15 grudnia, 13:00, lekarz: lek. Maria Gostylewicz, placówka Kraków Stare Miasto. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да."
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX016"
+   },
+   "result": {
+    "appointment_id": "AX016",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta odwołana. Do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX016",
+   "patient_id": "P0989",
+   "slot_id": "S07330",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0989",
+   "appointment_id": "AX016",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-08T11:28"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0989"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX016."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Я хочу отменить визит к врачу."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Тринадцатое июня тысяча девятьсот сорок девятого года."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: środa 9 grudnia, 16:40, lekarz: lek. Anna Grominik, placówka Wrocław Fabryczna. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Нет, это не мой визит. Мне нужен эндокринолог, вторник, пятнадцатое декабря, в тринадцать часов. Дальше."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta: wtorek 15 grudnia, 13:00, lekarz: lek. Maria Gostylewicz, placówka Kraków Stare Miasto. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Да."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta odwołana. Do widzenia."
+  }
+ ],
+ "est_seconds": 55.2,
+ "wall_s": 10.3,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.04104,
+   "input_tokens": 35766,
+   "output_tokens": 576
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C084/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Я хочу отменить визит к врачу.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8791,
+    "output_tokens": 97,
+    "cost_usd": 0.001853,
+    "latency_s": 2.055,
+    "api_s": 0.995
+   }
+  },
+  {
+   "key": "C084/caller/1",
+   "raw": {
+    "say": "Тринадцатое июня тысяча девятьсот сорок девятого года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8862,
+    "output_tokens": 100,
+    "cost_usd": 0.00189,
+    "latency_s": 2.306,
+    "api_s": 1.058
+   }
+  },
+  {
+   "key": "C084/caller/2",
+   "raw": {
+    "say": "Нет, это не мой визит. Мне нужен эндокринолог, вторник, пятнадцатое декабря, в тринадцать часов. Дальше.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8981,
+    "output_tokens": 302,
+    "cost_usd": 0.003922,
+    "latency_s": 3.94,
+    "api_s": 2.119
+   }
+  },
+  {
+   "key": "C084/caller/3",
+   "raw": {
+    "say": "Да.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9132,
+    "output_tokens": 77,
+    "cost_usd": 0.033375,
+    "latency_s": 1.961,
+    "api_s": 1.051
+   }
+  }
+ ]
+}

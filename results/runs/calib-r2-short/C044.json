@@ -1,0 +1,658 @@
+{
+ "id": "C044",
+ "run": "calib-r2-short",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić na USG jamy brzusznej, w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej w Krakowie.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S08048",
+      "start": "2026-12-07T16:20",
+      "weekday": "Monday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Jakub Trzemilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S08053",
+      "start": "2026-12-08T08:00",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Jakub Trzemilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S08058",
+      "start": "2026-12-08T09:40",
+      "weekday": "Tuesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Jakub Trzemilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy w Jasnolas Kraków Stare Miasto, u lekarza Jakuba Trzemilczyka. Pierwszy to dzisiaj, poniedziałek, 7 grudnia, o 16:20, a drugi to wtorek, 8 grudnia, o 8:00. Który termin Pana lub Panią odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Niestety żaden z tych terminów mi nie pasuje. Potrzebuję czternastego grudnia, rano. Jest coś takiego?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam poranne terminy w poniedziałek, 14 grudnia.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "usg_abdomen",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14",
+    "time_from": "00:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S08143",
+      "start": "2026-12-14T08:00",
+      "weekday": "Monday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Jakub Trzemilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolny termin w poniedziałek, 14 grudnia, o 8:00, u lekarza Jakuba Trzemilczyka, w Jasnolas Kraków Stare Miasto. Czy ten termin odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, ten termin mi pasuje. Czternastego grudnia o ósmej rano, może być."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, zapiszę ten termin. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Michał Klimonowski."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Pierwszy marca tysiąc dziewięćset pięćdziesiątego dziewiątego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Michał Klimonowski",
+    "birth_date": "1959-03-01"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, dane pacjenta są potwierdzone. Czy mam zarezerwować poniedziałek, 14 grudnia, o 8:00, u lekarza Jakuba Trzemilczyka, w Jasnolas Kraków Stare Miasto? Proszę odpowiedzieć tak lub nie.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę zarezerwować."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję termin.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S08143",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S08143",
+    "start": "2026-12-14T08:00",
+    "weekday": "Monday",
+    "specialty": "usg_abdomen",
+    "doctor": "lek. Jakub Trzemilczyk",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, wizyta jest zapisana: poniedziałek, 14 grudnia, o 8:00, USG jamy brzusznej, u lekarza Jakuba Trzemilczyka. Adres: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0917",
+   "slot_id": "S08143"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0917",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-07T14:58"
+  },
+  {
+   "patient_id": "P0917",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-12T08:00"
+  },
+  {
+   "patient_id": "P0917",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T08:00",
+   "send_at": "2026-12-14T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0917"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked usg_abdomen 2026-12-14 08:00, lek. Jakub Trzemilczyk, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić na USG jamy brzusznej, w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy w Jasnolas Kraków Stare Miasto, u lekarza Jakuba Trzemilczyka. Pierwszy to dzisiaj, poniedziałek, 7 grudnia, o 16:20, a drugi to wtorek, 8 grudnia, o 8:00. Który termin Pana lub Panią odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Niestety żaden z tych terminów mi nie pasuje. Potrzebuję czternastego grudnia, rano. Jest coś takiego?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam poranne terminy w poniedziałek, 14 grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolny termin w poniedziałek, 14 grudnia, o 8:00, u lekarza Jakuba Trzemilczyka, w Jasnolas Kraków Stare Miasto. Czy ten termin odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, ten termin mi pasuje. Czternastego grudnia o ósmej rano, może być."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, zapiszę ten termin. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane."
+  },
+  {
+   "who": "caller",
+   "text": "Pierwszy marca tysiąc dziewięćset pięćdziesiątego dziewiątego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, dane pacjenta są potwierdzone. Czy mam zarezerwować poniedziałek, 14 grudnia, o 8:00, u lekarza Jakuba Trzemilczyka, w Jasnolas Kraków Stare Miasto? Proszę odpowiedzieć tak lub nie."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę zarezerwować."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję termin."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, wizyta jest zapisana: poniedziałek, 14 grudnia, o 8:00, USG jamy brzusznej, u lekarza Jakuba Trzemilczyka. Adres: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 110.0,
+ "wall_s": 58.3,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.021547,
+   "input_tokens": 133294,
+   "output_tokens": 5117
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.208356,
+   "input_tokens": 65059,
+   "output_tokens": 722
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C044/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić na USG jamy brzusznej, w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8801,
+    "output_tokens": 111,
+    "cost_usd": 0.001994,
+    "latency_s": 2.484,
+    "api_s": 1.408
+   }
+  },
+  {
+   "key": "C044/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy na USG jamy brzusznej w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12208,
+    "output_tokens": 346,
+    "cost_usd": 0.002492,
+    "latency_s": 3.455,
+    "api_s": 2.386
+   }
+  },
+  {
+   "key": "C044/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy w Jasnolas Kraków Stare Miasto, u lekarza Jakuba Trzemilczyka. Pierwszy to dzisiaj, poniedziałek, 7 grudnia, o 16:20, a drugi to wtorek, 8 grudnia, o 8:00. Który termin Pana lub Panią odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12809,
+    "output_tokens": 793,
+    "cost_usd": 0.00212,
+    "latency_s": 5.271,
+    "api_s": 4.324
+   }
+  },
+  {
+   "key": "C044/caller/1",
+   "raw": {
+    "say": "Niestety żaden z tych terminów mi nie pasuje. Potrzebuję czternastego grudnia, rano. Jest coś takiego?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9027,
+    "output_tokens": 124,
+    "cost_usd": 0.033218,
+    "latency_s": 2.06,
+    "api_s": 1.133
+   }
+  },
+  {
+   "key": "C044/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "usg_abdomen",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14",
+       "time_from": "00:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam poranne terminy w poniedziałek, 14 grudnia."
+   },
+   "usage": {
+    "input_tokens": 12996,
+    "output_tokens": 341,
+    "cost_usd": 0.001931,
+    "latency_s": 3.121,
+    "api_s": 2.119
+   }
+  },
+  {
+   "key": "C044/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolny termin w poniedziałek, 14 grudnia, o 8:00, u lekarza Jakuba Trzemilczyka, w Jasnolas Kraków Stare Miasto. Czy ten termin odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13293,
+    "output_tokens": 484,
+    "cost_usd": 0.002062,
+    "latency_s": 3.878,
+    "api_s": 2.87
+   }
+  },
+  {
+   "key": "C044/caller/2",
+   "raw": {
+    "say": "Tak, ten termin mi pasuje. Czternastego grudnia o ósmej rano, może być.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9221,
+    "output_tokens": 109,
+    "cost_usd": 0.033844,
+    "latency_s": 2.307,
+    "api_s": 1.256
+   }
+  },
+  {
+   "key": "C044/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, zapiszę ten termin. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13422,
+    "output_tokens": 426,
+    "cost_usd": 0.002059,
+    "latency_s": 3.929,
+    "api_s": 2.859
+   }
+  },
+  {
+   "key": "C044/caller/3",
+   "raw": {
+    "say": "Michał Klimonowski.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9308,
+    "output_tokens": 84,
+    "cost_usd": 0.033942,
+    "latency_s": 1.873,
+    "api_s": 1.052
+   }
+  },
+  {
+   "key": "C044/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane."
+   },
+   "usage": {
+    "input_tokens": 13481,
+    "output_tokens": 419,
+    "cost_usd": 0.002067,
+    "latency_s": 3.663,
+    "api_s": 2.73
+   }
+  },
+  {
+   "key": "C044/caller/4",
+   "raw": {
+    "say": "Pierwszy marca tysiąc dziewięćset pięćdziesiątego dziewiątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9375,
+    "output_tokens": 109,
+    "cost_usd": 0.03446,
+    "latency_s": 4.462,
+    "api_s": 3.394
+   }
+  },
+  {
+   "key": "C044/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Michał Klimonowski",
+       "birth_date": "1959-03-01"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13570,
+    "output_tokens": 435,
+    "cost_usd": 0.002093,
+    "latency_s": 3.508,
+    "api_s": 2.47
+   }
+  },
+  {
+   "key": "C044/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, dane pacjenta są potwierdzone. Czy mam zarezerwować poniedziałek, 14 grudnia, o 8:00, u lekarza Jakuba Trzemilczyka, w Jasnolas Kraków Stare Miasto? Proszę odpowiedzieć tak lub nie."
+   },
+   "usage": {
+    "input_tokens": 13670,
+    "output_tokens": 994,
+    "cost_usd": 0.002392,
+    "latency_s": 6.288,
+    "api_s": 5.17
+   }
+  },
+  {
+   "key": "C044/caller/5",
+   "raw": {
+    "say": "Tak, proszę zarezerwować.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9570,
+    "output_tokens": 88,
+    "cost_usd": 0.03503,
+    "latency_s": 2.082,
+    "api_s": 1.052
+   }
+  },
+  {
+   "key": "C044/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S08143",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję termin."
+   },
+   "usage": {
+    "input_tokens": 13808,
+    "output_tokens": 231,
+    "cost_usd": 0.002038,
+    "latency_s": 3.03,
+    "api_s": 1.951
+   }
+  },
+  {
+   "key": "C044/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, wizyta jest zapisana: poniedziałek, 14 grudnia, o 8:00, USG jamy brzusznej, u lekarza Jakuba Trzemilczyka. Adres: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14037,
+    "output_tokens": 648,
+    "cost_usd": 0.002293,
+    "latency_s": 4.734,
+    "api_s": 3.657
+   }
+  },
+  {
+   "key": "C044/caller/6",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9757,
+    "output_tokens": 97,
+    "cost_usd": 0.035868,
+    "latency_s": 2.138,
+    "api_s": 1.077
+   }
+  }
+ ]
+}

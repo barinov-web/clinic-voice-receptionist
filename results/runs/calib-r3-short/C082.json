@@ -1,0 +1,505 @@
+{
+ "id": "C082",
+ "run": "calib-r3-short",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałabym odwołać wizytę u ginekologa. Mam ją we wtorek, piętnastego grudnia, o dwunastej czterdzieści."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę odwołać tę wizytę. Proszę podać imię i nazwisko pacjentki.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Katarzyna Bielomik."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Jaka jest Pani data urodzenia?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Piętnasty września tysiąc dziewięćset czterdziesty trzeci."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Katarzyna Bielomik",
+    "birth_date": "1943-09-15"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, sprawdzam wizyty Pani.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A07615",
+      "start": "2026-12-11T08:50",
+      "weekday": "Friday",
+      "specialty": "ekg",
+      "doctor": "Renata Jaskrowik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A01720",
+      "start": "2026-12-11T15:45",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "AX014",
+      "start": "2026-12-15T12:40",
+      "weekday": "Tuesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Katarzyna Ostryniec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A03296",
+      "start": "2026-12-15T13:20",
+      "weekday": "Tuesday",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A01024",
+      "start": "2026-12-18T14:15",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Teresa Bielomska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A01429",
+      "start": "2026-12-21T08:45",
+      "weekday": "Monday",
+      "specialty": "internist",
+      "doctor": "lek. Henryk Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wizytę u ginekologa: wtorek, 15 grudnia, o 12:40, lek. Katarzyna Ostryniec, Jasnolas Kraków Podgórze, ulica Lipowych Sadów 19. Czy mam ją odwołać?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, proszę odwołać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, odwołuję tę wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX014",
+    "reason": "Patient requested cancellation by phone."
+   },
+   "result": {
+    "appointment_id": "AX014",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u ginekologa we wtorek, 15 grudnia, o 12:40 została odwołana, bez opłaty. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX014",
+   "patient_id": "P0441",
+   "slot_id": "S04413",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0441",
+   "appointment_id": "AX014",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T12:40",
+   "send_at": "2026-12-10T11:09"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0441"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX014."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałabym odwołać wizytę u ginekologa. Mam ją we wtorek, piętnastego grudnia, o dwunastej czterdzieści."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę odwołać tę wizytę. Proszę podać imię i nazwisko pacjentki."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Jaka jest Pani data urodzenia?"
+  },
+  {
+   "who": "caller",
+   "text": "Piętnasty września tysiąc dziewięćset czterdziesty trzeci."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, sprawdzam wizyty Pani."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wizytę u ginekologa: wtorek, 15 grudnia, o 12:40, lek. Katarzyna Ostryniec, Jasnolas Kraków Podgórze, ulica Lipowych Sadów 19. Czy mam ją odwołać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, proszę odwołać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, odwołuję tę wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u ginekologa we wtorek, 15 grudnia, o 12:40 została odwołana, bez opłaty. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 62.0,
+ "wall_s": 43.3,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.014944,
+   "input_tokens": 91050,
+   "output_tokens": 4109
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.134872,
+   "input_tokens": 44900,
+   "output_tokens": 508
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C082/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałabym odwołać wizytę u ginekologa. Mam ją we wtorek, piętnastego grudnia, o dwunastej czterdzieści.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8748,
+    "output_tokens": 136,
+    "cost_usd": 0.002239,
+    "latency_s": 2.311,
+    "api_s": 1.31
+   }
+  },
+  {
+   "key": "C082/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę odwołać tę wizytę. Proszę podać imię i nazwisko pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12380,
+    "output_tokens": 419,
+    "cost_usd": 0.002563,
+    "latency_s": 4.031,
+    "api_s": 2.87
+   }
+  },
+  {
+   "key": "C082/caller/1",
+   "raw": {
+    "say": "Katarzyna Bielomik.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8868,
+    "output_tokens": 86,
+    "cost_usd": 0.032408,
+    "latency_s": 2.131,
+    "api_s": 1.13
+   }
+  },
+  {
+   "key": "C082/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Jaka jest Pani data urodzenia?"
+   },
+   "usage": {
+    "input_tokens": 12447,
+    "output_tokens": 490,
+    "cost_usd": 0.001868,
+    "latency_s": 4.059,
+    "api_s": 3.037
+   }
+  },
+  {
+   "key": "C082/caller/2",
+   "raw": {
+    "say": "Piętnasty września tysiąc dziewięćset czterdziesty trzeci.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8919,
+    "output_tokens": 103,
+    "cost_usd": 0.032783,
+    "latency_s": 2.313,
+    "api_s": 1.367
+   }
+  },
+  {
+   "key": "C082/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Katarzyna Bielomik",
+       "birth_date": "1943-09-15"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12512,
+    "output_tokens": 487,
+    "cost_usd": 0.001879,
+    "latency_s": 4.196,
+    "api_s": 3.07
+   }
+  },
+  {
+   "key": "C082/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, sprawdzam wizyty Pani."
+   },
+   "usage": {
+    "input_tokens": 12614,
+    "output_tokens": 447,
+    "cost_usd": 0.00188,
+    "latency_s": 4.141,
+    "api_s": 2.968
+   }
+  },
+  {
+   "key": "C082/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wizytę u ginekologa: wtorek, 15 grudnia, o 12:40, lek. Katarzyna Ostryniec, Jasnolas Kraków Podgórze, ulica Lipowych Sadów 19. Czy mam ją odwołać?"
+   },
+   "usage": {
+    "input_tokens": 13581,
+    "output_tokens": 1120,
+    "cost_usd": 0.00241,
+    "latency_s": 6.546,
+    "api_s": 5.683
+   }
+  },
+  {
+   "key": "C082/caller/3",
+   "raw": {
+    "say": "Tak, proszę odwołać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9121,
+    "output_tokens": 86,
+    "cost_usd": 0.03342,
+    "latency_s": 2.001,
+    "api_s": 1.006
+   }
+  },
+  {
+   "key": "C082/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX014",
+       "reason": "Patient requested cancellation by phone."
+      }
+     }
+    ],
+    "say": "Chwileczkę, odwołuję tę wizytę."
+   },
+   "usage": {
+    "input_tokens": 13698,
+    "output_tokens": 607,
+    "cost_usd": 0.002177,
+    "latency_s": 4.756,
+    "api_s": 3.729
+   }
+  },
+  {
+   "key": "C082/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u ginekologa we wtorek, 15 grudnia, o 12:40 została odwołana, bez opłaty. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13818,
+    "output_tokens": 539,
+    "cost_usd": 0.002167,
+    "latency_s": 4.589,
+    "api_s": 3.566
+   }
+  },
+  {
+   "key": "C082/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9244,
+    "output_tokens": 97,
+    "cost_usd": 0.034022,
+    "latency_s": 2.257,
+    "api_s": 1.167
+   }
+  }
+ ]
+}

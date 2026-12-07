@@ -1,0 +1,631 @@
+{
+ "id": "C042",
+ "run": "test-haiku",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po czternastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po czternastej.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14",
+    "time_from": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00430",
+      "start": "2026-12-14T14:15",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "slot_id": "S00439",
+      "start": "2026-12-14T16:30",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:15 i o 16:30, u lekarza Damiana Dobrzelaka w Nowej Hucie. Która godzina Pani bardziej odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję, ale czternastego grudnia mi nie pasuje. Mnie chodzi o poniedziałek dwudziestego pierwszego grudnia, po czternastej. Czy w ten dzień coś jest wolne?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w poniedziałek, 21 grudnia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-21",
+    "date_to": "2026-12-21",
+    "time_from": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00511",
+      "start": "2026-12-21T16:30",
+      "weekday": "Monday",
+      "relative_day": "in 10 days",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolny termin o 16:30 u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Czy ten termin Pani odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, szesnasta trzydzieści w poniedziałek dwudziestego pierwszego grudnia jest w porządku. Poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Proszę podać imię i nazwisko pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tetiana Bilynynec."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Tetiano. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Tetiana Bilynynec",
+    "birth_date": "1950-09-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00511",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00511",
+    "start": "2026-12-21T16:30",
+    "weekday": "Monday",
+    "relative_day": "in 10 days",
+    "specialty": "internist",
+    "doctor": "lek. Damian Dobrzelak",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-NH",
+    "clinic": "Jasnolas Kraków Nowa Huta",
+    "address": "ul. Jaworowego Stoku 2, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana na poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka w Nowej Hucie. Czy mogę w czymś jeszcze pomóc, Pani Tetiano?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0642",
+   "slot_id": "S00511"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-11T15:40"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-11T15:40"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-19T16:30"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-19T16:30"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-21T13:30"
+  },
+  {
+   "patient_id": "P0642",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-21T16:30",
+   "send_at": "2026-12-21T13:30"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0642"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-21 16:30, lek. Damian Dobrzelak, Jasnolas Kraków Nowa Huta."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po czternastej."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po czternastej."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:15 i o 16:30, u lekarza Damiana Dobrzelaka w Nowej Hucie. Która godzina Pani bardziej odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję, ale czternastego grudnia mi nie pasuje. Mnie chodzi o poniedziałek dwudziestego pierwszego grudnia, po czternastej. Czy w ten dzień coś jest wolne?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy w poniedziałek, 21 grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolny termin o 16:30 u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Czy ten termin Pani odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, szesnasta trzydzieści w poniedziałek dwudziestego pierwszego grudnia jest w porządku. Poproszę ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Proszę podać imię i nazwisko pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Tetiano. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane."
+  },
+  {
+   "who": "caller",
+   "text": "Dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana na poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka w Nowej Hucie. Czy mogę w czymś jeszcze pomóc, Pani Tetiano?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 101.2,
+ "wall_s": 61.7,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.019791,
+   "input_tokens": 119859,
+   "output_tokens": 5774
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.208094,
+   "input_tokens": 55544,
+   "output_tokens": 1063
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C042/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym umówić wizytę u lekarza rodzinnego, internisty, w Krakowie. Najlepiej w przyszły poniedziałek po czternastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8798,
+    "output_tokens": 141,
+    "cost_usd": 0.032483,
+    "latency_s": 2.3,
+    "api_s": 1.336
+   }
+  },
+  {
+   "key": "C042/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14",
+       "time_from": "14:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po czternastej."
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 405,
+    "cost_usd": 0.002559,
+    "latency_s": 3.425,
+    "api_s": 2.422
+   }
+  },
+  {
+   "key": "C042/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:15 i o 16:30, u lekarza Damiana Dobrzelaka w Nowej Hucie. Która godzina Pani bardziej odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12832,
+    "output_tokens": 941,
+    "cost_usd": 0.002169,
+    "latency_s": 5.792,
+    "api_s": 4.884
+   }
+  },
+  {
+   "key": "C042/caller/1",
+   "raw": {
+    "say": "Dziękuję, ale czternastego grudnia mi nie pasuje. Mnie chodzi o poniedziałek dwudziestego pierwszego grudnia, po czternastej. Czy w ten dzień coś jest wolne?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9007,
+    "output_tokens": 454,
+    "cost_usd": 0.03645,
+    "latency_s": 4.668,
+    "api_s": 3.436
+   }
+  },
+  {
+   "key": "C042/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-21",
+       "date_to": "2026-12-21",
+       "time_from": "14:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w poniedziałek, 21 grudnia."
+   },
+   "usage": {
+    "input_tokens": 13007,
+    "output_tokens": 588,
+    "cost_usd": 0.002027,
+    "latency_s": 4.292,
+    "api_s": 3.241
+   }
+  },
+  {
+   "key": "C042/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 21 grudnia, mam wolny termin o 16:30 u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Czy ten termin Pani odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13289,
+    "output_tokens": 442,
+    "cost_usd": 0.00201,
+    "latency_s": 3.852,
+    "api_s": 2.594
+   }
+  },
+  {
+   "key": "C042/caller/2",
+   "raw": {
+    "say": "Tak, szesnasta trzydzieści w poniedziałek dwudziestego pierwszego grudnia jest w porządku. Poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9231,
+    "output_tokens": 128,
+    "cost_usd": 0.034086,
+    "latency_s": 2.361,
+    "api_s": 1.379
+   }
+  },
+  {
+   "key": "C042/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka w Jasnolas Kraków Nowa Huta. Proszę podać imię i nazwisko pacjenta."
+   },
+   "usage": {
+    "input_tokens": 13437,
+    "output_tokens": 797,
+    "cost_usd": 0.002218,
+    "latency_s": 5.331,
+    "api_s": 4.431
+   }
+  },
+  {
+   "key": "C042/caller/3",
+   "raw": {
+    "say": "Tetiana Bilynynec.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9384,
+    "output_tokens": 86,
+    "cost_usd": 0.034277,
+    "latency_s": 4.13,
+    "api_s": 2.52
+   }
+  },
+  {
+   "key": "C042/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Tetiano. Proszę podać datę urodzenia pacjenta, żebym mogła potwierdzić dane."
+   },
+   "usage": {
+    "input_tokens": 13545,
+    "output_tokens": 430,
+    "cost_usd": 0.002056,
+    "latency_s": 5.66,
+    "api_s": 3.229
+   }
+  },
+  {
+   "key": "C042/caller/4",
+   "raw": {
+    "say": "Dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9462,
+    "output_tokens": 106,
+    "cost_usd": 0.034789,
+    "latency_s": 2.15,
+    "api_s": 1.139
+   }
+  },
+  {
+   "key": "C042/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Tetiana Bilynynec",
+       "birth_date": "1950-09-22"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13640,
+    "output_tokens": 689,
+    "cost_usd": 0.002204,
+    "latency_s": 4.625,
+    "api_s": 3.557
+   }
+  },
+  {
+   "key": "C042/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00511",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję ten termin."
+   },
+   "usage": {
+    "input_tokens": 13742,
+    "output_tokens": 509,
+    "cost_usd": 0.002135,
+    "latency_s": 4.099,
+    "api_s": 3.034
+   }
+  },
+  {
+   "key": "C042/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana na poniedziałek, 21 grudnia, o 16:30, u lekarza Damiana Dobrzelaka w Nowej Hucie. Czy mogę w czymś jeszcze pomóc, Pani Tetiano?"
+   },
+   "usage": {
+    "input_tokens": 13973,
+    "output_tokens": 973,
+    "cost_usd": 0.002413,
+    "latency_s": 6.251,
+    "api_s": 4.776
+   }
+  },
+  {
+   "key": "C042/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9662,
+    "output_tokens": 148,
+    "cost_usd": 0.036009,
+    "latency_s": 2.721,
+    "api_s": 1.457
+   }
+  }
+ ]
+}

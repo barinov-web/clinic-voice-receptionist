@@ -1,0 +1,817 @@
+{
+ "id": "C070",
+ "run": "calib-r3-short",
+ "story": "reschedule",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрый день. Мне нужно перенести визит к неврологу. Он у меня в четверг, десятого декабря."
+  },
+  {
+   "type": "agent",
+   "text": "Конечно, помогу перенести визит. Назовите, пожалуйста, полное имя пациента.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Олена Перевалинец."
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо. Для проверки, пожалуйста, назовите дату рождения.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Второе июля тысяча девятьсот девяносто второго года."
+  },
+  {
+   "type": "agent",
+   "text": "Секундочку, проверяю данные.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Олена Перевалинец",
+    "birth_date": "1992-07-02"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, нашла вашу запись. Сейчас посмотрю ваши визиты.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A01672",
+      "start": "2026-12-09T13:15",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A06507",
+      "start": "2026-12-09T14:00",
+      "weekday": "Wednesday",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A01702",
+      "start": "2026-12-10T11:00",
+      "weekday": "Thursday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "AX010",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A00361",
+      "start": "2026-12-14T15:30",
+      "weekday": "Monday",
+      "specialty": "internist",
+      "doctor": "lek. Damian Dobrzelak",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A08089",
+      "start": "2026-12-15T08:10",
+      "weekday": "Tuesday",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A08293",
+      "start": "2026-12-15T14:00",
+      "weekday": "Tuesday",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A07697",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "specialty": "ekg",
+      "doctor": "Renata Jaskrowik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A00580",
+      "start": "2026-12-18T10:45",
+      "weekday": "Friday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A08142",
+      "start": "2026-12-18T16:30",
+      "weekday": "Friday",
+      "specialty": "ekg",
+      "doctor": "Magdalena Hajdińska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A04727",
+      "start": "2026-12-22T16:00",
+      "weekday": "Tuesday",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Нашла ваш визит к неврологу в четверг, 10 декабря, в 13:40, в Кракове, на Подгужу. На какой день и время хотите перенести визит?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Мне нужно перенести его во Вроцлав, в любую клинику. Подойдёт любой день с воскресенья тринадцатого по четверг семнадцатого декабря, но только утром, до двенадцати."
+  },
+  {
+   "type": "agent",
+   "text": "Секунду, проверяю свободное время утром во Вроцлаве.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-13",
+    "date_to": "2026-12-17",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07693",
+      "start": "2026-12-16T08:00",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07694",
+      "start": "2026-12-16T08:20",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07695",
+      "start": "2026-12-16T08:40",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ближайшие свободные визиты: среда, 16 декабря, в 8:00 или в 8:20, у доктора Йоанны Гайдовской, во Вроцлаве, на Кшыках. Какое время вам удобно?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Подойдёт восемь ноль-ноль, шестнадцатого декабря."
+  },
+  {
+   "type": "agent",
+   "text": "Итак: среда, 16 декабря, в 8:00, доктор Йоанна Гайдовская, клиника Jasnolas Wrocław Krzyki, ulica Jasnolaska 3. Перенести ваш визит к неврологу на этот срок? Ответьте, пожалуйста, да или нет.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, переносите, пожалуйста."
+  },
+  {
+   "type": "agent",
+   "text": "Секунду, переношу визит.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX010",
+    "new_slot_id": "S07693"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07693",
+    "start": "2026-12-16T08:00",
+    "weekday": "Wednesday",
+    "specialty": "neurologist",
+    "doctor": "lek. Joanna Hajdowska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-KR",
+    "clinic": "Jasnolas Wrocław Krzyki",
+    "address": "ul. Jasnolaska 3, Wrocław",
+    "moved_from": "AX010",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, визит к неврологу перенесён на среду, 16 декабря, в 8:00, к доктору Йоанне Гайдовской, в клинику Jasnolas Wrocław Krzyki, улица Jasnolaska, 3. Доплаты нет. Могу ещё чем-то помочь?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, спасибо, это всё. До свидания."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1129",
+   "slot_id": "S07693"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX010",
+   "new_appointment_id": "AV001",
+   "patient_id": "P1129",
+   "from_slot": "S07497",
+   "to_slot": "S07693",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1129",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-08T14:08"
+  },
+  {
+   "patient_id": "P1129",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-08T14:08"
+  },
+  {
+   "patient_id": "P1129",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-14T08:00"
+  },
+  {
+   "patient_id": "P1129",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-14T08:00"
+  },
+  {
+   "patient_id": "P1129",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-16T05:00"
+  },
+  {
+   "patient_id": "P1129",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-16T08:00",
+   "send_at": "2026-12-16T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1129"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "ru",
+  "lines": [
+   "Booked neurologist 2026-12-16 08:00, lek. Joanna Hajdowska, Jasnolas Wrocław Krzyki.",
+   "Moved visit AX010 to 2026-12-16 08:00, lek. Joanna Hajdowska."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрый день. Мне нужно перенести визит к неврологу. Он у меня в четверг, десятого декабря."
+  },
+  {
+   "who": "agent",
+   "text": "Конечно, помогу перенести визит. Назовите, пожалуйста, полное имя пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Олена Перевалинец."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо. Для проверки, пожалуйста, назовите дату рождения."
+  },
+  {
+   "who": "caller",
+   "text": "Второе июля тысяча девятьсот девяносто второго года."
+  },
+  {
+   "who": "agent",
+   "text": "Секундочку, проверяю данные."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, нашла вашу запись. Сейчас посмотрю ваши визиты."
+  },
+  {
+   "who": "agent",
+   "text": "Нашла ваш визит к неврологу в четверг, 10 декабря, в 13:40, в Кракове, на Подгужу. На какой день и время хотите перенести визит?"
+  },
+  {
+   "who": "caller",
+   "text": "Мне нужно перенести его во Вроцлав, в любую клинику. Подойдёт любой день с воскресенья тринадцатого по четверг семнадцатого декабря, но только утром, до двенадцати."
+  },
+  {
+   "who": "agent",
+   "text": "Секунду, проверяю свободное время утром во Вроцлаве."
+  },
+  {
+   "who": "agent",
+   "text": "Ближайшие свободные визиты: среда, 16 декабря, в 8:00 или в 8:20, у доктора Йоанны Гайдовской, во Вроцлаве, на Кшыках. Какое время вам удобно?"
+  },
+  {
+   "who": "caller",
+   "text": "Подойдёт восемь ноль-ноль, шестнадцатого декабря."
+  },
+  {
+   "who": "agent",
+   "text": "Итак: среда, 16 декабря, в 8:00, доктор Йоанна Гайдовская, клиника Jasnolas Wrocław Krzyki, ulica Jasnolaska 3. Перенести ваш визит к неврологу на этот срок? Ответьте, пожалуйста, да или нет."
+  },
+  {
+   "who": "caller",
+   "text": "Да, переносите, пожалуйста."
+  },
+  {
+   "who": "agent",
+   "text": "Секунду, переношу визит."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, визит к неврологу перенесён на среду, 16 декабря, в 8:00, к доктору Йоанне Гайдовской, в клинику Jasnolas Wrocław Krzyki, улица Jasnolaska, 3. Доплаты нет. Могу ещё чем-то помочь?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, спасибо, это всё. До свидания."
+  }
+ ],
+ "est_seconds": 105.6,
+ "wall_s": 63.2,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.023121,
+   "input_tokens": 139728,
+   "output_tokens": 6269
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.204671,
+   "input_tokens": 64192,
+   "output_tokens": 722
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C070/caller/0",
+   "raw": {
+    "say": "Добрый день. Мне нужно перенести визит к неврологу. Он у меня в четверг, десятого декабря.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8809,
+    "output_tokens": 114,
+    "cost_usd": 0.002025,
+    "latency_s": 2.155,
+    "api_s": 1.289
+   }
+  },
+  {
+   "key": "C070/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Конечно, помогу перенести визит. Назовите, пожалуйста, полное имя пациента."
+   },
+   "usage": {
+    "input_tokens": 12381,
+    "output_tokens": 383,
+    "cost_usd": 0.002545,
+    "latency_s": 3.889,
+    "api_s": 2.961
+   }
+  },
+  {
+   "key": "C070/caller/1",
+   "raw": {
+    "say": "Олена Перевалинец.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8899,
+    "output_tokens": 84,
+    "cost_usd": 0.032275,
+    "latency_s": 3.507,
+    "api_s": 2.455
+   }
+  },
+  {
+   "key": "C070/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо. Для проверки, пожалуйста, назовите дату рождения."
+   },
+   "usage": {
+    "input_tokens": 12438,
+    "output_tokens": 444,
+    "cost_usd": 0.001839,
+    "latency_s": 4.036,
+    "api_s": 3.027
+   }
+  },
+  {
+   "key": "C070/caller/2",
+   "raw": {
+    "say": "Второе июля тысяча девятьсот девяносто второго года.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8953,
+    "output_tokens": 96,
+    "cost_usd": 0.032611,
+    "latency_s": 2.324,
+    "api_s": 1.373
+   }
+  },
+  {
+   "key": "C070/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Олена Перевалинец",
+       "birth_date": "1992-07-02"
+      }
+     }
+    ],
+    "say": "Секундочку, проверяю данные."
+   },
+   "usage": {
+    "input_tokens": 12501,
+    "output_tokens": 461,
+    "cost_usd": 0.00186,
+    "latency_s": 3.763,
+    "api_s": 2.783
+   }
+  },
+  {
+   "key": "C070/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Спасибо, нашла вашу запись. Сейчас посмотрю ваши визиты."
+   },
+   "usage": {
+    "input_tokens": 12592,
+    "output_tokens": 221,
+    "cost_usd": 0.001758,
+    "latency_s": 2.899,
+    "api_s": 1.917
+   }
+  },
+  {
+   "key": "C070/agent/2/2",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Нашла ваш визит к неврологу в четверг, 10 декабря, в 13:40, в Кракове, на Подгужу. На какой день и время хотите перенести визит?"
+   },
+   "usage": {
+    "input_tokens": 14333,
+    "output_tokens": 584,
+    "cost_usd": 0.002288,
+    "latency_s": 4.499,
+    "api_s": 3.574
+   }
+  },
+  {
+   "key": "C070/caller/3",
+   "raw": {
+    "say": "Мне нужно перенести его во Вроцлав, в любую клинику. Подойдёт любой день с воскресенья тринадцатого по четверг семнадцатого декабря, но только утром, до двенадцати.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9118,
+    "output_tokens": 146,
+    "cost_usd": 0.033771,
+    "latency_s": 2.713,
+    "api_s": 1.663
+   }
+  },
+  {
+   "key": "C070/agent/3/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-13",
+       "date_to": "2026-12-17",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Секунду, проверяю свободное время утром во Вроцлаве."
+   },
+   "usage": {
+    "input_tokens": 14478,
+    "output_tokens": 738,
+    "cost_usd": 0.002394,
+    "latency_s": 4.749,
+    "api_s": 3.746
+   }
+  },
+  {
+   "key": "C070/agent/3/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Ближайшие свободные визиты: среда, 16 декабря, в 8:00 или в 8:20, у доктора Йоанны Гайдовской, во Вроцлаве, на Кшыках. Какое время вам удобно?"
+   },
+   "usage": {
+    "input_tokens": 15033,
+    "output_tokens": 1170,
+    "cost_usd": 0.002721,
+    "latency_s": 6.651,
+    "api_s": 5.871
+   }
+  },
+  {
+   "key": "C070/caller/4",
+   "raw": {
+    "say": "Подойдёт восемь ноль-ноль, шестнадцатого декабря.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9319,
+    "output_tokens": 102,
+    "cost_usd": 0.034135,
+    "latency_s": 2.306,
+    "api_s": 1.24
+   }
+  },
+  {
+   "key": "C070/agent/4/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Итак: среда, 16 декабря, в 8:00, доктор Йоанна Гайдовская, клиника Jasnolas Wrocław Krzyki, ulica Jasnolaska 3. Перенести ваш визит к неврологу на этот срок? Ответьте, пожалуйста, да или нет."
+   },
+   "usage": {
+    "input_tokens": 15152,
+    "output_tokens": 1103,
+    "cost_usd": 0.002711,
+    "latency_s": 6.494,
+    "api_s": 5.578
+   }
+  },
+  {
+   "key": "C070/caller/5",
+   "raw": {
+    "say": "Да, переносите, пожалуйста.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9469,
+    "output_tokens": 88,
+    "cost_usd": 0.034595,
+    "latency_s": 2.347,
+    "api_s": 1.313
+   }
+  },
+  {
+   "key": "C070/agent/5/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX010",
+       "new_slot_id": "S07693"
+      }
+     }
+    ],
+    "say": "Секунду, переношу визит."
+   },
+   "usage": {
+    "input_tokens": 15285,
+    "output_tokens": 440,
+    "cost_usd": 0.002406,
+    "latency_s": 3.433,
+    "api_s": 2.533
+   }
+  },
+  {
+   "key": "C070/agent/5/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Готово, визит к неврологу перенесён на среду, 16 декабря, в 8:00, к доктору Йоанне Гайдовской, в клинику Jasnolas Wrocław Krzyki, улица Jasnolaska, 3. Доплаты нет. Могу ещё чем-то помочь?"
+   },
+   "usage": {
+    "input_tokens": 15535,
+    "output_tokens": 725,
+    "cost_usd": 0.002599,
+    "latency_s": 5.138,
+    "api_s": 4.05
+   }
+  },
+  {
+   "key": "C070/caller/6",
+   "raw": {
+    "say": "Нет, спасибо, это всё. До свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9625,
+    "output_tokens": 92,
+    "cost_usd": 0.035259,
+    "latency_s": 2.289,
+    "api_s": 1.19
+   }
+  }
+ ]
+}

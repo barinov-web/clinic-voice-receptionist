@@ -1,0 +1,178 @@
+{
+ "id": "C198",
+ "run": "test-sonnet",
+ "story": "preparation",
+ "lang": "en",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, thanks. I'm calling in English, if that's ok. I just wanted to ask, does an ECG need any preparation?"
+  },
+  {
+   "type": "agent",
+   "text": "One moment, let me check.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "ekg"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "ekg",
+    "entry": {
+     "pl": "EKG nie wymaga przygotowania. Badanie trwa około 10 minut.",
+     "en": "An ECG needs no preparation. It takes about 10 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "An ECG needs no preparation, and it takes about 10 minutes. Would you like to book one?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Great, that's good to know. No, I don't want to book right now, thank you. That's all I needed. Have a nice day, goodbye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, thanks. I'm calling in English, if that's ok. I just wanted to ask, does an ECG need any preparation?"
+  },
+  {
+   "who": "agent",
+   "text": "One moment, let me check."
+  },
+  {
+   "who": "agent",
+   "text": "An ECG needs no preparation, and it takes about 10 minutes. Would you like to book one?"
+  },
+  {
+   "who": "caller",
+   "text": "Great, that's good to know. No, I don't want to book right now, thank you. That's all I needed. Have a nice day, goodbye!"
+  }
+ ],
+ "est_seconds": 40.4,
+ "wall_s": 18.7,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.081804,
+   "input_tokens": 24904,
+   "output_tokens": 264
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.034698,
+   "input_tokens": 17494,
+   "output_tokens": 233
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C198/caller/0",
+   "raw": {
+    "say": "Hello, thanks. I'm calling in English, if that's ok. I just wanted to ask, does an ECG need any preparation?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8693,
+    "output_tokens": 116,
+    "cost_usd": 0.002033,
+    "latency_s": 2.521,
+    "api_s": 1.229
+   }
+  },
+  {
+   "key": "C198/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "ekg"
+      }
+     }
+    ],
+    "say": "One moment, let me check."
+   },
+   "usage": {
+    "input_tokens": 12377,
+    "output_tokens": 136,
+    "cost_usd": 0.048352,
+    "latency_s": 4.501,
+    "api_s": 2.819
+   }
+  },
+  {
+   "key": "C198/agent/0/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "An ECG needs no preparation, and it takes about 10 minutes. Would you like to book one?"
+   },
+   "usage": {
+    "input_tokens": 12527,
+    "output_tokens": 128,
+    "cost_usd": 0.033452,
+    "latency_s": 5.737,
+    "api_s": 1.538
+   }
+  },
+  {
+   "key": "C198/caller/1",
+   "raw": {
+    "say": "Great, that's good to know. No, I don't want to book right now, thank you. That's all I needed. Have a nice day, goodbye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8801,
+    "output_tokens": 117,
+    "cost_usd": 0.032665,
+    "latency_s": 5.932,
+    "api_s": 1.615
+   }
+  }
+ ]
+}

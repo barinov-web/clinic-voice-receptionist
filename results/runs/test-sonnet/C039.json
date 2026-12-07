@@ -1,0 +1,673 @@
+{
+ "id": "C039",
+ "run": "test-sonnet",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chciałbym się umówić do lekarza rodzinnego, internisty, tutaj we Wrocławiu. Najlepiej w przyszły wtorek po piętnastej, jeśli się da."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-15",
+    "time_from": "15:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00106",
+      "start": "2026-12-15T15:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S00107",
+      "start": "2026-12-15T15:30",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S00108",
+      "start": "2026-12-15T15:45",
+      "weekday": "Tuesday",
+      "relative_day": "in 4 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to wtorek, 15 grudnia, o 15:15 lub o 15:30, u lek. Barbary Kubalowskiej na Psim Polu. Który Panu pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Hm, piętnasty grudnia to chyba jeszcze nie ten wtorek, o który mi chodzi. Ja myślałem o przyszłym wtorku po piętnastej, czyli o dwudziestym drugim grudnia. Da się coś takiego znaleźć?"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, sprawdzam wtorek, 22 grudnia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-22",
+    "date_to": "2026-12-22",
+    "time_from": "15:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00178",
+      "start": "2026-12-22T15:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 11 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S00179",
+      "start": "2026-12-22T15:30",
+      "weekday": "Tuesday",
+      "relative_day": "in 11 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S00181",
+      "start": "2026-12-22T16:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 11 days",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Na wtorek, 22 grudnia, są wolne terminy o 15:15 lub o 15:30, u lek. Barbary Kubalowskiej na Psim Polu. Który Panu pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "O, super, dwudziesty drugi pasuje. Poproszę ten o piętnastej piętnaście."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Poproszę Pana imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tomasz Jaromski, urodzony ósmego września dwa tysiące czwartego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Tomasz Jaromski",
+    "birth_date": "2004-09-08"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Potwierdzam: wtorek, 22 grudnia, o 15:15, lek. Barbara Kubalowska, Psie Pole. Czy zapisać Pana?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę, proszę mnie zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00178",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00178",
+    "start": "2026-12-22T15:15",
+    "weekday": "Tuesday",
+    "relative_day": "in 11 days",
+    "specialty": "internist",
+    "doctor": "lek. Barbara Kubalowska",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, zapisałam Pana na wtorek, 22 grudnia, o 15:15 do lek. Barbary Kubalowskiej na Psim Polu. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0078",
+   "slot_id": "S00178"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0078",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-22T15:15",
+   "send_at": "2026-12-11T14:44"
+  },
+  {
+   "patient_id": "P0078",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T15:15",
+   "send_at": "2026-12-11T14:44"
+  },
+  {
+   "patient_id": "P0078",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-22T15:15",
+   "send_at": "2026-12-20T15:15"
+  },
+  {
+   "patient_id": "P0078",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T15:15",
+   "send_at": "2026-12-20T15:15"
+  },
+  {
+   "patient_id": "P0078",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-22T15:15",
+   "send_at": "2026-12-22T12:15"
+  },
+  {
+   "patient_id": "P0078",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-22T15:15",
+   "send_at": "2026-12-22T12:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0078"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked internist 2026-12-22 15:15, lek. Barbara Kubalowska, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chciałbym się umówić do lekarza rodzinnego, internisty, tutaj we Wrocławiu. Najlepiej w przyszły wtorek po piętnastej, jeśli się da."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to wtorek, 15 grudnia, o 15:15 lub o 15:30, u lek. Barbary Kubalowskiej na Psim Polu. Który Panu pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Hm, piętnasty grudnia to chyba jeszcze nie ten wtorek, o który mi chodzi. Ja myślałem o przyszłym wtorku po piętnastej, czyli o dwudziestym drugim grudnia. Da się coś takiego znaleźć?"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, sprawdzam wtorek, 22 grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Na wtorek, 22 grudnia, są wolne terminy o 15:15 lub o 15:30, u lek. Barbary Kubalowskiej na Psim Polu. Który Panu pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "O, super, dwudziesty drugi pasuje. Poproszę ten o piętnastej piętnaście."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Poproszę Pana imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony ósmego września dwa tysiące czwartego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Potwierdzam: wtorek, 22 grudnia, o 15:15, lek. Barbara Kubalowska, Psie Pole. Czy zapisać Pana?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę, proszę mnie zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, zapisałam Pana na wtorek, 22 grudnia, o 15:15 do lek. Barbary Kubalowskiej na Psim Polu. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "est_seconds": 96.4,
+ "wall_s": 72.2,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.36721,
+   "input_tokens": 135193,
+   "output_tokens": 1982
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.173643,
+   "input_tokens": 55281,
+   "output_tokens": 742
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C039/caller/0",
+   "raw": {
+    "say": "Dzień dobry, chciałbym się umówić do lekarza rodzinnego, internisty, tutaj we Wrocławiu. Najlepiej w przyszły wtorek po piętnastej, jeśli się da.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8798,
+    "output_tokens": 149,
+    "cost_usd": 0.002374,
+    "latency_s": 3.116,
+    "api_s": 1.313
+   }
+  },
+  {
+   "key": "C039/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-15",
+       "time_from": "15:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 24995,
+    "output_tokens": 374,
+    "cost_usd": 0.052922,
+    "latency_s": 8.165,
+    "api_s": 4.027
+   }
+  },
+  {
+   "key": "C039/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to wtorek, 15 grudnia, o 15:15 lub o 15:30, u lek. Barbary Kubalowskiej na Psim Polu. Który Panu pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12967,
+    "output_tokens": 289,
+    "cost_usd": 0.036935,
+    "latency_s": 4.802,
+    "api_s": 2.524
+   }
+  },
+  {
+   "key": "C039/caller/1",
+   "raw": {
+    "say": "Hm, piętnasty grudnia to chyba jeszcze nie ten wtorek, o który mi chodzi. Ja myślałem o przyszłym wtorku po piętnastej, czyli o dwudziestym drugim grudnia. Da się coś takiego znaleźć?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8986,
+    "output_tokens": 170,
+    "cost_usd": 0.033525,
+    "latency_s": 5.307,
+    "api_s": 1.718
+   }
+  },
+  {
+   "key": "C039/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-22",
+       "date_to": "2026-12-22",
+       "time_from": "15:00"
+      }
+     }
+    ],
+    "say": "Rozumiem, sprawdzam wtorek, 22 grudnia."
+   },
+   "usage": {
+    "input_tokens": 13147,
+    "output_tokens": 190,
+    "cost_usd": 0.036665,
+    "latency_s": 3.795,
+    "api_s": 1.394
+   }
+  },
+  {
+   "key": "C039/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Na wtorek, 22 grudnia, są wolne terminy o 15:15 lub o 15:30, u lek. Barbary Kubalowskiej na Psim Polu. Który Panu pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13744,
+    "output_tokens": 168,
+    "cost_usd": 0.038833,
+    "latency_s": 5.715,
+    "api_s": 1.355
+   }
+  },
+  {
+   "key": "C039/caller/2",
+   "raw": {
+    "say": "O, super, dwudziesty drugi pasuje. Poproszę ten o piętnastej piętnaście.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9205,
+    "output_tokens": 111,
+    "cost_usd": 0.033812,
+    "latency_s": 2.891,
+    "api_s": 1.295
+   }
+  },
+  {
+   "key": "C039/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Poproszę Pana imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13864,
+    "output_tokens": 243,
+    "cost_usd": 0.040063,
+    "latency_s": 6.192,
+    "api_s": 2.302
+   }
+  },
+  {
+   "key": "C039/caller/3",
+   "raw": {
+    "say": "Tomasz Jaromski, urodzony ósmego września dwa tysiące czwartego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9291,
+    "output_tokens": 106,
+    "cost_usd": 0.034105,
+    "latency_s": 5.324,
+    "api_s": 2.272
+   }
+  },
+  {
+   "key": "C039/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Tomasz Jaromski",
+       "birth_date": "2004-09-08"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 13942,
+    "output_tokens": 158,
+    "cost_usd": 0.039525,
+    "latency_s": 4.932,
+    "api_s": 2.294
+   }
+  },
+  {
+   "key": "C039/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję. Potwierdzam: wtorek, 22 grudnia, o 15:15, lek. Barbara Kubalowska, Psie Pole. Czy zapisać Pana?"
+   },
+   "usage": {
+    "input_tokens": 14036,
+    "output_tokens": 237,
+    "cost_usd": 0.040691,
+    "latency_s": 5.687,
+    "api_s": 1.927
+   }
+  },
+  {
+   "key": "C039/caller/4",
+   "raw": {
+    "say": "Tak, poproszę, proszę mnie zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9431,
+    "output_tokens": 94,
+    "cost_usd": 0.034545,
+    "latency_s": 3.588,
+    "api_s": 1.149
+   }
+  },
+  {
+   "key": "C039/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00178",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję."
+   },
+   "usage": {
+    "input_tokens": 14135,
+    "output_tokens": 147,
+    "cost_usd": 0.040187,
+    "latency_s": 4.923,
+    "api_s": 1.449
+   }
+  },
+  {
+   "key": "C039/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, zapisałam Pana na wtorek, 22 grudnia, o 15:15 do lek. Barbary Kubalowskiej na Psim Polu. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14363,
+    "output_tokens": 176,
+    "cost_usd": 0.041389,
+    "latency_s": 3.449,
+    "api_s": 1.565
+   }
+  },
+  {
+   "key": "C039/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Bardzo dziękuję za pomoc, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9570,
+    "output_tokens": 112,
+    "cost_usd": 0.035282,
+    "latency_s": 4.288,
+    "api_s": 1.162
+   }
+  }
+ ]
+}

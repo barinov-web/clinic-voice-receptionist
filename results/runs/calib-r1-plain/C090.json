@@ -1,0 +1,485 @@
+{
+ "id": "C090",
+ "run": "calib-r1-plain",
+ "story": "cancel",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać wizytę u neurologa."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę odwołać wizytę. Najpierw potrzebuję potwierdzić tożsamość. Proszę podać imię i nazwisko oraz datę urodzenia osoby, na którą jest zarejestrowana wizyta.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Halina Kubalska, dwudziesty piąty marca tysiąc dziewięćset sześćdziesiąty dziewiąty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Halina Kubalska",
+    "birth_date": "1969-03-25"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, potwierdziłam tożsamość. Chwileczkę, sprawdzam wizyty.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A07845",
+      "start": "2026-12-09T17:30",
+      "weekday": "Wednesday",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A07865",
+      "start": "2026-12-10T12:50",
+      "weekday": "Thursday",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A00984",
+      "start": "2026-12-14T14:15",
+      "weekday": "Monday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Teresa Bielomska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A05342",
+      "start": "2026-12-15T15:20",
+      "weekday": "Tuesday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Zofia Zielonewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A00553",
+      "start": "2026-12-16T14:15",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "AX022",
+      "start": "2026-12-17T15:00",
+      "weekday": "Thursday",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A03459",
+      "start": "2026-12-18T08:20",
+      "weekday": "Friday",
+      "specialty": "gynecologist",
+      "doctor": "dr n. med. Marta Nawojewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A08236",
+      "start": "2026-12-23T17:20",
+      "weekday": "Wednesday",
+      "specialty": "mri",
+      "doctor": "lek. Andrzej Ulanczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Pani wizytę u neurologa: czwartek, 17 grudnia, o 15:00, dr Maria Kraminewicz, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mam ją odwołać? Proszę powiedzieć „tak” albo „nie”.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, odwołuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX022",
+    "reason": "Patient requested cancellation by phone"
+   },
+   "result": {
+    "appointment_id": "AX022",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta u neurologa w czwartek, 17 grudnia, o 15:00, w Jasnolas Kraków Podgórze, została odwołana. Za odwołanie nie ma opłaty. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX022",
+   "patient_id": "P0796",
+   "slot_id": "S07555",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0796",
+   "appointment_id": "AX022",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T15:00",
+   "send_at": "2026-12-09T12:45"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0796"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "pl",
+  "lines": [
+   "Cancelled visit AX022."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym odwołać wizytę u neurologa."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę odwołać wizytę. Najpierw potrzebuję potwierdzić tożsamość. Proszę podać imię i nazwisko oraz datę urodzenia osoby, na którą jest zarejestrowana wizyta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], dwudziesty piąty marca tysiąc dziewięćset sześćdziesiąty dziewiąty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, potwierdziłam tożsamość. Chwileczkę, sprawdzam wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Pani wizytę u neurologa: czwartek, 17 grudnia, o 15:00, dr Maria Kraminewicz, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mam ją odwołać? Proszę powiedzieć „tak” albo „nie”."
+  },
+  {
+   "who": "caller",
+   "text": "Tak."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, odwołuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta u neurologa w czwartek, 17 grudnia, o 15:00, w Jasnolas Kraków Podgórze, została odwołana. Za odwołanie nie ma opłaty. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "est_seconds": 62.8,
+ "wall_s": 33.0,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.012699,
+   "input_tokens": 77882,
+   "output_tokens": 2652
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.102193,
+   "input_tokens": 36000,
+   "output_tokens": 392
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C090/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym odwołać wizytę u neurologa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8738,
+    "output_tokens": 102,
+    "cost_usd": 0.001898,
+    "latency_s": 2.079,
+    "api_s": 1.096
+   }
+  },
+  {
+   "key": "C090/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę odwołać wizytę. Najpierw potrzebuję potwierdzić tożsamość. Proszę podać imię i nazwisko oraz datę urodzenia osoby, na którą jest zarejestrowana wizyta."
+   },
+   "usage": {
+    "input_tokens": 12081,
+    "output_tokens": 498,
+    "cost_usd": 0.002543,
+    "latency_s": 4.382,
+    "api_s": 3.266
+   }
+  },
+  {
+   "key": "C090/caller/1",
+   "raw": {
+    "say": "Halina Kubalska, dwudziesty piąty marca tysiąc dziewięćset sześćdziesiąty dziewiąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8870,
+    "output_tokens": 121,
+    "cost_usd": 0.032806,
+    "latency_s": 4.172,
+    "api_s": 3.159
+   }
+  },
+  {
+   "key": "C090/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Halina Kubalska",
+       "birth_date": "1969-03-25"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12229,
+    "output_tokens": 297,
+    "cost_usd": 0.001778,
+    "latency_s": 2.969,
+    "api_s": 2.003
+   }
+  },
+  {
+   "key": "C090/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, potwierdziłam tożsamość. Chwileczkę, sprawdzam wizyty."
+   },
+   "usage": {
+    "input_tokens": 12321,
+    "output_tokens": 386,
+    "cost_usd": 0.001841,
+    "latency_s": 3.522,
+    "api_s": 2.241
+   }
+  },
+  {
+   "key": "C090/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Pani wizytę u neurologa: czwartek, 17 grudnia, o 15:00, dr Maria Kraminewicz, Jasnolas Kraków Podgórze, ul. Lipowych Sadów 19. Czy mam ją odwołać? Proszę powiedzieć „tak” albo „nie”."
+   },
+   "usage": {
+    "input_tokens": 13621,
+    "output_tokens": 624,
+    "cost_usd": 0.00222,
+    "latency_s": 4.587,
+    "api_s": 3.429
+   }
+  },
+  {
+   "key": "C090/caller/2",
+   "raw": {
+    "say": "Tak.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9127,
+    "output_tokens": 78,
+    "cost_usd": 0.033404,
+    "latency_s": 2.018,
+    "api_s": 0.978
+   }
+  },
+  {
+   "key": "C090/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX022",
+       "reason": "Patient requested cancellation by phone"
+      }
+     }
+    ],
+    "say": "Chwileczkę, odwołuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13756,
+    "output_tokens": 449,
+    "cost_usd": 0.002159,
+    "latency_s": 3.683,
+    "api_s": 2.738
+   }
+  },
+  {
+   "key": "C090/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta u neurologa w czwartek, 17 grudnia, o 15:00, w Jasnolas Kraków Podgórze, została odwołana. Za odwołanie nie ma opłaty. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13874,
+    "output_tokens": 398,
+    "cost_usd": 0.002158,
+    "latency_s": 3.639,
+    "api_s": 2.679
+   }
+  },
+  {
+   "key": "C090/caller/3",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9265,
+    "output_tokens": 91,
+    "cost_usd": 0.034085,
+    "latency_s": 1.897,
+    "api_s": 1.003
+   }
+  }
+ ]
+}

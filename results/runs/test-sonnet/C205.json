@@ -1,0 +1,751 @@
+{
+ "id": "C205",
+ "run": "test-sonnet",
+ "story": "slot_taken_race",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do dermatologa, w Krakowie. Najlepiej w środę szesnastego albo w czwartek siedemnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-17"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05561",
+      "start": "2026-12-16T16:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05563",
+      "start": "2026-12-16T17:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05567",
+      "start": "2026-12-16T18:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe terminy to środa, 16 grudnia, o 16:20 albo o 17:00, u lekarz Renaty Kraminik. Przychodnia Kraków Stare Miasto. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, poproszę ten pierwszy termin, na szesnastą dwadzieścia. Dziękuję."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze. Poproszę Pana imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, oczywiście. Nazywam się Józef Ulanik. Urodziłem się dwudziestego pierwszego maja tysiąc dziewięćset dziewięćdziesiątego piątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Józef Ulanik",
+    "birth_date": "1995-05-21"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Panie Józefie. Potwierdzam: środa, 16 grudnia, o 16:20, lekarz Renata Kraminik, Kraków Stare Miasto. Zapisać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Proszę zapisać."
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05561",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "error": "slot_taken",
+    "message": "this slot was just taken; search again"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, ten termin przed chwilą zajęto. Sprawdzam inne.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-16",
+    "date_to": "2026-12-17"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05563",
+      "start": "2026-12-16T17:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05567",
+      "start": "2026-12-16T18:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05721",
+      "start": "2026-12-17T10:40",
+      "weekday": "Thursday",
+      "relative_day": "in 8 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, ten termin był zajęty. Najbliższe wolne są w środę, 16 grudnia, o 17:00 albo o 18:20, u tej samej lekarki. Który Pan woli?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Ach, szkoda. No to poproszę ten na siedemnastą, w środę. Dziękuję bardzo."
+  },
+  {
+   "type": "agent",
+   "text": "Potwierdzam: środa, 16 grudnia, o 17:00, lekarz Renata Kraminik, Kraków Stare Miasto. Zapisać?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę. Proszę zapisać na siedemnastą."
+  },
+  {
+   "type": "agent",
+   "text": "Już zapisuję.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05563",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05563",
+    "start": "2026-12-16T17:00",
+    "weekday": "Wednesday",
+    "relative_day": "in 7 days",
+    "specialty": "dermatologist",
+    "doctor": "lek. Renata Kraminik",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Panie Józefie. Jest Pan zapisany na środę, 16 grudnia, o 17:00, do lekarki Renaty Kraminik, Kraków Stare Miasto. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "slot_taken_elsewhere",
+   "slot_id": "S05561"
+  },
+  {
+   "seq": 2,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1119",
+   "slot_id": "S05563"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1119",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T17:00",
+   "send_at": "2026-12-09T14:23"
+  },
+  {
+   "patient_id": "P1119",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T17:00",
+   "send_at": "2026-12-14T17:00"
+  },
+  {
+   "patient_id": "P1119",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T17:00",
+   "send_at": "2026-12-16T14:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1119"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-16 17:00, lek. Renata Kraminik, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do dermatologa, w Krakowie. Najlepiej w środę szesnastego albo w czwartek siedemnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe terminy to środa, 16 grudnia, o 16:20 albo o 17:00, u lekarz Renaty Kraminik. Przychodnia Kraków Stare Miasto. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, poproszę ten pierwszy termin, na szesnastą dwadzieścia. Dziękuję."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze. Poproszę Pana imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, oczywiście. Nazywam się [NAME]. Urodziłem się dwudziestego pierwszego maja tysiąc dziewięćset dziewięćdziesiątego piątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Panie Józefie. Potwierdzam: środa, 16 grudnia, o 16:20, lekarz Renata Kraminik, Kraków Stare Miasto. Zapisać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Proszę zapisać."
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, ten termin przed chwilą zajęto. Sprawdzam inne."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, ten termin był zajęty. Najbliższe wolne są w środę, 16 grudnia, o 17:00 albo o 18:20, u tej samej lekarki. Który Pan woli?"
+  },
+  {
+   "who": "caller",
+   "text": "Ach, szkoda. No to poproszę ten na siedemnastą, w środę. Dziękuję bardzo."
+  },
+  {
+   "who": "agent",
+   "text": "Potwierdzam: środa, 16 grudnia, o 17:00, lekarz Renata Kraminik, Kraków Stare Miasto. Zapisać?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę. Proszę zapisać na siedemnastą."
+  },
+  {
+   "who": "agent",
+   "text": "Już zapisuję."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Panie Józefie. Jest Pan zapisany na środę, 16 grudnia, o 17:00, do lekarki Renaty Kraminik, Kraków Stare Miasto. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 104.4,
+ "wall_s": 71.0,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.449635,
+   "input_tokens": 190175,
+   "output_tokens": 2765
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.208097,
+   "input_tokens": 64553,
+   "output_tokens": 806
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C205/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do dermatologa, w Krakowie. Najlepiej w środę szesnastego albo w czwartek siedemnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8767,
+    "output_tokens": 138,
+    "cost_usd": 0.002261,
+    "latency_s": 3.526,
+    "api_s": 1.315
+   }
+  },
+  {
+   "key": "C205/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-17"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy."
+   },
+   "usage": {
+    "input_tokens": 24978,
+    "output_tokens": 416,
+    "cost_usd": 0.053224,
+    "latency_s": 8.605,
+    "api_s": 7.506
+   }
+  },
+  {
+   "key": "C205/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe terminy to środa, 16 grudnia, o 16:20 albo o 17:00, u lekarz Renaty Kraminik. Przychodnia Kraków Stare Miasto. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12999,
+    "output_tokens": 175,
+    "cost_usd": 0.035829,
+    "latency_s": 4.814,
+    "api_s": 1.494
+   }
+  },
+  {
+   "key": "C205/caller/1",
+   "raw": {
+    "say": "Dobrze, poproszę ten pierwszy termin, na szesnastą dwadzieścia. Dziękuję.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8953,
+    "output_tokens": 115,
+    "cost_usd": 0.032964,
+    "latency_s": 3.987,
+    "api_s": 1.316
+   }
+  },
+  {
+   "key": "C205/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze. Poproszę Pana imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13130,
+    "output_tokens": 279,
+    "cost_usd": 0.037393,
+    "latency_s": 4.175,
+    "api_s": 2.76
+   }
+  },
+  {
+   "key": "C205/caller/2",
+   "raw": {
+    "say": "Tak, oczywiście. Nazywam się Józef Ulanik. Urodziłem się dwudziestego pierwszego maja tysiąc dziewięćset dziewięćdziesiątego piątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9043,
+    "output_tokens": 147,
+    "cost_usd": 0.033644,
+    "latency_s": 3.928,
+    "api_s": 1.522
+   }
+  },
+  {
+   "key": "C205/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Józef Ulanik",
+       "birth_date": "1995-05-21"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 13249,
+    "output_tokens": 156,
+    "cost_usd": 0.036639,
+    "latency_s": 2.553,
+    "api_s": 1.211
+   }
+  },
+  {
+   "key": "C205/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Panie Józefie. Potwierdzam: środa, 16 grudnia, o 16:20, lekarz Renata Kraminik, Kraków Stare Miasto. Zapisać?"
+   },
+   "usage": {
+    "input_tokens": 13341,
+    "output_tokens": 269,
+    "cost_usd": 0.038137,
+    "latency_s": 4.666,
+    "api_s": 2.334
+   }
+  },
+  {
+   "key": "C205/caller/3",
+   "raw": {
+    "say": "Tak, poproszę. Proszę zapisać.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9229,
+    "output_tokens": 92,
+    "cost_usd": 0.033838,
+    "latency_s": 3.659,
+    "api_s": 1.117
+   }
+  },
+  {
+   "key": "C205/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05561",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 13443,
+    "output_tokens": 141,
+    "cost_usd": 0.037265,
+    "latency_s": 2.755,
+    "api_s": 1.434
+   }
+  },
+  {
+   "key": "C205/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-16",
+       "date_to": "2026-12-17"
+      }
+     }
+    ],
+    "say": "Przepraszam, ten termin przed chwilą zajęto. Sprawdzam inne."
+   },
+   "usage": {
+    "input_tokens": 27239,
+    "output_tokens": 350,
+    "cost_usd": 0.041815,
+    "latency_s": 5.507,
+    "api_s": 2.995
+   }
+  },
+  {
+   "key": "C205/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, ten termin był zajęty. Najbliższe wolne są w środę, 16 grudnia, o 17:00 albo o 18:20, u tej samej lekarki. Który Pan woli?"
+   },
+   "usage": {
+    "input_tokens": 14135,
+    "output_tokens": 246,
+    "cost_usd": 0.041083,
+    "latency_s": 3.631,
+    "api_s": 2.16
+   }
+  },
+  {
+   "key": "C205/caller/4",
+   "raw": {
+    "say": "Ach, szkoda. No to poproszę ten na siedemnastą, w środę. Dziękuję bardzo.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9396,
+    "output_tokens": 114,
+    "cost_usd": 0.034726,
+    "latency_s": 3.487,
+    "api_s": 1.203
+   }
+  },
+  {
+   "key": "C205/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Potwierdzam: środa, 16 grudnia, o 17:00, lekarz Renata Kraminik, Kraków Stare Miasto. Zapisać?"
+   },
+   "usage": {
+    "input_tokens": 14259,
+    "output_tokens": 327,
+    "cost_usd": 0.042389,
+    "latency_s": 3.994,
+    "api_s": 2.691
+   }
+  },
+  {
+   "key": "C205/caller/5",
+   "raw": {
+    "say": "Tak, poproszę. Proszę zapisać na siedemnastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9508,
+    "output_tokens": 99,
+    "cost_usd": 0.035024,
+    "latency_s": 2.474,
+    "api_s": 1.136
+   }
+  },
+  {
+   "key": "C205/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05563",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Już zapisuję."
+   },
+   "usage": {
+    "input_tokens": 28819,
+    "output_tokens": 219,
+    "cost_usd": 0.043576,
+    "latency_s": 3.836,
+    "api_s": 2.065
+   }
+  },
+  {
+   "key": "C205/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Panie Józefie. Jest Pan zapisany na środę, 16 grudnia, o 17:00, do lekarki Renaty Kraminik, Kraków Stare Miasto. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14583,
+    "output_tokens": 187,
+    "cost_usd": 0.042285,
+    "latency_s": 2.744,
+    "api_s": 1.647
+   }
+  },
+  {
+   "key": "C205/caller/6",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9657,
+    "output_tokens": 101,
+    "cost_usd": 0.03564,
+    "latency_s": 2.654,
+    "api_s": 1.073
+   }
+  }
+ ]
+}

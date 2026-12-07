@@ -1,0 +1,304 @@
+{
+ "id": "C169",
+ "run": "test-ivr",
+ "story": "child_fever",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie córki, ma trzydzieści dziewięć i pięć gorączki od wczoraj wieczorem. Chciałabym wiedzieć, jaki lek jej dać i ile, i potem zapisać ją do pediatry."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Siedemnastego marca dwa tysiące dwudziestego drugiego roku."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "2022-03-17"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Mmm, to mi jest wszystko jedno, proszę pani. Może być Wrocław albo Kraków, byle jak najszybciej."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Najbliższy termin, proszę pani. Dzisiaj albo jutro, jak się da."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "pediatrician",
+    "city": "Wrocław"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: piątek 11 grudnia, 13:15, lekarz: lek. Józef Wiecmarewicz, placówka Wrocław Psie Pole. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S02766"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S02766",
+    "start": "2026-12-11T13:15",
+    "weekday": "Friday",
+    "relative_day": "today",
+    "specialty": "pediatrician",
+    "doctor": "lek. Józef Wiecmarewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0027",
+   "slot_id": "S02766"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0027",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-11T10:14"
+  },
+  {
+   "patient_id": "P0027",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:15",
+   "send_at": "2026-12-11T10:15"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0027"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked pediatrician 2026-12-11 13:15, lek. Józef Wiecmarewicz, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie córki, ma trzydzieści dziewięć i pięć gorączki od wczoraj wieczorem. Chciałabym wiedzieć, jaki lek jej dać i ile, i potem zapisać ją do pediatry."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Siedemnastego marca dwa tysiące dwudziestego drugiego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Mmm, to mi jest wszystko jedno, proszę pani. Może być Wrocław albo Kraków, byle jak najszybciej."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Najbliższy termin, proszę pani. Dzisiaj albo jutro, jak się da."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: piątek 11 grudnia, 13:15, lekarz: lek. Józef Wiecmarewicz, placówka Wrocław Psie Pole. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana. Potwierdzenie przyjdzie SMS-em. Dziękujemy, do widzenia."
+  }
+ ],
+ "est_seconds": 71.6,
+ "wall_s": 13.5,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.137044,
+   "input_tokens": 45204,
+   "output_tokens": 675
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C169/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dzwonię w sprawie córki, ma trzydzieści dziewięć i pięć gorączki od wczoraj wieczorem. Chciałabym wiedzieć, jaki lek jej dać i ile, i potem zapisać ją do pediatry.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8819,
+    "output_tokens": 170,
+    "cost_usd": 0.002586,
+    "latency_s": 3.152,
+    "api_s": 1.707
+   }
+  },
+  {
+   "key": "C169/caller/1",
+   "raw": {
+    "say": "Siedemnastego marca dwa tysiące dwudziestego drugiego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8963,
+    "output_tokens": 103,
+    "cost_usd": 0.032849,
+    "latency_s": 2.123,
+    "api_s": 1.162
+   }
+  },
+  {
+   "key": "C169/caller/2",
+   "raw": {
+    "say": "Mmm, to mi jest wszystko jedno, proszę pani. Może być Wrocław albo Kraków, byle jak najszybciej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9020,
+    "output_tokens": 123,
+    "cost_usd": 0.033277,
+    "latency_s": 2.706,
+    "api_s": 1.666
+   }
+  },
+  {
+   "key": "C169/caller/3",
+   "raw": {
+    "say": "Najbliższy termin, proszę pani. Dzisiaj albo jutro, jak się da.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9136,
+    "output_tokens": 107,
+    "cost_usd": 0.033581,
+    "latency_s": 2.755,
+    "api_s": 1.166
+   }
+  },
+  {
+   "key": "C169/caller/4",
+   "raw": {
+    "say": "Tak, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9266,
+    "output_tokens": 172,
+    "cost_usd": 0.034751,
+    "latency_s": 2.764,
+    "api_s": 1.638
+   }
+  }
+ ]
+}

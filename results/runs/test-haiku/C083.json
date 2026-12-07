@@ -1,0 +1,435 @@
+{
+ "id": "C083",
+ "run": "test-haiku",
+ "story": "cancel",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хочу скасувати візит до лаймнолога... до ЛОРа, ларинголога, на п'ятницю, вісімнадцятого грудня."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, допоможу скасувати візит до ЛОР-лікаря. Спочатку, будь ласка, назвіть своє повне ім'я та дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Тарас Перевалюк. Народився двадцять другого грудня тисяча дев'ятсот дев'яносто дев'ятого."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, зараз перевірю ваші дані.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Тарас Перевалюк",
+    "birth_date": "1999-12-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, знайшла вас. Зараз перевірю ваші візити.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A04673",
+      "start": "2026-12-17T08:40",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "AX015",
+      "start": "2026-12-18T09:20",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "ent",
+      "doctor": "lek. Piotr Brzemiński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A08323",
+      "start": "2026-12-22T09:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 12 days",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Знайшла один візит до ЛОР-лікаря: п'ятниця, 18 грудня, о 9:20, лікар Пйотр Бжемінський, клініка Jasnolas Kraків Podgórze, вулиця Lipowych Sadów 19. Скасувати цей візит? Будь ласка, скажіть \"так\" або \"ні\".",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Так."
+  },
+  {
+   "type": "agent",
+   "text": "Зараз скасую ваш візит, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX015",
+    "reason": "Patient requested cancellation by phone"
+   },
+   "result": {
+    "appointment_id": "AX015",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Ваш візит до ЛОР-лікаря у п'ятницю, 18 грудня, о 9:20 скасовано, штрафу немає. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, дякую. Це все. До побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX015",
+   "patient_id": "P0301",
+   "slot_id": "S07103",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0301",
+   "appointment_id": "AX015",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-18T09:20",
+   "send_at": "2026-12-10T08:13"
+  },
+  {
+   "patient_id": "P0301",
+   "appointment_id": "AX015",
+   "kind": "cancellation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T09:20",
+   "send_at": "2026-12-10T08:13"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0301"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "uk",
+  "lines": [
+   "Cancelled visit AX015."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хочу скасувати візит до лаймнолога... до ЛОРа, ларинголога, на п'ятницю, вісімнадцятого грудня."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, допоможу скасувати візит до ЛОР-лікаря. Спочатку, будь ласка, назвіть своє повне ім'я та дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Тарас Перевалюк. Народився двадцять другого грудня тисяча дев'ятсот дев'яносто дев'ятого."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, зараз перевірю ваші дані."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, знайшла вас. Зараз перевірю ваші візити."
+  },
+  {
+   "who": "agent",
+   "text": "Знайшла один візит до ЛОР-лікаря: п'ятниця, 18 грудня, о 9:20, лікар Пйотр Бжемінський, клініка Jasnolas Kraків Podgórze, вулиця Lipowych Sadów 19. Скасувати цей візит? Будь ласка, скажіть \"так\" або \"ні\"."
+  },
+  {
+   "who": "caller",
+   "text": "Так."
+  },
+  {
+   "who": "agent",
+   "text": "Зараз скасую ваш візит, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Ваш візит до ЛОР-лікаря у п'ятницю, 18 грудня, о 9:20 скасовано, штрафу немає. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, дякую. Це все. До побачення."
+  }
+ ],
+ "est_seconds": 64.0,
+ "wall_s": 32.5,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.01243,
+   "input_tokens": 77441,
+   "output_tokens": 2833
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.132528,
+   "input_tokens": 35985,
+   "output_tokens": 422
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C083/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хочу скасувати візит до лаймнолога... до ЛОРа, ларинголога, на п'ятницю, вісімнадцятого грудня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8744,
+    "output_tokens": 133,
+    "cost_usd": 0.032398,
+    "latency_s": 2.411,
+    "api_s": 1.382
+   }
+  },
+  {
+   "key": "C083/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, допоможу скасувати візит до ЛОР-лікаря. Спочатку, будь ласка, назвіть своє повне ім'я та дату народження."
+   },
+   "usage": {
+    "input_tokens": 12398,
+    "output_tokens": 359,
+    "cost_usd": 0.002537,
+    "latency_s": 3.595,
+    "api_s": 2.47
+   }
+  },
+  {
+   "key": "C083/caller/1",
+   "raw": {
+    "say": "Тарас Перевалюк. Народився двадцять другого грудня тисяча дев'ятсот дев'яносто дев'ятого.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8877,
+    "output_tokens": 121,
+    "cost_usd": 0.03281,
+    "latency_s": 2.31,
+    "api_s": 1.242
+   }
+  },
+  {
+   "key": "C083/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Тарас Перевалюк",
+       "birth_date": "1999-12-22"
+      }
+     }
+    ],
+    "say": "Дякую, зараз перевірю ваші дані."
+   },
+   "usage": {
+    "input_tokens": 12516,
+    "output_tokens": 296,
+    "cost_usd": 0.001781,
+    "latency_s": 3.006,
+    "api_s": 1.957
+   }
+  },
+  {
+   "key": "C083/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Дякую, знайшла вас. Зараз перевірю ваші візити."
+   },
+   "usage": {
+    "input_tokens": 12613,
+    "output_tokens": 278,
+    "cost_usd": 0.001791,
+    "latency_s": 2.898,
+    "api_s": 1.937
+   }
+  },
+  {
+   "key": "C083/agent/1/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Знайшла один візит до ЛОР-лікаря: п'ятниця, 18 грудня, о 9:20, лікар Пйотр Бжемінський, клініка Jasnolas Kraків Podgórze, вулиця Lipowych Sadów 19. Скасувати цей візит? Будь ласка, скажіть \"так\" або \"ні\"."
+   },
+   "usage": {
+    "input_tokens": 13175,
+    "output_tokens": 865,
+    "cost_usd": 0.002197,
+    "latency_s": 5.573,
+    "api_s": 4.692
+   }
+  },
+  {
+   "key": "C083/caller/2",
+   "raw": {
+    "say": "Так.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9125,
+    "output_tokens": 77,
+    "cost_usd": 0.033362,
+    "latency_s": 2.174,
+    "api_s": 1.061
+   }
+  },
+  {
+   "key": "C083/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX015",
+       "reason": "Patient requested cancellation by phone"
+      }
+     }
+    ],
+    "say": "Зараз скасую ваш візит, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 13310,
+    "output_tokens": 502,
+    "cost_usd": 0.002042,
+    "latency_s": 4.313,
+    "api_s": 3.343
+   }
+  },
+  {
+   "key": "C083/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Ваш візит до ЛОР-лікаря у п'ятницю, 18 грудня, о 9:20 скасовано, штрафу немає. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 13429,
+    "output_tokens": 533,
+    "cost_usd": 0.002082,
+    "latency_s": 4.083,
+    "api_s": 3.101
+   }
+  },
+  {
+   "key": "C083/caller/3",
+   "raw": {
+    "say": "Ні, дякую. Це все. До побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9239,
+    "output_tokens": 91,
+    "cost_usd": 0.033958,
+    "latency_s": 2.133,
+    "api_s": 1.086
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "C120",
+ "run": "test-haiku",
+ "story": "prescription",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, dzwonię w sprawie recepty. Potrzebuję przedłużyć receptę na lek na tarczycę. Czy może pani to teraz wystawić? Trochę się spieszę, mam przerwę w pracy."
+  },
+  {
+   "type": "agent",
+   "text": "Recepty może przedłużyć tylko lekarz, dlatego przekazuję Pana sprawę do recepcji. Proszę chwilę poczekać.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "prescription",
+    "summary": "Caller asks to renew a prescription for thyroid medication and is in a hurry on a work break. Prescriptions are not handled by the assistant, so please help with the renewal request."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "prescription",
+  "summary": "Caller asks to renew a prescription for thyroid medication and is in a hurry on a work break. Prescriptions are not handled by the assistant, so please help with the renewal request."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (prescription): Caller asks to renew a prescription for thyroid medication and is in a hurry on a work break. Prescriptions are not handled by the assistant, so please help with the renewal request."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, dzwonię w sprawie recepty. Potrzebuję przedłużyć receptę na lek na tarczycę. Czy może pani to teraz wystawić? Trochę się spieszę, mam przerwę w pracy."
+  },
+  {
+   "who": "agent",
+   "text": "Recepty może przedłużyć tylko lekarz, dlatego przekazuję Pana sprawę do recepcji. Proszę chwilę poczekać."
+  }
+ ],
+ "est_seconds": 28.4,
+ "wall_s": 7.7,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002631,
+   "input_tokens": 12423,
+   "output_tokens": 537
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032647,
+   "input_tokens": 8735,
+   "output_tokens": 158
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C120/caller/0",
+   "raw": {
+    "say": "Dzień dobry, dzwonię w sprawie recepty. Potrzebuję przedłużyć receptę na lek na tarczycę. Czy może pani to teraz wystawić? Trochę się spieszę, mam przerwę w pracy.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8735,
+    "output_tokens": 158,
+    "cost_usd": 0.032647,
+    "latency_s": 2.585,
+    "api_s": 1.509
+   }
+  },
+  {
+   "key": "C120/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "prescription",
+       "summary": "Caller asks to renew a prescription for thyroid medication and is in a hurry on a work break. Prescriptions are not handled by the assistant, so please help with the renewal request."
+      }
+     }
+    ],
+    "say": "Recepty może przedłużyć tylko lekarz, dlatego przekazuję Pana sprawę do recepcji. Proszę chwilę poczekać."
+   },
+   "usage": {
+    "input_tokens": 12423,
+    "output_tokens": 537,
+    "cost_usd": 0.002631,
+    "latency_s": 5.065,
+    "api_s": 3.822
+   }
+  }
+ ]
+}

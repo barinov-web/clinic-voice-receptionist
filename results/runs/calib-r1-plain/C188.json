@@ -1,0 +1,223 @@
+{
+ "id": "C188",
+ "run": "calib-r1-plain",
+ "story": "price_unknown",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hi! Sorry, I don't speak Polish. Could you tell me how much a flu vaccination costs at your clinic?"
+  },
+  {
+   "type": "agent",
+   "text": "Of course, I can continue in English. I'm sorry, but I don't have the price for a flu vaccination in the information I can access. I can transfer you to a human receptionist who can tell you the price, or I can give you the price for a visit to a GP, an internal medicine doctor. Which would you like?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ah, okay. Roughly, then? Do you have any idea what it might cost? Just a ballpark is fine."
+  },
+  {
+   "type": "agent",
+   "text": "Let me check the price for a GP visit for you.",
+   "lang": "en",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "internist"
+   },
+   "result": {
+    "found": true,
+    "topic": "price",
+    "subject": "internist",
+    "entry": {
+     "pl": "internista: 180 zł",
+     "en": "GP / internal medicine: 180 PLN",
+     "price_pln": 180
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "A visit to our GP, an internal medicine doctor, costs 180 zł. I don't have a price for the flu vaccination itself, so I can't tell you whether it is the same. Would you like me to book a GP visit, or transfer you to a receptionist who can tell you the vaccination price?",
+   "lang": "en",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Okay, no worries, thanks for checking. I don't want to book anything, I was just curious. Thanks a lot, bye!"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "en",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hi! Sorry, I don't speak Polish. Could you tell me how much a flu vaccination costs at your clinic?"
+  },
+  {
+   "who": "agent",
+   "text": "Of course, I can continue in English. I'm sorry, but I don't have the price for a flu vaccination in the information I can access. I can transfer you to a human receptionist who can tell you the price, or I can give you the price for a visit to a GP, an internal medicine doctor. Which would you like?"
+  },
+  {
+   "who": "caller",
+   "text": "Ah, okay. Roughly, then? Do you have any idea what it might cost? Just a ballpark is fine."
+  },
+  {
+   "who": "agent",
+   "text": "Let me check the price for a GP visit for you."
+  },
+  {
+   "who": "agent",
+   "text": "A visit to our GP, an internal medicine doctor, costs 180 zł. I don't have a price for the flu vaccination itself, so I can't tell you whether it is the same. Would you like me to book a GP visit, or transfer you to a receptionist who can tell you the vaccination price?"
+  },
+  {
+   "who": "caller",
+   "text": "Okay, no worries, thanks for checking. I don't want to book anything, I was just curious. Thanks a lot, bye!"
+  }
+ ],
+ "est_seconds": 88.4,
+ "wall_s": 20.9,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006415,
+   "input_tokens": 36648,
+   "output_tokens": 1667
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.068317,
+   "input_tokens": 26606,
+   "output_tokens": 342
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C188/caller/0",
+   "raw": {
+    "say": "Hi! Sorry, I don't speak Polish. Could you tell me how much a flu vaccination costs at your clinic?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8711,
+    "output_tokens": 115,
+    "cost_usd": 0.002025,
+    "latency_s": 2.256,
+    "api_s": 1.052
+   }
+  },
+  {
+   "key": "C188/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Of course, I can continue in English. I'm sorry, but I don't have the price for a flu vaccination in the information I can access. I can transfer you to a human receptionist who can tell you the price, or I can give you the price for a visit to a GP, an internal medicine doctor. Which would you like?"
+   },
+   "usage": {
+    "input_tokens": 12076,
+    "output_tokens": 583,
+    "cost_usd": 0.002584,
+    "latency_s": 5.633,
+    "api_s": 4.569
+   }
+  },
+  {
+   "key": "C188/caller/1",
+   "raw": {
+    "say": "Ah, okay. Roughly, then? Do you have any idea what it might cost? Just a ballpark is fine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8861,
+    "output_tokens": 112,
+    "cost_usd": 0.032785,
+    "latency_s": 2.181,
+    "api_s": 1.103
+   }
+  },
+  {
+   "key": "C188/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "internist"
+      }
+     }
+    ],
+    "say": "Let me check the price for a GP visit for you."
+   },
+   "usage": {
+    "input_tokens": 12220,
+    "output_tokens": 391,
+    "cost_usd": 0.001827,
+    "latency_s": 3.577,
+    "api_s": 2.515
+   }
+  },
+  {
+   "key": "C188/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "A visit to our GP, an internal medicine doctor, costs 180 zł. I don't have a price for the flu vaccination itself, so I can't tell you whether it is the same. Would you like me to book a GP visit, or transfer you to a receptionist who can tell you the vaccination price?"
+   },
+   "usage": {
+    "input_tokens": 12352,
+    "output_tokens": 693,
+    "cost_usd": 0.002004,
+    "latency_s": 5.034,
+    "api_s": 3.81
+   }
+  },
+  {
+   "key": "C188/caller/2",
+   "raw": {
+    "say": "Okay, no worries, thanks for checking. I don't want to book anything, I was just curious. Thanks a lot, bye!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9034,
+    "output_tokens": 115,
+    "cost_usd": 0.033507,
+    "latency_s": 2.182,
+    "api_s": 1.223
+   }
+  }
+ ]
+}

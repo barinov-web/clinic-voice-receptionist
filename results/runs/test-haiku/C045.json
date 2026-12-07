@@ -1,0 +1,656 @@
+{
+ "id": "C045",
+ "run": "test-haiku",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! No wiem, że to dziwne, ale chciałbym się umówić na EKG, tutaj we Wrocławiu. Da się tak?"
+  },
+  {
+   "type": "agent",
+   "text": "Tak, EKG wykonujemy we Wrocławiu. Chwileczkę, sprawdzam wolne terminy.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ekg",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S09934",
+      "start": "2026-12-10T11:30",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S08982",
+      "start": "2026-12-10T12:50",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S09943",
+      "start": "2026-12-10T13:00",
+      "weekday": "Thursday",
+      "relative_day": "today",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe wolne terminy to dzisiaj, czwartek, 10 grudnia, o 11:30 na Starym Mieście albo o 12:50 na Psim Polu. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Oj, dzisiaj to nie bardzo mi pasuje. Ja bym chciał siedemnastego grudnia, rano. Czy w tym dniu coś się znajdzie we Wrocławiu?"
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy rano, siedemnastego grudnia.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ekg",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-17",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S09133",
+      "start": "2026-12-17T08:00",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ekg",
+      "doctor": "Wojciech Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S10094",
+      "start": "2026-12-17T08:10",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S10096",
+      "start": "2026-12-17T08:30",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższe rano jest czwartek, 17 grudnia, o 8:00 na Psim Polu, u doktora Wojciecha Sowinika. Albo o 8:10 na Starym Mieście, u Barbary Marchelczyk. Który termin pasuje?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "O, to świetnie, siedemnastego rano pasuje. Poproszę ten o ósmej na Psim Polu, u doktora Sowinika. Mogę być wcześnie, nie ma problemu."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę potwierdzić: czwartek, 17 grudnia, o 8:00, EKG na Psim Polu, u doktora Wojciecha Sowinika. Czy to się zgadza?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, wszystko się zgadza. Poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Świetnie, zapiszę ten termin. Proszę najpierw podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Jasne. Nazywam się Grzegorz Kraminiński, urodziłem się jedenastego sierpnia tysiąc dziewięćset pięćdziesiątego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Grzegorz Kraminiński",
+    "birth_date": "1950-08-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S09133",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S09133",
+    "start": "2026-12-17T08:00",
+    "weekday": "Thursday",
+    "relative_day": "in 7 days",
+    "specialty": "ekg",
+    "doctor": "Wojciech Sowinik",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "WRO-PP",
+    "clinic": "Jasnolas Wrocław Psie Pole",
+    "address": "ul. Sosnowej Polany 8, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Panie Grzegorzu, wizyta jest zapisana: czwartek, 17 grudnia, o 8:00, EKG na Psim Polu, u doktora Wojciecha Sowinika, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to już wszystko. Bardzo dziękuję za pomoc, miłego dnia i do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0440",
+   "slot_id": "S09133"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0440",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:00",
+   "send_at": "2026-12-10T10:24"
+  },
+  {
+   "patient_id": "P0440",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:00",
+   "send_at": "2026-12-15T08:00"
+  },
+  {
+   "patient_id": "P0440",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T08:00",
+   "send_at": "2026-12-17T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0440"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ekg 2026-12-17 08:00, Wojciech Sowinik, Jasnolas Wrocław Psie Pole."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! No wiem, że to dziwne, ale chciałbym się umówić na EKG, tutaj we Wrocławiu. Da się tak?"
+  },
+  {
+   "who": "agent",
+   "text": "Tak, EKG wykonujemy we Wrocławiu. Chwileczkę, sprawdzam wolne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe wolne terminy to dzisiaj, czwartek, 10 grudnia, o 11:30 na Starym Mieście albo o 12:50 na Psim Polu. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "Oj, dzisiaj to nie bardzo mi pasuje. Ja bym chciał siedemnastego grudnia, rano. Czy w tym dniu coś się znajdzie we Wrocławiu?"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy rano, siedemnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższe rano jest czwartek, 17 grudnia, o 8:00 na Psim Polu, u doktora Wojciecha Sowinika. Albo o 8:10 na Starym Mieście, u Barbary Marchelczyk. Który termin pasuje?"
+  },
+  {
+   "who": "caller",
+   "text": "O, to świetnie, siedemnastego rano pasuje. Poproszę ten o ósmej na Psim Polu, u doktora Sowinika. Mogę być wcześnie, nie ma problemu."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę potwierdzić: czwartek, 17 grudnia, o 8:00, EKG na Psim Polu, u doktora Wojciecha Sowinika. Czy to się zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, wszystko się zgadza. Poproszę ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Świetnie, zapiszę ten termin. Proszę najpierw podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Jasne. Nazywam się [NAME], urodziłem się jedenastego sierpnia tysiąc dziewięćset pięćdziesiątego roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Panie Grzegorzu, wizyta jest zapisana: czwartek, 17 grudnia, o 8:00, EKG na Psim Polu, u doktora Wojciecha Sowinika, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to już wszystko. Bardzo dziękuję za pomoc, miłego dnia i do widzenia!"
+  }
+ ],
+ "est_seconds": 112.8,
+ "wall_s": 60.1,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020415,
+   "input_tokens": 123232,
+   "output_tokens": 5711
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.205082,
+   "input_tokens": 55505,
+   "output_tokens": 768
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C045/caller/0",
+   "raw": {
+    "say": "Dzień dobry! No wiem, że to dziwne, ale chciałbym się umówić na EKG, tutaj we Wrocławiu. Da się tak?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8794,
+    "output_tokens": 129,
+    "cost_usd": 0.032363,
+    "latency_s": 2.564,
+    "api_s": 1.425
+   }
+  },
+  {
+   "key": "C045/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ekg",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Tak, EKG wykonujemy we Wrocławiu. Chwileczkę, sprawdzam wolne terminy."
+   },
+   "usage": {
+    "input_tokens": 12394,
+    "output_tokens": 627,
+    "cost_usd": 0.00267,
+    "latency_s": 5.959,
+    "api_s": 4.845
+   }
+  },
+  {
+   "key": "C045/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe wolne terminy to dzisiaj, czwartek, 10 grudnia, o 11:30 na Starym Mieście albo o 12:50 na Psim Polu. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 12993,
+    "output_tokens": 935,
+    "cost_usd": 0.002196,
+    "latency_s": 6.052,
+    "api_s": 4.67
+   }
+  },
+  {
+   "key": "C045/caller/1",
+   "raw": {
+    "say": "Oj, dzisiaj to nie bardzo mi pasuje. Ja bym chciał siedemnastego grudnia, rano. Czy w tym dniu coś się znajdzie we Wrocławiu?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8991,
+    "output_tokens": 146,
+    "cost_usd": 0.033321,
+    "latency_s": 2.65,
+    "api_s": 1.605
+   }
+  },
+  {
+   "key": "C045/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ekg",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-17",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy rano, siedemnastego grudnia."
+   },
+   "usage": {
+    "input_tokens": 13150,
+    "output_tokens": 349,
+    "cost_usd": 0.001934,
+    "latency_s": 3.17,
+    "api_s": 2.296
+   }
+  },
+  {
+   "key": "C045/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższe rano jest czwartek, 17 grudnia, o 8:00 na Psim Polu, u doktora Wojciecha Sowinika. Albo o 8:10 na Starym Mieście, u Barbary Marchelczyk. Który termin pasuje?"
+   },
+   "usage": {
+    "input_tokens": 13769,
+    "output_tokens": 790,
+    "cost_usd": 0.002278,
+    "latency_s": 5.298,
+    "api_s": 4.051
+   }
+  },
+  {
+   "key": "C045/caller/2",
+   "raw": {
+    "say": "O, to świetnie, siedemnastego rano pasuje. Poproszę ten o ósmej na Psim Polu, u doktora Sowinika. Mogę być wcześnie, nie ma problemu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9214,
+    "output_tokens": 144,
+    "cost_usd": 0.034193,
+    "latency_s": 3.492,
+    "api_s": 1.678
+   }
+  },
+  {
+   "key": "C045/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Proszę potwierdzić: czwartek, 17 grudnia, o 8:00, EKG na Psim Polu, u doktora Wojciecha Sowinika. Czy to się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 13945,
+    "output_tokens": 972,
+    "cost_usd": 0.002404,
+    "latency_s": 6.696,
+    "api_s": 5.789
+   }
+  },
+  {
+   "key": "C045/caller/3",
+   "raw": {
+    "say": "Tak, wszystko się zgadza. Poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9367,
+    "output_tokens": 98,
+    "cost_usd": 0.034345,
+    "latency_s": 2.445,
+    "api_s": 1.308
+   }
+  },
+  {
+   "key": "C045/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Świetnie, zapiszę ten termin. Proszę najpierw podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 14049,
+    "output_tokens": 552,
+    "cost_usd": 0.002215,
+    "latency_s": 4.415,
+    "api_s": 3.349
+   }
+  },
+  {
+   "key": "C045/caller/4",
+   "raw": {
+    "say": "Jasne. Nazywam się Grzegorz Kraminiński, urodziłem się jedenastego sierpnia tysiąc dziewięćset pięćdziesiątego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9450,
+    "output_tokens": 137,
+    "cost_usd": 0.035067,
+    "latency_s": 2.51,
+    "api_s": 1.413
+   }
+  },
+  {
+   "key": "C045/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Grzegorz Kraminiński",
+       "birth_date": "1950-08-11"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 14168,
+    "output_tokens": 321,
+    "cost_usd": 0.002124,
+    "latency_s": 3.22,
+    "api_s": 2.176
+   }
+  },
+  {
+   "key": "C045/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S09133",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14266,
+    "output_tokens": 413,
+    "cost_usd": 0.002189,
+    "latency_s": 4.394,
+    "api_s": 2.864
+   }
+  },
+  {
+   "key": "C045/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Panie Grzegorzu, wizyta jest zapisana: czwartek, 17 grudnia, o 8:00, EKG na Psim Polu, u doktora Wojciecha Sowinika, ul. Sosnowej Polany 8. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14498,
+    "output_tokens": 752,
+    "cost_usd": 0.002405,
+    "latency_s": 5.093,
+    "api_s": 3.99
+   }
+  },
+  {
+   "key": "C045/caller/5",
+   "raw": {
+    "say": "Nie, to już wszystko. Bardzo dziękuję za pomoc, miłego dnia i do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9689,
+    "output_tokens": 114,
+    "cost_usd": 0.035793,
+    "latency_s": 2.155,
+    "api_s": 1.136
+   }
+  }
+ ]
+}

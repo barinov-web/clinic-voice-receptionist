@@ -1,0 +1,327 @@
+{
+ "id": "C042",
+ "run": "test-ivr",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym zapisać się na wizytę."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1950-09-22"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Do internisty."
+  },
+  {
+   "type": "agent",
+   "text": "Wrocław czy Kraków?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Kraków, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "W przyszły poniedziałek po czternastej."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "time_from": "14:00"
+   },
+   "result": {
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 14:15, lekarz: lek. Damian Dobrzelak, placówka Kraków Nowa Huta. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, ten termin mi nie pasuje. Dalej, poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 16:30, lekarz: lek. Damian Dobrzelak, placówka Kraków Nowa Huta. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, ten też nie. Dalej, poproszę."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Łączę z rejestracją. Proszę czekać na połączenie.",
+   "lang": "pl",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "IVR: no accepted slot for internist"
+ },
+ "emergency": null,
+ "verified": [
+  "P0642"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (other): IVR: no accepted slot for internist"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym zapisać się na wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę powiedzieć, do jakiego lekarza lub na jakie badanie, na przykład: internista, kardiolog, USG."
+  },
+  {
+   "who": "caller",
+   "text": "Do internisty."
+  },
+  {
+   "who": "agent",
+   "text": "Wrocław czy Kraków?"
+  },
+  {
+   "who": "caller",
+   "text": "Kraków, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "W przyszły poniedziałek po czternastej."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 14:15, lekarz: lek. Damian Dobrzelak, placówka Kraków Nowa Huta. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Nie, ten termin mi nie pasuje. Dalej, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 16:30, lekarz: lek. Damian Dobrzelak, placówka Kraków Nowa Huta. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Nie, ten też nie. Dalej, poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Łączę z rejestracją. Proszę czekać na połączenie."
+  }
+ ],
+ "est_seconds": 78.8,
+ "wall_s": 18.6,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.20522,
+   "input_tokens": 63522,
+   "output_tokens": 1032
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C042/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym zapisać się na wizytę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8841,
+    "output_tokens": 99,
+    "cost_usd": 0.001878,
+    "latency_s": 2.112,
+    "api_s": 1.023
+   }
+  },
+  {
+   "key": "C042/caller/1",
+   "raw": {
+    "say": "Dwudziesty drugi września tysiąc dziewięćset pięćdziesiąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8914,
+    "output_tokens": 106,
+    "cost_usd": 0.032597,
+    "latency_s": 2.187,
+    "api_s": 1.18
+   }
+  },
+  {
+   "key": "C042/caller/2",
+   "raw": {
+    "say": "Do internisty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9009,
+    "output_tokens": 80,
+    "cost_usd": 0.032718,
+    "latency_s": 2.189,
+    "api_s": 1.189
+   }
+  },
+  {
+   "key": "C042/caller/3",
+   "raw": {
+    "say": "Kraków, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9043,
+    "output_tokens": 84,
+    "cost_usd": 0.032893,
+    "latency_s": 2.12,
+    "api_s": 1.036
+   }
+  },
+  {
+   "key": "C042/caller/4",
+   "raw": {
+    "say": "W przyszły poniedziałek po czternastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9120,
+    "output_tokens": 91,
+    "cost_usd": 0.033272,
+    "latency_s": 2.646,
+    "api_s": 1.511
+   }
+  },
+  {
+   "key": "C042/caller/5",
+   "raw": {
+    "say": "Nie, ten termin mi nie pasuje. Dalej, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9235,
+    "output_tokens": 272,
+    "cost_usd": 0.035541,
+    "latency_s": 3.236,
+    "api_s": 2.194
+   }
+  },
+  {
+   "key": "C042/caller/6",
+   "raw": {
+    "say": "Nie, ten też nie. Dalej, poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9360,
+    "output_tokens": 300,
+    "cost_usd": 0.036321,
+    "latency_s": 4.068,
+    "api_s": 2.897
+   }
+  }
+ ]
+}

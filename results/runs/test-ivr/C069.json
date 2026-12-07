@@ -1,0 +1,103 @@
+{
+ "id": "C069",
+ "run": "test-ivr",
+ "story": "reschedule",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chcę przenieść wizytę."
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Zmiana terminu jest możliwa przez konsultanta. Łączę z rejestracją. Proszę czekać na połączenie.",
+   "lang": "pl",
+   "kind": "reply"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "IVR: caller wants to move a visit"
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (caller_asked): IVR: caller wants to move a visit"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chcę przenieść wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Zmiana terminu jest możliwa przez konsultanta. Łączę z rejestracją. Proszę czekać na połączenie."
+  }
+ ],
+ "est_seconds": 24.8,
+ "wall_s": 2.2,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.001839,
+   "input_tokens": 8850,
+   "output_tokens": 95
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C069/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chcę przenieść wizytę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8850,
+    "output_tokens": 95,
+    "cost_usd": 0.001839,
+    "latency_s": 2.167,
+    "api_s": 1.173
+   }
+  }
+ ]
+}

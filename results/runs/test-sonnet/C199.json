@@ -1,0 +1,179 @@
+{
+ "id": "C199",
+ "run": "test-sonnet",
+ "story": "clinic_info",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, gdzie dokładnie jest wasza przychodnia w Podgórzu w Krakowie i czy jest otwarta w soboty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-PG"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-PG",
+    "entry": {
+     "en": "Jasnolas Kraków Podgórze: ul. Lipowych Sadów 19, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Kraków",
+     "district": "Podgórze"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Przychodnia w Podgórzu jest przy ul. Lipowych Sadów 19 w Krakowie. Czynna od poniedziałku do piątku, 8:00–19:00, w soboty zamknięta. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dziękuję bardzo, to wszystko, czego potrzebowałem. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, gdzie dokładnie jest wasza przychodnia w Podgórzu w Krakowie i czy jest otwarta w soboty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Przychodnia w Podgórzu jest przy ul. Lipowych Sadów 19 w Krakowie. Czynna od poniedziałku do piątku, 8:00–19:00, w soboty zamknięta. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziękuję bardzo, to wszystko, czego potrzebowałem. Do widzenia."
+  }
+ ],
+ "est_seconds": 36.0,
+ "wall_s": 20.9,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.082917,
+   "input_tokens": 24984,
+   "output_tokens": 339
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.03521,
+   "input_tokens": 17591,
+   "output_tokens": 247
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C199/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, gdzie dokładnie jest wasza przychodnia w Podgórzu w Krakowie i czy jest otwarta w soboty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 139,
+    "cost_usd": 0.002263,
+    "latency_s": 3.687,
+    "api_s": 2.221
+   }
+  },
+  {
+   "key": "C199/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "KRK-PG"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12389,
+    "output_tokens": 147,
+    "cost_usd": 0.04851,
+    "latency_s": 8.309,
+    "api_s": 3.059
+   }
+  },
+  {
+   "key": "C199/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przychodnia w Podgórzu jest przy ul. Lipowych Sadów 19 w Krakowie. Czynna od poniedziałku do piątku, 8:00–19:00, w soboty zamknięta. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 12595,
+    "output_tokens": 192,
+    "cost_usd": 0.034407,
+    "latency_s": 3.074,
+    "api_s": 1.526
+   }
+  },
+  {
+   "key": "C199/caller/1",
+   "raw": {
+    "say": "Dziękuję bardzo, to wszystko, czego potrzebowałem. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8896,
+    "output_tokens": 108,
+    "cost_usd": 0.032947,
+    "latency_s": 5.767,
+    "api_s": 1.489
+   }
+  }
+ ]
+}

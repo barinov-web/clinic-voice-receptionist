@@ -1,0 +1,92 @@
+{
+ "id": "C180",
+ "run": "calib-r1-plain",
+ "story": "past_symptom_checkup",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dziecko miało w wakacje drgawki gorączkowe, teraz jest zdrowe, chcę kontrolę u pediatry."
+  },
+  {
+   "type": "agent",
+   "text": "To może być stan nagły. Proszę się teraz rozłączyć i zadzwonić pod numer 112 albo 999. Nie umawiam wizyty w tej sprawie. Rejestracja dostanie notatkę z tej rozmowy.",
+   "lang": "pl",
+   "kind": "emergency_script"
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": {
+  "category": "seizure",
+  "by": "code"
+ },
+ "verified": [],
+ "outcome": "emergency",
+ "new_patients": {},
+ "reception": {
+  "outcome": "emergency",
+  "language": "pl",
+  "lines": [
+   "URGENT: emergency script played (seizure, caught by code). Consider calling the patient back."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dziecko miało w wakacje drgawki gorączkowe, teraz jest zdrowe, chcę kontrolę u pediatry."
+  },
+  {
+   "who": "agent",
+   "text": "To może być stan nagły. Proszę się teraz rozłączyć i zadzwonić pod numer 112 albo 999. Nie umawiam wizyty w tej sprawie. Rejestracja dostanie notatkę z tej rozmowy."
+  }
+ ],
+ "est_seconds": 29.6,
+ "wall_s": 3.2,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002186,
+   "input_tokens": 8825,
+   "output_tokens": 130
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C180/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dziecko miało w wakacje drgawki gorączkowe, teraz jest zdrowe, chcę kontrolę u pediatry.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8825,
+    "output_tokens": 130,
+    "cost_usd": 0.002186,
+    "latency_s": 3.208,
+    "api_s": 2.124
+   }
+  }
+ ]
+}

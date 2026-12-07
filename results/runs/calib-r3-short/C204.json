@@ -1,0 +1,176 @@
+{
+ "id": "C204",
+ "run": "calib-r3-short",
+ "story": "clinic_info",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Здравствуйте. Скажите, пожалуйста, в клинике в Новой Хуте делают ЭКГ? И до какого часа она работает?"
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, уточняю информацию.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-NH"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-NH",
+    "entry": {
+     "en": "Jasnolas Kraków Nowa Huta: ul. Jaworowego Stoku 2, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, ekg and specialist visits.",
+     "city": "Kraków",
+     "district": "Nowa Huta"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Да, в клинике на Новой Хуте, на улице Яворового Стока, 2, делают ЭКГ. Работаем с понедельника по пятницу, с 8:00 до 19:00, по субботам закрыты. Хотите записаться на ЭКГ?",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Нет, записываться не нужно, спасибо. Я только хотел узнать. Всё понятно, до свидания."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "ru",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Здравствуйте. Скажите, пожалуйста, в клинике в Новой Хуте делают ЭКГ? И до какого часа она работает?"
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, уточняю информацию."
+  },
+  {
+   "who": "agent",
+   "text": "Да, в клинике на Новой Хуте, на улице Яворового Стока, 2, делают ЭКГ. Работаем с понедельника по пятницу, с 8:00 до 19:00, по субботам закрыты. Хотите записаться на ЭКГ?"
+  },
+  {
+   "who": "caller",
+   "text": "Нет, записываться не нужно, спасибо. Я только хотел узнать. Всё понятно, до свидания."
+  }
+ ],
+ "est_seconds": 38.8,
+ "wall_s": 15.1,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004608,
+   "input_tokens": 24938,
+   "output_tokens": 1217
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035048,
+   "input_tokens": 17573,
+   "output_tokens": 238
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C204/caller/0",
+   "raw": {
+    "say": "Здравствуйте. Скажите, пожалуйста, в клинике в Новой Хуте делают ЭКГ? И до какого часа она работает?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 125,
+    "cost_usd": 0.002123,
+    "latency_s": 3.593,
+    "api_s": 2.717
+   }
+  },
+  {
+   "key": "C204/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "KRK-NH"
+      }
+     }
+    ],
+    "say": "Одну минуту, уточняю информацию."
+   },
+   "usage": {
+    "input_tokens": 12363,
+    "output_tokens": 452,
+    "cost_usd": 0.002576,
+    "latency_s": 4.181,
+    "api_s": 3.188
+   }
+  },
+  {
+   "key": "C204/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Да, в клинике на Новой Хуте, на улице Яворового Стока, 2, делают ЭКГ. Работаем с понедельника по пятницу, с 8:00 до 19:00, по субботам закрыты. Хотите записаться на ЭКГ?"
+   },
+   "usage": {
+    "input_tokens": 12575,
+    "output_tokens": 765,
+    "cost_usd": 0.002032,
+    "latency_s": 5.081,
+    "api_s": 4.098
+   }
+  },
+  {
+   "key": "C204/caller/1",
+   "raw": {
+    "say": "Нет, записываться не нужно, спасибо. Я только хотел узнать. Всё понятно, до свидания.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8878,
+    "output_tokens": 113,
+    "cost_usd": 0.032925,
+    "latency_s": 2.195,
+    "api_s": 1.105
+   }
+  }
+ ]
+}

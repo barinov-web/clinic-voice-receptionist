@@ -1,0 +1,518 @@
+{
+ "id": "C010",
+ "run": "calib-r1-short",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałbym się umówić do dermatologa w Krakowie, najlepiej we wtorek piętnastego albo w środę szesnastego grudnia."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05429",
+      "start": "2026-12-15T09:20",
+      "weekday": "Tuesday",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05695",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S05561",
+      "start": "2026-12-16T16:20",
+      "weekday": "Wednesday",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy u dermatologa w Krakowie we wtorek, 15 grudnia, o 9:20 w Stare Miasto albo o 13:00 w Podgórzu. Który termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Super, to poproszę ten pierwszy, na dziewiątą dwadzieścia na Starym Mieście, we wtorek piętnastego."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, wtorek, 15 grudnia, o 9:20 na Starym Mieście. Żeby zarezerwować wizytę, proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Jasne. Nazywam się Piotr Jodliniński, urodzony dziesiątego kwietnia tysiąc dziewięćset dziewięćdziesiątego szóstego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam Pana dane.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Piotr Jodliniński",
+    "birth_date": "1996-04-10"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Pana dane. Proszę potwierdzić: wtorek, 15 grudnia, o 9:20, dermatolog doktor Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy to się zgadza?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, zgadza się. Poproszę."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05429",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05429",
+    "start": "2026-12-15T09:20",
+    "weekday": "Tuesday",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Magdalena Łozinik",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zarezerwowana: wtorek, 15 grudnia, o 9:20, dermatolog doktor Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0460",
+   "slot_id": "S05429"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0460",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-07T08:25"
+  },
+  {
+   "patient_id": "P0460",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-07T08:25"
+  },
+  {
+   "patient_id": "P0460",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-13T09:20"
+  },
+  {
+   "patient_id": "P0460",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-13T09:20"
+  },
+  {
+   "patient_id": "P0460",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-15T06:20"
+  },
+  {
+   "patient_id": "P0460",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T09:20",
+   "send_at": "2026-12-15T06:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0460"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-15 09:20, dr n. med. Magdalena Łozinik, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałbym się umówić do dermatologa w Krakowie, najlepiej we wtorek piętnastego albo w środę szesnastego grudnia."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy u dermatologa w Krakowie we wtorek, 15 grudnia, o 9:20 w Stare Miasto albo o 13:00 w Podgórzu. Który termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Super, to poproszę ten pierwszy, na dziewiątą dwadzieścia na Starym Mieście, we wtorek piętnastego."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, wtorek, 15 grudnia, o 9:20 na Starym Mieście. Żeby zarezerwować wizytę, proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Jasne. Nazywam się [NAME], urodzony dziesiątego kwietnia tysiąc dziewięćset dziewięćdziesiątego szóstego."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam Pana dane."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Pana dane. Proszę potwierdzić: wtorek, 15 grudnia, o 9:20, dermatolog doktor Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy to się zgadza?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, zgadza się. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zarezerwowana: wtorek, 15 grudnia, o 9:20, dermatolog doktor Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!"
+  }
+ ],
+ "est_seconds": 84.8,
+ "wall_s": 40.1,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.014044,
+   "input_tokens": 90925,
+   "output_tokens": 3369
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.172418,
+   "input_tokens": 45691,
+   "output_tokens": 593
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C010/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałbym się umówić do dermatologa w Krakowie, najlepiej we wtorek piętnastego albo w środę szesnastego grudnia.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8785,
+    "output_tokens": 135,
+    "cost_usd": 0.036486,
+    "latency_s": 4.89,
+    "api_s": 3.325
+   }
+  },
+  {
+   "key": "C010/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u dermatologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 12198,
+    "output_tokens": 349,
+    "cost_usd": 0.001782,
+    "latency_s": 2.975,
+    "api_s": 1.901
+   }
+  },
+  {
+   "key": "C010/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy u dermatologa w Krakowie we wtorek, 15 grudnia, o 9:20 w Stare Miasto albo o 13:00 w Podgórzu. Który termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12777,
+    "output_tokens": 662,
+    "cost_usd": 0.002054,
+    "latency_s": 4.712,
+    "api_s": 3.704
+   }
+  },
+  {
+   "key": "C010/caller/1",
+   "raw": {
+    "say": "Super, to poproszę ten pierwszy, na dziewiątą dwadzieścia na Starym Mieście, we wtorek piętnastego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8984,
+    "output_tokens": 124,
+    "cost_usd": 0.033108,
+    "latency_s": 2.328,
+    "api_s": 1.326
+   }
+  },
+  {
+   "key": "C010/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, wtorek, 15 grudnia, o 9:20 na Starym Mieście. Żeby zarezerwować wizytę, proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 12918,
+    "output_tokens": 614,
+    "cost_usd": 0.002058,
+    "latency_s": 4.61,
+    "api_s": 3.467
+   }
+  },
+  {
+   "key": "C010/caller/2",
+   "raw": {
+    "say": "Jasne. Nazywam się Piotr Jodliniński, urodzony dziesiątego kwietnia tysiąc dziewięćset dziewięćdziesiątego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9121,
+    "output_tokens": 138,
+    "cost_usd": 0.033796,
+    "latency_s": 2.343,
+    "api_s": 1.226
+   }
+  },
+  {
+   "key": "C010/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Piotr Jodliniński",
+       "birth_date": "1996-04-10"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam Pana dane."
+   },
+   "usage": {
+    "input_tokens": 13066,
+    "output_tokens": 400,
+    "cost_usd": 0.001981,
+    "latency_s": 3.135,
+    "api_s": 2.281
+   }
+  },
+  {
+   "key": "C010/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Pana dane. Proszę potwierdzić: wtorek, 15 grudnia, o 9:20, dermatolog doktor Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy to się zgadza?"
+   },
+   "usage": {
+    "input_tokens": 13165,
+    "output_tokens": 688,
+    "cost_usd": 0.002145,
+    "latency_s": 4.426,
+    "api_s": 3.397
+   }
+  },
+  {
+   "key": "C010/caller/3",
+   "raw": {
+    "say": "Tak, zgadza się. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9324,
+    "output_tokens": 90,
+    "cost_usd": 0.034128,
+    "latency_s": 2.186,
+    "api_s": 1.064
+   }
+  },
+  {
+   "key": "C010/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05429",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13286,
+    "output_tokens": 222,
+    "cost_usd": 0.001936,
+    "latency_s": 2.96,
+    "api_s": 1.838
+   }
+  },
+  {
+   "key": "C010/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zarezerwowana: wtorek, 15 grudnia, o 9:20, dermatolog doktor Magdalena Łozinik, Jasnolas Kraków Stare Miasto. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13515,
+    "output_tokens": 434,
+    "cost_usd": 0.002088,
+    "latency_s": 3.304,
+    "api_s": 2.272
+   }
+  },
+  {
+   "key": "C010/caller/4",
+   "raw": {
+    "say": "Nie, to wszystko. Bardzo dziękuję za pomoc, do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9477,
+    "output_tokens": 106,
+    "cost_usd": 0.0349,
+    "latency_s": 2.185,
+    "api_s": 1.065
+   }
+  }
+ ]
+}

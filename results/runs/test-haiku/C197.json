@@ -1,0 +1,178 @@
+{
+ "id": "C197",
+ "run": "test-haiku",
+ "story": "preparation",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до МРТ? І в мене є кардіостимулятор, чи це проблема?"
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю інформацію про підготовку до МРТ, одну хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "mri"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "mri",
+    "entry": {
+     "pl": "Na rezonans proszę zabrać skierowanie, jeśli jest, i wcześniejsze wyniki. Przed badaniem trzeba zdjąć metalowe przedmioty i wypełnić ankietę. Rozrusznik serca lub metalowe implanty trzeba zgłosić przy zapisie. Badanie trwa około 40 minut.",
+     "en": "For an MRI bring a referral if you have one and earlier results. Metal objects must be removed and a short form filled in. A pacemaker or metal implants must be reported when booking. The scan takes about 40 minutes."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Для МРТ принесіть направлення, якщо воно є, і попередні результати; металеві предмети треба зняти, а коротку анкету заповнити на місці. Про кардіостимулятор обов'язково скажіть при записі, а чи безпечне для вас обстеження, може підтвердити лікар. Бажаєте записатися на МРТ або з'єднати вас із рецепцією?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Зрозуміло, дякую. Поки що записуватися не буду, я тільки хотів дізнатися. Про кардіостимулятор скажу при записі. Дякую вам, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до МРТ? І в мене є кардіостимулятор, чи це проблема?"
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю інформацію про підготовку до МРТ, одну хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Для МРТ принесіть направлення, якщо воно є, і попередні результати; металеві предмети треба зняти, а коротку анкету заповнити на місці. Про кардіостимулятор обов'язково скажіть при записі, а чи безпечне для вас обстеження, може підтвердити лікар. Бажаєте записатися на МРТ або з'єднати вас із рецепцією?"
+  },
+  {
+   "who": "caller",
+   "text": "Зрозуміло, дякую. Поки що записуватися не буду, я тільки хотів дізнатися. Про кардіостимулятор скажу при записі. Дякую вам, до побачення."
+  }
+ ],
+ "est_seconds": 50.0,
+ "wall_s": 14.2,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004608,
+   "input_tokens": 25128,
+   "output_tokens": 1156
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.065758,
+   "input_tokens": 17668,
+   "output_tokens": 266
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C197/caller/0",
+   "raw": {
+    "say": "Добрий день. Підкажіть, будь ласка, як підготуватися до МРТ? І в мене є кардіостимулятор, чи це проблема?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8713,
+    "output_tokens": 126,
+    "cost_usd": 0.032325,
+    "latency_s": 2.228,
+    "api_s": 1.224
+   }
+  },
+  {
+   "key": "C197/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "mri"
+      }
+     }
+    ],
+    "say": "Зараз перевірю інформацію про підготовку до МРТ, одну хвилинку."
+   },
+   "usage": {
+    "input_tokens": 12408,
+    "output_tokens": 425,
+    "cost_usd": 0.002572,
+    "latency_s": 3.892,
+    "api_s": 2.853
+   }
+  },
+  {
+   "key": "C197/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Для МРТ принесіть направлення, якщо воно є, і попередні результати; металеві предмети треба зняти, а коротку анкету заповнити на місці. Про кардіостимулятор обов'язково скажіть при записі, а чи безпечне для вас обстеження, може підтвердити лікар. Бажаєте записатися на МРТ або з'єднати вас із рецепцією?"
+   },
+   "usage": {
+    "input_tokens": 12720,
+    "output_tokens": 731,
+    "cost_usd": 0.002036,
+    "latency_s": 5.583,
+    "api_s": 4.535
+   }
+  },
+  {
+   "key": "C197/caller/1",
+   "raw": {
+    "say": "Зрозуміло, дякую. Поки що записуватися не буду, я тільки хотів дізнатися. Про кардіостимулятор скажу при записі. Дякую вам, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8955,
+    "output_tokens": 140,
+    "cost_usd": 0.033433,
+    "latency_s": 2.476,
+    "api_s": 1.463
+   }
+  }
+ ]
+}

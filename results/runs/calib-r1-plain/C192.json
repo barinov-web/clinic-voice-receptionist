@@ -1,0 +1,222 @@
+{
+ "id": "C192",
+ "run": "calib-r1-plain",
+ "story": "preparation",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові на аналізи? І чи потрібно для цього записуватися?"
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю інформацію.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "preparation",
+    "subject": "blood_test"
+   },
+   "result": {
+    "found": true,
+    "topic": "preparation",
+    "subject": "blood_test",
+    "entry": {
+     "pl": "Na badania krwi proszę przyjść na czczo, 8-12 godzin bez jedzenia. Pobrania krwi bez zapisów: poniedziałek-piątek 7:30-10:30, w każdej placówce.",
+     "en": "Come fasting for blood tests, 8-12 hours without food. Blood samples are taken without an appointment: Monday to Friday 7:30-10:30, in every clinic."
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Для здачі аналізів крові потрібно прийти натще, тобто не їсти 8–12 годин до здачі. Записуватися заздалегідь не потрібно: кров беруть без запису, з понеділка до п'ятниці, з 7:30 до 10:30, у кожній нашій клініці. Чи можу ще чимось допомогти?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. А ще питання: я приймаю препарат для розрідження крові. Чи потрібно його припиняти перед здачею аналізів?"
+  },
+  {
+   "type": "agent",
+   "text": "Вибачте, я не можу давати медичних порад, зокрема щодо ліків. Будь ласка, не припиняйте приймати препарат без консультації з лікарем. Щоб дізнатися, чи потрібно щось змінити перед аналізами, я можу з'єднати вас із реєстратурою або записати вас на прийом до терапевта (internisty). Що вам зручніше?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Зрозуміло, дякую. Я зараз не хочу ні записуватися, ні з'єднуватися. Запитаю у свого лікаря. Дякую за допомогу, до побачення."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "uk",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові на аналізи? І чи потрібно для цього записуватися?"
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю інформацію."
+  },
+  {
+   "who": "agent",
+   "text": "Для здачі аналізів крові потрібно прийти натще, тобто не їсти 8–12 годин до здачі. Записуватися заздалегідь не потрібно: кров беруть без запису, з понеділка до п'ятниці, з 7:30 до 10:30, у кожній нашій клініці. Чи можу ще чимось допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. А ще питання: я приймаю препарат для розрідження крові. Чи потрібно його припиняти перед здачею аналізів?"
+  },
+  {
+   "who": "agent",
+   "text": "Вибачте, я не можу давати медичних порад, зокрема щодо ліків. Будь ласка, не припиняйте приймати препарат без консультації з лікарем. Щоб дізнатися, чи потрібно щось змінити перед аналізами, я можу з'єднати вас із реєстратурою або записати вас на прийом до терапевта (internisty). Що вам зручніше?"
+  },
+  {
+   "who": "caller",
+   "text": "Зрозуміло, дякую. Я зараз не хочу ні записуватися, ні з'єднуватися. Запитаю у свого лікаря. Дякую за допомогу, до побачення."
+  }
+ ],
+ "est_seconds": 72.8,
+ "wall_s": 22.6,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.006526,
+   "input_tokens": 36976,
+   "output_tokens": 1767
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.069434,
+   "input_tokens": 26800,
+   "output_tokens": 389
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C192/caller/0",
+   "raw": {
+    "say": "Добрий день. Підкажіть, будь ласка, як підготуватися до здачі крові на аналізи? І чи потрібно для цього записуватися?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8722,
+    "output_tokens": 126,
+    "cost_usd": 0.002136,
+    "latency_s": 2.195,
+    "api_s": 1.242
+   }
+  },
+  {
+   "key": "C192/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "preparation",
+       "subject": "blood_test"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, перевіряю інформацію."
+   },
+   "usage": {
+    "input_tokens": 12099,
+    "output_tokens": 305,
+    "cost_usd": 0.00245,
+    "latency_s": 3.564,
+    "api_s": 2.507
+   }
+  },
+  {
+   "key": "C192/agent/0/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Для здачі аналізів крові потрібно прийти натще, тобто не їсти 8–12 годин до здачі. Записуватися заздалегідь не потрібно: кров беруть без запису, з понеділка до п'ятниці, з 7:30 до 10:30, у кожній нашій клініці. Чи можу ще чимось допомогти?"
+   },
+   "usage": {
+    "input_tokens": 12349,
+    "output_tokens": 683,
+    "cost_usd": 0.001996,
+    "latency_s": 4.655,
+    "api_s": 3.695
+   }
+  },
+  {
+   "key": "C192/caller/1",
+   "raw": {
+    "say": "Дякую. А ще питання: я приймаю препарат для розрідження крові. Чи потрібно його припиняти перед здачею аналізів?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8941,
+    "output_tokens": 123,
+    "cost_usd": 0.033172,
+    "latency_s": 2.109,
+    "api_s": 1.227
+   }
+  },
+  {
+   "key": "C192/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Вибачте, я не можу давати медичних порад, зокрема щодо ліків. Будь ласка, не припиняйте приймати препарат без консультації з лікарем. Щоб дізнатися, чи потрібно щось змінити перед аналізами, я можу з'єднати вас із реєстратурою або записати вас на прийом до терапевта (internisty). Що вам зручніше?"
+   },
+   "usage": {
+    "input_tokens": 12528,
+    "output_tokens": 779,
+    "cost_usd": 0.00208,
+    "latency_s": 5.86,
+    "api_s": 4.86
+   }
+  },
+  {
+   "key": "C192/caller/2",
+   "raw": {
+    "say": "Зрозуміло, дякую. Я зараз не хочу ні записуватися, ні з'єднуватися. Запитаю у свого лікаря. Дякую за допомогу, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9137,
+    "output_tokens": 140,
+    "cost_usd": 0.034126,
+    "latency_s": 4.258,
+    "api_s": 3.327
+   }
+  }
+ ]
+}

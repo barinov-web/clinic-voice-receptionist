@@ -1,0 +1,423 @@
+{
+ "id": "C006",
+ "run": "calib-r1-plain",
+ "story": "booking_simple",
+ "lang": "ru",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Хотела бы записаться к эндокринологу в Кракове, на четверг, десятое декабря. Время любое."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю свободные места.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "endocrinologist",
+    "city": "Kraków",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-10"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07280",
+      "start": "2026-12-10T13:20",
+      "weekday": "Thursday",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S07287",
+      "start": "2026-12-10T15:40",
+      "weekday": "Thursday",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "В четверг, 10 декабря, в Кракове есть два свободных времени у эндокринолога, врача Марии Гостылевич. Клиника: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Первое время: в 13:20. Второе: в 15:40. Какое время Вам подходит? Чтобы записать, назовите, пожалуйста, полное имя и дату рождения пациента.",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Хорошо, подойдёт первое время, тринадцать двадцать. Меня зовут Switłana Myroszynec, дата рождения семнадцатое июня тысяча девятьсот семьдесят второго."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, проверяю данные пациента.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Switłana Myroszynec",
+    "birth_date": "1972-06-17"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Спасибо, пациентка найдена. Проверьте, пожалуйста, запись: четверг, 10 декабря, в 13:20. Эндокринолог, врач Мария Гостылевич. Клиника Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Записать Вас на это время? Пожалуйста, ответьте «да».",
+   "lang": "ru",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Да, пожалуйста, записывайте."
+  },
+  {
+   "type": "agent",
+   "text": "Одну минуту, записываю Вас.",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07280",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07280",
+    "start": "2026-12-10T13:20",
+    "weekday": "Thursday",
+    "specialty": "endocrinologist",
+    "doctor": "lek. Maria Gostylewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово. Вы записаны к эндокринологу, врачу Марии Гостылевич, в четверг, 10 декабря, в 13:20. Клиника: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. Хорошего дня, до свидания!",
+   "lang": "ru",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "end_call",
+   "args": {},
+   "result": {
+    "ended": true
+   }
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0404",
+   "slot_id": "S07280"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0404",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T13:20",
+   "send_at": "2026-12-07T08:59"
+  },
+  {
+   "patient_id": "P0404",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-10T13:20",
+   "send_at": "2026-12-08T13:20"
+  },
+  {
+   "patient_id": "P0404",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-10T13:20",
+   "send_at": "2026-12-10T10:20"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0404"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "ru",
+  "lines": [
+   "Booked endocrinologist 2026-12-10 13:20, lek. Maria Gostylewicz, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Хотела бы записаться к эндокринологу в Кракове, на четверг, десятое декабря. Время любое."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю свободные места."
+  },
+  {
+   "who": "agent",
+   "text": "В четверг, 10 декабря, в Кракове есть два свободных времени у эндокринолога, врача Марии Гостылевич. Клиника: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Первое время: в 13:20. Второе: в 15:40. Какое время Вам подходит? Чтобы записать, назовите, пожалуйста, полное имя и дату рождения пациента."
+  },
+  {
+   "who": "caller",
+   "text": "Хорошо, подойдёт первое время, тринадцать двадцать. Меня зовут [NAME], дата рождения семнадцатое июня тысяча девятьсот семьдесят второго."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, проверяю данные пациента."
+  },
+  {
+   "who": "agent",
+   "text": "Спасибо, пациентка найдена. Проверьте, пожалуйста, запись: четверг, 10 декабря, в 13:20. Эндокринолог, врач Мария Гостылевич. Клиника Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Записать Вас на это время? Пожалуйста, ответьте «да»."
+  },
+  {
+   "who": "caller",
+   "text": "Да, пожалуйста, записывайте."
+  },
+  {
+   "who": "agent",
+   "text": "Одну минуту, записываю Вас."
+  },
+  {
+   "who": "agent",
+   "text": "Готово. Вы записаны к эндокринологу, врачу Марии Гостылевич, в четверг, 10 декабря, в 13:20. Клиника: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. Хорошего дня, до свидания!"
+  }
+ ],
+ "est_seconds": 80.0,
+ "wall_s": 32.3,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.012415,
+   "input_tokens": 76524,
+   "output_tokens": 2665
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.069518,
+   "input_tokens": 27091,
+   "output_tokens": 356
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C006/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Хотела бы записаться к эндокринологу в Кракове, на четверг, десятое декабря. Время любое.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8786,
+    "output_tokens": 121,
+    "cost_usd": 0.002092,
+    "latency_s": 4.443,
+    "api_s": 3.138
+   }
+  },
+  {
+   "key": "C006/agent/0/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "endocrinologist",
+       "city": "Kraków",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-10"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю свободные места."
+   },
+   "usage": {
+    "input_tokens": 12120,
+    "output_tokens": 345,
+    "cost_usd": 0.002474,
+    "latency_s": 3.252,
+    "api_s": 2.284
+   }
+  },
+  {
+   "key": "C006/agent/0/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "В четверг, 10 декабря, в Кракове есть два свободных времени у эндокринолога, врача Марии Гостылевич. Клиника: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Первое время: в 13:20. Второе: в 15:40. Какое время Вам подходит? Чтобы записать, назовите, пожалуйста, полное имя и дату рождения пациента."
+   },
+   "usage": {
+    "input_tokens": 12525,
+    "output_tokens": 532,
+    "cost_usd": 0.001951,
+    "latency_s": 4.152,
+    "api_s": 2.99
+   }
+  },
+  {
+   "key": "C006/caller/1",
+   "raw": {
+    "say": "Хорошо, подойдёт первое время, тринадцать двадцать. Меня зовут Switłana Myroszynec, дата рождения семнадцатое июня тысяча девятьсот семьдесят второго.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9028,
+    "output_tokens": 146,
+    "cost_usd": 0.0335,
+    "latency_s": 2.406,
+    "api_s": 1.453
+   }
+  },
+  {
+   "key": "C006/agent/1/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Switłana Myroszynec",
+       "birth_date": "1972-06-17"
+      }
+     }
+    ],
+    "say": "Одну минуту, проверяю данные пациента."
+   },
+   "usage": {
+    "input_tokens": 12762,
+    "output_tokens": 335,
+    "cost_usd": 0.0019,
+    "latency_s": 3.109,
+    "api_s": 2.133
+   }
+  },
+  {
+   "key": "C006/agent/1/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [],
+    "say": "Спасибо, пациентка найдена. Проверьте, пожалуйста, запись: четверг, 10 декабря, в 13:20. Эндокринолог, врач Мария Гостылевич. Клиника Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Записать Вас на это время? Пожалуйста, ответьте «да»."
+   },
+   "usage": {
+    "input_tokens": 12858,
+    "output_tokens": 663,
+    "cost_usd": 0.002083,
+    "latency_s": 4.588,
+    "api_s": 3.51
+   }
+  },
+  {
+   "key": "C006/caller/2",
+   "raw": {
+    "say": "Да, пожалуйста, записывайте.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9277,
+    "output_tokens": 89,
+    "cost_usd": 0.033926,
+    "latency_s": 2.332,
+    "api_s": 1.215
+   }
+  },
+  {
+   "key": "C006/agent/2/0",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07280",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну минуту, записываю Вас."
+   },
+   "usage": {
+    "input_tokens": 13019,
+    "output_tokens": 256,
+    "cost_usd": 0.001912,
+    "latency_s": 2.925,
+    "api_s": 1.825
+   }
+  },
+  {
+   "key": "C006/agent/2/1",
+   "raw": {
+    "language": "ru",
+    "tool_calls": [
+     {
+      "name": "end_call",
+      "args": {}
+     }
+    ],
+    "say": "Готово. Вы записаны к эндокринологу, врачу Марии Гостылевич, в четверг, 10 декабря, в 13:20. Клиника: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. Хорошего дня, до свидания!"
+   },
+   "usage": {
+    "input_tokens": 13240,
+    "output_tokens": 534,
+    "cost_usd": 0.002095,
+    "latency_s": 5.066,
+    "api_s": 3.942
+   }
+  }
+ ]
+}

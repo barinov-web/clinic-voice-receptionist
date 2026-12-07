@@ -1,0 +1,179 @@
+{
+ "id": "C199",
+ "run": "test-haiku",
+ "story": "clinic_info",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, gdzie dokładnie znajduje się przychodnia na Podgórzu w Krakowie i czy jest otwarta w soboty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "clinic",
+    "subject": "KRK-PG"
+   },
+   "result": {
+    "found": true,
+    "topic": "clinic",
+    "subject": "KRK-PG",
+    "entry": {
+     "en": "Jasnolas Kraków Podgórze: ul. Lipowych Sadów 19, Kraków. Open Mon-Fri 08:00-19:00, closed on Saturdays. Services on site: lab, usg and specialist visits.",
+     "city": "Kraków",
+     "district": "Podgórze"
+    },
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Jasnolas Kraków Podgórze mieści się na ulicy Lipowych Sadów 19. W soboty placówka jest zamknięta. Czynna jest od poniedziałku do piątku, 8:00–19:00.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, dziękuję bardzo za informację. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "info",
+ "new_patients": {},
+ "reception": {
+  "outcome": "info",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, gdzie dokładnie znajduje się przychodnia na Podgórzu w Krakowie i czy jest otwarta w soboty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Jasnolas Kraków Podgórze mieści się na ulicy Lipowych Sadów 19. W soboty placówka jest zamknięta. Czynna jest od poniedziałku do piątku, 8:00–19:00."
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, dziękuję bardzo za informację. Do widzenia."
+  }
+ ],
+ "est_seconds": 34.0,
+ "wall_s": 13.4,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.004507,
+   "input_tokens": 25026,
+   "output_tokens": 992
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.065256,
+   "input_tokens": 17575,
+   "output_tokens": 239
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C199/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, gdzie dokładnie znajduje się przychodnia na Podgórzu w Krakowie i czy jest otwarta w soboty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8695,
+    "output_tokens": 139,
+    "cost_usd": 0.032453,
+    "latency_s": 3.304,
+    "api_s": 2.258
+   }
+  },
+  {
+   "key": "C199/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "clinic",
+       "subject": "KRK-PG"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12410,
+    "output_tokens": 385,
+    "cost_usd": 0.002552,
+    "latency_s": 3.585,
+    "api_s": 2.602
+   }
+  },
+  {
+   "key": "C199/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Jasnolas Kraków Podgórze mieści się na ulicy Lipowych Sadów 19. W soboty placówka jest zamknięta. Czynna jest od poniedziałku do piątku, 8:00–19:00."
+   },
+   "usage": {
+    "input_tokens": 12616,
+    "output_tokens": 607,
+    "cost_usd": 0.001955,
+    "latency_s": 4.268,
+    "api_s": 3.246
+   }
+  },
+  {
+   "key": "C199/caller/1",
+   "raw": {
+    "say": "Dobrze, dziękuję bardzo za informację. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8880,
+    "output_tokens": 100,
+    "cost_usd": 0.032803,
+    "latency_s": 2.209,
+    "api_s": 1.371
+   }
+  }
+ ]
+}

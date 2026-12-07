@@ -1,0 +1,434 @@
+{
+ "id": "C085",
+ "run": "test-haiku",
+ "story": "cancel",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Hello, I'd like to cancel an appointment, please. It's with an endocrinologist, on Tuesday the fifteenth of December."
+  },
+  {
+   "type": "agent",
+   "text": "I can help with that. First, could you please tell me the patient's full name and date of birth?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Sure. My name is Sarah Pembrose, and I was born on the fourteenth of October, nineteen forty-six."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, one moment please while I check that.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Sarah Pembrose",
+    "birth_date": "1946-10-14"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, I have found your record. Let me check your upcoming visits.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "AX017",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "endocrinologist",
+      "doctor": "lek. Maria Gostylewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A04053",
+      "start": "2026-12-15T17:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 5 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A07720",
+      "start": "2026-12-18T17:10",
+      "weekday": "Friday",
+      "relative_day": "in 8 days",
+      "specialty": "ekg",
+      "doctor": "Renata Jaskrowik",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Sarah. I found your endocrinologist visit on Tuesday, 15 December, at 13:00, with Dr Maria Gostylewicz, at Jasnolas Kraków Stare Miasto. Shall I cancel this visit?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please cancel it."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I am cancelling that visit now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "cancel",
+   "args": {
+    "appointment_id": "AX017",
+    "reason": "Patient requested cancellation by phone"
+   },
+   "result": {
+    "appointment_id": "AX017",
+    "status": "cancelled",
+    "late_cancellation_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your endocrinologist visit on Tuesday, 15 December, at 13:00 has been cancelled. There is no cancellation fee. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you very much, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "cancelled",
+   "appointment_id": "AX017",
+   "patient_id": "P0369",
+   "slot_id": "S07330",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0369",
+   "appointment_id": "AX017",
+   "kind": "cancellation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-10T13:13"
+  },
+  {
+   "patient_id": "P0369",
+   "appointment_id": "AX017",
+   "kind": "cancellation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-10T13:13"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0369"
+ ],
+ "outcome": "cancelled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "cancelled",
+  "language": "en",
+  "lines": [
+   "Cancelled visit AX017."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Hello, I'd like to cancel an appointment, please. It's with an endocrinologist, on Tuesday the fifteenth of December."
+  },
+  {
+   "who": "agent",
+   "text": "I can help with that. First, could you please tell me the patient's full name and date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "Sure. My name is [NAME], and I was born on the fourteenth of October, nineteen forty-six."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, one moment please while I check that."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, I have found your record. Let me check your upcoming visits."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Sarah. I found your endocrinologist visit on Tuesday, 15 December, at 13:00, with Dr Maria Gostylewicz, at Jasnolas Kraków Stare Miasto. Shall I cancel this visit?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please cancel it."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I am cancelling that visit now."
+  },
+  {
+   "who": "agent",
+   "text": "Your endocrinologist visit on Tuesday, 15 December, at 13:00 has been cancelled. There is no cancellation fee. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you very much, goodbye."
+  }
+ ],
+ "est_seconds": 78.8,
+ "wall_s": 34.2,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.012303,
+   "input_tokens": 77094,
+   "output_tokens": 2719
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.131435,
+   "input_tokens": 35760,
+   "output_tokens": 409
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C085/caller/0",
+   "raw": {
+    "say": "Hello, I'd like to cancel an appointment, please. It's with an endocrinologist, on Tuesday the fifteenth of December.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8748,
+    "output_tokens": 119,
+    "cost_usd": 0.032258,
+    "latency_s": 2.116,
+    "api_s": 1.193
+   }
+  },
+  {
+   "key": "C085/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I can help with that. First, could you please tell me the patient's full name and date of birth?"
+   },
+   "usage": {
+    "input_tokens": 12384,
+    "output_tokens": 292,
+    "cost_usd": 0.0025,
+    "latency_s": 3.703,
+    "api_s": 2.743
+   }
+  },
+  {
+   "key": "C085/caller/1",
+   "raw": {
+    "say": "Sure. My name is Sarah Pembrose, and I was born on the fourteenth of October, nineteen forty-six.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8835,
+    "output_tokens": 114,
+    "cost_usd": 0.032557,
+    "latency_s": 2.089,
+    "api_s": 1.034
+   }
+  },
+  {
+   "key": "C085/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Sarah Pembrose",
+       "birth_date": "1946-10-14"
+      }
+     }
+    ],
+    "say": "Thank you, one moment please while I check that."
+   },
+   "usage": {
+    "input_tokens": 12463,
+    "output_tokens": 298,
+    "cost_usd": 0.001771,
+    "latency_s": 3.272,
+    "api_s": 2.011
+   }
+  },
+  {
+   "key": "C085/agent/1/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Thank you, I have found your record. Let me check your upcoming visits."
+   },
+   "usage": {
+    "input_tokens": 12555,
+    "output_tokens": 290,
+    "cost_usd": 0.001785,
+    "latency_s": 3.142,
+    "api_s": 2.09
+   }
+  },
+  {
+   "key": "C085/agent/1/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Sarah. I found your endocrinologist visit on Tuesday, 15 December, at 13:00, with Dr Maria Gostylewicz, at Jasnolas Kraków Stare Miasto. Shall I cancel this visit?"
+   },
+   "usage": {
+    "input_tokens": 13121,
+    "output_tokens": 749,
+    "cost_usd": 0.002128,
+    "latency_s": 4.966,
+    "api_s": 3.836
+   }
+  },
+  {
+   "key": "C085/caller/2",
+   "raw": {
+    "say": "Yes, please cancel it.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9034,
+    "output_tokens": 84,
+    "cost_usd": 0.033052,
+    "latency_s": 2.044,
+    "api_s": 0.995
+   }
+  },
+  {
+   "key": "C085/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "cancel",
+      "args": {
+       "appointment_id": "AX017",
+       "reason": "Patient requested cancellation by phone"
+      }
+     }
+    ],
+    "say": "One moment, I am cancelling that visit now."
+   },
+   "usage": {
+    "input_tokens": 13228,
+    "output_tokens": 539,
+    "cost_usd": 0.002045,
+    "latency_s": 6.055,
+    "api_s": 4.732
+   }
+  },
+  {
+   "key": "C085/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your endocrinologist visit on Tuesday, 15 December, at 13:00 has been cancelled. There is no cancellation fee. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 13343,
+    "output_tokens": 551,
+    "cost_usd": 0.002074,
+    "latency_s": 4.363,
+    "api_s": 3.198
+   }
+  },
+  {
+   "key": "C085/caller/3",
+   "raw": {
+    "say": "No, that's all. Thank you very much, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9143,
+    "output_tokens": 92,
+    "cost_usd": 0.033568,
+    "latency_s": 2.396,
+    "api_s": 1.139
+   }
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+{
+ "id": "C025",
+ "run": "loop-test",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do laryngologa we Wrocławiu.",
+   "said": "Dzień dobry. Chciałabym się umówić do laryngologa, we Wrocławiu."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u laryngologa we Wrocławiu. Na który dzień lub w jakich godzinach mogłaby Pani przyjść?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "W czwartek 17 albo w piątek 18 grudnia. Godzina obojętna.",
+   "said": "W czwartek siedemnastego albo w piątek osiemnastego grudnia. Godzina obojętna."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u laryngologa.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ent",
+    "city": "Wrocław",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-18"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07210",
+      "start": "2026-12-17T09:00",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07215",
+      "start": "2026-12-17T10:40",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S07218",
+      "start": "2026-12-17T11:40",
+      "weekday": "Thursday",
+      "relative_day": "in 7 days",
+      "specialty": "ent",
+      "doctor": "dr n. med. Krystyna Leszmarska",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Mam wolne terminy w czwartek, 17 grudnia, o 9:00 i o 10:40. Wizyta u doktor Krystyny Leszmarskiej w Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Który termin będzie dla Pani dobry?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dziewiąta będzie dobra."
+  },
+  {
+   "type": "agent",
+   "text": "Czwartek, 17 grudnia, o 9:00, doktor Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy potwierdza Pani ten termin?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, zanotowałam. Aby zarezerwować wizytę, proszę podać imię, nazwisko i datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Monika Ulaniec, urodzona 9 kwietnia 1951.",
+   "said": "Monika Ulaniec, urodzona dziewiątego kwietnia tysiąc dziewięćset pięćdziesiątego pierwszego."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Monika Ulaniec",
+    "birth_date": "1951-04-09"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S07210",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07210",
+    "start": "2026-12-17T09:00",
+    "weekday": "Thursday",
+    "relative_day": "in 7 days",
+    "specialty": "ent",
+    "doctor": "dr n. med. Krystyna Leszmarska",
+    "doctor_languages": [
+     "pl",
+     "uk"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Pani Moniko, wizyta jest zapisana: czwartek, 17 grudnia, o 9:00. Doktor Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0572",
+   "slot_id": "S07210"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0572",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-17T09:00",
+   "send_at": "2026-12-10T18:00"
+  },
+  {
+   "patient_id": "P0572",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T09:00",
+   "send_at": "2026-12-15T09:00"
+  },
+  {
+   "patient_id": "P0572",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-17T09:00",
+   "send_at": "2026-12-17T06:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0572"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked ent 2026-12-17 09:00, dr n. med. Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do laryngologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę u laryngologa we Wrocławiu. Na który dzień lub w jakich godzinach mogłaby Pani przyjść?"
+  },
+  {
+   "who": "caller",
+   "text": "W czwartek 17 albo w piątek 18 grudnia. Godzina obojętna."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy u laryngologa."
+  },
+  {
+   "who": "agent",
+   "text": "Mam wolne terminy w czwartek, 17 grudnia, o 9:00 i o 10:40. Wizyta u doktor Krystyny Leszmarskiej w Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Który termin będzie dla Pani dobry?"
+  },
+  {
+   "who": "caller",
+   "text": "Dziewiąta będzie dobra."
+  },
+  {
+   "who": "agent",
+   "text": "Czwartek, 17 grudnia, o 9:00, doktor Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy potwierdza Pani ten termin?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, zanotowałam. Aby zarezerwować wizytę, proszę podać imię, nazwisko i datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzona 9 kwietnia 1951."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Pani Moniko, wizyta jest zapisana: czwartek, 17 grudnia, o 9:00. Doktor Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 85.6,
+ "wall_s": 61.2,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.016539,
+   "input_tokens": 119038,
+   "output_tokens": 4492
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.170776,
+   "input_tokens": 54867,
+   "output_tokens": 614
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C025/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do laryngologa, we Wrocławiu.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8795,
+    "output_tokens": 108,
+    "cost_usd": 0.001963,
+    "latency_s": 2.137,
+    "api_s": 1.04
+   }
+  },
+  {
+   "key": "C025/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę u laryngologa we Wrocławiu. Na który dzień lub w jakich godzinach mogłaby Pani przyjść?"
+   },
+   "usage": {
+    "input_tokens": 12372,
+    "output_tokens": 578,
+    "cost_usd": 0.001893,
+    "latency_s": 5.171,
+    "api_s": 3.718
+   }
+  },
+  {
+   "key": "C025/caller/1",
+   "raw": {
+    "say": "W czwartek siedemnastego albo w piątek osiemnastego grudnia. Godzina obojętna.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8907,
+    "output_tokens": 111,
+    "cost_usd": 0.032631,
+    "latency_s": 2.272,
+    "api_s": 1.315
+   }
+  },
+  {
+   "key": "C025/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ent",
+       "city": "Wrocław",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-18"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy u laryngologa."
+   },
+   "usage": {
+    "input_tokens": 12478,
+    "output_tokens": 556,
+    "cost_usd": 0.001903,
+    "latency_s": 4.244,
+    "api_s": 3.076
+   }
+  },
+  {
+   "key": "C025/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Mam wolne terminy w czwartek, 17 grudnia, o 9:00 i o 10:40. Wizyta u doktor Krystyny Leszmarskiej w Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Który termin będzie dla Pani dobry?"
+   },
+   "usage": {
+    "input_tokens": 13090,
+    "output_tokens": 704,
+    "cost_usd": 0.002099,
+    "latency_s": 5.148,
+    "api_s": 3.958
+   }
+  },
+  {
+   "key": "C025/caller/2",
+   "raw": {
+    "say": "Dziewiąta będzie dobra.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9107,
+    "output_tokens": 88,
+    "cost_usd": 0.033201,
+    "latency_s": 2.246,
+    "api_s": 1.196
+   }
+  },
+  {
+   "key": "C025/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czwartek, 17 grudnia, o 9:00, doktor Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy potwierdza Pani ten termin?"
+   },
+   "usage": {
+    "input_tokens": 13226,
+    "output_tokens": 474,
+    "cost_usd": 0.002012,
+    "latency_s": 3.876,
+    "api_s": 2.84
+   }
+  },
+  {
+   "key": "C025/caller/3",
+   "raw": {
+    "say": "Tak, potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9222,
+    "output_tokens": 85,
+    "cost_usd": 0.033631,
+    "latency_s": 2.241,
+    "api_s": 1.13
+   }
+  },
+  {
+   "key": "C025/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, zanotowałam. Aby zarezerwować wizytę, proszę podać imię, nazwisko i datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13335,
+    "output_tokens": 515,
+    "cost_usd": 0.002054,
+    "latency_s": 4.143,
+    "api_s": 3.297
+   }
+  },
+  {
+   "key": "C025/caller/4",
+   "raw": {
+    "say": "Monika Ulaniec, urodzona dziewiątego kwietnia tysiąc dziewięćset pięćdziesiątego pierwszego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9299,
+    "output_tokens": 125,
+    "cost_usd": 0.034339,
+    "latency_s": 2.246,
+    "api_s": 1.225
+   }
+  },
+  {
+   "key": "C025/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Monika Ulaniec",
+       "birth_date": "1951-04-09"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 27248,
+    "output_tokens": 668,
+    "cost_usd": 0.002363,
+    "latency_s": 5.651,
+    "api_s": 4.612
+   }
+  },
+  {
+   "key": "C025/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S07210",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 13524,
+    "output_tokens": 380,
+    "cost_usd": 0.002024,
+    "latency_s": 3.423,
+    "api_s": 2.368
+   }
+  },
+  {
+   "key": "C025/agent/4/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Pani Moniko, wizyta jest zapisana: czwartek, 17 grudnia, o 9:00. Doktor Krystyna Leszmarska, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13765,
+    "output_tokens": 617,
+    "cost_usd": 0.002191,
+    "latency_s": 4.53,
+    "api_s": 3.495
+   }
+  },
+  {
+   "key": "C025/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9537,
+    "output_tokens": 97,
+    "cost_usd": 0.035011,
+    "latency_s": 2.336,
+    "api_s": 1.382
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Chciałabym się umówić do laryngologa, we Wrocławiu.",
+   "heard": "Dzień dobry. Chciałabym się umówić do laryngologa we Wrocławiu.",
+   "asr_s": 1.634,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.52,
+   "speaker": 0,
+   "tts_caller_s": 0.546
+  },
+  {
+   "turn": 1,
+   "said": "W czwartek siedemnastego albo w piątek osiemnastego grudnia. Godzina obojętna.",
+   "heard": "W czwartek 17 albo w piątek 18 grudnia. Godzina obojętna.",
+   "asr_s": 1.389,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.47,
+   "speaker": 0,
+   "tts_caller_s": 0.629
+  },
+  {
+   "turn": 2,
+   "said": "Dziewiąta będzie dobra.",
+   "heard": "Dziewiąta będzie dobra.",
+   "asr_s": 0.958,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 1.59,
+   "speaker": 0,
+   "tts_caller_s": 0.564
+  },
+  {
+   "turn": 3,
+   "said": "Tak, potwierdzam.",
+   "heard": "Tak, potwierdzam.",
+   "asr_s": 1.002,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 1.7,
+   "speaker": 0,
+   "tts_caller_s": 0.61
+  },
+  {
+   "turn": 4,
+   "said": "Monika Ulaniec, urodzona dziewiątego kwietnia tysiąc dziewięćset pięćdziesiątego pierwszego.",
+   "heard": "Monika Ulaniec, urodzona 9 kwietnia 1951.",
+   "asr_s": 1.221,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.73,
+   "speaker": 0,
+   "tts_caller_s": 0.765
+  },
+  {
+   "turn": 5,
+   "said": "Nie, dziękuję. To wszystko. Do widzenia.",
+   "heard": "Nie, dziękuję. To wszystko. Do widzenia.",
+   "asr_s": 1.09,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.53,
+   "speaker": 0,
+   "tts_caller_s": 0.682
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.634,
+   "model_wall_s": 5.171,
+   "model_api_s": 3.718,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.855,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.389,
+   "model_wall_s": 4.244,
+   "model_api_s": 3.076,
+   "model_steps": 1,
+   "tts_first_sentence_s": 3.097,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 0.958,
+   "model_wall_s": 3.876,
+   "model_api_s": 2.84,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.761,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.002,
+   "model_wall_s": 4.143,
+   "model_api_s": 3.297,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.008,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 1.221,
+   "model_wall_s": 5.651,
+   "model_api_s": 4.612,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.785,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

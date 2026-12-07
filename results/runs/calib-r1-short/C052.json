@@ -1,0 +1,629 @@
+{
+ "id": "C052",
+ "run": "calib-r1-short",
+ "story": "booking_for_family",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Я телефоную, щоб записати мого тата до лікаря. Потрібен терапевт, internista, у Вроцлаві."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, допоможу записати вашого тата. Будь ласка, назвіть його повне ім'я та дату народження.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, його звати Hałyna Perewaluk. Дата народження: двадцять перше грудня тисяча дев'ятсот сімдесят четвертого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю дані пацієнта.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Hałyna Perewaluk",
+    "birth_date": "1974-12-21"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, пацієнта знайдено. Зараз перевірю вільні терміни до терапевта у Вроцлаві.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S01845",
+      "start": "2026-12-09T11:00",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S01852",
+      "start": "2026-12-09T12:45",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "lek. Teresa Bielomiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S00596",
+      "start": "2026-12-09T13:45",
+      "weekday": "Wednesday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Є вільні місця в середу, 9 грудня, о 11:00 або о 12:45, у лікаря Терези Бєломець, Jasnolas Wrocław Stare Miasto. Який час вам підходить?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую, але мені потрібен четвер, десяте грудня, зранку, до дванадцятої. Середа не підходить. Чи є щось на четвер?"
+  },
+  {
+   "type": "agent",
+   "text": "Перевіряю вільні місця на четвер, 10 грудня, до 12:00.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Wrocław",
+    "date_from": "2026-12-10",
+    "date_to": "2026-12-10",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00977",
+      "start": "2026-12-10T08:00",
+      "weekday": "Thursday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Tomasz Jaromski",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "slot_id": "S02103",
+      "start": "2026-12-10T09:30",
+      "weekday": "Thursday",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "У четвер, 10 грудня, до 12:00 є два вільні місця. Перше: о 8:00, доктор Томаш Яромський, Jasnolas Wrocław Stare Miasto. Друге: о 9:30, доктор Ольга Рибіневич, Jasnolas Wrocław Jagodno. Який варіант вам підходить?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую! Беру перший варіант, на восьму ранку, до доктора Яромського."
+  },
+  {
+   "type": "agent",
+   "text": "Перевірте, будь ласка: четвер, 10 грудня, о 8:00, терапевт доктор Томаш Яромський, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Записати вашого тата на цей час? Так чи ні?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, будь ласка, записуйте."
+  },
+  {
+   "type": "agent",
+   "text": "Чудово, записую вашого тата.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00977",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00977",
+    "start": "2026-12-10T08:00",
+    "weekday": "Thursday",
+    "specialty": "internist",
+    "doctor": "dr n. med. Tomasz Jaromski",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "WRO-SM",
+    "clinic": "Jasnolas Wrocław Stare Miasto",
+    "address": "ul. Zielonych Klonów 14, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово: вашого тата записано на четвер, 10 грудня, о 8:00, до доктора Томаша Яромського, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Чи потрібно ще щось?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше нічого не треба. Дуже дякую, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0907",
+   "slot_id": "S00977"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0907",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-10T08:00",
+   "send_at": "2026-12-09T08:04"
+  },
+  {
+   "patient_id": "P0907",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-10T08:00",
+   "send_at": "2026-12-09T08:04"
+  },
+  {
+   "patient_id": "P0907",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-10T08:00",
+   "send_at": "2026-12-10T05:00"
+  },
+  {
+   "patient_id": "P0907",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-10T08:00",
+   "send_at": "2026-12-10T05:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0907"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked internist 2026-12-10 08:00, dr n. med. Tomasz Jaromski, Jasnolas Wrocław Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Я телефоную, щоб записати мого тата до лікаря. Потрібен терапевт, internista, у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, допоможу записати вашого тата. Будь ласка, назвіть його повне ім'я та дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Так, його звати [NAME]. Дата народження: двадцять перше грудня тисяча дев'ятсот сімдесят четвертого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю дані пацієнта."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, пацієнта знайдено. Зараз перевірю вільні терміни до терапевта у Вроцлаві."
+  },
+  {
+   "who": "agent",
+   "text": "Є вільні місця в середу, 9 грудня, о 11:00 або о 12:45, у лікаря Терези Бєломець, Jasnolas Wrocław Stare Miasto. Який час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую, але мені потрібен четвер, десяте грудня, зранку, до дванадцятої. Середа не підходить. Чи є щось на четвер?"
+  },
+  {
+   "who": "agent",
+   "text": "Перевіряю вільні місця на четвер, 10 грудня, до 12:00."
+  },
+  {
+   "who": "agent",
+   "text": "У четвер, 10 грудня, до 12:00 є два вільні місця. Перше: о 8:00, доктор Томаш Яромський, Jasnolas Wrocław Stare Miasto. Друге: о 9:30, доктор Ольга Рибіневич, Jasnolas Wrocław Jagodno. Який варіант вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую! Беру перший варіант, на восьму ранку, до доктора Яромського."
+  },
+  {
+   "who": "agent",
+   "text": "Перевірте, будь ласка: четвер, 10 грудня, о 8:00, терапевт доктор Томаш Яромський, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Записати вашого тата на цей час? Так чи ні?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, будь ласка, записуйте."
+  },
+  {
+   "who": "agent",
+   "text": "Чудово, записую вашого тата."
+  },
+  {
+   "who": "agent",
+   "text": "Готово: вашого тата записано на четвер, 10 грудня, о 8:00, до доктора Томаша Яромського, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Чи потрібно ще щось?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше нічого не треба. Дуже дякую, до побачення!"
+  }
+ ],
+ "est_seconds": 112.8,
+ "wall_s": 55.7,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.01943,
+   "input_tokens": 117867,
+   "output_tokens": 5215
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.207481,
+   "input_tokens": 55237,
+   "output_tokens": 674
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C052/caller/0",
+   "raw": {
+    "say": "Добрий день! Я телефоную, щоб записати мого тата до лікаря. Потрібен терапевт, internista, у Вроцлаві.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8778,
+    "output_tokens": 124,
+    "cost_usd": 0.036348,
+    "latency_s": 4.33,
+    "api_s": 3.471
+   }
+  },
+  {
+   "key": "C052/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, допоможу записати вашого тата. Будь ласка, назвіть його повне ім'я та дату народження."
+   },
+   "usage": {
+    "input_tokens": 12167,
+    "output_tokens": 511,
+    "cost_usd": 0.002566,
+    "latency_s": 4.566,
+    "api_s": 3.432
+   }
+  },
+  {
+   "key": "C052/caller/1",
+   "raw": {
+    "say": "Так, його звати Hałyna Perewaluk. Дата народження: двадцять перше грудня тисяча дев'ятсот сімдесят четвертого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8886,
+    "output_tokens": 129,
+    "cost_usd": 0.032794,
+    "latency_s": 2.352,
+    "api_s": 1.438
+   }
+  },
+  {
+   "key": "C052/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Hałyna Perewaluk",
+       "birth_date": "1974-12-21"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю дані пацієнта."
+   },
+   "usage": {
+    "input_tokens": 12277,
+    "output_tokens": 410,
+    "cost_usd": 0.001832,
+    "latency_s": 3.441,
+    "api_s": 2.427
+   }
+  },
+  {
+   "key": "C052/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, пацієнта знайдено. Зараз перевірю вільні терміни до терапевта у Вроцлаві."
+   },
+   "usage": {
+    "input_tokens": 12375,
+    "output_tokens": 450,
+    "cost_usd": 0.001872,
+    "latency_s": 4.158,
+    "api_s": 2.833
+   }
+  },
+  {
+   "key": "C052/agent/1/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Є вільні місця в середу, 9 грудня, о 11:00 або о 12:45, у лікаря Терези Бєломець, Jasnolas Wrocław Stare Miasto. Який час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 12947,
+    "output_tokens": 1179,
+    "cost_usd": 0.00235,
+    "latency_s": 7.361,
+    "api_s": 6.479
+   }
+  },
+  {
+   "key": "C052/caller/2",
+   "raw": {
+    "say": "Дякую, але мені потрібен четвер, десяте грудня, зранку, до дванадцятої. Середа не підходить. Чи є щось на четвер?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9113,
+    "output_tokens": 128,
+    "cost_usd": 0.033691,
+    "latency_s": 2.287,
+    "api_s": 1.279
+   }
+  },
+  {
+   "key": "C052/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Wrocław",
+       "date_from": "2026-12-10",
+       "date_to": "2026-12-10",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Перевіряю вільні місця на четвер, 10 грудня, до 12:00."
+   },
+   "usage": {
+    "input_tokens": 13087,
+    "output_tokens": 333,
+    "cost_usd": 0.001955,
+    "latency_s": 2.956,
+    "api_s": 1.96
+   }
+  },
+  {
+   "key": "C052/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "У четвер, 10 грудня, до 12:00 є два вільні місця. Перше: о 8:00, доктор Томаш Яромський, Jasnolas Wrocław Stare Miasto. Друге: о 9:30, доктор Ольга Рибіневич, Jasnolas Wrocław Jagodno. Який варіант вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13514,
+    "output_tokens": 693,
+    "cost_usd": 0.002221,
+    "latency_s": 4.606,
+    "api_s": 3.587
+   }
+  },
+  {
+   "key": "C052/caller/3",
+   "raw": {
+    "say": "Дякую! Беру перший варіант, на восьму ранку, до доктора Яромського.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9342,
+    "output_tokens": 105,
+    "cost_usd": 0.034377,
+    "latency_s": 2.379,
+    "api_s": 1.276
+   }
+  },
+  {
+   "key": "C052/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Перевірте, будь ласка: четвер, 10 грудня, о 8:00, терапевт доктор Томаш Яромський, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Записати вашого тата на цей час? Так чи ні?"
+   },
+   "usage": {
+    "input_tokens": 13677,
+    "output_tokens": 677,
+    "cost_usd": 0.002245,
+    "latency_s": 4.775,
+    "api_s": 3.685
+   }
+  },
+  {
+   "key": "C052/caller/4",
+   "raw": {
+    "say": "Так, будь ласка, записуйте.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9488,
+    "output_tokens": 88,
+    "cost_usd": 0.034792,
+    "latency_s": 2.562,
+    "api_s": 1.468
+   }
+  },
+  {
+   "key": "C052/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00977",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Чудово, записую вашого тата."
+   },
+   "usage": {
+    "input_tokens": 13803,
+    "output_tokens": 295,
+    "cost_usd": 0.00208,
+    "latency_s": 2.865,
+    "api_s": 1.982
+   }
+  },
+  {
+   "key": "C052/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово: вашого тата записано на четвер, 10 грудня, о 8:00, до доктора Томаша Яромського, Jasnolas Wrocław Stare Miasto, ul. Zielonych Klonów 14. Чи потрібно ще щось?"
+   },
+   "usage": {
+    "input_tokens": 14020,
+    "output_tokens": 667,
+    "cost_usd": 0.002309,
+    "latency_s": 4.528,
+    "api_s": 3.44
+   }
+  },
+  {
+   "key": "C052/caller/5",
+   "raw": {
+    "say": "Ні, більше нічого не треба. Дуже дякую, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9630,
+    "output_tokens": 100,
+    "cost_usd": 0.035479,
+    "latency_s": 2.487,
+    "api_s": 1.173
+   }
+  }
+ ]
+}

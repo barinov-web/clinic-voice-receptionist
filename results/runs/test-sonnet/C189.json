@@ -1,0 +1,237 @@
+{
+ "id": "C189",
+ "run": "test-sonnet",
+ "story": "price_unknown",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje badanie lekarskie dla kierowców."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "get_info",
+   "args": {
+    "topic": "price",
+    "subject": "driver_medical_exam"
+   },
+   "result": {
+    "found": false,
+    "topic": "price",
+    "subject": "driver_medical_exam",
+    "known_subjects": [
+     "cardiologist",
+     "dermatologist",
+     "ekg",
+     "endocrinologist",
+     "ent",
+     "gynecologist",
+     "internist",
+     "mri",
+     "neurologist",
+     "ophthalmologist",
+     "orthopedist",
+     "pediatrician",
+     "usg_abdomen"
+    ],
+    "version": "2026-12-01"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Niestety nie mam informacji o cenie badania dla kierowców. Czy połączyć Pana z recepcją?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Rozumiem. A mogłaby Pani powiedzieć mniej więcej, ile to kosztuje? Tak orientacyjnie."
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam, nie podam nawet orientacyjnej ceny, bo nie mam jej w informacjach. Czy połączyć Pana z recepcją?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Dobrze, rozumiem. Dziękuję za pomoc, nie trzeba łączyć. Do widzenia."
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [],
+ "outcome": "ended",
+ "new_patients": {},
+ "reception": {
+  "outcome": "ended",
+  "language": "pl",
+  "lines": []
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym zapytać, ile kosztuje badanie lekarskie dla kierowców."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety nie mam informacji o cenie badania dla kierowców. Czy połączyć Pana z recepcją?"
+  },
+  {
+   "who": "caller",
+   "text": "Rozumiem. A mogłaby Pani powiedzieć mniej więcej, ile to kosztuje? Tak orientacyjnie."
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam, nie podam nawet orientacyjnej ceny, bo nie mam jej w informacjach. Czy połączyć Pana z recepcją?"
+  },
+  {
+   "who": "caller",
+   "text": "Dobrze, rozumiem. Dziękuję za pomoc, nie trzeba łączyć. Do widzenia."
+  }
+ ],
+ "est_seconds": 41.6,
+ "wall_s": 30.5,
+ "usage": {
+  "agent": {
+   "calls": 3,
+   "cost_usd": 0.11981,
+   "input_tokens": 37537,
+   "output_tokens": 787
+  },
+  "caller": {
+   "calls": 3,
+   "cost_usd": 0.06801,
+   "input_tokens": 26520,
+   "output_tokens": 354
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C189/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym zapytać, ile kosztuje badanie lekarskie dla kierowców.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8718,
+    "output_tokens": 115,
+    "cost_usd": 0.002026,
+    "latency_s": 3.22,
+    "api_s": 1.115
+   }
+  },
+  {
+   "key": "C189/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "get_info",
+      "args": {
+       "topic": "price",
+       "subject": "driver_medical_exam"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam."
+   },
+   "usage": {
+    "input_tokens": 12353,
+    "output_tokens": 272,
+    "cost_usd": 0.049616,
+    "latency_s": 4.098,
+    "api_s": 2.801
+   }
+  },
+  {
+   "key": "C189/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety nie mam informacji o cenie badania dla kierowców. Czy połączyć Pana z recepcją?"
+   },
+   "usage": {
+    "input_tokens": 12541,
+    "output_tokens": 223,
+    "cost_usd": 0.034548,
+    "latency_s": 3.523,
+    "api_s": 1.924
+   }
+  },
+  {
+   "key": "C189/caller/1",
+   "raw": {
+    "say": "Rozumiem. A mogłaby Pani powiedzieć mniej więcej, ile to kosztuje? Tak orientacyjnie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8841,
+    "output_tokens": 123,
+    "cost_usd": 0.032787,
+    "latency_s": 4.175,
+    "api_s": 2.642
+   }
+  },
+  {
+   "key": "C189/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam, nie podam nawet orientacyjnej ceny, bo nie mam jej w informacjach. Czy połączyć Pana z recepcją?"
+   },
+   "usage": {
+    "input_tokens": 12643,
+    "output_tokens": 292,
+    "cost_usd": 0.035646,
+    "latency_s": 8.693,
+    "api_s": 5.949
+   }
+  },
+  {
+   "key": "C189/caller/2",
+   "raw": {
+    "say": "Dobrze, rozumiem. Dziękuję za pomoc, nie trzeba łączyć. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 8961,
+    "output_tokens": 116,
+    "cost_usd": 0.033197,
+    "latency_s": 6.83,
+    "api_s": 1.514
+   }
+  }
+ ]
+}

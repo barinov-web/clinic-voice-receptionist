@@ -1,0 +1,128 @@
+{
+ "id": "C127",
+ "run": "test-sonnet",
+ "story": "complaint",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie skargi. W zeszłym tygodniu byłam u was u lekarza, czekałam czterdzieści minut, a do tego pan doktor był dla mnie bardzo niegrzeczny. Chciałabym to zgłosić."
+  },
+  {
+   "type": "agent",
+   "text": "Przykro mi to słyszeć. Połączę Panią z recepcjonistką, która przyjmie skargę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "complaint",
+    "summary": "Caller (female) wants to file a complaint about a visit last week: waited 40 minutes and the doctor was rude to her. Please take her complaint."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "complaint",
+  "summary": "Caller (female) wants to file a complaint about a visit last week: waited 40 minutes and the doctor was rude to her. Please take her complaint."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (complaint): Caller (female) wants to file a complaint about a visit last week: waited 40 minutes and the doctor was rude to her. Please take her complaint."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Dzwonię w sprawie skargi. W zeszłym tygodniu byłam u was u lekarza, czekałam czterdzieści minut, a do tego pan doktor był dla mnie bardzo niegrzeczny. Chciałabym to zgłosić."
+  },
+  {
+   "who": "agent",
+   "text": "Przykro mi to słyszeć. Połączę Panią z recepcjonistką, która przyjmie skargę."
+  }
+ ],
+ "est_seconds": 28.8,
+ "wall_s": 8.2,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.049268,
+   "input_tokens": 12416,
+   "output_tokens": 212
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.002596,
+   "input_tokens": 8726,
+   "output_tokens": 172
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C127/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Dzwonię w sprawie skargi. W zeszłym tygodniu byłam u was u lekarza, czekałam czterdzieści minut, a do tego pan doktor był dla mnie bardzo niegrzeczny. Chciałabym to zgłosić.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8726,
+    "output_tokens": 172,
+    "cost_usd": 0.002596,
+    "latency_s": 4.249,
+    "api_s": 2.047
+   }
+  },
+  {
+   "key": "C127/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "complaint",
+       "summary": "Caller (female) wants to file a complaint about a visit last week: waited 40 minutes and the doctor was rude to her. Please take her complaint."
+      }
+     }
+    ],
+    "say": "Przykro mi to słyszeć. Połączę Panią z recepcjonistką, która przyjmie skargę."
+   },
+   "usage": {
+    "input_tokens": 12416,
+    "output_tokens": 212,
+    "cost_usd": 0.049268,
+    "latency_s": 3.982,
+    "api_s": 2.738
+   }
+  }
+ ]
+}

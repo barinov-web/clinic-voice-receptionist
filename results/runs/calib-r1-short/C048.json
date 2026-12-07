@@ -1,0 +1,723 @@
+{
+ "id": "C048",
+ "run": "calib-r1-short",
+ "story": "date_in_words",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do ortopedy w Krakowie."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do ortopedy w Krakowie. Czy wizyta jest dla osoby dorosłej, czy dla dziecka?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Dla osoby dorosłej. Dla mnie."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, sprawdzę wolne terminy do ortopedy w Krakowie. Na który dzień chciałaby Pani przyjść?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "W przyszły poniedziałek po czternastej."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-14",
+    "time_from": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06311",
+      "start": "2026-12-14T14:20",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06314",
+      "start": "2026-12-14T15:20",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06324",
+      "start": "2026-12-14T18:40",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:20 albo o 15:20 u lekarz Olgi Wiecmarczyk w Jasnolas Kraków Bronowice. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, ten dzień mi nie pasuje. Chodzi mi o przyszły poniedziałek po czternastej."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, sprawdzam poniedziałek, 21 grudnia, po godzinie 14.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "date_from": "2026-12-21",
+    "date_to": "2026-12-21",
+    "time_from": "14:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06366",
+      "start": "2026-12-21T14:40",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06374",
+      "start": "2026-12-21T17:20",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S06378",
+      "start": "2026-12-21T18:40",
+      "weekday": "Monday",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolne terminy o 14:40 albo o 17:20, u lek. Olgi Wiecmarczyk w Jasnolas Kraków Bronowice. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Czternasta czterdzieści pasuje. Poproszę ten termin."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, poniedziałek, 21 grudnia, o 14:40, lekarz Olga Wiecmarczyk, Jasnolas Kraków Bronowice. Proszę podać imię, nazwisko i datę urodzenia, żebym mogła zarezerwować wizytę.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Elżbieta Rybińska, dwudziesty czwarty listopada tysiąc dziewięćset sześćdziesiąty piąty."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Elżbieta Rybińska",
+    "birth_date": "1965-11-24"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, mam Panią w systemie. Czy potwierdza Pani wizytę: poniedziałek, 21 grudnia, o 14:40, u lek. Olgi Wiecmarczyk w Jasnolas Kraków Bronowice?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06366",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06366",
+    "start": "2026-12-21T14:40",
+    "weekday": "Monday",
+    "specialty": "orthopedist",
+    "doctor": "lek. Olga Wiecmarczyk",
+    "doctor_languages": [
+     "pl",
+     "en"
+    ],
+    "clinic_id": "KRK-BR",
+    "clinic": "Jasnolas Kraków Bronowice",
+    "address": "ul. Akacjowego Brzegu 16, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta zarezerwowana: poniedziałek, 21 grudnia, o 14:40, lek. Olga Wiecmarczyk, Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0725",
+   "slot_id": "S06366"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0725",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-21T14:40",
+   "send_at": "2026-12-09T09:05"
+  },
+  {
+   "patient_id": "P0725",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T14:40",
+   "send_at": "2026-12-19T14:40"
+  },
+  {
+   "patient_id": "P0725",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-21T14:40",
+   "send_at": "2026-12-21T11:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0725"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked orthopedist 2026-12-21 14:40, lek. Olga Wiecmarczyk, Jasnolas Kraków Bronowice."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym się umówić do ortopedy w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, pomogę umówić wizytę do ortopedy w Krakowie. Czy wizyta jest dla osoby dorosłej, czy dla dziecka?"
+  },
+  {
+   "who": "caller",
+   "text": "Dla osoby dorosłej. Dla mnie."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, sprawdzę wolne terminy do ortopedy w Krakowie. Na który dzień chciałaby Pani przyjść?"
+  },
+  {
+   "who": "caller",
+   "text": "W przyszły poniedziałek po czternastej."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:20 albo o 15:20 u lekarz Olgi Wiecmarczyk w Jasnolas Kraków Bronowice. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, ten dzień mi nie pasuje. Chodzi mi o przyszły poniedziałek po czternastej."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, sprawdzam poniedziałek, 21 grudnia, po godzinie 14."
+  },
+  {
+   "who": "agent",
+   "text": "W poniedziałek, 21 grudnia, mam wolne terminy o 14:40 albo o 17:20, u lek. Olgi Wiecmarczyk w Jasnolas Kraków Bronowice. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Czternasta czterdzieści pasuje. Poproszę ten termin."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, poniedziałek, 21 grudnia, o 14:40, lekarz Olga Wiecmarczyk, Jasnolas Kraków Bronowice. Proszę podać imię, nazwisko i datę urodzenia, żebym mogła zarezerwować wizytę."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], dwudziesty czwarty listopada tysiąc dziewięćset sześćdziesiąty piąty."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, mam Panią w systemie. Czy potwierdza Pani wizytę: poniedziałek, 21 grudnia, o 14:40, u lek. Olgi Wiecmarczyk w Jasnolas Kraków Bronowice?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, rezerwuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta zarezerwowana: poniedziałek, 21 grudnia, o 14:40, lek. Olga Wiecmarczyk, Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję. To wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 112.0,
+ "wall_s": 70.6,
+ "usage": {
+  "agent": {
+   "calls": 11,
+   "cost_usd": 0.024237,
+   "input_tokens": 146112,
+   "output_tokens": 6841
+  },
+  "caller": {
+   "calls": 8,
+   "cost_usd": 0.27751,
+   "input_tokens": 73971,
+   "output_tokens": 1054
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C048/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym się umówić do ortopedy w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8801,
+    "output_tokens": 105,
+    "cost_usd": 0.03625,
+    "latency_s": 4.143,
+    "api_s": 3.105
+   }
+  },
+  {
+   "key": "C048/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Oczywiście, pomogę umówić wizytę do ortopedy w Krakowie. Czy wizyta jest dla osoby dorosłej, czy dla dziecka?"
+   },
+   "usage": {
+    "input_tokens": 12148,
+    "output_tokens": 745,
+    "cost_usd": 0.00268,
+    "latency_s": 5.535,
+    "api_s": 4.518
+   }
+  },
+  {
+   "key": "C048/caller/1",
+   "raw": {
+    "say": "Dla osoby dorosłej. Dla mnie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8908,
+    "output_tokens": 93,
+    "cost_usd": 0.032432,
+    "latency_s": 1.937,
+    "api_s": 0.973
+   }
+  },
+  {
+   "key": "C048/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, sprawdzę wolne terminy do ortopedy w Krakowie. Na który dzień chciałaby Pani przyjść?"
+   },
+   "usage": {
+    "input_tokens": 12240,
+    "output_tokens": 590,
+    "cost_usd": 0.001915,
+    "latency_s": 4.591,
+    "api_s": 3.68
+   }
+  },
+  {
+   "key": "C048/caller/2",
+   "raw": {
+    "say": "W przyszły poniedziałek po czternastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8993,
+    "output_tokens": 91,
+    "cost_usd": 0.032752,
+    "latency_s": 2.095,
+    "api_s": 0.978
+   }
+  },
+  {
+   "key": "C048/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Kraków",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-14",
+       "time_from": "14:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy w poniedziałek po 14:00."
+   },
+   "usage": {
+    "input_tokens": 12320,
+    "output_tokens": 531,
+    "cost_usd": 0.001901,
+    "latency_s": 4.237,
+    "api_s": 2.969
+   }
+  },
+  {
+   "key": "C048/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 14 grudnia, mam wolne terminy o 14:20 albo o 15:20 u lekarz Olgi Wiecmarczyk w Jasnolas Kraków Bronowice. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 12862,
+    "output_tokens": 790,
+    "cost_usd": 0.002139,
+    "latency_s": 5.869,
+    "api_s": 4.6
+   }
+  },
+  {
+   "key": "C048/caller/3",
+   "raw": {
+    "say": "Nie, ten dzień mi nie pasuje. Chodzi mi o przyszły poniedziałek po czternastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9111,
+    "output_tokens": 360,
+    "cost_usd": 0.035914,
+    "latency_s": 3.611,
+    "api_s": 2.627
+   }
+  },
+  {
+   "key": "C048/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "orthopedist",
+       "city": "Kraków",
+       "date_from": "2026-12-21",
+       "date_to": "2026-12-21",
+       "time_from": "14:00"
+      }
+     }
+    ],
+    "say": "Rozumiem, sprawdzam poniedziałek, 21 grudnia, po godzinie 14."
+   },
+   "usage": {
+    "input_tokens": 13002,
+    "output_tokens": 551,
+    "cost_usd": 0.002047,
+    "latency_s": 3.998,
+    "api_s": 2.891
+   }
+  },
+  {
+   "key": "C048/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "W poniedziałek, 21 grudnia, mam wolne terminy o 14:40 albo o 17:20, u lek. Olgi Wiecmarczyk w Jasnolas Kraków Bronowice. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 13587,
+    "output_tokens": 830,
+    "cost_usd": 0.002304,
+    "latency_s": 5.522,
+    "api_s": 4.561
+   }
+  },
+  {
+   "key": "C048/caller/4",
+   "raw": {
+    "say": "Czternasta czterdzieści pasuje. Poproszę ten termin.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9300,
+    "output_tokens": 100,
+    "cost_usd": 0.03407,
+    "latency_s": 2.133,
+    "api_s": 1.119
+   }
+  },
+  {
+   "key": "C048/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, poniedziałek, 21 grudnia, o 14:40, lekarz Olga Wiecmarczyk, Jasnolas Kraków Bronowice. Proszę podać imię, nazwisko i datę urodzenia, żebym mogła zarezerwować wizytę."
+   },
+   "usage": {
+    "input_tokens": 13710,
+    "output_tokens": 704,
+    "cost_usd": 0.002266,
+    "latency_s": 4.945,
+    "api_s": 3.868
+   }
+  },
+  {
+   "key": "C048/caller/5",
+   "raw": {
+    "say": "Elżbieta Rybińska, dwudziesty czwarty listopada tysiąc dziewięćset sześćdziesiąty piąty.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9442,
+    "output_tokens": 123,
+    "cost_usd": 0.034868,
+    "latency_s": 2.354,
+    "api_s": 1.412
+   }
+  },
+  {
+   "key": "C048/agent/5/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Elżbieta Rybińska",
+       "birth_date": "1965-11-24"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 13872,
+    "output_tokens": 332,
+    "cost_usd": 0.002112,
+    "latency_s": 3.438,
+    "api_s": 2.379
+   }
+  },
+  {
+   "key": "C048/agent/5/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, mam Panią w systemie. Czy potwierdza Pani wizytę: poniedziałek, 21 grudnia, o 14:40, u lek. Olgi Wiecmarczyk w Jasnolas Kraków Bronowice?"
+   },
+   "usage": {
+    "input_tokens": 13974,
+    "output_tokens": 707,
+    "cost_usd": 0.00232,
+    "latency_s": 4.648,
+    "api_s": 3.608
+   }
+  },
+  {
+   "key": "C048/caller/6",
+   "raw": {
+    "say": "Tak, potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9628,
+    "output_tokens": 85,
+    "cost_usd": 0.035232,
+    "latency_s": 2.047,
+    "api_s": 0.967
+   }
+  },
+  {
+   "key": "C048/agent/6/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06366",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, rezerwuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 14086,
+    "output_tokens": 297,
+    "cost_usd": 0.002137,
+    "latency_s": 2.83,
+    "api_s": 1.781
+   }
+  },
+  {
+   "key": "C048/agent/6/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta zarezerwowana: poniedziałek, 21 grudnia, o 14:40, lek. Olga Wiecmarczyk, Jasnolas Kraków Bronowice, ul. Akacjowego Brzegu 16. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14311,
+    "output_tokens": 764,
+    "cost_usd": 0.002416,
+    "latency_s": 4.628,
+    "api_s": 3.646
+   }
+  },
+  {
+   "key": "C048/caller/7",
+   "raw": {
+    "say": "Nie, dziękuję. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9788,
+    "output_tokens": 97,
+    "cost_usd": 0.035992,
+    "latency_s": 2.048,
+    "api_s": 0.99
+   }
+  }
+ ]
+}

@@ -1,0 +1,740 @@
+{
+ "id": "C017",
+ "run": "loop-test",
+ "story": "booking_simple",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do dermatologa, do Wrocławia, jeśli można."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do dermatologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-11",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05834",
+      "start": "2026-12-11T12:20",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S05667",
+      "start": "2026-12-11T15:40",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "slot_id": "S05668",
+      "start": "2026-12-11T16:00",
+      "weekday": "Friday",
+      "relative_day": "today",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Rafał Nowielec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy wolny termin to dziś, w piątek, 11 grudnia, o 12:20, u dr Kamila Gostylewicza, w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Czy ten termin odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Przepraszam, ten termin mi nie pasuje. Ja potrzebuję w poniedziałek 14, w torek 15 albo w środę 16 grudnia, po godzinie 13.",
+   "said": "Przepraszam, ten termin mi nie pasuje. Ja potrzebuję w poniedziałek czternastego, wtorek piętnastego albo w środę szesnastego grudnia, po godzinie trzynastej."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam terminy po godzinie 13:00 w poniedziałek, wtorek i środę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "dermatologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-14",
+    "date_to": "2026-12-16",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05848",
+      "start": "2026-12-14T16:00",
+      "weekday": "Monday",
+      "relative_day": "in 3 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Kamil Gostylewicz",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05447",
+      "start": "2026-12-16T14:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "slot_id": "S05451",
+      "start": "2026-12-16T15:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 5 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "We wtorek niestety nie ma wolnych terminów po 13:00. Najbliższy jest poniedziałek, 14 grudnia, o 16:00, u dr. Kamila Gostylewicza, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy ten termin Panu odpowiada?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poniedziałek 14 o 16 mi pasuje. Dziękuję bardzo.",
+   "said": "Tak, poniedziałek czternastego o szesnastej mi pasuje. Dziękuję bardzo."
+  },
+  {
+   "type": "agent",
+   "text": "Dobrze, zapiszę poniedziałek, 14 grudnia, o 16:00, u dr. Kamila Gostylewicza, w Jasnolas Wrocław Śródmieście. Proszę podać imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Marek Bardziski. Urodziłem się 9 czerwca 1940 roku.",
+   "said": "Marek Wardziski. Urodziłem się dziewiątego czerwca tysiąc dziewięćset czterdziestego roku."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Marek Bardziski",
+    "birth_date": "1940-06-09"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05848",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05848",
+    "start": "2026-12-14T16:00",
+    "weekday": "Monday",
+    "relative_day": "in 3 days",
+    "specialty": "dermatologist",
+    "doctor": "dr n. med. Kamil Gostylewicz",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "WRO-SR",
+    "clinic": "Jasnolas Wrocław Śródmieście",
+    "address": "ul. Kasztanowego Dworu 11, Wrocław"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Wizyta jest zapisana, Panie Marku: poniedziałek, 14 grudnia, o 16:00, dr Kamil Gostylewicz, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję bardzo, to wszystko, do widzenia.",
+   "said": "Nie, dziękuję bardzo. To wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0958",
+   "slot_id": "S05848"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0958",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-11T09:11"
+  },
+  {
+   "patient_id": "P0958",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-11T09:11"
+  },
+  {
+   "patient_id": "P0958",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-12T16:00"
+  },
+  {
+   "patient_id": "P0958",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-12T16:00"
+  },
+  {
+   "patient_id": "P0958",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-14T13:00"
+  },
+  {
+   "patient_id": "P0958",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-14T16:00",
+   "send_at": "2026-12-14T13:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0958"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "pl",
+  "lines": [
+   "Booked dermatologist 2026-12-14 16:00, dr n. med. Kamil Gostylewicz, Jasnolas Wrocław Śródmieście."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do dermatologa, do Wrocławia, jeśli można."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do dermatologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy wolny termin to dziś, w piątek, 11 grudnia, o 12:20, u dr Kamila Gostylewicza, w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Czy ten termin odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Przepraszam, ten termin mi nie pasuje. Ja potrzebuję w poniedziałek 14, w torek 15 albo w środę 16 grudnia, po godzinie 13."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam terminy po godzinie 13:00 w poniedziałek, wtorek i środę."
+  },
+  {
+   "who": "agent",
+   "text": "We wtorek niestety nie ma wolnych terminów po 13:00. Najbliższy jest poniedziałek, 14 grudnia, o 16:00, u dr. Kamila Gostylewicza, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy ten termin Panu odpowiada?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poniedziałek 14 o 16 mi pasuje. Dziękuję bardzo."
+  },
+  {
+   "who": "agent",
+   "text": "Dobrze, zapiszę poniedziałek, 14 grudnia, o 16:00, u dr. Kamila Gostylewicza, w Jasnolas Wrocław Śródmieście. Proszę podać imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "Marek Bardziski. Urodziłem się 9 czerwca 1940 roku."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Wizyta jest zapisana, Panie Marku: poniedziałek, 14 grudnia, o 16:00, dr Kamil Gostylewicz, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję bardzo, to wszystko, do widzenia."
+  }
+ ],
+ "est_seconds": 96.8,
+ "wall_s": 68.0,
+ "usage": {
+  "agent": {
+   "calls": 8,
+   "cost_usd": 0.017896,
+   "input_tokens": 123822,
+   "output_tokens": 5550
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.139544,
+   "input_tokens": 46091,
+   "output_tokens": 596
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C017/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do dermatologa, do Wrocławia, jeśli można.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8798,
+    "output_tokens": 113,
+    "cost_usd": 0.002014,
+    "latency_s": 2.326,
+    "api_s": 1.136
+   }
+  },
+  {
+   "key": "C017/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-11",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do dermatologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12366,
+    "output_tokens": 629,
+    "cost_usd": 0.001919,
+    "latency_s": 4.929,
+    "api_s": 3.582
+   }
+  },
+  {
+   "key": "C017/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy wolny termin to dziś, w piątek, 11 grudnia, o 12:20, u dr Kamila Gostylewicza, w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Czy ten termin odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 12972,
+    "output_tokens": 824,
+    "cost_usd": 0.002138,
+    "latency_s": 5.482,
+    "api_s": 4.338
+   }
+  },
+  {
+   "key": "C017/caller/1",
+   "raw": {
+    "say": "Przepraszam, ten termin mi nie pasuje. Ja potrzebuję w poniedziałek czternastego, wtorek piętnastego albo w środę szesnastego grudnia, po godzinie trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8993,
+    "output_tokens": 150,
+    "cost_usd": 0.033354,
+    "latency_s": 2.59,
+    "api_s": 1.594
+   }
+  },
+  {
+   "key": "C017/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "dermatologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-14",
+       "date_to": "2026-12-16",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam terminy po godzinie 13:00 w poniedziałek, wtorek i środę."
+   },
+   "usage": {
+    "input_tokens": 13145,
+    "output_tokens": 385,
+    "cost_usd": 0.001953,
+    "latency_s": 4.61,
+    "api_s": 2.141
+   }
+  },
+  {
+   "key": "C017/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "We wtorek niestety nie ma wolnych terminów po 13:00. Najbliższy jest poniedziałek, 14 grudnia, o 16:00, u dr. Kamila Gostylewicza, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy ten termin Panu odpowiada?"
+   },
+   "usage": {
+    "input_tokens": 13792,
+    "output_tokens": 1172,
+    "cost_usd": 0.002476,
+    "latency_s": 6.398,
+    "api_s": 5.411
+   }
+  },
+  {
+   "key": "C017/caller/2",
+   "raw": {
+    "say": "Tak, poniedziałek czternastego o szesnastej mi pasuje. Dziękuję bardzo.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9260,
+    "output_tokens": 112,
+    "cost_usd": 0.034042,
+    "latency_s": 2.284,
+    "api_s": 1.212
+   }
+  },
+  {
+   "key": "C017/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dobrze, zapiszę poniedziałek, 14 grudnia, o 16:00, u dr. Kamila Gostylewicza, w Jasnolas Wrocław Śródmieście. Proszę podać imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13961,
+    "output_tokens": 534,
+    "cost_usd": 0.002191,
+    "latency_s": 4.71,
+    "api_s": 3.042
+   }
+  },
+  {
+   "key": "C017/caller/3",
+   "raw": {
+    "say": "Marek Wardziski. Urodziłem się dziewiątego czerwca tysiąc dziewięćset czterdziestego roku.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9406,
+    "output_tokens": 120,
+    "cost_usd": 0.034706,
+    "latency_s": 2.184,
+    "api_s": 1.118
+   }
+  },
+  {
+   "key": "C017/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Marek Bardziski",
+       "birth_date": "1940-06-09"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane."
+   },
+   "usage": {
+    "input_tokens": 14096,
+    "output_tokens": 351,
+    "cost_usd": 0.002126,
+    "latency_s": 5.109,
+    "api_s": 2.352
+   }
+  },
+  {
+   "key": "C017/agent/3/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05848",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję wizytę."
+   },
+   "usage": {
+    "input_tokens": 29054,
+    "output_tokens": 851,
+    "cost_usd": 0.002672,
+    "latency_s": 6.716,
+    "api_s": 5.932
+   }
+  },
+  {
+   "key": "C017/agent/3/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Wizyta jest zapisana, Panie Marku: poniedziałek, 14 grudnia, o 16:00, dr Kamil Gostylewicz, Jasnolas Wrocław Śródmieście, ul. Kasztanowego Dworu 11. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 14436,
+    "output_tokens": 804,
+    "cost_usd": 0.002421,
+    "latency_s": 5.231,
+    "api_s": 4.195
+   }
+  },
+  {
+   "key": "C017/caller/4",
+   "raw": {
+    "say": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9634,
+    "output_tokens": 101,
+    "cost_usd": 0.035428,
+    "latency_s": 2.108,
+    "api_s": 1.046
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Chciałbym się umówić do dermatologa, do Wrocławia, jeśli można.",
+   "heard": "Dzień dobry. Chciałbym się umówić do dermatologa, do Wrocławia, jeśli można.",
+   "asr_s": 1.403,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.62,
+   "speaker": 0,
+   "tts_caller_s": 0.702
+  },
+  {
+   "turn": 1,
+   "said": "Przepraszam, ten termin mi nie pasuje. Ja potrzebuję w poniedziałek czternastego, wtorek piętnastego albo w środę szesnastego grudnia, po godzinie trzynastej.",
+   "heard": "Przepraszam, ten termin mi nie pasuje. Ja potrzebuję w poniedziałek 14, w torek 15 albo w środę 16 grudnia, po godzinie 13.",
+   "asr_s": 2.916,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 10.55,
+   "speaker": 0,
+   "tts_caller_s": 0.788
+  },
+  {
+   "turn": 2,
+   "said": "Tak, poniedziałek czternastego o szesnastej mi pasuje. Dziękuję bardzo.",
+   "heard": "Tak, poniedziałek 14 o 16 mi pasuje. Dziękuję bardzo.",
+   "asr_s": 1.788,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.05,
+   "speaker": 0,
+   "tts_caller_s": 0.893
+  },
+  {
+   "turn": 3,
+   "said": "Marek Wardziski. Urodziłem się dziewiątego czerwca tysiąc dziewięćset czterdziestego roku.",
+   "heard": "Marek Bardziski. Urodziłem się 9 czerwca 1940 roku.",
+   "asr_s": 1.608,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.49,
+   "speaker": 0,
+   "tts_caller_s": 0.81
+  },
+  {
+   "turn": 4,
+   "said": "Nie, dziękuję bardzo. To wszystko. Do widzenia.",
+   "heard": "Nie, dziękuję bardzo, to wszystko, do widzenia.",
+   "asr_s": 1.198,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.92,
+   "speaker": 0,
+   "tts_caller_s": 0.653
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.403,
+   "model_wall_s": 4.929,
+   "model_api_s": 3.582,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.836,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 1,
+   "asr_s": 2.916,
+   "model_wall_s": 4.61,
+   "model_api_s": 2.141,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.051,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 1.788,
+   "model_wall_s": 4.71,
+   "model_api_s": 3.042,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.462,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 3,
+   "asr_s": 1.608,
+   "model_wall_s": 5.109,
+   "model_api_s": 2.352,
+   "model_steps": 1,
+   "tts_first_sentence_s": 0.64,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

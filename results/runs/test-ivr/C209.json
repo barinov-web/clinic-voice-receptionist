@@ -1,0 +1,345 @@
+{
+ "id": "C209",
+ "run": "test-ivr",
+ "story": "slot_taken_race",
+ "lang": "uk",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "українська"
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Запис на прийом, будь ласка."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Назвіть дату народження пацієнта: день, місяць і рік.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Чотирнадцяте травня тисяча дев'ятсот шістдесят шостого року."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1966-05-14"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Мені потрібен ортопед, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Вроцлав чи Краків?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Краків, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Неділя, тринадцяте грудня, або понеділок, чотирнадцяте. Після обіду, будь ласка, після тринадцятої."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "time_from": "13:00",
+    "date_from": "2026-12-13"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Є час: понеділок 14 грудня, 13:40, лікар: lek. Olga Wiecmarczyk, Kraków Bronowice. Скажіть так, щоб записатися, або далі.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, будь ласка, запишіть мене."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06309"
+   },
+   "result": {
+    "error": "slot_taken",
+    "message": "this slot was just taken; search again"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Немає вільних термінів для цього вибору. З'єдную з реєстратурою. Будь ласка, зачекайте.",
+   "lang": "uk",
+   "kind": "reply"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "slot_taken_elsewhere",
+   "slot_id": "S06309"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "IVR: booking failed: slot_taken"
+ },
+ "emergency": null,
+ "verified": [
+  "P1032"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "uk",
+  "lines": [
+   "Transferred to reception (other): IVR: booking failed: slot_taken"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "українська"
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, будь ласка, у якій справі ви телефонуєте: запис на прийом, скасування візиту, ціни, адреси та години роботи або консультант."
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Запис на прийом, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Назвіть дату народження пацієнта: день, місяць і рік."
+  },
+  {
+   "who": "caller",
+   "text": "Чотирнадцяте травня тисяча дев'ятсот шістдесят шостого року."
+  },
+  {
+   "who": "agent",
+   "text": "Скажіть, до якого лікаря або на яке обстеження, наприклад: терапевт, кардіолог, УЗД."
+  },
+  {
+   "who": "caller",
+   "text": "Мені потрібен ортопед, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Вроцлав чи Краків?"
+  },
+  {
+   "who": "caller",
+   "text": "Краків, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Назвіть день тижня або дату. Можна додати: зранку або після обіду. Або скажіть: найближчий."
+  },
+  {
+   "who": "caller",
+   "text": "Неділя, тринадцяте грудня, або понеділок, чотирнадцяте. Після обіду, будь ласка, після тринадцятої."
+  },
+  {
+   "who": "agent",
+   "text": "Є час: понеділок 14 грудня, 13:40, лікар: lek. Olga Wiecmarczyk, Kraków Bronowice. Скажіть так, щоб записатися, або далі."
+  },
+  {
+   "who": "caller",
+   "text": "Так, будь ласка, запишіть мене."
+  },
+  {
+   "who": "agent",
+   "text": "Немає вільних термінів для цього вибору. З'єдную з реєстратурою. Будь ласка, зачекайте."
+  }
+ ],
+ "est_seconds": 78.0,
+ "wall_s": 18.1,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.045218,
+   "input_tokens": 63335,
+   "output_tokens": 666
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C209/caller/0",
+   "raw": {
+    "say": "українська",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8831,
+    "output_tokens": 76,
+    "cost_usd": 0.001647,
+    "latency_s": 2.237,
+    "api_s": 0.947
+   }
+  },
+  {
+   "key": "C209/caller/1",
+   "raw": {
+    "say": "Добрий день. Запис на прийом, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8906,
+    "output_tokens": 94,
+    "cost_usd": 0.001834,
+    "latency_s": 4.247,
+    "api_s": 1.065
+   }
+  },
+  {
+   "key": "C209/caller/2",
+   "raw": {
+    "say": "Чотирнадцяте травня тисяча дев'ятсот шістдесят шостого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8966,
+    "output_tokens": 106,
+    "cost_usd": 0.00196,
+    "latency_s": 2.304,
+    "api_s": 1.216
+   }
+  },
+  {
+   "key": "C209/caller/3",
+   "raw": {
+    "say": "Мені потрібен ортопед, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9057,
+    "output_tokens": 92,
+    "cost_usd": 0.001829,
+    "latency_s": 1.961,
+    "api_s": 0.992
+   }
+  },
+  {
+   "key": "C209/caller/4",
+   "raw": {
+    "say": "Краків, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9103,
+    "output_tokens": 84,
+    "cost_usd": 0.001754,
+    "latency_s": 1.99,
+    "api_s": 1.039
+   }
+  },
+  {
+   "key": "C209/caller/5",
+   "raw": {
+    "say": "Неділя, тринадцяте грудня, або понеділок, чотирнадцяте. Після обіду, будь ласка, після тринадцятої.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9169,
+    "output_tokens": 124,
+    "cost_usd": 0.002161,
+    "latency_s": 2.723,
+    "api_s": 1.5
+   }
+  },
+  {
+   "key": "C209/caller/6",
+   "raw": {
+    "say": "Так, будь ласка, запишіть мене.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9303,
+    "output_tokens": 90,
+    "cost_usd": 0.034033,
+    "latency_s": 2.647,
+    "api_s": 1.046
+   }
+  }
+ ]
+}

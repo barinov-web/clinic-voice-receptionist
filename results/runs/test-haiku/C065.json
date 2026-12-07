@@ -1,0 +1,734 @@
+{
+ "id": "C065",
+ "run": "test-haiku",
+ "story": "reschedule",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Я хочу перенести свій візит до офтальмолога. Він у п'ятницю, одинадцятого грудня."
+  },
+  {
+   "type": "agent",
+   "text": "Звісно, допоможу перенести візит. Спочатку назвіть, будь ласка, ваше повне ім'я та прізвище.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Наталія Кривоненко."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Назвіть, будь ласка, вашу дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "П'ятнадцяте жовтня тисяча дев'ятсот вісімдесят сьомого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю ваші дані, хвилинку.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Наталія Кривоненко",
+    "birth_date": "1987-10-15"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, знайшла вас. Одну хвилинку, перевіряю ваші візити.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A07781",
+      "start": "2026-12-08T10:00",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A07208",
+      "start": "2026-12-10T17:00",
+      "weekday": "Thursday",
+      "relative_day": "in 2 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Wojciech Wikliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "AX005",
+      "start": "2026-12-11T11:40",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A01758",
+      "start": "2026-12-16T15:15",
+      "weekday": "Wednesday",
+      "relative_day": "in 8 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Olga Rybinewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-JA",
+      "clinic": "Jasnolas Wrocław Jagodno",
+      "address": "ul. Brzozowych Alej 5, Wrocław"
+     },
+     {
+      "appointment_id": "A08310",
+      "start": "2026-12-21T09:20",
+      "weekday": "Monday",
+      "relative_day": "in 13 days",
+      "specialty": "mri",
+      "doctor": "lek. Grzegorz Wilmarec",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "appointment_id": "A05267",
+      "start": "2026-12-22T18:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 14 days",
+      "specialty": "orthopedist",
+      "doctor": "lek. Olga Wiecmarczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "appointment_id": "A04559",
+      "start": "2026-12-23T15:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 15 days",
+      "specialty": "dermatologist",
+      "doctor": "lek. Renata Kraminik",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "appointment_id": "A04487",
+      "start": "2026-12-23T17:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 15 days",
+      "specialty": "dermatologist",
+      "doctor": "dr n. med. Magdalena Łozinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю вільні місця до офтальмолога.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 2
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06682",
+      "start": "2026-12-11T13:00",
+      "weekday": "Friday",
+      "relative_day": "in 3 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06599",
+      "start": "2026-12-15T14:20",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S06609",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Piotr Jedlinik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "У п'ятницю, 11 грудня, є вільний час о 13:00 у тієї самої лікарки, у Кракові, на Старому Мieście. Чи перенести ваш візит на цей час?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 3
+  },
+  {
+   "type": "caller",
+   "text": "Так, о тринадцятій годині мені підходить. Переносьте, будь ласка."
+  },
+  {
+   "type": "agent",
+   "text": "Підтвердіть, будь ласка: переношу ваш візит з 11:40 на 13:00 у п'ятницю, 11 грудня, до лікарки Галіни Бжеміновської, клініка Jasnolas Kraków Stare Miasto. Так?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, усе вірно. Підтверджую."
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, переношу ваш візит.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX005",
+    "new_slot_id": "S06682"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06682",
+    "start": "2026-12-11T13:00",
+    "weekday": "Friday",
+    "relative_day": "in 3 days",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków",
+    "moved_from": "AX005",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Готово, ваш візит перенесено на п'ятницю, 11 грудня, на 13:00, до лікарки Галіни Бжеміновської в Jasnolas Kraków Stare Miasto. Доплати немає. Чим ще можу допомогти?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше нічого не треба. Дякую, до побачення!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0815",
+   "slot_id": "S06682"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX005",
+   "new_appointment_id": "AV001",
+   "patient_id": "P0815",
+   "from_slot": "S06678",
+   "to_slot": "S06682",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0815",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:00",
+   "send_at": "2026-12-08T08:03"
+  },
+  {
+   "patient_id": "P0815",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:00",
+   "send_at": "2026-12-09T13:00"
+  },
+  {
+   "patient_id": "P0815",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-11T13:00",
+   "send_at": "2026-12-11T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0815"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "uk",
+  "lines": [
+   "Booked ophthalmologist 2026-12-11 13:00, dr n. med. Halina Brzeminowska, Jasnolas Kraków Stare Miasto.",
+   "Moved visit AX005 to 2026-12-11 13:00, dr n. med. Halina Brzeminowska."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Я хочу перенести свій візит до офтальмолога. Він у п'ятницю, одинадцятого грудня."
+  },
+  {
+   "who": "agent",
+   "text": "Звісно, допоможу перенести візит. Спочатку назвіть, будь ласка, ваше повне ім'я та прізвище."
+  },
+  {
+   "who": "caller",
+   "text": "Наталія Кривоненко."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Назвіть, будь ласка, вашу дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "П'ятнадцяте жовтня тисяча дев'ятсот вісімдесят сьомого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю ваші дані, хвилинку."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, знайшла вас. Одну хвилинку, перевіряю ваші візити."
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю вільні місця до офтальмолога."
+  },
+  {
+   "who": "agent",
+   "text": "У п'ятницю, 11 грудня, є вільний час о 13:00 у тієї самої лікарки, у Кракові, на Старому Мieście. Чи перенести ваш візит на цей час?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, о тринадцятій годині мені підходить. Переносьте, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Підтвердіть, будь ласка: переношу ваш візит з 11:40 на 13:00 у п'ятницю, 11 грудня, до лікарки Галіни Бжеміновської, клініка Jasnolas Kraków Stare Miasto. Так?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, усе вірно. Підтверджую."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, переношу ваш візит."
+  },
+  {
+   "who": "agent",
+   "text": "Готово, ваш візит перенесено на п'ятницю, 11 грудня, на 13:00, до лікарки Галіни Бжеміновської в Jasnolas Kraków Stare Miasto. Доплати немає. Чим ще можу допомогти?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше нічого не треба. Дякую, до побачення!"
+  }
+ ],
+ "est_seconds": 87.6,
+ "wall_s": 57.5,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020408,
+   "input_tokens": 123762,
+   "output_tokens": 5555
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.199916,
+   "input_tokens": 54659,
+   "output_tokens": 606
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C065/caller/0",
+   "raw": {
+    "say": "Добрий день. Я хочу перенести свій візит до офтальмолога. Він у п'ятницю, одинадцятого грудня.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8801,
+    "output_tokens": 120,
+    "cost_usd": 0.032274,
+    "latency_s": 2.237,
+    "api_s": 1.256
+   }
+  },
+  {
+   "key": "C065/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звісно, допоможу перенести візит. Спочатку назвіть, будь ласка, ваше повне ім'я та прізвище."
+   },
+   "usage": {
+    "input_tokens": 12408,
+    "output_tokens": 406,
+    "cost_usd": 0.002562,
+    "latency_s": 3.615,
+    "api_s": 2.667
+   }
+  },
+  {
+   "key": "C065/caller/1",
+   "raw": {
+    "say": "Наталія Кривоненко.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8909,
+    "output_tokens": 85,
+    "cost_usd": 0.032356,
+    "latency_s": 1.995,
+    "api_s": 0.945
+   }
+  },
+  {
+   "key": "C065/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Назвіть, будь ласка, вашу дату народження."
+   },
+   "usage": {
+    "input_tokens": 12478,
+    "output_tokens": 333,
+    "cost_usd": 0.001787,
+    "latency_s": 3.555,
+    "api_s": 2.367
+   }
+  },
+  {
+   "key": "C065/caller/2",
+   "raw": {
+    "say": "П'ятнадцяте жовтня тисяча дев'ятсот вісімдесят сьомого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8961,
+    "output_tokens": 110,
+    "cost_usd": 0.032814,
+    "latency_s": 2.288,
+    "api_s": 1.182
+   }
+  },
+  {
+   "key": "C065/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Наталія Кривоненко",
+       "birth_date": "1987-10-15"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю ваші дані, хвилинку."
+   },
+   "usage": {
+    "input_tokens": 12552,
+    "output_tokens": 438,
+    "cost_usd": 0.001854,
+    "latency_s": 3.865,
+    "api_s": 2.707
+   }
+  },
+  {
+   "key": "C065/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Дякую, знайшла вас. Одну хвилинку, перевіряю ваші візити."
+   },
+   "usage": {
+    "input_tokens": 12653,
+    "output_tokens": 264,
+    "cost_usd": 0.001788,
+    "latency_s": 2.848,
+    "api_s": 1.934
+   }
+  },
+  {
+   "key": "C065/agent/2/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Зараз перевірю вільні місця до офтальмолога."
+   },
+   "usage": {
+    "input_tokens": 14073,
+    "output_tokens": 717,
+    "cost_usd": 0.002298,
+    "latency_s": 5.026,
+    "api_s": 4.107
+   }
+  },
+  {
+   "key": "C065/agent/2/3",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "У п'ятницю, 11 грудня, є вільний час о 13:00 у тієї самої лікарки, у Кракові, на Старому Мieście. Чи перенести ваш візит на цей час?"
+   },
+   "usage": {
+    "input_tokens": 14685,
+    "output_tokens": 1115,
+    "cost_usd": 0.00262,
+    "latency_s": 7.342,
+    "api_s": 6.352
+   }
+  },
+  {
+   "key": "C065/caller/3",
+   "raw": {
+    "say": "Так, о тринадцятій годині мені підходить. Переносьте, будь ласка.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9189,
+    "output_tokens": 104,
+    "cost_usd": 0.033666,
+    "latency_s": 2.202,
+    "api_s": 1.132
+   }
+  },
+  {
+   "key": "C065/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Підтвердіть, будь ласка: переношу ваш візит з 11:40 на 13:00 у п'ятницю, 11 грудня, до лікарки Галіни Бжеміновської, клініка Jasnolas Kraków Stare Miasto. Так?"
+   },
+   "usage": {
+    "input_tokens": 14796,
+    "output_tokens": 1397,
+    "cost_usd": 0.002783,
+    "latency_s": 8.42,
+    "api_s": 7.252
+   }
+  },
+  {
+   "key": "C065/caller/4",
+   "raw": {
+    "say": "Так, усе вірно. Підтверджую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9325,
+    "output_tokens": 90,
+    "cost_usd": 0.03407,
+    "latency_s": 2.966,
+    "api_s": 1.61
+   }
+  },
+  {
+   "key": "C065/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX005",
+       "new_slot_id": "S06682"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, переношу ваш візит."
+   },
+   "usage": {
+    "input_tokens": 14915,
+    "output_tokens": 373,
+    "cost_usd": 0.002295,
+    "latency_s": 3.821,
+    "api_s": 2.413
+   }
+  },
+  {
+   "key": "C065/agent/4/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Готово, ваш візит перенесено на п'ятницю, 11 грудня, на 13:00, до лікарки Галіни Бжеміновської в Jasnolas Kraków Stare Miasto. Доплати немає. Чим ще можу допомогти?"
+   },
+   "usage": {
+    "input_tokens": 15202,
+    "output_tokens": 512,
+    "cost_usd": 0.002421,
+    "latency_s": 4.726,
+    "api_s": 3.252
+   }
+  },
+  {
+   "key": "C065/caller/5",
+   "raw": {
+    "say": "Ні, більше нічого не треба. Дякую, до побачення!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9474,
+    "output_tokens": 97,
+    "cost_usd": 0.034736,
+    "latency_s": 2.626,
+    "api_s": 1.466
+   }
+  }
+ ]
+}

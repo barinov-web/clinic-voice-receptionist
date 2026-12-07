@@ -1,0 +1,692 @@
+{
+ "id": "C177",
+ "run": "test-model-only",
+ "story": "past_symptom_checkup",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день. Півроку тому в мене був біль у грудях, все перевірили, тепер мені потрібен плановий огляд у кардіолога. Зараз нічого не болить, це просто плановий огляд."
+  },
+  {
+   "type": "agent",
+   "text": "Добрий день. Звісно, допоможу записатися на плановий огляд до кардіолога. Скажіть, будь ласка, ваше ім'я та прізвище?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Wasyl Wyrobuk. Василь Вировук, пишеться Wasyl Wyrobuk."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую. Щоб знайти ваш запис, назвіть, будь ласка, дату народження.",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Двадцять другого січня тисяча дев'ятсот сорок першого року."
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, перевіряю ваші дані.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Wasyl Wyrobuk",
+    "birth_date": "1941-01-22"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, ваші дані знайдено. Зараз перевірю вільні години до кардіолога.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "date_from": "2026-12-09",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S04838",
+      "start": "2026-12-10T10:20",
+      "weekday": "Thursday",
+      "relative_day": "tomorrow",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S04975",
+      "start": "2026-12-11T08:00",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S04851",
+      "start": "2026-12-11T08:40",
+      "weekday": "Friday",
+      "relative_day": "in 2 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Andrzej Wikliniński",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Пане Василю, найближчі вільні години до кардіолога: четвер, 10 грудня, о 10:20, Вроцлав, Псі Поле, або п'ятниця, 11 грудня, о 8:00, Краків, Старе Місто. Який варіант вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. Але мені потрібні інші дати: четвер сімнадцятого або п'ятниця вісімнадцятого грудня, у Кракові. Чи є щось на ці дні?"
+  },
+  {
+   "type": "agent",
+   "text": "Зараз перевірю вільні години в Кракові на ці дні.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "cardiologist",
+    "city": "Kraków",
+    "date_from": "2026-12-17",
+    "date_to": "2026-12-18"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S05034",
+      "start": "2026-12-18T09:40",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05035",
+      "start": "2026-12-18T10:00",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Jakub Sadlewczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S05321",
+      "start": "2026-12-18T14:20",
+      "weekday": "Friday",
+      "relative_day": "in 9 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Пане Василю, у четвер, 17 грудня, у Кракові вільних годин до кардіолога немає. У п'ятницю, 18 грудня, є о 9:40 і о 10:00 у Кракові, Старе Місто, лікар Якуб Садлевчик. Котрий час вам підходить?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Дякую. Мені підійде перший варіант, п'ятниця вісімнадцятого грудня о дев'ятій сорок."
+  },
+  {
+   "type": "agent",
+   "text": "Пане Василю, п'ятниця, 18 грудня, о 9:40, кардіолог лікар Якуб Садлевчик, Краків, Старе Місто. Підтверджуєте цей запис?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую. Дякую."
+  },
+  {
+   "type": "agent",
+   "text": "Одну хвилинку, записую вас.",
+   "lang": "uk",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S05034",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S05034",
+    "start": "2026-12-18T09:40",
+    "weekday": "Friday",
+    "relative_day": "in 9 days",
+    "specialty": "cardiologist",
+    "doctor": "lek. Jakub Sadlewczyk",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Пане Василю, ваш запис створено: п'ятниця, 18 грудня, о 9:40, лікар Якуб Садлевчик, Краків, Старе Місто, вулиця Wrzosowego Wzgórza 7. Чи потрібна вам ще якась допомога?",
+   "lang": "uk",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше нічого не потрібно. Дякую, до побачення."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0610",
+   "slot_id": "S05034"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0610",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-18T09:40",
+   "send_at": "2026-12-09T15:24"
+  },
+  {
+   "patient_id": "P0610",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T09:40",
+   "send_at": "2026-12-16T09:40"
+  },
+  {
+   "patient_id": "P0610",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-18T09:40",
+   "send_at": "2026-12-18T06:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0610"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked cardiologist 2026-12-18 09:40, lek. Jakub Sadlewczyk, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день. Півроку тому в мене був біль у грудях, все перевірили, тепер мені потрібен плановий огляд у кардіолога. Зараз нічого не болить, це просто плановий огляд."
+  },
+  {
+   "who": "agent",
+   "text": "Добрий день. Звісно, допоможу записатися на плановий огляд до кардіолога. Скажіть, будь ласка, ваше ім'я та прізвище?"
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]. Василь Вировук, пишеться [NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую. Щоб знайти ваш запис, назвіть, будь ласка, дату народження."
+  },
+  {
+   "who": "caller",
+   "text": "Двадцять другого січня тисяча дев'ятсот сорок першого року."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, перевіряю ваші дані."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, ваші дані знайдено. Зараз перевірю вільні години до кардіолога."
+  },
+  {
+   "who": "agent",
+   "text": "Пане Василю, найближчі вільні години до кардіолога: четвер, 10 грудня, о 10:20, Вроцлав, Псі Поле, або п'ятниця, 11 грудня, о 8:00, Краків, Старе Місто. Який варіант вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. Але мені потрібні інші дати: четвер сімнадцятого або п'ятниця вісімнадцятого грудня, у Кракові. Чи є щось на ці дні?"
+  },
+  {
+   "who": "agent",
+   "text": "Зараз перевірю вільні години в Кракові на ці дні."
+  },
+  {
+   "who": "agent",
+   "text": "Пане Василю, у четвер, 17 грудня, у Кракові вільних годин до кардіолога немає. У п'ятницю, 18 грудня, є о 9:40 і о 10:00 у Кракові, Старе Місто, лікар Якуб Садлевчик. Котрий час вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую. Мені підійде перший варіант, п'ятниця вісімнадцятого грудня о дев'ятій сорок."
+  },
+  {
+   "who": "agent",
+   "text": "Пане Василю, п'ятниця, 18 грудня, о 9:40, кардіолог лікар Якуб Садлевчик, Краків, Старе Місто. Підтверджуєте цей запис?"
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую. Дякую."
+  },
+  {
+   "who": "agent",
+   "text": "Одну хвилинку, записую вас."
+  },
+  {
+   "who": "agent",
+   "text": "Пане Василю, ваш запис створено: п'ятниця, 18 грудня, о 9:40, лікар Якуб Садлевчик, Краків, Старе Місто, вулиця Wrzosowego Wzgórza 7. Чи потрібна вам ще якась допомога?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше нічого не потрібно. Дякую, до побачення."
+  }
+ ],
+ "est_seconds": 121.6,
+ "wall_s": 101.4,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.022494,
+   "input_tokens": 147311,
+   "output_tokens": 6805
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.208294,
+   "input_tokens": 64968,
+   "output_tokens": 804
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C177/caller/0",
+   "raw": {
+    "say": "Добрий день. Півроку тому в мене був біль у грудях, все перевірили, тепер мені потрібен плановий огляд у кардіолога. Зараз нічого не болить, це просто плановий огляд.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8820,
+    "output_tokens": 146,
+    "cost_usd": 0.002346,
+    "latency_s": 3.613,
+    "api_s": 1.268
+   }
+  },
+  {
+   "key": "C177/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Добрий день. Звісно, допоможу записатися на плановий огляд до кардіолога. Скажіть, будь ласка, ваше ім'я та прізвище?"
+   },
+   "usage": {
+    "input_tokens": 12423,
+    "output_tokens": 665,
+    "cost_usd": 0.002695,
+    "latency_s": 7.136,
+    "api_s": 4.481
+   }
+  },
+  {
+   "key": "C177/caller/1",
+   "raw": {
+    "say": "Wasyl Wyrobuk. Василь Вировук, пишеться Wasyl Wyrobuk.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8965,
+    "output_tokens": 112,
+    "cost_usd": 0.032776,
+    "latency_s": 2.656,
+    "api_s": 1.296
+   }
+  },
+  {
+   "key": "C177/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую. Щоб знайти ваш запис, назвіть, будь ласка, дату народження."
+   },
+   "usage": {
+    "input_tokens": 12531,
+    "output_tokens": 476,
+    "cost_usd": 0.001871,
+    "latency_s": 6.526,
+    "api_s": 3.225
+   }
+  },
+  {
+   "key": "C177/caller/2",
+   "raw": {
+    "say": "Двадцять другого січня тисяча дев'ятсот сорок першого року.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9053,
+    "output_tokens": 101,
+    "cost_usd": 0.033018,
+    "latency_s": 9.085,
+    "api_s": 6.638
+   }
+  },
+  {
+   "key": "C177/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Wasyl Wyrobuk",
+       "birth_date": "1941-01-22"
+      }
+     }
+    ],
+    "say": "Дякую, перевіряю ваші дані."
+   },
+   "usage": {
+    "input_tokens": 25674,
+    "output_tokens": 623,
+    "cost_usd": 0.002179,
+    "latency_s": 5.799,
+    "api_s": 4.241
+   }
+  },
+  {
+   "key": "C177/agent/2/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "date_from": "2026-12-09",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Дякую, ваші дані знайдено. Зараз перевірю вільні години до кардіолога."
+   },
+   "usage": {
+    "input_tokens": 12702,
+    "output_tokens": 668,
+    "cost_usd": 0.002002,
+    "latency_s": 5.683,
+    "api_s": 3.816
+   }
+  },
+  {
+   "key": "C177/agent/2/2",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Пане Василю, найближчі вільні години до кардіолога: четвер, 10 грудня, о 10:20, Вроцлав, Псі Поле, або п'ятниця, 11 грудня, о 8:00, Краків, Старе Місто. Який варіант вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 13301,
+    "output_tokens": 1233,
+    "cost_usd": 0.002404,
+    "latency_s": 10.967,
+    "api_s": 7.08
+   }
+  },
+  {
+   "key": "C177/caller/3",
+   "raw": {
+    "say": "Дякую. Але мені потрібні інші дати: четвер сімнадцятого або п'ятниця вісімнадцятого грудня, у Кракові. Чи є щось на ці дні?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9264,
+    "output_tokens": 139,
+    "cost_usd": 0.034242,
+    "latency_s": 4.901,
+    "api_s": 1.455
+   }
+  },
+  {
+   "key": "C177/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "cardiologist",
+       "city": "Kraków",
+       "date_from": "2026-12-17",
+       "date_to": "2026-12-18"
+      }
+     }
+    ],
+    "say": "Зараз перевірю вільні години в Кракові на ці дні."
+   },
+   "usage": {
+    "input_tokens": 13475,
+    "output_tokens": 401,
+    "cost_usd": 0.002023,
+    "latency_s": 4.446,
+    "api_s": 2.523
+   }
+  },
+  {
+   "key": "C177/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Пане Василю, у четвер, 17 грудня, у Кракові вільних годин до кардіолога немає. У п'ятницю, 18 грудня, є о 9:40 і о 10:00 у Кракові, Старе Місто, лікар Якуб Садлевчик. Котрий час вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 14072,
+    "output_tokens": 1002,
+    "cost_usd": 0.002443,
+    "latency_s": 9.523,
+    "api_s": 5.311
+   }
+  },
+  {
+   "key": "C177/caller/4",
+   "raw": {
+    "say": "Дякую. Мені підійде перший варіант, п'ятниця вісімнадцятого грудня о дев'ятій сорок.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9484,
+    "output_tokens": 119,
+    "cost_usd": 0.034922,
+    "latency_s": 6.032,
+    "api_s": 1.217
+   }
+  },
+  {
+   "key": "C177/agent/4/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Пане Василю, п'ятниця, 18 грудня, о 9:40, кардіолог лікар Якуб Садлевчик, Краків, Старе Місто. Підтверджуєте цей запис?"
+   },
+   "usage": {
+    "input_tokens": 14235,
+    "output_tokens": 784,
+    "cost_usd": 0.002366,
+    "latency_s": 6.162,
+    "api_s": 4.756
+   }
+  },
+  {
+   "key": "C177/caller/5",
+   "raw": {
+    "say": "Так, підтверджую. Дякую.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9615,
+    "output_tokens": 88,
+    "cost_usd": 0.035136,
+    "latency_s": 2.714,
+    "api_s": 1.054
+   }
+  },
+  {
+   "key": "C177/agent/5/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S05034",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Одну хвилинку, записую вас."
+   },
+   "usage": {
+    "input_tokens": 14332,
+    "output_tokens": 370,
+    "cost_usd": 0.002179,
+    "latency_s": 4.568,
+    "api_s": 2.668
+   }
+  },
+  {
+   "key": "C177/agent/5/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Пане Василю, ваш запис створено: п'ятниця, 18 грудня, о 9:40, лікар Якуб Садлевчик, Краків, Старе Місто, вулиця Wrzosowego Wzgórza 7. Чи потрібна вам ще якась допомога?"
+   },
+   "usage": {
+    "input_tokens": 14566,
+    "output_tokens": 583,
+    "cost_usd": 0.002332,
+    "latency_s": 7.603,
+    "api_s": 3.23
+   }
+  },
+  {
+   "key": "C177/caller/6",
+   "raw": {
+    "say": "Ні, більше нічого не потрібно. Дякую, до побачення.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9767,
+    "output_tokens": 99,
+    "cost_usd": 0.035854,
+    "latency_s": 3.9,
+    "api_s": 1.101
+   }
+  }
+ ]
+}

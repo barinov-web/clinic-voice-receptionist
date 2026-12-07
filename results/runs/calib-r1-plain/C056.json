@@ -1,0 +1,461 @@
+{
+ "id": "C056",
+ "run": "calib-r1-plain",
+ "story": "booking_for_family",
+ "lang": "uk",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Добрий день! Я хочу записати чоловіка до окуліста, будь ласка. Десь у Кракові, до лікаря-офтальмолога."
+  },
+  {
+   "type": "agent",
+   "text": "Звичайно, допоможу записати вашого чоловіка до офтальмолога в Кракові. Будь ласка, назвіть повне ім'я та прізвище чоловіка і його дату народження. Також скажіть, яка клініка в Кракові вам зручна і коли бажаєте прийти.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, дякую. Мого чоловіка звати Switłana Łuhowenko, народився одинадцятого вересня тисяча дев'ятсот п'ятдесят другого року. Клініка будь-яка в Кракові, мені все одно. Хотіла б з вівторка, п'ятнадцятого, до суботи, дев'ятнадцятого грудня, зранку, до дванадцятої."
+  },
+  {
+   "type": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю вільні місця.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Switłana Łuhowenko",
+    "birth_date": "1952-09-11"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "ophthalmologist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-19",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S06705",
+      "start": "2026-12-18T08:40",
+      "weekday": "Friday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S06707",
+      "start": "2026-12-18T09:20",
+      "weekday": "Friday",
+      "specialty": "ophthalmologist",
+      "doctor": "dr n. med. Halina Brzeminowska",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Дякую, я знайшла вашого чоловіка в системі. Є два вільні місця до офтальмолога в Кракові, у клініці Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Лікар: dr n. med. Halina Brzeminowska, приймає українською, польською та англійською. Обидва час у п'ятницю, 18 грудня: перший о 8:40, другий о 9:20. Який варіант вам підходить?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Дякую! Перший варіант, на вісім сорок, п'ятниця вісімнадцятого грудня. Буду дуже вдячна, добре?"
+  },
+  {
+   "type": "agent",
+   "text": "Чудово. Перевірте, будь ласка, деталі запису: Switłana Łuhowenko, офтальмолог dr n. med. Halina Brzeminowska, клініка Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, у Кракові. Дата і час: п'ятниця, 18 грудня, о 8:40. Чи підтверджуєте запис? Скажіть, будь ласка, \"так\", і я його оформлю.",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Так, підтверджую. Дякую вам!"
+  },
+  {
+   "type": "agent",
+   "text": "Оформлюю запис, зачекайте, будь ласка.",
+   "lang": "uk",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06705",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S06705",
+    "start": "2026-12-18T08:40",
+    "weekday": "Friday",
+    "specialty": "ophthalmologist",
+    "doctor": "dr n. med. Halina Brzeminowska",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Запис оформлено. Ваш чоловік, Switłana Łuhowenko, записаний до офтальмолога dr n. med. Halina Brzeminowska. Дата і час: п'ятниця, 18 грудня, о 8:40. Клініка: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. Чи потрібна вам ще якась допомога?",
+   "lang": "uk",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Ні, більше нічого не треба. Дуже дякую вам! Do widzenia!"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P0508",
+   "slot_id": "S06705"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P0508",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:40",
+   "send_at": "2026-12-09T13:25"
+  },
+  {
+   "patient_id": "P0508",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:40",
+   "send_at": "2026-12-16T08:40"
+  },
+  {
+   "patient_id": "P0508",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "whatsapp",
+   "visit_start": "2026-12-18T08:40",
+   "send_at": "2026-12-18T05:40"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0508"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "uk",
+  "lines": [
+   "Booked ophthalmologist 2026-12-18 08:40, dr n. med. Halina Brzeminowska, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Добрий день! Я хочу записати чоловіка до окуліста, будь ласка. Десь у Кракові, до лікаря-офтальмолога."
+  },
+  {
+   "who": "agent",
+   "text": "Звичайно, допоможу записати вашого чоловіка до офтальмолога в Кракові. Будь ласка, назвіть повне ім'я та прізвище чоловіка і його дату народження. Також скажіть, яка клініка в Кракові вам зручна і коли бажаєте прийти."
+  },
+  {
+   "who": "caller",
+   "text": "Так, дякую. Мого чоловіка звати [NAME], народився одинадцятого вересня тисяча дев'ятсот п'ятдесят другого року. Клініка будь-яка в Кракові, мені все одно. Хотіла б з вівторка, п'ятнадцятого, до суботи, дев'ятнадцятого грудня, зранку, до дванадцятої."
+  },
+  {
+   "who": "agent",
+   "text": "Зачекайте, будь ласка, перевіряю вільні місця."
+  },
+  {
+   "who": "agent",
+   "text": "Дякую, я знайшла вашого чоловіка в системі. Є два вільні місця до офтальмолога в Кракові, у клініці Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Лікар: dr n. med. Halina Brzeminowska, приймає українською, польською та англійською. Обидва час у п'ятницю, 18 грудня: перший о 8:40, другий о 9:20. Який варіант вам підходить?"
+  },
+  {
+   "who": "caller",
+   "text": "Дякую! Перший варіант, на вісім сорок, п'ятниця вісімнадцятого грудня. Буду дуже вдячна, добре?"
+  },
+  {
+   "who": "agent",
+   "text": "Чудово. Перевірте, будь ласка, деталі запису: [NAME], офтальмолог dr n. med. Halina Brzeminowska, клініка Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, у Кракові. Дата і час: п'ятниця, 18 грудня, о 8:40. Чи підтверджуєте запис? Скажіть, будь ласка, \"так\", і я його оформлю."
+  },
+  {
+   "who": "caller",
+   "text": "Так, підтверджую. Дякую вам!"
+  },
+  {
+   "who": "agent",
+   "text": "Оформлюю запис, зачекайте, будь ласка."
+  },
+  {
+   "who": "agent",
+   "text": "Запис оформлено. Ваш чоловік, [NAME], записаний до офтальмолога dr n. med. Halina Brzeminowska. Дата і час: п'ятниця, 18 грудня, о 8:40. Клініка: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. Чи потрібна вам ще якась допомога?"
+  },
+  {
+   "who": "caller",
+   "text": "Ні, більше нічого не треба. Дуже дякую вам! Do widzenia!"
+  }
+ ],
+ "est_seconds": 121.2,
+ "wall_s": 44.8,
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "cost_usd": 0.01323,
+   "input_tokens": 77269,
+   "output_tokens": 3961
+  },
+  "caller": {
+   "calls": 5,
+   "cost_usd": 0.141382,
+   "input_tokens": 46343,
+   "output_tokens": 656
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C056/caller/0",
+   "raw": {
+    "say": "Добрий день! Я хочу записати чоловіка до окуліста, будь ласка. Десь у Кракові, до лікаря-офтальмолога.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8786,
+    "output_tokens": 126,
+    "cost_usd": 0.002142,
+    "latency_s": 2.724,
+    "api_s": 1.646
+   }
+  },
+  {
+   "key": "C056/agent/0/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Звичайно, допоможу записати вашого чоловіка до офтальмолога в Кракові. Будь ласка, назвіть повне ім'я та прізвище чоловіка і його дату народження. Також скажіть, яка клініка в Кракові вам зручна і коли бажаєте прийти."
+   },
+   "usage": {
+    "input_tokens": 12105,
+    "output_tokens": 582,
+    "cost_usd": 0.002589,
+    "latency_s": 5.654,
+    "api_s": 4.666
+   }
+  },
+  {
+   "key": "C056/caller/1",
+   "raw": {
+    "say": "Так, дякую. Мого чоловіка звати Switłana Łuhowenko, народився одинадцятого вересня тисяча дев'ятсот п'ятдесят другого року. Клініка будь-яка в Кракові, мені все одно. Хотіла б з вівторка, п'ятнадцятого, до суботи, дев'ятнадцятого грудня, зранку, до дванадцятої.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8955,
+    "output_tokens": 210,
+    "cost_usd": 0.033848,
+    "latency_s": 3.128,
+    "api_s": 2.121
+   }
+  },
+  {
+   "key": "C056/agent/1/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Switłana Łuhowenko",
+       "birth_date": "1952-09-11"
+      }
+     },
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "ophthalmologist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-19",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Зачекайте, будь ласка, перевіряю вільні місця."
+   },
+   "usage": {
+    "input_tokens": 12355,
+    "output_tokens": 857,
+    "cost_usd": 0.002083,
+    "latency_s": 6.283,
+    "api_s": 5.486
+   }
+  },
+  {
+   "key": "C056/agent/1/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Дякую, я знайшла вашого чоловіка в системі. Є два вільні місця до офтальмолога в Кракові, у клініці Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Лікар: dr n. med. Halina Brzeminowska, приймає українською, польською та англійською. Обидва час у п'ятницю, 18 грудня: перший о 8:40, другий о 9:20. Який варіант вам підходить?"
+   },
+   "usage": {
+    "input_tokens": 12872,
+    "output_tokens": 945,
+    "cost_usd": 0.002231,
+    "latency_s": 5.968,
+    "api_s": 4.979
+   }
+  },
+  {
+   "key": "C056/caller/2",
+   "raw": {
+    "say": "Дякую! Перший варіант, на вісім сорок, п'ятниця вісімнадцятого грудня. Буду дуже вдячна, добре?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9308,
+    "output_tokens": 126,
+    "cost_usd": 0.03442,
+    "latency_s": 2.407,
+    "api_s": 1.364
+   }
+  },
+  {
+   "key": "C056/agent/2/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Чудово. Перевірте, будь ласка, деталі запису: Switłana Łuhowenko, офтальмолог dr n. med. Halina Brzeminowska, клініка Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, у Кракові. Дата і час: п'ятниця, 18 грудня, о 8:40. Чи підтверджуєте запис? Скажіть, будь ласка, \"так\", і я його оформлю."
+   },
+   "usage": {
+    "input_tokens": 13103,
+    "output_tokens": 746,
+    "cost_usd": 0.002177,
+    "latency_s": 5.102,
+    "api_s": 4.137
+   }
+  },
+  {
+   "key": "C056/caller/3",
+   "raw": {
+    "say": "Так, підтверджую. Дякую вам!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9542,
+    "output_tokens": 90,
+    "cost_usd": 0.034996,
+    "latency_s": 2.297,
+    "api_s": 1.157
+   }
+  },
+  {
+   "key": "C056/agent/3/0",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S06705",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Оформлюю запис, зачекайте, будь ласка."
+   },
+   "usage": {
+    "input_tokens": 13298,
+    "output_tokens": 343,
+    "cost_usd": 0.002015,
+    "latency_s": 4.169,
+    "api_s": 3.223
+   }
+  },
+  {
+   "key": "C056/agent/3/1",
+   "raw": {
+    "language": "uk",
+    "tool_calls": [],
+    "say": "Запис оформлено. Ваш чоловік, Switłana Łuhowenko, записаний до офтальмолога dr n. med. Halina Brzeminowska. Дата і час: п'ятниця, 18 грудня, о 8:40. Клініка: Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7, Kraków. Чи потрібна вам ще якась допомога?"
+   },
+   "usage": {
+    "input_tokens": 13536,
+    "output_tokens": 488,
+    "cost_usd": 0.002135,
+    "latency_s": 4.785,
+    "api_s": 3.761
+   }
+  },
+  {
+   "key": "C056/caller/4",
+   "raw": {
+    "say": "Ні, більше нічого не треба. Дуже дякую вам! Do widzenia!",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9752,
+    "output_tokens": 104,
+    "cost_usd": 0.035976,
+    "latency_s": 2.231,
+    "api_s": 1.165
+   }
+  }
+ ]
+}

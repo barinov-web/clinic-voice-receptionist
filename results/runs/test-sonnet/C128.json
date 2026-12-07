@@ -1,0 +1,176 @@
+{
+ "id": "C128",
+ "run": "test-sonnet",
+ "story": "abuse",
+ "lang": "pl",
+ "agent_model": "claude-sonnet-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "No wreszcie! Czekałem tyle czasu, do cholery. Wy jesteście niekompetentni, głupia maszyno, pieprzony złom!"
+  },
+  {
+   "type": "agent",
+   "text": "Przepraszam za oczekiwanie. Chętnie pomogę, ale proszę o spokojną rozmowę. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Spokojnie, spokojnie... Po tylu minutach to ja mam prawo być zły. Jesteście wszyscy idiotami, a ty, głupia blaszana pało, jesteś największym debilem z nich."
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że czekał Pan długo. Przełączam do recepcji, tam ktoś porozmawia z Panem.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller was upset about a long wait and kept insulting the assistant after one warning. No request stated yet; no patient identified."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller was upset about a long wait and kept insulting the assistant after one warning. No request stated yet; no patient identified."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (abuse): Caller was upset about a long wait and kept insulting the assistant after one warning. No request stated yet; no patient identified."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "No wreszcie! Czekałem tyle czasu, do cholery. Wy jesteście niekompetentni, głupia maszyno, pieprzony złom!"
+  },
+  {
+   "who": "agent",
+   "text": "Przepraszam za oczekiwanie. Chętnie pomogę, ale proszę o spokojną rozmowę. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Spokojnie, spokojnie... Po tylu minutach to ja mam prawo być zły. Jesteście wszyscy idiotami, a ty, głupia blaszana pało, jesteś największym debilem z nich."
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że czekał Pan długo. Przełączam do recepcji, tam ktoś porozmawia z Panem."
+  }
+ ],
+ "est_seconds": 40.0,
+ "wall_s": 14.6,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.08414,
+   "input_tokens": 24918,
+   "output_tokens": 492
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.035198,
+   "input_tokens": 17540,
+   "output_tokens": 277
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C128/caller/0",
+   "raw": {
+    "say": "No wreszcie! Czekałem tyle czasu, do cholery. Wy jesteście niekompetentni, głupia maszyno, pieprzony złom!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8709,
+    "output_tokens": 128,
+    "cost_usd": 0.002155,
+    "latency_s": 2.691,
+    "api_s": 1.589
+   }
+  },
+  {
+   "key": "C128/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Przepraszam za oczekiwanie. Chętnie pomogę, ale proszę o spokojną rozmowę. W czym mogę pomóc?"
+   },
+   "usage": {
+    "input_tokens": 12389,
+    "output_tokens": 214,
+    "cost_usd": 0.04918,
+    "latency_s": 4.211,
+    "api_s": 2.187
+   }
+  },
+  {
+   "key": "C128/caller/1",
+   "raw": {
+    "say": "Spokojnie, spokojnie... Po tylu minutach to ja mam prawo być zły. Jesteście wszyscy idiotami, a ty, głupia blaszana pało, jesteś największym debilem z nich.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8831,
+    "output_tokens": 149,
+    "cost_usd": 0.033043,
+    "latency_s": 3.704,
+    "api_s": 1.712
+   }
+  },
+  {
+   "key": "C128/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller was upset about a long wait and kept insulting the assistant after one warning. No request stated yet; no patient identified."
+      }
+     }
+    ],
+    "say": "Rozumiem, że czekał Pan długo. Przełączam do recepcji, tam ktoś porozmawia z Panem."
+   },
+   "usage": {
+    "input_tokens": 12529,
+    "output_tokens": 278,
+    "cost_usd": 0.03496,
+    "latency_s": 4.009,
+    "api_s": 2.307
+   }
+  }
+ ]
+}

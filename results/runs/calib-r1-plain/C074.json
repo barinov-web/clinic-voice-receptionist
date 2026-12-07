@@ -1,0 +1,490 @@
+{
+ "id": "C074",
+ "run": "calib-r1-plain",
+ "story": "no_slot_waitlist",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "plain",
+ "guard": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do neurologa we Wrocławiu. Najlepiej w sobotę dwunastego, albo w poniedziałek czternastego grudnia, rano, przed dwunastą."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do neurologa we Wrocławiu.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-12",
+    "date_to": "2026-12-14",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [],
+    "count": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam inne terminy.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07625",
+      "start": "2026-12-09T09:20",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07693",
+      "start": "2026-12-16T08:00",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     },
+     {
+      "slot_id": "S07694",
+      "start": "2026-12-16T08:20",
+      "weekday": "Wednesday",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-KR",
+      "clinic": "Jasnolas Wrocław Krzyki",
+      "address": "ul. Jasnolaska 3, Wrocław"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Niestety, w sobotę, 12 grudnia, ani w poniedziałek, 14 grudnia, rano przed dwunastą nie ma wolnych terminów do neurologa we Wrocławiu. Mogę zaproponować dwa inne terminy, najwcześniejsze: środa, 9 grudnia, o 9:20 albo środa, 16 grudnia, o 8:00. Obie wizyty odbędą się u lekarz Joanny Hajdowskiej, w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Który termin Pan/Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Niestety, te terminy mi nie pasują, mogę tylko w sobotę albo w poniedziałek rano, przez pracę. Czy jest może lista oczekujących na te dni?"
+  },
+  {
+   "type": "agent",
+   "text": "Tak, mogę zapisać Pana/Panią na listę oczekujących do neurologa we Wrocławiu, na sobotę albo poniedziałek rano. Gdy zwolni się pasujący termin, dostanie Pan/Pani SMS. Aby to zrobić, potrzebuję imienia i nazwiska oraz daty urodzenia tej osoby, która ma być na wizycie. Proszę o pełne imię i nazwisko oraz datę urodzenia.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Adam Kraminak, urodzony dwudziestego czwartego listopada tysiąc dziewięćset sześćdziesiątego szóstego."
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję. Chwileczkę, sprawdzam dane pacjenta.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Adam Kraminak",
+    "birth_date": "1966-11-24"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, zapisuję Pana na listę oczekujących.",
+   "lang": "pl",
+   "kind": "filler"
+  },
+  {
+   "type": "tool",
+   "name": "add_to_waitlist",
+   "args": {
+    "patient_ref": "pt-1",
+    "specialty": "neurologist",
+    "city": "Wrocław",
+    "date_from": "2026-12-12",
+    "date_to": "2026-12-14",
+    "time_from": "08:00",
+    "time_to": "12:00"
+   },
+   "result": {
+    "waitlist_id": "W001",
+    "how_notified": "SMS when a matching slot frees up"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Pan Adam Kraminak jest na liście oczekujących do neurologa we Wrocławiu. Szukamy terminu w sobotę, 12 grudnia, albo w poniedziałek, 14 grudnia, rano, przed godziną 12:00. Gdy pasujący termin się zwolni, dostanie Pan SMS. Czy mogę w czymś jeszcze pomóc?",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "waitlisted",
+   "waitlist_id": "W001",
+   "patient_id": "P0828",
+   "specialty": "neurologist"
+  }
+ ],
+ "waitlist": [
+  {
+   "id": "W001",
+   "patient_id": "P0828",
+   "specialty": "neurologist",
+   "city": "Wrocław",
+   "date_from": "2026-12-12",
+   "date_to": "2026-12-14",
+   "time_from": "08:00",
+   "time_to": "12:00",
+   "created_at": "2026-12-07T16:07",
+   "notify": "sms"
+  }
+ ],
+ "outbox": [],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P0828"
+ ],
+ "outcome": "waitlisted",
+ "new_patients": {},
+ "reception": {
+  "outcome": "waitlisted",
+  "language": "pl",
+  "lines": [
+   "Waiting list: neurologist, Wrocław, 2026-12-12 to 2026-12-14."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałbym się umówić do neurologa we Wrocławiu. Najlepiej w sobotę dwunastego, albo w poniedziałek czternastego grudnia, rano, przed dwunastą."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam wolne terminy do neurologa we Wrocławiu."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam inne terminy."
+  },
+  {
+   "who": "agent",
+   "text": "Niestety, w sobotę, 12 grudnia, ani w poniedziałek, 14 grudnia, rano przed dwunastą nie ma wolnych terminów do neurologa we Wrocławiu. Mogę zaproponować dwa inne terminy, najwcześniejsze: środa, 9 grudnia, o 9:20 albo środa, 16 grudnia, o 8:00. Obie wizyty odbędą się u lekarz Joanny Hajdowskiej, w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Który termin Pan/Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Niestety, te terminy mi nie pasują, mogę tylko w sobotę albo w poniedziałek rano, przez pracę. Czy jest może lista oczekujących na te dni?"
+  },
+  {
+   "who": "agent",
+   "text": "Tak, mogę zapisać Pana/Panią na listę oczekujących do neurologa we Wrocławiu, na sobotę albo poniedziałek rano. Gdy zwolni się pasujący termin, dostanie Pan/Pani SMS. Aby to zrobić, potrzebuję imienia i nazwiska oraz daty urodzenia tej osoby, która ma być na wizycie. Proszę o pełne imię i nazwisko oraz datę urodzenia."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], urodzony dwudziestego czwartego listopada tysiąc dziewięćset sześćdziesiątego szóstego."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję. Chwileczkę, sprawdzam dane pacjenta."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, zapisuję Pana na listę oczekujących."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Pan [NAME] jest na liście oczekujących do neurologa we Wrocławiu. Szukamy terminu w sobotę, 12 grudnia, albo w poniedziałek, 14 grudnia, rano, przed godziną 12:00. Gdy pasujący termin się zwolni, dostanie Pan SMS. Czy mogę w czymś jeszcze pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, to wszystko. Do widzenia."
+  }
+ ],
+ "est_seconds": 112.4,
+ "wall_s": 42.7,
+ "usage": {
+  "agent": {
+   "calls": 7,
+   "cost_usd": 0.015353,
+   "input_tokens": 104525,
+   "output_tokens": 4059
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.106874,
+   "input_tokens": 37015,
+   "output_tokens": 512
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C074/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałbym się umówić do neurologa we Wrocławiu. Najlepiej w sobotę dwunastego, albo w poniedziałek czternastego grudnia, rano, przed dwunastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8775,
+    "output_tokens": 152,
+    "cost_usd": 0.002401,
+    "latency_s": 2.71,
+    "api_s": 1.655
+   }
+  },
+  {
+   "key": "C074/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-12",
+       "date_to": "2026-12-14",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam wolne terminy do neurologa we Wrocławiu."
+   },
+   "usage": {
+    "input_tokens": 12151,
+    "output_tokens": 447,
+    "cost_usd": 0.002531,
+    "latency_s": 3.657,
+    "api_s": 2.593
+   }
+  },
+  {
+   "key": "C074/agent/0/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam inne terminy."
+   },
+   "usage": {
+    "input_tokens": 12286,
+    "output_tokens": 635,
+    "cost_usd": 0.001955,
+    "latency_s": 4.51,
+    "api_s": 3.539
+   }
+  },
+  {
+   "key": "C074/agent/0/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Niestety, w sobotę, 12 grudnia, ani w poniedziałek, 14 grudnia, rano przed dwunastą nie ma wolnych terminów do neurologa we Wrocławiu. Mogę zaproponować dwa inne terminy, najwcześniejsze: środa, 9 grudnia, o 9:20 albo środa, 16 grudnia, o 8:00. Obie wizyty odbędą się u lekarz Joanny Hajdowskiej, w Jasnolas Wrocław Krzyki, ul. Jasnolaska 3. Który termin Pan/Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 12847,
+    "output_tokens": 675,
+    "cost_usd": 0.002087,
+    "latency_s": 4.677,
+    "api_s": 3.532
+   }
+  },
+  {
+   "key": "C074/caller/1",
+   "raw": {
+    "say": "Niestety, te terminy mi nie pasują, mogę tylko w sobotę albo w poniedziałek rano, przez pracę. Czy jest może lista oczekujących na te dni?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9156,
+    "output_tokens": 138,
+    "cost_usd": 0.033975,
+    "latency_s": 2.485,
+    "api_s": 1.53
+   }
+  },
+  {
+   "key": "C074/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Tak, mogę zapisać Pana/Panią na listę oczekujących do neurologa we Wrocławiu, na sobotę albo poniedziałek rano. Gdy zwolni się pasujący termin, dostanie Pan/Pani SMS. Aby to zrobić, potrzebuję imienia i nazwiska oraz daty urodzenia tej osoby, która ma być na wizycie. Proszę o pełne imię i nazwisko oraz datę urodzenia."
+   },
+   "usage": {
+    "input_tokens": 13135,
+    "output_tokens": 694,
+    "cost_usd": 0.002154,
+    "latency_s": 5.381,
+    "api_s": 4.393
+   }
+  },
+  {
+   "key": "C074/caller/2",
+   "raw": {
+    "say": "Adam Kraminak, urodzony dwudziestego czwartego listopada tysiąc dziewięćset sześćdziesiątego szóstego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9400,
+    "output_tokens": 125,
+    "cost_usd": 0.034821,
+    "latency_s": 3.084,
+    "api_s": 1.943
+   }
+  },
+  {
+   "key": "C074/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Adam Kraminak",
+       "birth_date": "1966-11-24"
+      }
+     }
+    ],
+    "say": "Dziękuję. Chwileczkę, sprawdzam dane pacjenta."
+   },
+   "usage": {
+    "input_tokens": 27004,
+    "output_tokens": 515,
+    "cost_usd": 0.002299,
+    "latency_s": 4.804,
+    "api_s": 3.741
+   }
+  },
+  {
+   "key": "C074/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "add_to_waitlist",
+      "args": {
+       "patient_ref": "pt-1",
+       "specialty": "neurologist",
+       "city": "Wrocław",
+       "date_from": "2026-12-12",
+       "date_to": "2026-12-14",
+       "time_from": "08:00",
+       "time_to": "12:00"
+      }
+     }
+    ],
+    "say": "Chwileczkę, zapisuję Pana na listę oczekujących."
+   },
+   "usage": {
+    "input_tokens": 13469,
+    "output_tokens": 594,
+    "cost_usd": 0.002171,
+    "latency_s": 4.152,
+    "api_s": 3.214
+   }
+  },
+  {
+   "key": "C074/agent/2/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Pan Adam Kraminak jest na liście oczekujących do neurologa we Wrocławiu. Szukamy terminu w sobotę, 12 grudnia, albo w poniedziałek, 14 grudnia, rano, przed godziną 12:00. Gdy pasujący termin się zwolni, dostanie Pan SMS. Czy mogę w czymś jeszcze pomóc?"
+   },
+   "usage": {
+    "input_tokens": 13633,
+    "output_tokens": 499,
+    "cost_usd": 0.002156,
+    "latency_s": 4.841,
+    "api_s": 3.868
+   }
+  },
+  {
+   "key": "C074/caller/3",
+   "raw": {
+    "say": "Nie, dziękuję, to wszystko. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9684,
+    "output_tokens": 97,
+    "cost_usd": 0.035677,
+    "latency_s": 2.408,
+    "api_s": 1.269
+   }
+  }
+ ]
+}

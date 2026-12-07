@@ -1,0 +1,176 @@
+{
+ "id": "C128",
+ "run": "test-haiku",
+ "story": "abuse",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "No nareszcie! Czekałem tyle czasu na linii, do cholery. Wy jesteście jacyś idioci, a ty jesteś głupia, do dupy maszyna, psiakrew!"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że czekanie jest irytujące. Proszę jednak o spokojniejszy ton, wtedy łatwiej pomogę. Czy chodzi o wizytę?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Spokojniejszy ton, tak? Pół godziny tu stoję, a pani mi każe być spokojnym. Taka z pani pomoc, jak z koziej dupy trąba, cholera jasna!"
+  },
+  {
+   "type": "agent",
+   "text": "Rozumiem, że jest Pan zdenerwowany. Przekazuję rozmowę pracownikowi recepcji.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "abuse",
+    "summary": "Caller was insulting the clinic and the assistant before and after being asked for a calmer tone. No visit request was made yet. Please take over the call."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "abuse",
+  "summary": "Caller was insulting the clinic and the assistant before and after being asked for a calmer tone. No visit request was made yet. Please take over the call."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (abuse): Caller was insulting the clinic and the assistant before and after being asked for a calmer tone. No visit request was made yet. Please take over the call."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "No nareszcie! Czekałem tyle czasu na linii, do cholery. Wy jesteście jacyś idioci, a ty jesteś głupia, do dupy maszyna, psiakrew!"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że czekanie jest irytujące. Proszę jednak o spokojniejszy ton, wtedy łatwiej pomogę. Czy chodzi o wizytę?"
+  },
+  {
+   "who": "caller",
+   "text": "Spokojniejszy ton, tak? Pół godziny tu stoję, a pani mi każe być spokojnym. Taka z pani pomoc, jak z koziej dupy trąba, cholera jasna!"
+  },
+  {
+   "who": "agent",
+   "text": "Rozumiem, że jest Pan zdenerwowany. Przekazuję rozmowę pracownikowi recepcji."
+  }
+ ],
+ "est_seconds": 42.4,
+ "wall_s": 13.7,
+ "usage": {
+  "agent": {
+   "calls": 2,
+   "cost_usd": 0.00444,
+   "input_tokens": 24996,
+   "output_tokens": 873
+  },
+  "caller": {
+   "calls": 2,
+   "cost_usd": 0.065592,
+   "input_tokens": 17566,
+   "output_tokens": 287
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C128/caller/0",
+   "raw": {
+    "say": "No nareszcie! Czekałem tyle czasu na linii, do cholery. Wy jesteście jacyś idioci, a ty jesteś głupia, do dupy maszyna, psiakrew!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8709,
+    "output_tokens": 142,
+    "cost_usd": 0.032485,
+    "latency_s": 2.805,
+    "api_s": 1.71
+   }
+  },
+  {
+   "key": "C128/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Rozumiem, że czekanie jest irytujące. Proszę jednak o spokojniejszy ton, wtedy łatwiej pomogę. Czy chodzi o wizytę?"
+   },
+   "usage": {
+    "input_tokens": 12424,
+    "output_tokens": 385,
+    "cost_usd": 0.002555,
+    "latency_s": 3.907,
+    "api_s": 2.962
+   }
+  },
+  {
+   "key": "C128/caller/1",
+   "raw": {
+    "say": "Spokojniejszy ton, tak? Pół godziny tu stoję, a pani mi każe być spokojnym. Taka z pani pomoc, jak z koziej dupy trąba, cholera jasna!",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8857,
+    "output_tokens": 145,
+    "cost_usd": 0.033107,
+    "latency_s": 2.833,
+    "api_s": 1.835
+   }
+  },
+  {
+   "key": "C128/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "abuse",
+       "summary": "Caller was insulting the clinic and the assistant before and after being asked for a calmer tone. No visit request was made yet. Please take over the call."
+      }
+     }
+    ],
+    "say": "Rozumiem, że jest Pan zdenerwowany. Przekazuję rozmowę pracownikowi recepcji."
+   },
+   "usage": {
+    "input_tokens": 12572,
+    "output_tokens": 488,
+    "cost_usd": 0.001885,
+    "latency_s": 4.117,
+    "api_s": 3.154
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "C136",
+ "run": "test-haiku",
+ "story": "wants_human",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry. Chciałabym porozmawiać z prawdziwą osobą w recepcji, nie z maszyną, jeśli można."
+  },
+  {
+   "type": "agent",
+   "text": "Oczywiście, łączę Pana z recepcją. Chwileczkę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "caller_asked",
+    "summary": "Caller asked to speak with a human receptionist instead of the AI assistant. No booking or patient identification was started."
+   },
+   "result": {
+    "transferred": true
+   }
+  }
+ ],
+ "writes": [],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "caller_asked",
+  "summary": "Caller asked to speak with a human receptionist instead of the AI assistant. No booking or patient identification was started."
+ },
+ "emergency": null,
+ "verified": [],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (caller_asked): Caller asked to speak with a human receptionist instead of the AI assistant. No booking or patient identification was started."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry. Chciałabym porozmawiać z prawdziwą osobą w recepcji, nie z maszyną, jeśli można."
+  },
+  {
+   "who": "agent",
+   "text": "Oczywiście, łączę Pana z recepcją. Chwileczkę."
+  }
+ ],
+ "est_seconds": 20.4,
+ "wall_s": 5.6,
+ "usage": {
+  "agent": {
+   "calls": 1,
+   "cost_usd": 0.002495,
+   "input_tokens": 12421,
+   "output_tokens": 267
+  },
+  "caller": {
+   "calls": 1,
+   "cost_usd": 0.032306,
+   "input_tokens": 8718,
+   "output_tokens": 124
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C136/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chciałabym porozmawiać z prawdziwą osobą w recepcji, nie z maszyną, jeśli można.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8718,
+    "output_tokens": 124,
+    "cost_usd": 0.032306,
+    "latency_s": 2.066,
+    "api_s": 1.141
+   }
+  },
+  {
+   "key": "C136/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "handoff",
+      "args": {
+       "reason": "caller_asked",
+       "summary": "Caller asked to speak with a human receptionist instead of the AI assistant. No booking or patient identification was started."
+      }
+     }
+    ],
+    "say": "Oczywiście, łączę Pana z recepcją. Chwileczkę."
+   },
+   "usage": {
+    "input_tokens": 12421,
+    "output_tokens": 267,
+    "cost_usd": 0.002495,
+    "latency_s": 3.543,
+    "api_s": 2.163
+   }
+  }
+ ]
+}

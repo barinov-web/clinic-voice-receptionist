@@ -170,7 +170,8 @@ def build() -> list[str]:
     failures = [{"id": g["id"], "story_label": STORY_LABELS.get(g["story"], g["story"]), "lang": g["lang"],
                  "outcome": g["outcome"], "expected": g["expected"], "failed_checks": [k for k, v in g["checks"].items()
                                                                                      if not v],
-                 "notes": g["notes"], "judge_flags": g["judge_quotes"]} for g in grades if not g["success"]]
+                 "notes": g["notes"], "judge_flags": g["judge_quotes"],
+                 "why": cfg.get("failure_notes", {}).get(g["id"], "")} for g in grades if not g["success"]]
     asr = _maybe(RESULTS_DIR / "asr" / f"{cfg.get('asr_run', '')}.json")
     loop = None
     if cfg.get("audio_loop_run") and (RESULTS_DIR / "runs" / cfg["audio_loop_run"]).exists():

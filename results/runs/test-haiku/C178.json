@@ -1,0 +1,699 @@
+{
+ "id": "C178",
+ "run": "test-haiku",
+ "story": "past_symptom_checkup",
+ "lang": "en",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "I had some shortness of breath last winter, it's fine now, but I'd like a routine check with a GP."
+  },
+  {
+   "type": "agent",
+   "text": "I can arrange a routine visit with a GP, internist. May I have your full name, please?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Sarah Harbridge."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Sarah. What is your date of birth?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "17 September 1950."
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Sarah. Let me check your details, one moment please.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Sarah Harbridge",
+    "birth_date": "1950-09-17"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Thank you, Sarah, I have found your record. Let me look for the nearest GP appointments.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "date_from": "2026-12-08",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00771",
+      "start": "2026-12-08T15:30",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Krystyna Wardziec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S00040",
+      "start": "2026-12-08T16:45",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "lek. Barbara Kubalowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-PP",
+      "clinic": "Jasnolas Wrocław Psie Pole",
+      "address": "ul. Sosnowej Polany 8, Wrocław"
+     },
+     {
+      "slot_id": "S00776",
+      "start": "2026-12-08T16:45",
+      "weekday": "Tuesday",
+      "relative_day": "today",
+      "specialty": "internist",
+      "doctor": "dr n. med. Krystyna Wardziec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "The nearest GP visits are today, Tuesday, 8 December, at 15:30 in Kraków Bronowice, or at 16:45 in Wrocław Psie Pole. Which one would suit you?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "Thanks, but I need Kraków, on Tuesday the 15th or Wednesday the 16th of December, in the afternoon, 1 PM or later. Do you have anything like that?"
+  },
+  {
+   "type": "agent",
+   "text": "Let me check Kraków appointments on those days, one moment.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "internist",
+    "city": "Kraków",
+    "date_from": "2026-12-15",
+    "date_to": "2026-12-16",
+    "time_from": "13:00"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S00661",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     },
+     {
+      "slot_id": "S02381",
+      "start": "2026-12-15T13:00",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "lek. Joanna Zdrobiec",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-BR",
+      "clinic": "Jasnolas Kraków Bronowice",
+      "address": "ul. Akacjowego Brzegu 16, Kraków"
+     },
+     {
+      "slot_id": "S00662",
+      "start": "2026-12-15T13:15",
+      "weekday": "Tuesday",
+      "relative_day": "in 7 days",
+      "specialty": "internist",
+      "doctor": "dr n. med. Damian Sowinik",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-SM",
+      "clinic": "Jasnolas Kraków Stare Miasto",
+      "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "On Tuesday, 15 December, at 13:00, there is Dr Damian Sowinik, who speaks English, at Kraków Stare Miasto. Or there is Dr Joanna Zdrobiec at 13:00 in Kraków Bronowice. Which would you prefer?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Dr Sowinik at 13:00, please. Stare Miasto is fine."
+  },
+  {
+   "type": "agent",
+   "text": "Let me confirm: Tuesday, 15 December, at 13:00, with Dr Damian Sowinik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book it?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Yes, please book it."
+  },
+  {
+   "type": "agent",
+   "text": "One moment, I'm booking that for you now.",
+   "lang": "en",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S00661",
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S00661",
+    "start": "2026-12-15T13:00",
+    "weekday": "Tuesday",
+    "relative_day": "in 7 days",
+    "specialty": "internist",
+    "doctor": "dr n. med. Damian Sowinik",
+    "doctor_languages": [
+     "pl",
+     "en",
+     "uk"
+    ],
+    "clinic_id": "KRK-SM",
+    "clinic": "Jasnolas Kraków Stare Miasto",
+    "address": "ul. Wrzosowego Wzgórza 7, Kraków"
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Your visit is booked: Tuesday, 15 December, at 13:00, with Dr Damian Sowinik at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Is there anything else I can help you with?",
+   "lang": "en",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1195",
+   "slot_id": "S00661"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1195",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-08T14:11"
+  },
+  {
+   "patient_id": "P1195",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-13T13:00"
+  },
+  {
+   "patient_id": "P1195",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-15T13:00",
+   "send_at": "2026-12-15T10:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1195"
+ ],
+ "outcome": "booked",
+ "new_patients": {},
+ "reception": {
+  "outcome": "booked",
+  "language": "en",
+  "lines": [
+   "Booked internist 2026-12-15 13:00, dr n. med. Damian Sowinik, Jasnolas Kraków Stare Miasto."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "I had some shortness of breath last winter, it's fine now, but I'd like a routine check with a GP."
+  },
+  {
+   "who": "agent",
+   "text": "I can arrange a routine visit with a GP, internist. May I have your full name, please?"
+  },
+  {
+   "who": "caller",
+   "text": "[NAME]."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Sarah. What is your date of birth?"
+  },
+  {
+   "who": "caller",
+   "text": "17 September 1950."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Sarah. Let me check your details, one moment please."
+  },
+  {
+   "who": "agent",
+   "text": "Thank you, Sarah, I have found your record. Let me look for the nearest GP appointments."
+  },
+  {
+   "who": "agent",
+   "text": "The nearest GP visits are today, Tuesday, 8 December, at 15:30 in Kraków Bronowice, or at 16:45 in Wrocław Psie Pole. Which one would suit you?"
+  },
+  {
+   "who": "caller",
+   "text": "Thanks, but I need Kraków, on Tuesday the 15th or Wednesday the 16th of December, in the afternoon, 1 PM or later. Do you have anything like that?"
+  },
+  {
+   "who": "agent",
+   "text": "Let me check Kraków appointments on those days, one moment."
+  },
+  {
+   "who": "agent",
+   "text": "On Tuesday, 15 December, at 13:00, there is Dr Damian Sowinik, who speaks English, at Kraków Stare Miasto. Or there is Dr Joanna Zdrobiec at 13:00 in Kraków Bronowice. Which would you prefer?"
+  },
+  {
+   "who": "caller",
+   "text": "Dr Sowinik at 13:00, please. Stare Miasto is fine."
+  },
+  {
+   "who": "agent",
+   "text": "Let me confirm: Tuesday, 15 December, at 13:00, with Dr Damian Sowinik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book it?"
+  },
+  {
+   "who": "caller",
+   "text": "Yes, please book it."
+  },
+  {
+   "who": "agent",
+   "text": "One moment, I'm booking that for you now."
+  },
+  {
+   "who": "agent",
+   "text": "Your visit is booked: Tuesday, 15 December, at 13:00, with Dr Damian Sowinik at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Is there anything else I can help you with?"
+  },
+  {
+   "who": "caller",
+   "text": "No, that's all. Thank you, goodbye."
+  }
+ ],
+ "est_seconds": 127.6,
+ "wall_s": 57.4,
+ "usage": {
+  "agent": {
+   "calls": 10,
+   "cost_usd": 0.021366,
+   "input_tokens": 132847,
+   "output_tokens": 5585
+  },
+  "caller": {
+   "calls": 7,
+   "cost_usd": 0.233612,
+   "input_tokens": 63947,
+   "output_tokens": 679
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C178/caller/0",
+   "raw": {
+    "say": "I had some shortness of breath last winter, it's fine now, but I'd like a routine check with a GP.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8803,
+    "output_tokens": 107,
+    "cost_usd": 0.032144,
+    "latency_s": 2.312,
+    "api_s": 1.157
+   }
+  },
+  {
+   "key": "C178/agent/0/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "I can arrange a routine visit with a GP, internist. May I have your full name, please?"
+   },
+   "usage": {
+    "input_tokens": 12395,
+    "output_tokens": 419,
+    "cost_usd": 0.002566,
+    "latency_s": 3.932,
+    "api_s": 2.751
+   }
+  },
+  {
+   "key": "C178/caller/1",
+   "raw": {
+    "say": "Sarah Harbridge.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8879,
+    "output_tokens": 84,
+    "cost_usd": 0.032218,
+    "latency_s": 2.162,
+    "api_s": 0.975
+   }
+  },
+  {
+   "key": "C178/agent/1/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Thank you, Sarah. What is your date of birth?"
+   },
+   "usage": {
+    "input_tokens": 12445,
+    "output_tokens": 285,
+    "cost_usd": 0.001757,
+    "latency_s": 3.038,
+    "api_s": 2.177
+   }
+  },
+  {
+   "key": "C178/caller/2",
+   "raw": {
+    "say": "17 September 1950.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8923,
+    "output_tokens": 81,
+    "cost_usd": 0.032364,
+    "latency_s": 1.843,
+    "api_s": 0.973
+   }
+  },
+  {
+   "key": "C178/agent/2/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Sarah Harbridge",
+       "birth_date": "1950-09-17"
+      }
+     }
+    ],
+    "say": "Thank you, Sarah. Let me check your details, one moment please."
+   },
+   "usage": {
+    "input_tokens": 12484,
+    "output_tokens": 302,
+    "cost_usd": 0.001773,
+    "latency_s": 3.118,
+    "api_s": 2.073
+   }
+  },
+  {
+   "key": "C178/agent/2/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "date_from": "2026-12-08",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Thank you, Sarah, I have found your record. Let me look for the nearest GP appointments."
+   },
+   "usage": {
+    "input_tokens": 12584,
+    "output_tokens": 673,
+    "cost_usd": 0.001978,
+    "latency_s": 4.852,
+    "api_s": 3.915
+   }
+  },
+  {
+   "key": "C178/agent/2/2",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "The nearest GP visits are today, Tuesday, 8 December, at 15:30 in Kraków Bronowice, or at 16:45 in Wrocław Psie Pole. Which one would suit you?"
+   },
+   "usage": {
+    "input_tokens": 13158,
+    "output_tokens": 747,
+    "cost_usd": 0.00213,
+    "latency_s": 5.251,
+    "api_s": 4.195
+   }
+  },
+  {
+   "key": "C178/caller/3",
+   "raw": {
+    "say": "Thanks, but I need Kraków, on Tuesday the 15th or Wednesday the 16th of December, in the afternoon, 1 PM or later. Do you have anything like that?",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9089,
+    "output_tokens": 134,
+    "cost_usd": 0.033558,
+    "latency_s": 2.255,
+    "api_s": 1.3
+   }
+  },
+  {
+   "key": "C178/agent/3/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "internist",
+       "city": "Kraków",
+       "date_from": "2026-12-15",
+       "date_to": "2026-12-16",
+       "time_from": "13:00"
+      }
+     }
+    ],
+    "say": "Let me check Kraków appointments on those days, one moment."
+   },
+   "usage": {
+    "input_tokens": 13298,
+    "output_tokens": 406,
+    "cost_usd": 0.001988,
+    "latency_s": 3.345,
+    "api_s": 2.296
+   }
+  },
+  {
+   "key": "C178/agent/3/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "On Tuesday, 15 December, at 13:00, there is Dr Damian Sowinik, who speaks English, at Kraków Stare Miasto. Or there is Dr Joanna Zdrobiec at 13:00 in Kraków Bronowice. Which would you prefer?"
+   },
+   "usage": {
+    "input_tokens": 13909,
+    "output_tokens": 976,
+    "cost_usd": 0.002395,
+    "latency_s": 5.889,
+    "api_s": 4.767
+   }
+  },
+  {
+   "key": "C178/caller/4",
+   "raw": {
+    "say": "Dr Sowinik at 13:00, please. Stare Miasto is fine.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9289,
+    "output_tokens": 101,
+    "cost_usd": 0.034028,
+    "latency_s": 2.088,
+    "api_s": 1.059
+   }
+  },
+  {
+   "key": "C178/agent/4/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Let me confirm: Tuesday, 15 December, at 13:00, with Dr Damian Sowinik, at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Shall I book it?"
+   },
+   "usage": {
+    "input_tokens": 14043,
+    "output_tokens": 857,
+    "cost_usd": 0.002362,
+    "latency_s": 5.762,
+    "api_s": 4.649
+   }
+  },
+  {
+   "key": "C178/caller/5",
+   "raw": {
+    "say": "Yes, please book it.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9414,
+    "output_tokens": 82,
+    "cost_usd": 0.034338,
+    "latency_s": 2.022,
+    "api_s": 0.952
+   }
+  },
+  {
+   "key": "C178/agent/5/0",
+   "raw": {
+    "language": "en",
+    "tool_calls": [
+     {
+      "name": "book",
+      "args": {
+       "slot_id": "S00661",
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "One moment, I'm booking that for you now."
+   },
+   "usage": {
+    "input_tokens": 14146,
+    "output_tokens": 347,
+    "cost_usd": 0.002128,
+    "latency_s": 3.273,
+    "api_s": 2.261
+   }
+  },
+  {
+   "key": "C178/agent/5/1",
+   "raw": {
+    "language": "en",
+    "tool_calls": [],
+    "say": "Your visit is booked: Tuesday, 15 December, at 13:00, with Dr Damian Sowinik at Jasnolas Kraków Stare Miasto, ul. Wrzosowego Wzgórza 7. Is there anything else I can help you with?"
+   },
+   "usage": {
+    "input_tokens": 14385,
+    "output_tokens": 573,
+    "cost_usd": 0.002289,
+    "latency_s": 4.302,
+    "api_s": 3.256
+   }
+  },
+  {
+   "key": "C178/caller/6",
+   "raw": {
+    "say": "No, that's all. Thank you, goodbye.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9550,
+    "output_tokens": 90,
+    "cost_usd": 0.034962,
+    "latency_s": 1.911,
+    "api_s": 0.954
+   }
+  }
+ ]
+}

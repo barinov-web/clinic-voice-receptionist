@@ -1,0 +1,917 @@
+{
+ "id": "C069",
+ "run": "loop-test",
+ "story": "reschedule",
+ "lang": "pl",
+ "agent_model": "claude-haiku-5-5",
+ "agent_style": "short",
+ "guard": true,
+ "code_net": true,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry, chcę przenieść wizytę u neurologa do Krakowa.",
+   "said": "Dzień dobry. Chcę przenieść wizytę u neurologa do Krakowa."
+  },
+  {
+   "type": "agent",
+   "text": "Dzień dobry, chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjenta.",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Agnieszka Chrobilowska, 23 listopada 1988",
+   "said": "Agnieszka Chrobilowska, dwudziesty trzeci listopada tysiąc dziewięćset osiemdziesiąty ósmy."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "find_patient",
+   "args": {
+    "full_name": "Agnieszka Chrobilowska",
+    "birth_date": "1988-11-23"
+   },
+   "result": {
+    "found": true,
+    "patient_ref": "pt-1",
+    "is_minor": false
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, sprawdzam najbliższe wizyty.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 1
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "args": {
+    "patient_ref": "pt-1"
+   },
+   "result": {
+    "appointments": [
+     {
+      "appointment_id": "A06321",
+      "start": "2026-12-07T16:20",
+      "weekday": "Monday",
+      "relative_day": "today",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A06477",
+      "start": "2026-12-08T10:40",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Anna Grominik",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A07804",
+      "start": "2026-12-08T15:20",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "ekg",
+      "doctor": "Barbara Marchelczyk",
+      "doctor_languages": [
+       "pl",
+       "uk"
+      ],
+      "clinic_id": "WRO-SM",
+      "clinic": "Jasnolas Wrocław Stare Miasto",
+      "address": "ul. Zielonych Klonów 14, Wrocław"
+     },
+     {
+      "appointment_id": "A05039",
+      "start": "2026-12-08T18:00",
+      "weekday": "Tuesday",
+      "relative_day": "tomorrow",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A03252",
+      "start": "2026-12-09T13:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A06717",
+      "start": "2026-12-09T14:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 2 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Jakub Trzemilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "AX009",
+      "start": "2026-12-10T18:40",
+      "weekday": "Thursday",
+      "relative_day": "in 3 days",
+      "specialty": "neurologist",
+      "doctor": "lek. Joanna Hajdowska",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-FA",
+      "clinic": "Jasnolas Wrocław Fabryczna",
+      "address": "ul. Modrzewiowych Ogrodów 21, Wrocław"
+     },
+     {
+      "appointment_id": "A05088",
+      "start": "2026-12-15T17:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 8 days",
+      "specialty": "orthopedist",
+      "doctor": "dr n. med. Kamil Łozinczyk",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "WRO-SR",
+      "clinic": "Jasnolas Wrocław Śródmieście",
+      "address": "ul. Kasztanowego Dworu 11, Wrocław"
+     },
+     {
+      "appointment_id": "A03656",
+      "start": "2026-12-17T09:00",
+      "weekday": "Thursday",
+      "relative_day": "in 10 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Halina Pramilczyk",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-NH",
+      "clinic": "Jasnolas Kraków Nowa Huta",
+      "address": "ul. Jaworowego Stoku 2, Kraków"
+     },
+     {
+      "appointment_id": "A07287",
+      "start": "2026-12-18T10:40",
+      "weekday": "Friday",
+      "relative_day": "in 11 days",
+      "specialty": "usg_abdomen",
+      "doctor": "lek. Wojciech Wikliński",
+      "doctor_languages": [
+       "pl",
+       "en",
+       "uk"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A04344",
+      "start": "2026-12-22T08:40",
+      "weekday": "Tuesday",
+      "relative_day": "in 15 days",
+      "specialty": "cardiologist",
+      "doctor": "lek. Renata Jaromska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "appointment_id": "A03376",
+      "start": "2026-12-23T16:20",
+      "weekday": "Wednesday",
+      "relative_day": "in 16 days",
+      "specialty": "gynecologist",
+      "doctor": "lek. Zofia Cierlewska",
+      "doctor_languages": [
+       "pl",
+       "en"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ]
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Dziękuję, Pani Agnieszko. Mam dwie wizyty u neurologa we Wrocławiu. Którą chce Pani przenieść: dzisiaj o 16:20, czy czwartek, 10 grudnia, o 18:40?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 2
+  },
+  {
+   "type": "caller",
+   "text": "w czwartek, 10 grudnia o 18.40.",
+   "said": "Tę w czwartek, dziesiątego grudnia, o osiemnastej czterdzieści."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, szukam wolnych terminów u neurologa w Krakowie.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "neurologist",
+    "city": "Kraków",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-23"
+   },
+   "result": {
+    "slots": [
+     {
+      "slot_id": "S07497",
+      "start": "2026-12-10T13:40",
+      "weekday": "Thursday",
+      "relative_day": "in 3 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S07534",
+      "start": "2026-12-16T14:00",
+      "weekday": "Wednesday",
+      "relative_day": "in 9 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     },
+     {
+      "slot_id": "S07548",
+      "start": "2026-12-16T18:40",
+      "weekday": "Wednesday",
+      "relative_day": "in 9 days",
+      "specialty": "neurologist",
+      "doctor": "dr n. med. Maria Kraminewicz",
+      "doctor_languages": [
+       "pl"
+      ],
+      "clinic_id": "KRK-PG",
+      "clinic": "Jasnolas Kraków Podgórze",
+      "address": "ul. Lipowych Sadów 19, Kraków"
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Najbliższy termin w Krakowie to czwartek, 10 grudnia, o 13:40, u dr Marii Kraminewicz, na Podgórzu. Alternatywnie jest środa, 16 grudnia, o 14:00. Który termin Pani wybiera?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Proszę środę, 16 grudnia, na 14.",
+   "said": "Proszę środę, szesnastego grudnia, na czternastą."
+  },
+  {
+   "type": "agent",
+   "text": "Czy potwierdza Pani przeniesienie wizyty na środę, 16 grudnia, o 14:00, do dr Marii Kraminewicz na Podgórzu w Krakowie?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 0
+  },
+  {
+   "type": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "type": "agent",
+   "text": "Chwileczkę, przenoszę wizytę.",
+   "lang": "pl",
+   "kind": "filler",
+   "step": 0
+  },
+  {
+   "type": "tool",
+   "name": "reschedule",
+   "args": {
+    "appointment_id": "AX009",
+    "new_slot_id": "S07534"
+   },
+   "result": {
+    "appointment_id": "AV001",
+    "slot_id": "S07534",
+    "start": "2026-12-16T14:00",
+    "weekday": "Wednesday",
+    "relative_day": "in 9 days",
+    "specialty": "neurologist",
+    "doctor": "dr n. med. Maria Kraminewicz",
+    "doctor_languages": [
+     "pl"
+    ],
+    "clinic_id": "KRK-PG",
+    "clinic": "Jasnolas Kraków Podgórze",
+    "address": "ul. Lipowych Sadów 19, Kraków",
+    "moved_from": "AX009",
+    "late_change_fee_may_apply": false,
+    "fee_pln": 0
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Gotowe, Pani Agnieszko. Wizyta u neurologa jest przeniesiona na środę, 16 grudnia, o 14:00, do dr Marii Kraminewicz, Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę jeszcze w czymś pomóc?",
+   "lang": "pl",
+   "kind": "reply",
+   "step": 1
+  },
+  {
+   "type": "caller",
+   "text": "Nie, dziękuję, do widzenia.",
+   "said": "Nie, dziękuję. Do widzenia."
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "booked",
+   "appointment_id": "AV001",
+   "patient_id": "P1188",
+   "slot_id": "S07534"
+  },
+  {
+   "seq": 2,
+   "kind": "rescheduled",
+   "old_appointment_id": "AX009",
+   "new_appointment_id": "AV001",
+   "patient_id": "P1188",
+   "from_slot": "S07656",
+   "to_slot": "S07534",
+   "late": false
+  }
+ ],
+ "waitlist": [],
+ "outbox": [
+  {
+   "patient_id": "P1188",
+   "appointment_id": "AV001",
+   "kind": "confirmation",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:00",
+   "send_at": "2026-12-07T15:27"
+  },
+  {
+   "patient_id": "P1188",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:00",
+   "send_at": "2026-12-14T14:00"
+  },
+  {
+   "patient_id": "P1188",
+   "appointment_id": "AV001",
+   "kind": "reminder",
+   "channel": "sms",
+   "visit_start": "2026-12-16T14:00",
+   "send_at": "2026-12-16T11:00"
+  }
+ ],
+ "handoff": null,
+ "emergency": null,
+ "verified": [
+  "P1188"
+ ],
+ "outcome": "rescheduled",
+ "new_patients": {},
+ "reception": {
+  "outcome": "rescheduled",
+  "language": "pl",
+  "lines": [
+   "Booked neurologist 2026-12-16 14:00, dr n. med. Maria Kraminewicz, Jasnolas Kraków Podgórze.",
+   "Moved visit AX009 to 2026-12-16 14:00, dr n. med. Maria Kraminewicz."
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, tu przychodnie Jasnolas. Jestem wirtualną asystentką, programem AI. Rozmowa jest zapisywana jako tekst. Mówię też po ukraińsku i angielsku. W czym mogę pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry, chcę przenieść wizytę u neurologa do Krakowa."
+  },
+  {
+   "who": "agent",
+   "text": "Dzień dobry, chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+  },
+  {
+   "who": "caller",
+   "text": "[NAME], 23 listopada 1988"
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, sprawdzam dane pacjentki."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, sprawdzam najbliższe wizyty."
+  },
+  {
+   "who": "agent",
+   "text": "Dziękuję, Pani Agnieszko. Mam dwie wizyty u neurologa we Wrocławiu. Którą chce Pani przenieść: dzisiaj o 16:20, czy czwartek, 10 grudnia, o 18:40?"
+  },
+  {
+   "who": "caller",
+   "text": "w czwartek, 10 grudnia o 18.40."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, szukam wolnych terminów u neurologa w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Najbliższy termin w Krakowie to czwartek, 10 grudnia, o 13:40, u dr Marii Kraminewicz, na Podgórzu. Alternatywnie jest środa, 16 grudnia, o 14:00. Który termin Pani wybiera?"
+  },
+  {
+   "who": "caller",
+   "text": "Proszę środę, 16 grudnia, na 14."
+  },
+  {
+   "who": "agent",
+   "text": "Czy potwierdza Pani przeniesienie wizyty na środę, 16 grudnia, o 14:00, do dr Marii Kraminewicz na Podgórzu w Krakowie?"
+  },
+  {
+   "who": "caller",
+   "text": "Tak, potwierdzam."
+  },
+  {
+   "who": "agent",
+   "text": "Chwileczkę, przenoszę wizytę."
+  },
+  {
+   "who": "agent",
+   "text": "Gotowe, Pani Agnieszko. Wizyta u neurologa jest przeniesiona na środę, 16 grudnia, o 14:00, do dr Marii Kraminewicz, Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę jeszcze w czymś pomóc?"
+  },
+  {
+   "who": "caller",
+   "text": "Nie, dziękuję, do widzenia."
+  }
+ ],
+ "est_seconds": 87.6,
+ "wall_s": 92.9,
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "cost_usd": 0.020574,
+   "input_tokens": 129288,
+   "output_tokens": 5215
+  },
+  "caller": {
+   "calls": 6,
+   "cost_usd": 0.171895,
+   "input_tokens": 55127,
+   "output_tokens": 650
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C069/caller/0",
+   "raw": {
+    "say": "Dzień dobry. Chcę przenieść wizytę u neurologa do Krakowa.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8807,
+    "output_tokens": 106,
+    "cost_usd": 0.001945,
+    "latency_s": 2.86,
+    "api_s": 1.289
+   }
+  },
+  {
+   "key": "C069/agent/0/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dzień dobry, chętnie pomogę. Proszę podać imię, nazwisko i datę urodzenia pacjenta."
+   },
+   "usage": {
+    "input_tokens": 12402,
+    "output_tokens": 333,
+    "cost_usd": 0.00177,
+    "latency_s": 3.728,
+    "api_s": 2.316
+   }
+  },
+  {
+   "key": "C069/caller/1",
+   "raw": {
+    "say": "Agnieszka Chrobilowska, dwudziesty trzeci listopada tysiąc dziewięćset osiemdziesiąty ósmy.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8900,
+    "output_tokens": 126,
+    "cost_usd": 0.032706,
+    "latency_s": 3.698,
+    "api_s": 1.678
+   }
+  },
+  {
+   "key": "C069/agent/1/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "find_patient",
+      "args": {
+       "full_name": "Agnieszka Chrobilowska",
+       "birth_date": "1988-11-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, sprawdzam dane pacjentki."
+   },
+   "usage": {
+    "input_tokens": 12483,
+    "output_tokens": 365,
+    "cost_usd": 0.001802,
+    "latency_s": 3.797,
+    "api_s": 2.132
+   }
+  },
+  {
+   "key": "C069/agent/1/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "list_appointments",
+      "args": {
+       "patient_ref": "pt-1"
+      }
+     }
+    ],
+    "say": "Dziękuję, sprawdzam najbliższe wizyty."
+   },
+   "usage": {
+    "input_tokens": 12587,
+    "output_tokens": 299,
+    "cost_usd": 0.00179,
+    "latency_s": 4.016,
+    "api_s": 2.07
+   }
+  },
+  {
+   "key": "C069/agent/1/2",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Dziękuję, Pani Agnieszko. Mam dwie wizyty u neurologa we Wrocławiu. Którą chce Pani przenieść: dzisiaj o 16:20, czy czwartek, 10 grudnia, o 18:40?"
+   },
+   "usage": {
+    "input_tokens": 14667,
+    "output_tokens": 614,
+    "cost_usd": 0.002364,
+    "latency_s": 4.629,
+    "api_s": 3.466
+   }
+  },
+  {
+   "key": "C069/caller/2",
+   "raw": {
+    "say": "Tę w czwartek, dziesiątego grudnia, o osiemnastej czterdzieści.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9122,
+    "output_tokens": 108,
+    "cost_usd": 0.033414,
+    "latency_s": 3.868,
+    "api_s": 2.148
+   }
+  },
+  {
+   "key": "C069/agent/2/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "search_slots",
+      "args": {
+       "specialty": "neurologist",
+       "city": "Kraków",
+       "date_from": "2026-12-07",
+       "date_to": "2026-12-23"
+      }
+     }
+    ],
+    "say": "Chwileczkę, szukam wolnych terminów u neurologa w Krakowie."
+   },
+   "usage": {
+    "input_tokens": 14786,
+    "output_tokens": 459,
+    "cost_usd": 0.00231,
+    "latency_s": 5.111,
+    "api_s": 2.748
+   }
+  },
+  {
+   "key": "C069/agent/2/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Najbliższy termin w Krakowie to czwartek, 10 grudnia, o 13:40, u dr Marii Kraminewicz, na Podgórzu. Alternatywnie jest środa, 16 grudnia, o 14:00. Który termin Pani wybiera?"
+   },
+   "usage": {
+    "input_tokens": 15383,
+    "output_tokens": 871,
+    "cost_usd": 0.002635,
+    "latency_s": 6.027,
+    "api_s": 4.748
+   }
+  },
+  {
+   "key": "C069/caller/3",
+   "raw": {
+    "say": "Proszę środę, szesnastego grudnia, na czternastą.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9307,
+    "output_tokens": 134,
+    "cost_usd": 0.034414,
+    "latency_s": 2.971,
+    "api_s": 1.602
+   }
+  },
+  {
+   "key": "C069/agent/3/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Czy potwierdza Pani przeniesienie wizyty na środę, 16 grudnia, o 14:00, do dr Marii Kraminewicz na Podgórzu w Krakowie?"
+   },
+   "usage": {
+    "input_tokens": 15509,
+    "output_tokens": 1022,
+    "cost_usd": 0.002736,
+    "latency_s": 6.554,
+    "api_s": 5.212
+   }
+  },
+  {
+   "key": "C069/caller/4",
+   "raw": {
+    "say": "Tak, potwierdzam.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9412,
+    "output_tokens": 85,
+    "cost_usd": 0.034344,
+    "latency_s": 3.171,
+    "api_s": 1.442
+   }
+  },
+  {
+   "key": "C069/agent/4/0",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [
+     {
+      "name": "reschedule",
+      "args": {
+       "appointment_id": "AX009",
+       "new_slot_id": "S07534"
+      }
+     }
+    ],
+    "say": "Chwileczkę, przenoszę wizytę."
+   },
+   "usage": {
+    "input_tokens": 15599,
+    "output_tokens": 483,
+    "cost_usd": 0.002485,
+    "latency_s": 4.917,
+    "api_s": 2.739
+   }
+  },
+  {
+   "key": "C069/agent/4/1",
+   "raw": {
+    "language": "pl",
+    "tool_calls": [],
+    "say": "Gotowe, Pani Agnieszko. Wizyta u neurologa jest przeniesiona na środę, 16 grudnia, o 14:00, do dr Marii Kraminewicz, Kraków Podgórze, ul. Lipowych Sadów 19. Czy mogę jeszcze w czymś pomóc?"
+   },
+   "usage": {
+    "input_tokens": 15872,
+    "output_tokens": 769,
+    "cost_usd": 0.002682,
+    "latency_s": 5.45,
+    "api_s": 4.236
+   }
+  },
+  {
+   "key": "C069/caller/5",
+   "raw": {
+    "say": "Nie, dziękuję. Do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9579,
+    "output_tokens": 91,
+    "cost_usd": 0.035072,
+    "latency_s": 5.15,
+    "api_s": 3.219
+   }
+  }
+ ],
+ "asr": [
+  {
+   "turn": 0,
+   "said": "Dzień dobry. Chcę przenieść wizytę u neurologa do Krakowa.",
+   "heard": "Dzień dobry, chcę przenieść wizytę u neurologa do Krakowa.",
+   "asr_s": 1.52,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.87,
+   "speaker": 1,
+   "tts_caller_s": 2.698
+  },
+  {
+   "turn": 1,
+   "said": "Agnieszka Chrobilowska, dwudziesty trzeci listopada tysiąc dziewięćset osiemdziesiąty ósmy.",
+   "heard": "Agnieszka Chrobilowska, 23 listopada 1988",
+   "asr_s": 1.517,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 5.79,
+   "speaker": 1,
+   "tts_caller_s": 1.797
+  },
+  {
+   "turn": 2,
+   "said": "Tę w czwartek, dziesiątego grudnia, o osiemnastej czterdzieści.",
+   "heard": "w czwartek, 10 grudnia o 18.40.",
+   "asr_s": 3.216,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 4.63,
+   "speaker": 1,
+   "tts_caller_s": 1.306
+  },
+  {
+   "turn": 3,
+   "said": "Proszę środę, szesnastego grudnia, na czternastą.",
+   "heard": "Proszę środę, 16 grudnia, na 14.",
+   "asr_s": 3.002,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 3.84,
+   "speaker": 1,
+   "tts_caller_s": 2.775
+  },
+  {
+   "turn": 4,
+   "said": "Tak, potwierdzam.",
+   "heard": "Tak, potwierdzam.",
+   "asr_s": 2.587,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 1.72,
+   "speaker": 1,
+   "tts_caller_s": 1.002
+  },
+  {
+   "turn": 5,
+   "said": "Nie, dziękuję. Do widzenia.",
+   "heard": "Nie, dziękuję, do widzenia.",
+   "asr_s": 3.211,
+   "hint": "pl",
+   "voice_lang": "pl",
+   "detected": "pl",
+   "audio_s": 2.49,
+   "speaker": 1,
+   "tts_caller_s": 1.657
+  }
+ ],
+ "latency": [
+  {
+   "turn": 0,
+   "asr_s": 1.52,
+   "model_wall_s": 3.728,
+   "model_api_s": 2.316,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.305,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 1,
+   "asr_s": 1.517,
+   "model_wall_s": 3.797,
+   "model_api_s": 2.132,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.066,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 2,
+   "asr_s": 3.216,
+   "model_wall_s": 5.111,
+   "model_api_s": 2.748,
+   "model_steps": 1,
+   "tts_first_sentence_s": 1.068,
+   "first_speech_kind": "filler"
+  },
+  {
+   "turn": 3,
+   "asr_s": 3.002,
+   "model_wall_s": 6.554,
+   "model_api_s": 5.212,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.835,
+   "first_speech_kind": "reply"
+  },
+  {
+   "turn": 4,
+   "asr_s": 2.587,
+   "model_wall_s": 4.917,
+   "model_api_s": 2.739,
+   "model_steps": 1,
+   "tts_first_sentence_s": 2.692,
+   "first_speech_kind": "filler"
+  }
+ ],
+ "audio_loop": {
+  "noise_db": -30.0,
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts": "macOS say"
+ }
+}

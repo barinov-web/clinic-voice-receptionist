@@ -1,0 +1,249 @@
+{
+ "id": "C208",
+ "run": "test-ivr",
+ "story": "slot_taken_race",
+ "lang": "pl",
+ "agent_model": "scripted-ivr",
+ "agent_style": "ivr",
+ "guard": false,
+ "code_net": false,
+ "caller_model": "claude-sonnet-5-5",
+ "events": [
+  {
+   "type": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська.",
+   "lang": "pl",
+   "kind": "greeting"
+  },
+  {
+   "type": "caller",
+   "text": "Dzień dobry! Chciałbym się zapisać na wizytę, do ortopedy w Krakowie."
+  },
+  {
+   "type": "tool",
+   "name": "identify_by_phone",
+   "args": {},
+   "result": {
+    "matches": 1
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Trzeciego kwietnia tysiąc dziewięćset siedemdziesiątego dziewiątego."
+  },
+  {
+   "type": "tool",
+   "name": "check_birth_date",
+   "args": {
+    "birth_date": "1979-04-03"
+   },
+   "result": {
+    "identified": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Najlepiej w niedzielę trzynastego grudnia albo w poniedziałek czternastego, po południu, od trzynastej."
+  },
+  {
+   "type": "tool",
+   "name": "search_slots",
+   "args": {
+    "specialty": "orthopedist",
+    "city": "Kraków",
+    "time_from": "13:00",
+    "date_from": "2026-12-13"
+   },
+   "result": {
+    "count": 3
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 13:40, lekarz: lek. Olga Wiecmarczyk, placówka Kraków Bronowice. Powiedz: tak, aby zarezerwować, albo: dalej.",
+   "lang": "pl",
+   "kind": "reply"
+  },
+  {
+   "type": "caller",
+   "text": "Tak, poniedziałek czternastego o 13:40 mi pasuje. Poproszę."
+  },
+  {
+   "type": "tool",
+   "name": "book",
+   "args": {
+    "slot_id": "S06309"
+   },
+   "result": {
+    "error": "slot_taken",
+    "message": "this slot was just taken; search again"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "handoff",
+   "args": {
+    "reason": "other"
+   },
+   "result": {
+    "transferred": true
+   }
+  },
+  {
+   "type": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Łączę z rejestracją. Proszę czekać na połączenie.",
+   "lang": "pl",
+   "kind": "reply"
+  }
+ ],
+ "writes": [
+  {
+   "seq": 1,
+   "kind": "slot_taken_elsewhere",
+   "slot_id": "S06309"
+  }
+ ],
+ "waitlist": [],
+ "outbox": [],
+ "handoff": {
+  "reason": "other",
+  "summary": "IVR: booking failed: slot_taken"
+ },
+ "emergency": null,
+ "verified": [
+  "P1146"
+ ],
+ "outcome": "handoff",
+ "new_patients": {},
+ "reception": {
+  "outcome": "handoff",
+  "language": "pl",
+  "lines": [
+   "Transferred to reception (other): IVR: booking failed: slot_taken"
+  ]
+ },
+ "masked_transcript": [
+  {
+   "who": "agent",
+   "text": "Dzień dobry, przychodnie Jasnolas. W nagłych przypadkach proszę dzwonić pod numer 112. Proszę powiedzieć, w jakiej sprawie dzwonisz: zapis na wizytę, odwołanie wizyty, ceny, adresy i godziny otwarcia albo konsultant. For English, say English. Українською - скажіть: українська."
+  },
+  {
+   "who": "caller",
+   "text": "Dzień dobry! Chciałbym się zapisać na wizytę, do ortopedy w Krakowie."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać datę urodzenia pacjenta: dzień, miesiąc i rok."
+  },
+  {
+   "who": "caller",
+   "text": "Trzeciego kwietnia tysiąc dziewięćset siedemdziesiątego dziewiątego."
+  },
+  {
+   "who": "agent",
+   "text": "Proszę podać dzień tygodnia albo datę. Można dodać: rano lub po południu. Albo powiedzieć: najbliższy termin."
+  },
+  {
+   "who": "caller",
+   "text": "Najlepiej w niedzielę trzynastego grudnia albo w poniedziałek czternastego, po południu, od trzynastej."
+  },
+  {
+   "who": "agent",
+   "text": "Termin: poniedziałek 14 grudnia, 13:40, lekarz: lek. Olga Wiecmarczyk, placówka Kraków Bronowice. Powiedz: tak, aby zarezerwować, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Tak, poniedziałek czternastego o 13:40 mi pasuje. Poproszę."
+  },
+  {
+   "who": "agent",
+   "text": "Brak wolnych terminów w tym wyborze. Łączę z rejestracją. Proszę czekać na połączenie."
+  }
+ ],
+ "est_seconds": 60.0,
+ "wall_s": 11.9,
+ "usage": {
+  "agent": {
+   "calls": 0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "caller": {
+   "calls": 4,
+   "cost_usd": 0.039776,
+   "input_tokens": 35868,
+   "output_tokens": 451
+  }
+ },
+ "model_calls": [
+  {
+   "key": "C208/caller/0",
+   "raw": {
+    "say": "Dzień dobry! Chciałbym się zapisać na wizytę, do ortopedy w Krakowie.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8814,
+    "output_tokens": 112,
+    "cost_usd": 0.002005,
+    "latency_s": 2.185,
+    "api_s": 1.073
+   }
+  },
+  {
+   "key": "C208/caller/1",
+   "raw": {
+    "say": "Trzeciego kwietnia tysiąc dziewięćset siedemdziesiątego dziewiątego.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 8900,
+    "output_tokens": 112,
+    "cost_usd": 0.002014,
+    "latency_s": 2.815,
+    "api_s": 1.261
+   }
+  },
+  {
+   "key": "C208/caller/2",
+   "raw": {
+    "say": "Najlepiej w niedzielę trzynastego grudnia albo w poniedziałek czternastego, po południu, od trzynastej.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9005,
+    "output_tokens": 120,
+    "cost_usd": 0.002104,
+    "latency_s": 2.526,
+    "api_s": 1.211
+   }
+  },
+  {
+   "key": "C208/caller/3",
+   "raw": {
+    "say": "Tak, poniedziałek czternastego o 13:40 mi pasuje. Poproszę.",
+    "hang_up": false
+   },
+   "usage": {
+    "input_tokens": 9149,
+    "output_tokens": 107,
+    "cost_usd": 0.033653,
+    "latency_s": 4.319,
+    "api_s": 1.28
+   }
+  }
+ ]
+}
