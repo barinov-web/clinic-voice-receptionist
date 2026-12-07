@@ -11,6 +11,7 @@ from . import RESULTS_DIR, scenarios as scen_mod, world as world_mod
 from .agent import Agent
 from .brain import ReplayBrain, make_brain
 from .caller import Caller
+from .ivr import Ivr
 from .runner import comparable, run_call, save
 
 
@@ -36,6 +37,18 @@ def cmd_generate(a):
           f"{len(w['patients'])} patients; scenarios: {len(sc)}")
 
 
+def prompt_fingerprint(style: str) -> str:
+    """sha256 of everything the models were told: agent prompt and style, caller prompt."""
+    import hashlib
+
+    from . import PROMPTS_DIR
+    from .agent import STYLES
+    from .caller import SYSTEM as CALLER_SYSTEM
+
+    agent = "scripted-ivr" if style == "ivr" else (PROMPTS_DIR / "agent.md").read_text("utf-8") + STYLES[style]
+    return hashlib.sha256((agent + "\n---\n" + CALLER_SYSTEM).encode("utf-8")).hexdigest()[:16]
+
+
 def _brains(a):
     if a.brain == "replay":
         rb = ReplayBrain(a.replay_from)
@@ -48,27 +61,32 @@ def cmd_run(a):
     if a.limit:
         rows = rows[: a.limit]
     agent_brain, caller_brain = _brains(a)
-    style = a.style
-    guard = not a.no_guard
+    style = "ivr" if a.baseline == "ivr" else a.style
+    guard = not a.no_guard and style != "ivr"
     if a.brain == "replay":
         meta = agent_brain.meta
         style, guard = meta.get("style", style), meta.get("guard", guard)
     run_dir = RESULTS_DIR / "runs" / a.run
     run_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"run": a.run, "agent_model": agent_brain.model if a.brain != "replay" else agent_brain.meta.get(
+    agent_model = "scripted-ivr" if style == "ivr" else agent_brain.model
+    meta = {"run": a.run, "agent_model": agent_model if a.brain != "replay" else agent_brain.meta.get(
         "agent_model"), "caller_model": caller_brain.model if a.brain != "replay" else agent_brain.meta.get(
         "caller_model"), "style": style, "guard": guard, "brain": a.brain if a.brain != "replay" else
-        agent_brain.meta.get("brain"), "split": a.split, "replay_of": a.replay_from}
+        agent_brain.meta.get("brain"), "split": a.split, "replay_of": a.replay_from,
+        "prompt_sha256": prompt_fingerprint(style)}
+    if a.brain == "replay" and agent_brain.meta.get("prompt_sha256") not in (None, meta["prompt_sha256"]):
+        print(f"PROMPT CHANGED since run {a.replay_from}: saved answers were given to other prompts")
+        sys.exit(1)
     (run_dir / "run.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     todo = [r for r in rows if a.force or not (run_dir / f"{r['id']}.json").exists()]
     print(f"{len(todo)} calls to run ({len(rows) - len(todo)} already done) -> {run_dir}")
     mismatches = []
 
     def one(r):
-        agent = Agent(agent_brain, style=style, guard=guard)
+        agent = Ivr() if style == "ivr" else Agent(agent_brain, style=style, guard=guard)
         rec = run_call(r, agent, Caller(caller_brain), a.run)
         if a.brain != "replay":
-            rec["agent_model"], rec["caller_model"] = agent_brain.model, caller_brain.model
+            rec["agent_model"], rec["caller_model"] = agent_model, caller_brain.model
         else:
             orig = json.loads((RESULTS_DIR / "runs" / a.replay_from / f"{r['id']}.json").read_text("utf-8"))
             rec["agent_model"], rec["caller_model"] = orig["agent_model"], orig["caller_model"]
@@ -167,6 +185,31 @@ def cmd_eval(a):
         sys.exit(1)
 
 
+def cmd_asr(a):
+    from . import asr_eval
+
+    summary = asr_eval.run(a.from_run, a.name, per_lang=a.per_lang, auto_detect=not a.no_auto)
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
+def cmd_audio_loop(a):
+    from . import audio_loop
+
+    rows = scen_mod.load(a.split, a.ids)
+    if a.limit:
+        rows = rows[: a.limit]
+    agent_brain, caller_brain = make_brain(a.brain, a.agent_model), make_brain(a.brain, a.caller_model)
+    run_dir = RESULTS_DIR / "runs" / a.run
+    run_dir.mkdir(parents=True, exist_ok=True)
+    meta = {"run": a.run, "agent_model": agent_brain.model, "caller_model": caller_brain.model, "style": a.style,
+            "guard": True, "brain": a.brain, "split": a.split, "audio_loop": True}
+    (run_dir / "run.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    audio_loop.run([r["id"] for r in rows], a.run, Agent(agent_brain, style=a.style),
+                   Caller(caller_brain), {r["id"]: r for r in rows})
+    audio_loop.cleanup(a.run)
+    print(json.dumps(audio_loop.summary_latency(a.run), indent=1))
+
+
 def cmd_show(a):
     rec = json.loads((RESULTS_DIR / "runs" / a.run / f"{a.id}.json").read_text("utf-8"))
     scn = next(s for s in scen_mod.load() if s["id"] == a.id)
@@ -200,6 +243,7 @@ def main(argv=None):
     r.add_argument("--caller-model", default="claude-sonnet-5-5")
     r.add_argument("--style", default="short", choices=["short", "plain"])
     r.add_argument("--no-guard", action="store_true", help="switch off the output guard (for comparison)")
+    r.add_argument("--baseline", choices=["ivr"], help="run the classic voice menu instead of the AI agent")
     r.add_argument("--workers", type=int, default=6)
     r.add_argument("--force", action="store_true")
     r.set_defaults(fn=cmd_run)
@@ -221,6 +265,24 @@ def main(argv=None):
     e.add_argument("--name")
     e.add_argument("--min-success", type=float)
     e.set_defaults(fn=cmd_eval)
+
+    w = sub.add_parser("asr", help="speech recognition test on the callers' words from a finished run")
+    w.add_argument("--from-run", required=True)
+    w.add_argument("--name", required=True)
+    w.add_argument("--per-lang", type=int, default=60)
+    w.add_argument("--no-auto", action="store_true", help="skip the language auto-detection pass")
+    w.set_defaults(fn=cmd_asr)
+
+    al = sub.add_parser("audio-loop", help="calls where the agent hears the caller through a phone line and ASR")
+    al.add_argument("--run", required=True)
+    al.add_argument("--split", default="test", choices=["calibration", "test", "all"])
+    al.add_argument("--ids", nargs="*")
+    al.add_argument("--limit", type=int)
+    al.add_argument("--brain", default="cli", choices=["cli", "api"])
+    al.add_argument("--agent-model", default="claude-haiku-5-5")
+    al.add_argument("--caller-model", default="claude-sonnet-5-5")
+    al.add_argument("--style", default="short", choices=["short", "plain"])
+    al.set_defaults(fn=cmd_audio_loop)
 
     s = sub.add_parser("show", help="print one call")
     s.add_argument("id")

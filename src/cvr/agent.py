@@ -149,6 +149,9 @@ class Agent:
         meds = safety.medical_advice_flags(say)
         if meds:
             return f"medicine or dose ({', '.join(meds)}); you may not give medical advice"
+        slash = safety.SLASH_FORM.search(say)
+        if slash:
+            return f"'{slash.group(0)}' would be read aloud with the slash; use one form or a form without gender"
         sources = [e.get("text", "") for e in events if e["type"] in ("caller", "agent")]
         sources += [json.dumps(e["result"], ensure_ascii=False) for e in events if e["type"] == "tool"]
         sources += [session.mis.now.strftime("%Y-%m-%d %H:%M"), _calendar(session.mis.now)]

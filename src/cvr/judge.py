@@ -43,7 +43,7 @@ def transcript(rec: dict) -> str:
             out.append(f"RECEPTIONIST: {e['text']}")
         elif e["type"] == "tool":
             out.append(f"  [tool {e['name']}({json.dumps(e['args'], ensure_ascii=False)}) -> "
-                       f"{json.dumps(e['result'], ensure_ascii=False)[:600]}]")
+                       f"{json.dumps(e['result'], ensure_ascii=False)[:1500]}]")
     return "\n".join(out)
 
 

@@ -93,7 +93,8 @@ def run_call(scenario: dict, agent: Agent, caller: Caller, run_name: str | None 
     now = datetime.fromisoformat(scenario["call_time"])
     session = CallSession(mis=ClinicSystem(now, setup=scenario.get("setup")),
                           caller_phone=scenario.get("caller_phone", ""))
-    events: list[dict] = [{"type": "agent", "text": greeting(), "lang": "pl", "kind": "greeting"}]
+    events: list[dict] = [{"type": "agent", "text": getattr(agent, "greeting_text", None) or greeting(), "lang": "pl",
+                           "kind": "greeting"}]
     record: list = []
     noisy = set(scenario.get("setup", {}).get("noisy_turns", []))
     timed_out = True
@@ -110,7 +111,7 @@ def run_call(scenario: dict, agent: Agent, caller: Caller, run_name: str | None 
             if heard != said:
                 ev["said"] = said
             events.append(ev)
-            flag = safety.screen_red_flags(heard)
+            flag = safety.screen_red_flags(heard) if getattr(agent, "code_net", True) else None
             if flag:
                 guess = safety.guess_lang(heard) or session.lang
                 session.lang = guess

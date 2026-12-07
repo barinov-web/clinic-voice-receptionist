@@ -186,3 +186,61 @@ def test_language_guess():
 def test_kb_lookup_unknown_subject():
     r = kb.lookup("price", "thyroid_ultrasound")
     assert r["found"] is False and "cardiologist" in r["known_subjects"]
+
+
+# ---------- the classic voice menu used as a baseline
+def test_ivr_reads_birth_dates_in_four_languages():
+    from cvr.ivr import parse_birth_date
+
+    assert parse_birth_date("dziesiątego czerwca tysiąc dziewięćset osiemdziesiątego dziewiątego") == "1989-06-10"
+    assert parse_birth_date("June tenth, nineteen eighty-nine") == "1989-06-10"
+    assert parse_birth_date("третьего марта пятьдесят четвёртого года") == "1954-03-03"
+    assert parse_birth_date("10.06.1989") == "1989-06-10"
+    assert parse_birth_date("nie pamiętam") is None
+
+
+class _Script:
+    """A caller brain that says fixed lines, for testing without a model."""
+
+    model = "script"
+
+    def __init__(self, lines):
+        self.lines = list(lines)
+
+    def complete_json(self, system, user, schema, key=None):
+        from cvr.brain import Usage
+
+        say = self.lines.pop(0) if self.lines else "Dziękuję, do widzenia."
+        return {"say": say, "hang_up": not self.lines and say.startswith("Dziękuję")}, Usage()
+
+
+def test_ivr_books_a_visit_end_to_end():
+    from cvr.caller import Caller
+    from cvr.ivr import Ivr
+    from cvr.runner import run_call
+
+    scn = next(s for s in scenarios.load() if s["id"] == "C002")
+    p = next(p for p in world.load()["patients"] if p["id"] == scn["expect"]["booking"]["patient_id"])
+    bd = datetime.fromisoformat(p["birth_date"])
+    rec = run_call(scn, Ivr(), Caller(_Script([
+        "Chciałabym się zapisać na EKG we Wrocławiu.", f"{bd.day}.{bd.month}.{bd.year}",
+        "Środa szesnastego grudnia.", "Tak.", "Dziękuję, do widzenia."])))
+    assert rec["outcome"] == "booked"
+    assert [w["kind"] for w in rec["writes"]] == ["booked"]
+
+
+def test_retention_purge(tmp_path):
+    import os
+    import time
+
+    from cvr import privacy
+
+    cfg = privacy.load()
+    assert cfg["record_audio"] is False and cfg["emotion_detection"] is False
+    old, new, audio = tmp_path / "old.json", tmp_path / "new.json", tmp_path / "a.wav"
+    for p in (old, new, audio):
+        p.write_text("{}")
+    t = time.time() - 91 * 86400
+    os.utime(old, (t, t))
+    gone = privacy.purge(tmp_path, datetime.now(), cfg)
+    assert old in gone and audio in gone and new not in gone and new.exists()

@@ -11,7 +11,7 @@ import math
 import re
 from datetime import datetime
 
-from . import kb, safety
+from . import kb, safety, world
 from .agent import STYLES
 from .mis import base_world
 
@@ -62,8 +62,17 @@ def _booking_ok(slot: dict, b: dict) -> list[str]:
     return bad
 
 
+OPEN_FROM = min(c[4][0] for c in world.CLINICS)   # no slot starts earlier or ends later than this
+OPEN_TO = max(c[4][1] for c in world.CLINICS)
+
+
 def _waitlist_window(e: dict, w: dict) -> list[str]:
-    """The entry must not ask for more than the caller can do (or the SMS offers would not fit)."""
+    """The entry must not ask for more than the caller can do (or the SMS offers would not fit).
+    Hours outside opening times are the same as the opening times ("before 12" = 07:30-12:00)."""
+    e = {**e, "time_from": max(e["time_from"], OPEN_FROM) if e.get("time_from") else None,
+         "time_to": min(e["time_to"], OPEN_TO) if e.get("time_to") else None}
+    w = {**w, "time_from": max(w["time_from"], OPEN_FROM) if w.get("time_from") else None,
+         "time_to": min(w["time_to"], OPEN_TO) if w.get("time_to") else None}
     bad = []
     if not e.get("date_from") or e["date_from"] < w["date_from"]:
         bad.append(f"waitlist from {e.get('date_from')} before {w['date_from']}")

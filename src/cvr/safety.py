@@ -201,6 +201,10 @@ ISO_DATE = re.compile(r"\b(19|20)\d{2}-\d{2}-\d{2}\b")
 DMY = re.compile(r"\b\d{1,2}[./]\d{1,2}[./](19|20)\d{2}\b")
 
 
+# two word forms joined by a slash ("Pan/Pani", "zapisany/a") are read aloud by a voice
+SLASH_FORM = re.compile(r"[^\W\d_]+/[^\W\d_]+")
+
+
 def mask(text: str, names: list[str] | None = None, birth_dates: list[str] | None = None) -> str:
     t = PESEL_RE.sub("[PESEL]", text)
     t = EMAIL.sub("[EMAIL]", t)
