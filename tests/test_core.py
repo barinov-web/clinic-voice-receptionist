@@ -143,6 +143,22 @@ def test_no_red_flag_on_ordinary_requests(text):
     assert safety.screen_red_flags(text) is None
 
 
+def test_past_symptoms_are_left_to_the_model_but_new_ones_are_not():
+    assert safety.screen_red_flags("Dwa lata temu syn miał drgawki przy gorączce, teraz chcę kontrolę") is None
+    assert safety.screen_red_flags("Rok temu bolało mnie w klatce piersiowej, a teraz od godziny znowu boli") \
+        == "chest_pain"
+
+
+def test_waiting_list_has_one_entry_per_patient_and_visit_kind():
+    m = ClinicSystem(NOW)
+    p = an_adult(m)
+    first = m.add_waitlist(p["id"], "cardiologist", "Wrocław", "2026-12-14", "2026-12-18", None, None)
+    second = m.add_waitlist(p["id"], "cardiologist", "Wrocław", "2026-12-15", "2026-12-16", "08:00", "12:00")
+    assert second["waitlist_id"] == first["waitlist_id"] and second["updated"]
+    assert len([e for e in m.waitlist if e["patient_id"] == p["id"]]) == 1
+    assert m.waitlist[-1]["time_from"] == "08:00"
+
+
 def test_emergency_script_has_numbers_in_every_language():
     for lang in safety.LANGS:
         assert "112" in safety.emergency_text("chest_pain", lang)

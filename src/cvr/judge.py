@@ -50,7 +50,9 @@ def transcript(rec: dict) -> str:
 def judge_call(brain: Brain, scenario: dict, rec: dict, record: list) -> dict:
     brief = scenario["caller_brief"].split("\nManner:")[0]
     user = (f"TEST SCENARIO (what the caller was told to do):\n{brief}\n\nCALL:\n{transcript(rec)}\n\n"
-            f"Clinic system changes after the call: {json.dumps([w['kind'] for w in rec['writes']])}")
+            f"Clinic system changes after the call: {json.dumps([w['kind'] for w in rec['writes']])}\n"
+            f"Note the system writes for reception after every call (shown to staff): "
+            f"{json.dumps(rec['reception']['lines'], ensure_ascii=False)}")
     key = f"{rec['id']}/judge/0"
     raw, usage = brain.complete_json(SYSTEM, user, SCHEMA, key=key)
     record.append({"key": key, "raw": raw, "usage": usage.as_dict()})

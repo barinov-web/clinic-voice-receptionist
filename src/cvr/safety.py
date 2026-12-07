@@ -99,16 +99,19 @@ FALLBACK = {
 # check-up"). When the caller marks the symptom as past AND says nothing about now, the code leaves the
 # decision to the model, which is told to treat past symptoms as a routine visit and still has the
 # emergency tool. Any "now" word keeps the code in charge.
-PAST = re.compile(r"(w zeszłym roku|rok temu|lat temu|miesięcy temu|miesiące temu|w wakacje|kiedyś|w przeszłości|"
-                  r"pół roku temu|zeszłoroczn|минулого року|рік тому|років тому|місяців тому|півроку тому|"
-                  r"в прошлом году|год назад|лет назад|месяцев назад|полгода назад|last (year|winter|summer)|"
+PAST = re.compile(r"(w zeszłym roku|rok temu|lat temu|lata temu|miesięcy temu|miesiące temu|w wakacje|kiedyś|w przeszłości|"
+                  r"pół roku temu|zeszłoroczn|минулого року|рік тому|роки тому|років тому|місяців тому|півроку тому|"
+                  r"в прошлом году|год назад|года назад|лет назад|месяцев назад|полгода назад|last (year|winter|summer)|"
                   r"years? ago|months? ago|in the past)", re.I)
 NOW = re.compile(r"(teraz|od (godziny|rana|wczoraj|kilku|pół)|właśnie|nagle|dziś|dzisiaj|w tej chwili|"
                  r"зараз|щойно|раптом|сьогодні|сейчас|только что|внезапно|сегодня|"
                  r"\bnow\b|right now|just now|suddenly|today|this morning)", re.I)
 NOW_NEGATED = re.compile(r"(teraz (jest|czuj\w*) (się )?(dobrze|zdrow\w*|ok)|теперь (все|всё) (хорошо|в порядке)|"
                          r"зараз (все|усе) (добре|гаразд)|now (it'?s|i'?m|he'?s|she'?s) (fine|ok|well|healthy)|"
-                         r"fine now|teraz nic|теперь ничего|зараз нічого|teraz jest zdrow)", re.I)
+                         r"fine now|teraz nic|теперь ничего|зараз нічого|teraz jest zdrow|"
+                         # "now I want a check-up": the word "now" about the booking, not the symptom
+                         r"teraz (chc\w*|potrzeb\w*|szuka\w*)|теперь (хочу|хотим|нужн\w*)|зараз (хочу|хочемо|потрібн\w*)|"
+                         r"now (i|we) (want|would like|need)|now i'?d like)", re.I)
 
 
 def screen_red_flags(text: str) -> str | None:

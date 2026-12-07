@@ -184,7 +184,7 @@ def _dispatch(s: CallSession, name: str, args: dict) -> dict:
     if name == "emergency":
         s.emergency = {"category": str(args.get("category") or "model"), "by": "model"}
         s.ended = True
-        return {"script_played": True}
+        return {"script_played": True, "reception_note": "urgent note created for reception"}
     if name == "end_call":
         s.ended = True
         return {"ended": True}
