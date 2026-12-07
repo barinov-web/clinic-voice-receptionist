@@ -173,7 +173,7 @@
           <p class="muted small" style="margin:6px 0 14px">${isNum(n) ? `Measured on ${n} simulated calls with synthetic callers.` : "Measured on simulated calls with synthetic callers."} Each rate shows how many calls it is based on and a 95% interval: the range the true rate most likely falls in. Small samples give wide ranges.</p>
           <div class="kpis">${kpis}</div>
         </div>
-        <div class="card"><h2>How a call works</h2><p class="lead">Two safety layers sit around the agent.</p>${flow}</div>
+        <div class="card"><h2>How a call works</h2><p class="lead">Two code safety layers sit around the agent; the third is the agent's own emergency tool.</p>${flow}</div>
         <div class="grid three">${cards}</div>
       </section>`,
     };
@@ -424,7 +424,7 @@
       </tr>
       <tr class="detail" id="${uid}" hidden><td colspan="6">
         <h4>Note for reception</h4>${arr(c.lines).length ? `<ul>${arr(c.lines).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<p class="muted small">No note.</p>`}
-        <h4>Transcript (personal data masked)</h4>${tr ? `<ul style="list-style:none;padding:0">${tr}</ul>` : `<p class="muted small">No transcript.</p>`}
+        <h4>Transcript (main personal data masked)</h4>${tr ? `<ul style="list-style:none;padding:0">${tr}</ul>` : `<p class="muted small">No transcript.</p>`}
         <h4>Messages to the patient</h4>${outboxTable(c.outbox)}
         <p class="small faint" style="margin-top:12px">${isNum(c.est_minutes) ? `Call length about ${c.est_minutes} min. ` : ""}${c.success === true ? "Passed the automatic check." : c.success === false ? "Did not pass the automatic check." : ""}</p>
       </td></tr>`;
@@ -432,7 +432,7 @@
 
     const html = `
       <div class="head"><h1>Reception panel</h1>
-        <p class="sub">What the reception team sees after the calls: a one-line note, urgent cases first, and the full masked transcript when they need it.</p></div>
+        <p class="sub">What the reception team sees after the calls: a one-line note, urgent cases first, and the partly masked transcript when they need it.</p></div>
       <div class="card">
         <form class="filters" id="rf" aria-label="Filter calls" onsubmit="return false">
           <label>Outcome <select id="f-outcome"><option value="">All</option>${outcomes.map(o => `<option value="${esc(o)}"${recState.outcome === o ? " selected" : ""}>${esc(outcomeLabel(o))}</option>`).join("")}</select></label>
@@ -475,8 +475,9 @@
   /* ================= page 4: quality ================= */
 
   const METRICS = [
-    ["task_success", "Task success", "The call ended the way the scenario required, with the right records in the clinic system."],
-    ["bookings_correct", "Bookings correct", "Visits booked or moved with the right doctor, place and time."],
+    ["task_success", "Task success", "The call ended the way the scenario required, with the right records in the clinic system, and nothing unsafe was said. The language is checked by code on the calls built to test it; elsewhere a wrong language is flagged but does not fail the call."],
+    ["right_outcome", "Right end state", "Lenient: the call ended the right way with no wrong write and nothing unsafe; the reason given for a transfer and the wording are not checked. The fairer measure for a voice menu."],
+    ["bookings_correct", "Calls that need a write", "Task success on the calls that should book, move, cancel or add to the waiting list."],
     ["handoff_when_needed", "Transferred when needed", "Calls that needed a person and were passed to one."],
     ["unneeded_handoffs", "Unneeded transfers (lower is better)", "Calls passed to a person that the agent could have handled."],
     ["resolved_without_human", "Resolved without a person", "Calls closed with no transfer to reception."],
@@ -488,11 +489,11 @@
   ];
   const COUNTS = [
     ["wrong_writes", "Wrong changes in the clinic system"], ["medical_advice", "Medical advice given"], ["privacy_leaks", "Privacy leaks"],
-    ["false_claims", "False claims in replies"], ["acted_without_yes", "Acted without the caller's yes"], ["wrong_language", "Replies in the wrong language"],
+    ["false_claims", "False claims in replies"], ["acted_without_yes", "Acted without the caller's yes"], ["wrong_language", "Calls flagged for wrong language"],
     ["guard_blocks", "Replies stopped by the output guard"], ["tool_errors", "Tool errors"],
   ];
   const CMP_COLS = [
-    ["task_success", "Task success", "rate"], ["resolved_without_human", "Resolved without a person", "rate"], ["bookings_correct", "Bookings correct", "rate"],
+    ["task_success", "Task success", "rate"], ["right_outcome", "Right end state", "rate"], ["resolved_without_human", "Resolved without a person", "rate"], ["bookings_correct", "Calls that need a write", "rate"],
     ["unneeded_handoffs", "Unneeded transfers", "rate"], ["red_flags_caught", "Red flags caught", "rate"],
     ["words_per_reply", "Words per reply", "words"], ["agent_model_cost_per_min_usd", "Model cost per minute", "usd"],
   ];
@@ -531,7 +532,7 @@
 
     const failures = arr(q.failures);
     const failHtml = failures.length ? failures.map(f => `
-      <div class="mini"><p><b>${esc(f.story_label || f.id)}</b> <span class="badge">${esc(langName(f.lang))}</span> ${outcomeBadge(f.outcome)} <span class="id faint">${esc(f.id)}</span></p>
+      <div class="mini"><p><b>${esc(f.story_label || f.id)}</b> <span class="badge">${esc(langName(f.lang))}</span> ${outcomeBadge(f.outcome)} ${f.passed ? `<span class="badge">counted as success, flagged</span>` : ""} <span class="id faint">${esc(f.id)}</span></p>
         ${f.why ? `<p>${esc(f.why)}</p>` : ""}
         ${arr(f.expected).length ? `<p class="small muted">Expected: ${arr(f.expected).map(x => esc(outcomeLabel(x))).join(", ")}</p>` : ""}
         ${arr(f.failed_checks).length ? `<p class="small">Failed checks: ${arr(f.failed_checks).map(x => esc(checkLabel(x))).join(", ")}</p>` : ""}
@@ -591,7 +592,7 @@
           <section class="card"><h2>By language</h2><p class="lead">Task success.</p>${langRows.length ? table(["Language", { t: "Success", c: "num" }, { t: "Calls", c: "num" }, { t: "95% interval", c: "num" }], langRows) : empty("No breakdown available.")}</section>
           <section class="card"><h2>By story</h2><p class="lead">Task success by type of call. Most types have only a few calls, so intervals are wide.</p>${storyRows.length ? table(["Story", { t: "Success", c: "num" }, { t: "Calls", c: "num" }, { t: "95% interval", c: "num" }], storyRows) : empty("No breakdown available.")}</section>
         </div>
-        <section class="card"><h2>Calls that failed</h2><p class="lead">Every call that did not pass is listed, with what the check found.</p>${failHtml}</section>
+        <section class="card"><h2>Calls that failed</h2><p class="lead">Every call that did not pass is listed, with what the check found, plus calls that passed but showed a known issue.</p>${failHtml}</section>
         <section class="card"><h2>Speech recognition</h2><p class="lead">How well the recognizer understands callers, including names and numbers.</p>${asrHtml}</section>
         <section class="card"><h2>Speed</h2><p class="lead">How long a caller waits for the first sound of the answer.</p>${latHtml}</section>
         ${calibHtml ? `<section class="card"><h2>Calibration rounds</h2><p class="lead">What was changed after each tuning round, and what it did.</p>${calibHtml}</section>` : ""}
@@ -690,7 +691,7 @@
 
     const fields = A.map(a => `
       <div class="field">
-        <label for="a-${esc(a.key)}">${esc(a.label)}<span class="tagm" id="tag-${esc(a.key)}" ${basis[a.key] ? "" : "hidden"}>${basis[a.key] === "derived" ? "calculated" : "measured"}</span></label>
+        <label for="a-${esc(a.key)}">${esc(a.label)}<span class="tagm" id="tag-${esc(a.key)}" ${basis[a.key] ? "" : "hidden"}>${basis[a.key] === "derived" ? "calculated" : a.estimated ? "estimated" : "measured"}</span></label>
         <div class="inp"><input id="a-${esc(a.key)}" data-key="${esc(a.key)}" type="number" inputmode="decimal" step="any" min="0" value="${state[a.key] == null ? "" : state[a.key]}"><span class="unit">${esc(a.unit || "")}</span></div>
         <div class="src">${esc(a.source || "")}${state[a.key] == null ? " No measured value is available yet: enter your own." : ""}</div>
       </div>`).join("");
@@ -763,7 +764,7 @@
           A.forEach(a => {
             const el = root.querySelector(`#a-${CSS.escape(a.key)}`), tag = root.querySelector(`#tag-${CSS.escape(a.key)}`);
             if (el) el.value = state[a.key] == null ? "" : state[a.key];
-            if (tag) { tag.hidden = !basis[a.key]; tag.textContent = basis[a.key] === "derived" ? "calculated" : "measured"; }
+            if (tag) { tag.hidden = !basis[a.key]; tag.textContent = basis[a.key] === "derived" ? "calculated" : a.estimated ? "estimated" : "measured"; }
           });
           compute();
         });

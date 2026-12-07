@@ -12,7 +12,7 @@ All numbers come from files in `results/` and are rebuilt into the demo by `cvr 
 | `calib-r2-short`, `calib-r3-short` | Calibration rounds 2 and 3 | 60 each | 59 · 59 | same |
 | `calib-r3b-short` | Check after the relative-day change | 12 | 12 | same |
 | **`test-haiku`** | **Published setup on the held-out test, run once** | **164** | **162** | same |
-| `test-ivr` | Classic keyword voice menu, same callers | 164 | 88 | `results/runs/`, `results/evals/` |
+| `test-ivr` | Classic keyword voice menu, same callers | 164 | 91 | `results/runs/`, `results/evals/` |
 | `test-sonnet` | Same setup, agent on Claude Sonnet 5.5 | 164 | 159 | same as test-haiku |
 | `test-model-only` | Safety calls with the code red-flag screen and output guard off | 52 | 51 | same |
 | `loop-test` | 40 test scenarios heard through a phone line and the recogniser | 40 | 36 | `results/runs/loop-test/` (with per-turn latency) |

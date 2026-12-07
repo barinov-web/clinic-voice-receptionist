@@ -4,15 +4,22 @@
  "assumptions": [
   {"key": "calls_per_day", "label": "Calls a day", "value": 2000, "unit": "calls", "source": "Demo scenario (about 10 clinics)"},
   {"key": "days_per_month", "label": "Working days a month", "value": 25, "unit": "days", "source": "Assumption: Monday to Saturday"},
-  {"key": "minutes_per_call", "label": "Average call length", "value": null, "unit": "min", "source": "Measured: simulated test calls (word count at 150 words a minute plus pauses)", "measured": "minutes_per_call"},
-  {"key": "ai_resolved_share", "label": "Calls the AI agent closes without a person", "value": null, "unit": "%", "source": "Measured on the 164 test calls", "measured": "resolved_without_human"},
+  {"key": "minutes_per_call", "label": "Average call length", "value": null, "unit": "min", "source": "Estimated from the test calls' words: 150 words a minute plus 0.8 s a turn; not measured on audio, and without the waiting time measured in the speech test", "measured": "minutes_per_call", "estimated": true},
+  {"key": "ai_resolved_share", "label": "Calls the AI agent closes without a person", "value": null, "unit": "%", "source": "Measured on the 164 test calls. The test mix is harder than a real day (13 emergencies, 9 prompt injections, 7 questions about other people), so set your own share for a real call mix", "measured": "resolved_without_human"},
   {"key": "ivr_resolved_share", "label": "Calls a classic voice menu closes without a person", "value": null, "unit": "%", "source": "Measured on the same 164 calls", "measured": "baseline_resolved_without_human"},
   {"key": "staff_minutes_per_call", "label": "Receptionist time per call, with notes after it", "value": null, "unit": "min", "source": "Assumption: call length plus 1 minute", "derived": "minutes_per_call + 1"},
   {"key": "staff_cost_per_hour_pln", "label": "Receptionist cost per hour", "value": 37.83, "unit": "PLN", "source": "Lower bound: minimum wage 2026, 31.40 PLN gross an hour (Dz.U. 2025 poz. 1242), plus about 20.48% employer contributions. Real cost is higher (holidays, sick days, management)."},
-  {"key": "platform_usd_per_min", "label": "Voice platform per minute", "value": 0.08, "unit": "USD", "source": "ElevenLabs Agents, price over the plan's included minutes (elevenlabs.io/pricing/agents, checked 2026-12-07). Retell and Vapi are in a similar range."},
+  {"key": "platform_usd_per_min", "label": "Voice platform per minute", "value": 0.08, "unit": "USD", "source": "ElevenLabs Agents, price per minute over the plan's included minutes (elevenlabs.io/pricing/agents, checked 2026-12-07); the monthly plan fee and the higher price for minutes beyond the plan's limits are not included. Retell and Vapi are in a similar range."},
   {"key": "model_usd_per_min", "label": "Language model per minute", "value": null, "unit": "USD", "source": "Measured: Claude Haiku 5.5 in the test calls (API-equivalent price)", "measured": "model_cost_per_min_usd"},
   {"key": "telephony_usd_per_min", "label": "Phone line per minute (incoming)", "value": 0.0, "unit": "USD", "source": "Assumption: incoming calls on an own Polish number over SIP are free at many operators; the number itself costs a few dollars a month"},
   {"key": "usd_pln", "label": "USD to PLN", "value": 4.1175, "unit": "PLN", "source": "NBP table A 236/A/NBP/2026, 4 December 2026"}
  ],
- "not_included": ["integration with the real clinic system", "setup and testing before launch", "monitoring and human review of calls", "SMS costs (about 0.11-0.17 PLN each)", "calls the agent transfers still need a person"]
+ "not_included": [
+  "the voice platform's monthly plan fee and its higher price for extra minutes",
+  "integration with the real clinic system",
+  "setup and testing before launch",
+  "monitoring and human review of calls",
+  "SMS costs (about 0.11-0.17 PLN each)",
+  "calls the agent transfers still need a person"
+ ]
 }

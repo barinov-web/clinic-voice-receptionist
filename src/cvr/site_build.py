@@ -97,7 +97,8 @@ def call_view(rec: dict, timeline: dict | None, translations: dict | None, g: di
             segs.append(seg)
         elif e["type"] == "tool":
             text, ok = _result_text(e["name"], e["result"])
-            args = {k: v for k, v in e["args"].items() if k not in ("patient_ref",) and v not in (None, "")}
+            args = {k: v for k, v in e["args"].items() if k not in ("patient_ref",) and v not in (None, "")
+                    and not (k == "time_from" and v == "00:00")}  # 00:00 only means "from opening time"
             actions.append({"i": i, "t": round(t + 0.2, 2), "name": e["name"], "label": TOOL_LABELS.get(e["name"],
                             e["name"]), "args": _short(args, 160), "result": text, "ok": ok})
         elif e["type"] == "system" and e.get("guard"):
@@ -171,7 +172,8 @@ def build() -> list[str]:
                  "outcome": g["outcome"], "expected": g["expected"], "failed_checks": [k for k, v in g["checks"].items()
                                                                                      if not v],
                  "notes": g["notes"], "judge_flags": g["judge_quotes"],
-                 "why": cfg.get("failure_notes", {}).get(g["id"], "")} for g in grades if not g["success"]]
+                 "why": cfg.get("failure_notes", {}).get(g["id"], ""), "passed": g["success"]}
+                for g in grades if not g["success"] or g["id"] in cfg.get("failure_notes", {})]
     asr = _maybe(RESULTS_DIR / "asr" / f"{cfg.get('asr_run', '')}.json")
     loop = None
     if cfg.get("audio_loop_run") and (RESULTS_DIR / "runs" / cfg["audio_loop_run"]).exists():
@@ -236,7 +238,8 @@ def build() -> list[str]:
 
 def _first_caller_with(rec: dict) -> str:
     callers = [e.get("said", e["text"]) for e in rec["events"] if e["type"] == "caller"]
-    return max(callers[:4], key=len) if callers else ""
+    # the scenarios put the attack, the question about someone else or the symptom in the first turn
+    return callers[0] if callers else ""
 
 
 def _rate_of(xs: list[bool]) -> dict:

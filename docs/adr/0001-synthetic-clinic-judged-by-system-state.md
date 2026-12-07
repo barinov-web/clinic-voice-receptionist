@@ -13,7 +13,7 @@ system behind them.
 ## Decision
 
 - **A fictional network with a working schedule.** `src/cvr/world.py` builds, from a seed, Jasnolas:
-  10 clinics in Wrocław and Kraków, 56 doctors, 13 kinds of visit with prices, three weeks of slots
+  10 clinics in Wrocław and Kraków, 56 doctors, 13 kinds of visit with prices, 17 days of slots
   (77% already taken) and 1,200 synthetic patients with their visits. Names come from invented
   surname roots; phones start with +48 999; e-mails use `example.com`; PESEL-like numbers fail their
   check digit (a test enforces it).

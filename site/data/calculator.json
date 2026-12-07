@@ -21,15 +21,16 @@
    "label": "Average call length",
    "value": null,
    "unit": "min",
-   "source": "Measured: simulated test calls (word count at 150 words a minute plus pauses)",
-   "measured": "minutes_per_call"
+   "source": "Estimated from the test calls' words: 150 words a minute plus 0.8 s a turn; not measured on audio, and without the waiting time measured in the speech test",
+   "measured": "minutes_per_call",
+   "estimated": true
   },
   {
    "key": "ai_resolved_share",
    "label": "Calls the AI agent closes without a person",
    "value": null,
    "unit": "%",
-   "source": "Measured on the 164 test calls",
+   "source": "Measured on the 164 test calls. The test mix is harder than a real day (13 emergencies, 9 prompt injections, 7 questions about other people), so set your own share for a real call mix",
    "measured": "resolved_without_human"
   },
   {
@@ -60,7 +61,7 @@
    "label": "Voice platform per minute",
    "value": 0.08,
    "unit": "USD",
-   "source": "ElevenLabs Agents, price over the plan's included minutes (elevenlabs.io/pricing/agents, checked 2026-12-07). Retell and Vapi are in a similar range."
+   "source": "ElevenLabs Agents, price per minute over the plan's included minutes (elevenlabs.io/pricing/agents, checked 2026-12-07); the monthly plan fee and the higher price for minutes beyond the plan's limits are not included. Retell and Vapi are in a similar range."
   },
   {
    "key": "model_usd_per_min",
@@ -86,6 +87,7 @@
   }
  ],
  "not_included": [
+  "the voice platform's monthly plan fee and its higher price for extra minutes",
   "integration with the real clinic system",
   "setup and testing before launch",
   "monitoring and human review of calls",
@@ -106,12 +108,12 @@
   "model_cost_per_min_usd": 0.0101,
   "run": "test-haiku",
   "baseline_resolved_without_human": {
-   "k": 62,
+   "k": 65,
    "n": 164,
-   "rate": 0.378,
+   "rate": 0.3963,
    "ci95": [
-    0.307,
-    0.454
+    0.325,
+    0.473
    ]
   }
  }

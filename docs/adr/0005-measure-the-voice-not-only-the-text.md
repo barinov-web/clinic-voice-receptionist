@@ -25,8 +25,8 @@ waits after they stop talking.
   the model step(s) until there is something to say (or a short filler when a tool must run first),
   and text-to-speech of the first sentence. Reported as p50 and p95, both with the model's wall time
   through the CLI and with the API time it reports.
-- Heavy steps (the recogniser) run through the shared queue `tools/mem_guard.py --queue`, one large
-  model at a time on this 16 GB laptop.
+- Heavy steps (the recogniser) run one at a time through a local memory queue (a script outside this
+  repository) on this 16 GB laptop.
 
 ## Consequences
 
