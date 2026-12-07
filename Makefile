@@ -22,9 +22,9 @@ data-check:       ## the committed clinic, patients and scenarios are exactly wh
 	$(BIN)/cvr generate --check
 
 eval:             ## replay the 164 held-out test calls with the saved model outputs; check they match and pass the bar
-	$(BIN)/cvr run --split test --run replay-check --brain replay --replay-from test-haiku --workers 4
+	$(BIN)/cvr run --split test --run replay-check --brain replay --replay-from test-haiku --workers 4 --force
 	$(BIN)/cvr eval --run replay-check --judge test-haiku --name replay-check --min-success 0.85
-	$(BIN)/cvr run --split test --run replay-check-ivr --brain replay --replay-from test-ivr --workers 4
+	$(BIN)/cvr run --split test --run replay-check-ivr --brain replay --replay-from test-ivr --workers 4 --force
 
 site:             ## rebuild the demo's data from saved results
 	$(BIN)/cvr build-site

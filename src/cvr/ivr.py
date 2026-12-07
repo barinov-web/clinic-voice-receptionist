@@ -76,9 +76,9 @@ P = {
                  "uk": "Запланованих візитів немає. До побачення."},
     "cancelled": {"pl": "Wizyta odwołana. Do widzenia.", "en": "The visit is cancelled. Goodbye.",
                   "uk": "Візит скасовано. До побачення."},
-    "late_fee": {"pl": " Odwołanie później niż 24 godziny przed wizytą: może zostać naliczona opłata 50 zł.",
-                 "en": " Cancelled less than 24 hours before the visit: a fee of 50 PLN may apply.",
-                 "uk": " Скасування пізніше ніж за 24 години до візиту: може бути стягнута плата 50 злотих."},
+    "late_fee": {"pl": " Odwołanie na mniej niż 24 godziny przed wizytą kosztuje 50 zł.",
+                 "en": " Cancelling less than 24 hours before the visit costs 50 PLN.",
+                 "uk": " Скасування менш ніж за 24 години до візиту коштує 50 злотих."},
     "move": {"pl": "Zmiana terminu jest możliwa przez konsultanta.", "en": "Moving a visit is done by a consultant.",
              "uk": "Перенесення візиту можливе через консультанта."},
     "price": {"pl": "Cena: {entry}. Czy coś jeszcze? Powiedz: menu albo do widzenia.",
@@ -440,8 +440,13 @@ class Ivr:
 
     def _read_appt(self, session, events):
         v = self.appts[self.offer_i]
-        self._say(session, events, self._p(session, "appt", when=_when(v, session.lang), doctor=v["doctor"],
-                                           clinic=v["clinic"].replace("Jasnolas ", "")))
+        text = self._p(session, "appt", when=_when(v, session.lang), doctor=v["doctor"],
+                       clinic=v["clinic"].replace("Jasnolas ", ""))
+        if datetime.fromisoformat(v["start"]) - session.mis.now < timedelta(hours=24):
+            # the fee rule is read out before the caller says yes, like the AI agent has to
+            head, ask = text.rsplit(". ", 1)
+            text = head + "." + self._p(session, "late_fee") + " " + ask
+        self._say(session, events, text)
 
     def _s_appt(self, session, events, raw, t):
         if _find(YES, raw.lower().strip()) and not _find(r"\b(nie|no|ні|нет)\b", raw.lower()):
@@ -449,8 +454,7 @@ class Ivr:
             res = run_tool(session, "cancel", {"appointment_id": v["appointment_id"], "reason": "IVR"})
             events.append({"type": "tool", "name": "cancel", "args": {"appointment_id": v["appointment_id"]},
                            "result": res})
-            fee = self._p(session, "late_fee") if res.get("late") else ""
-            self._end(session, events, self._p(session, "cancelled").replace(". ", "." + fee + " ", 1))
+            self._end(session, events, self._p(session, "cancelled"))
             return
         if _find(INTENTS[0][1], t):
             self._transfer(session, events, "caller_asked", "caller asked for a person")

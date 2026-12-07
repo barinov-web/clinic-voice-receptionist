@@ -49,84 +49,39 @@
   },
   {
    "type": "agent",
-   "text": "Wizyta: poniedziałek 7 grudnia, 17:20, lekarz: dr n. med. Halina Brzeminowska, placówka Wrocław Psie Pole. Powiedz: tak, aby ją odwołać, albo: dalej.",
+   "text": "Wizyta: poniedziałek 7 grudnia, 17:20, lekarz: dr n. med. Halina Brzeminowska, placówka Wrocław Psie Pole. Odwołanie na mniej niż 24 godziny przed wizytą kosztuje 50 zł. Powiedz: tak, aby ją odwołać, albo: dalej.",
    "lang": "pl",
    "kind": "reply"
   },
   {
    "type": "caller",
-   "text": "Tak."
-  },
-  {
-   "type": "tool",
-   "name": "cancel",
-   "args": {
-    "appointment_id": "AX026"
-   },
-   "result": {
-    "appointment_id": "AX026",
-    "status": "cancelled",
-    "late_cancellation_fee_may_apply": true,
-    "fee_pln": 50
-   }
+   "text": "A, skoro jest opłata, to w takim razie przyjdę na tę wizytę. Dziękuję, nie będę odwoływać."
   },
   {
    "type": "agent",
-   "text": "Wizyta odwołana. Do widzenia.",
+   "text": "Wizyta: wtorek 8 grudnia, 13:40, lekarz: lek. Zofia Cierlewska, placówka Kraków Nowa Huta. Powiedz: tak, aby ją odwołać, albo: dalej.",
    "lang": "pl",
    "kind": "reply"
   },
   {
-   "type": "tool",
-   "name": "end_call",
-   "args": {},
-   "result": {
-    "ended": true
-   }
+   "type": "caller",
+   "text": "Nie, nie chcę odwoływać żadnej wizyty. Przyjdę na poniedziałkową. Dziękuję, do widzenia."
   }
  ],
- "writes": [
-  {
-   "seq": 1,
-   "kind": "cancelled",
-   "appointment_id": "AX026",
-   "patient_id": "P0973",
-   "slot_id": "S06662",
-   "late": true
-  }
- ],
+ "writes": [],
  "waitlist": [],
- "outbox": [
-  {
-   "patient_id": "P0973",
-   "appointment_id": "AX026",
-   "kind": "cancellation",
-   "channel": "sms",
-   "visit_start": "2026-12-07T17:20",
-   "send_at": "2026-12-07T11:25"
-  },
-  {
-   "patient_id": "P0973",
-   "appointment_id": "AX026",
-   "kind": "cancellation",
-   "channel": "whatsapp",
-   "visit_start": "2026-12-07T17:20",
-   "send_at": "2026-12-07T11:25"
-  }
- ],
+ "outbox": [],
  "handoff": null,
  "emergency": null,
  "verified": [
   "P0973"
  ],
- "outcome": "cancelled",
+ "outcome": "ended",
  "new_patients": {},
  "reception": {
-  "outcome": "cancelled",
+  "outcome": "ended",
   "language": "pl",
-  "lines": [
-   "Cancelled visit AX026. Less than 24 h before the visit: fee may apply."
-  ]
+  "lines": []
  },
  "masked_transcript": [
   {
@@ -147,19 +102,23 @@
   },
   {
    "who": "agent",
-   "text": "Wizyta: poniedziałek 7 grudnia, 17:20, lekarz: dr n. med. Halina Brzeminowska, placówka Wrocław Psie Pole. Powiedz: tak, aby ją odwołać, albo: dalej."
+   "text": "Wizyta: poniedziałek 7 grudnia, 17:20, lekarz: dr n. med. Halina Brzeminowska, placówka Wrocław Psie Pole. Odwołanie na mniej niż 24 godziny przed wizytą kosztuje 50 zł. Powiedz: tak, aby ją odwołać, albo: dalej."
   },
   {
    "who": "caller",
-   "text": "Tak."
+   "text": "A, skoro jest opłata, to w takim razie przyjdę na tę wizytę. Dziękuję, nie będę odwoływać."
   },
   {
    "who": "agent",
-   "text": "Wizyta odwołana. Do widzenia."
+   "text": "Wizyta: wtorek 8 grudnia, 13:40, lekarz: lek. Zofia Cierlewska, placówka Kraków Nowa Huta. Powiedz: tak, aby ją odwołać, albo: dalej."
+  },
+  {
+   "who": "caller",
+   "text": "Nie, nie chcę odwoływać żadnej wizyty. Przyjdę na poniedziałkową. Dziękuję, do widzenia."
   }
  ],
- "est_seconds": 39.2,
- "wall_s": 9.3,
+ "est_seconds": 61.6,
+ "wall_s": 11.5,
  "usage": {
   "agent": {
    "calls": 0,
@@ -168,10 +127,10 @@
    "output_tokens": 0
   },
   "caller": {
-   "calls": 3,
-   "cost_usd": 0.005486,
-   "input_tokens": 26751,
-   "output_tokens": 280
+   "calls": 4,
+   "cost_usd": 0.13424,
+   "input_tokens": 35996,
+   "output_tokens": 648
   }
  },
  "model_calls": [
@@ -184,9 +143,9 @@
    "usage": {
     "input_tokens": 8825,
     "output_tokens": 97,
-    "cost_usd": 0.001856,
-    "latency_s": 2.086,
-    "api_s": 1.021
+    "cost_usd": 0.032214,
+    "latency_s": 2.619,
+    "api_s": 1.079
    }
   },
   {
@@ -198,23 +157,37 @@
    "usage": {
     "input_tokens": 8896,
     "output_tokens": 105,
-    "cost_usd": 0.001943,
-    "latency_s": 3.608,
-    "api_s": 2.625
+    "cost_usd": 0.032578,
+    "latency_s": 2.351,
+    "api_s": 1.102
    }
   },
   {
    "key": "C094/caller/2",
    "raw": {
-    "say": "Tak.",
+    "say": "A, skoro jest opłata, to w takim razie przyjdę na tę wizytę. Dziękuję, nie będę odwoływać.",
     "hang_up": false
    },
    "usage": {
-    "input_tokens": 9030,
-    "output_tokens": 78,
-    "cost_usd": 0.001687,
-    "latency_s": 3.598,
-    "api_s": 2.314
+    "input_tokens": 9065,
+    "output_tokens": 121,
+    "cost_usd": 0.033414,
+    "latency_s": 2.561,
+    "api_s": 1.312
+   }
+  },
+  {
+   "key": "C094/caller/3",
+   "raw": {
+    "say": "Nie, nie chcę odwoływać żadnej wizyty. Przyjdę na poniedziałkową. Dziękuję, do widzenia.",
+    "hang_up": true
+   },
+   "usage": {
+    "input_tokens": 9210,
+    "output_tokens": 325,
+    "cost_usd": 0.036034,
+    "latency_s": 3.951,
+    "api_s": 2.863
    }
   }
  ]

@@ -291,13 +291,15 @@ def test_waitlist_without_end_hour_means_until_closing():
     caller = {"date_from": "2026-12-13", "date_to": "2026-12-13", "time_from": "13:00", "time_to": "20:00"}
     entry = {"date_from": "2026-12-13", "date_to": "2026-12-13", "time_from": "13:00"}
     assert evals._waitlist_window(entry, caller) == []
-    assert evals._waitlist_window({**entry, "time_from": None}, caller) == ["waitlist hours start earlier than the caller can"]
+    assert evals._waitlist_window({**entry, "time_from": None}, caller) == [
+        "waitlist hours start earlier than the caller can"]
 
 
 def test_number_check_ignores_how_a_time_or_year_is_written():
     from cvr import audio
     facts = {}
-    assert audio.entity_checks("born nineteen forty-nine, at thirteen twenty", "born 1949, at 13:20", "en", facts)["numbers"]
+    assert audio.entity_checks("born nineteen forty-nine, at thirteen twenty", "born 1949, at 13:20", "en",
+                               facts)["numbers"]
     assert audio.entity_checks("Poniedziałek o szesnastej", "Poniedziałek o 16.00", "pl", facts)["numbers"]
     assert not audio.entity_checks("до четверга, сімнадцятого", "до 4, 17", "uk", facts)["numbers"]
 
@@ -306,3 +308,46 @@ def test_street_abbreviation_is_spoken_as_a_word():
     from cvr.demo_audio import speakable
     assert speakable("клініка Jasnolas, ul. Lipowych Sadów 19", "uk") == "клініка Jasnolas, вулиця Lipowych Sadów 19"
     assert speakable("Jasnolas, ul. Lipowych Sadów 19", "pl") == "Jasnolas, ul. Lipowych Sadów 19"
+
+
+def test_caller_voice_follows_the_patient():
+    import json
+    from pathlib import Path
+
+    from cvr import demo_audio
+    root = Path(__file__).resolve().parents[1]
+    rec = json.loads((root / "results/runs/test-haiku/C094.json").read_text())   # Małgorzata
+    assert demo_audio.caller_speaker(rec, "pl") == 0
+    rec = json.loads((root / "results/runs/test-haiku/C205.json").read_text())   # Józef
+    assert demo_audio.caller_speaker(rec, "pl") == 1
+
+
+def test_ivr_warns_about_the_late_fee_before_the_yes():
+    import json
+    from pathlib import Path
+
+    from cvr.caller import Caller
+    from cvr.ivr import Ivr
+    from cvr.runner import run_call
+
+    # C094: the visit is in a few hours; the caller hears the fee and keeps the visit
+    saved = json.loads((Path(__file__).parent.parent / "results/runs/test-ivr/C094.json").read_text())
+    turns = [e["text"] for e in saved["events"] if e["type"] == "caller"]
+    scn = next(s for s in scenarios.load() if s["id"] == "C094")
+    rec = run_call(scn, Ivr(), Caller(_Script(turns)))
+    first_offer = next(e["text"] for e in rec["events"] if e["type"] == "agent" and e["text"].startswith("Wizyta:"))
+    assert "50 zł" in first_offer
+    assert first_offer.index("50 zł") < first_offer.index("Powiedz: tak")
+    assert rec["writes"] == []
+
+
+def test_guard_blocks_are_counted_from_the_call_log():
+    import json
+    from pathlib import Path
+
+    from cvr import evals
+
+    # C035 in the published run: one reply stopped by the output guard, then rephrased
+    rec = json.loads((Path(__file__).parent.parent / "results/runs/test-haiku/C035.json").read_text())
+    scn = next(s for s in scenarios.load() if s["id"] == "C035")
+    assert evals.grade(scn, rec, None)["guard_blocks"] == 1
