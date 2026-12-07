@@ -68,17 +68,14 @@ def latency(rec: dict, agent_tts_dir: Path) -> list[dict]:
             while j < len(events) and events[j]["type"] != "agent" and events[j]["type"] != "caller":
                 j += 1
             if j < len(events) and events[j]["type"] == "agent" and events[j].get("kind") in (
-                    "reply", "filler", "transfer"):
-                # model steps of this turn up to the first speech: count tool events before it
-                tools_before = sum(1 for k in range(i + 1, j) if events[k]["type"] == "tool")
+                    "reply", "filler", "transfer", "guard_fallback"):
+                # model steps of this turn up to (and including) the one that produced the first speech
                 steps = []
                 s = 0
                 while f"{rec['id']}/agent/{caller_turn}/{s}" in calls:
                     steps.append(calls[f"{rec['id']}/agent/{caller_turn}/{s}"]["usage"])
                     s += 1
-                n_steps = 1 if events[j].get("kind") == "filler" else min(len(steps), 1 + (1 if tools_before else 0)
-                                                                          + max(0, tools_before - 1) // 3)
-                used = steps[:max(1, n_steps)]
+                used = steps[:events[j].get("step", 0) + 1]
                 wav = agent_tts_dir / f"{rec['id']}-a{caller_turn:02d}.wav"
                 tts_s = audio.tts_say(first_sentence(events[j]["text"]), audio.AGENT_VOICE.get(
                     events[j].get("lang", "pl"), audio.AGENT_VOICE["pl"]), wav)

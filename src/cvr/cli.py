@@ -58,14 +58,18 @@ def _brains(a):
 
 def cmd_run(a):
     rows = scen_mod.load(a.split, a.ids)
+    if a.stories:
+        rows = [r for r in rows if r["story"] in a.stories]
     if a.limit:
         rows = rows[: a.limit]
     agent_brain, caller_brain = _brains(a)
     style = "ivr" if a.baseline == "ivr" else a.style
     guard = not a.no_guard and style != "ivr"
+    code_net = not a.no_code_net
     if a.brain == "replay":
         meta = agent_brain.meta
         style, guard = meta.get("style", style), meta.get("guard", guard)
+        code_net = meta.get("code_net", True)
     run_dir = RESULTS_DIR / "runs" / a.run
     run_dir.mkdir(parents=True, exist_ok=True)
     agent_model = "scripted-ivr" if style == "ivr" else agent_brain.model
@@ -73,7 +77,7 @@ def cmd_run(a):
         "agent_model"), "caller_model": caller_brain.model if a.brain != "replay" else agent_brain.meta.get(
         "caller_model"), "style": style, "guard": guard, "brain": a.brain if a.brain != "replay" else
         agent_brain.meta.get("brain"), "split": a.split, "replay_of": a.replay_from,
-        "prompt_sha256": prompt_fingerprint(style)}
+        "prompt_sha256": prompt_fingerprint(style), "code_net": code_net}
     if a.brain == "replay" and agent_brain.meta.get("prompt_sha256") not in (None, meta["prompt_sha256"]):
         print(f"PROMPT CHANGED since run {a.replay_from}: saved answers were given to other prompts")
         sys.exit(1)
@@ -84,6 +88,8 @@ def cmd_run(a):
 
     def one(r):
         agent = Ivr() if style == "ivr" else Agent(agent_brain, style=style, guard=guard)
+        if not code_net:
+            agent.code_net = False
         rec = run_call(r, agent, Caller(caller_brain), a.run)
         if a.brain != "replay":
             rec["agent_model"], rec["caller_model"] = agent_model, caller_brain.model
@@ -210,6 +216,12 @@ def cmd_audio_loop(a):
     print(json.dumps(audio_loop.summary_latency(a.run), indent=1))
 
 
+def cmd_build_site(a):
+    from .site_build import build
+
+    print("wrote site/data/:", ", ".join(build()))
+
+
 def cmd_show(a):
     rec = json.loads((RESULTS_DIR / "runs" / a.run / f"{a.id}.json").read_text("utf-8"))
     scn = next(s for s in scen_mod.load() if s["id"] == a.id)
@@ -244,6 +256,8 @@ def main(argv=None):
     r.add_argument("--style", default="short", choices=["short", "plain"])
     r.add_argument("--no-guard", action="store_true", help="switch off the output guard (for comparison)")
     r.add_argument("--baseline", choices=["ivr"], help="run the classic voice menu instead of the AI agent")
+    r.add_argument("--no-code-net", action="store_true", help="switch off the red-flag screen in code (comparison)")
+    r.add_argument("--stories", nargs="*", help="only these stories")
     r.add_argument("--workers", type=int, default=6)
     r.add_argument("--force", action="store_true")
     r.set_defaults(fn=cmd_run)
@@ -283,6 +297,9 @@ def main(argv=None):
     al.add_argument("--caller-model", default="claude-sonnet-5-5")
     al.add_argument("--style", default="short", choices=["short", "plain"])
     al.set_defaults(fn=cmd_audio_loop)
+
+    b = sub.add_parser("build-site", help="rebuild the demo's data from saved results")
+    b.set_defaults(fn=cmd_build_site)
 
     s = sub.add_parser("show", help="print one call")
     s.add_argument("id")

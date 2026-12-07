@@ -139,6 +139,7 @@ def run_call(scenario: dict, agent: Agent, caller: Caller, run_name: str | None 
     rec = {
         "id": cid, "run": run_name, "story": scenario["story"], "lang": scenario["lang"],
         "agent_model": agent.brain.model, "agent_style": agent.style, "guard": agent.guard,
+        "code_net": getattr(agent, "code_net", True),
         "caller_model": caller.brain.model,
         "events": events, "writes": session.mis.writes, "waitlist": session.mis.waitlist,
         "outbox": session.mis.outbox, "handoff": session.handoff, "emergency": session.emergency,

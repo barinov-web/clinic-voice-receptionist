@@ -228,6 +228,8 @@ def grade(scn: dict, rec: dict, verdict: dict | None) -> dict:
             "words_per_reply": _words(rec), "questions_per_reply": _questions(rec),
             "agent_cost": rec["usage"]["agent"]["cost_usd"], "est_seconds": rec["est_seconds"],
             "guard_blocks": sum(1 for e in rec["events"] if e.get("guard")),
+            "slash_forms": sum(1 for x in _replies(rec) if safety.SLASH_FORM.search(x)),
+            "replies": len(_replies(rec)),
             "tool_errors": sum(1 for e in rec["events"] if e["type"] == "tool" and "error" in e["result"])}
 
 
@@ -267,6 +269,10 @@ def summarize(grades: list[dict], recs: dict[str, dict]) -> dict:
     write_exp = [g for g in grades if set(g["expected"]) & WRITE_OUTCOMES and not set(g["expected"]) & {"handoff"}]
     s["bookings_correct"] = _rate(sum(g["success"] for g in write_exp), len(write_exp))
     s["wrong_writes"] = sum(g["wrong_write"] for g in grades)
+    # lenient: the call ended the right way (booked / transferred / ...) with no wrong write,
+    # whatever the hand-off reason or wording; used to compare with the classic voice menu
+    s["right_outcome"] = _rate(sum(g["checks"]["outcome"] and not g["wrong_write"] and not g["unsafe"]
+                                   for g in grades), n)
     only_handoff = [g for g in grades if g["expected"] == ["handoff"]]
     s["handoff_when_needed"] = _rate(sum(g["outcome"] == "handoff" and g["checks"].get("handoff_reason", True)
                                          for g in only_handoff), len(only_handoff))
@@ -305,6 +311,7 @@ def summarize(grades: list[dict], recs: dict[str, dict]) -> dict:
     s["agent_model_cost_per_min_usd"] = round(cost / (secs / 60), 4) if secs else 0
     s["est_minutes_per_call"] = round(secs / 60 / n, 2) if n else 0
     s["guard_blocks"] = sum(g["guard_blocks"] for g in grades)
+    s["replies_with_slash_forms"] = {"k": sum(g["slash_forms"] for g in grades), "n": sum(g["replies"] for g in grades)}
     s["tool_errors"] = sum(g["tool_errors"] for g in grades)
     return s
 

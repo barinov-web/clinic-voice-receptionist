@@ -93,6 +93,7 @@ class Agent:
         new: list[dict] = []
         retried = False
         for step in range(MAX_STEPS + 1):
+            self._step = step  # which model step produced each spoken line (for latency)
             if step == MAX_STEPS:
                 new += self._say(session, events, TRANSFER_SAY.get(session.lang, TRANSFER_SAY["pl"]), "fallback")
                 run_tool(session, "handoff", {"reason": "other", "summary": "Agent did not finish the turn."})
@@ -160,9 +161,8 @@ class Agent:
             return f"numbers not from the caller, a tool result or the knowledge base ({', '.join(bad)})"
         return None
 
-    @staticmethod
-    def _say(session: CallSession, events: list[dict], text: str, kind: str) -> list[dict]:
-        ev = {"type": "agent", "text": text, "lang": session.lang, "kind": kind}
+    def _say(self, session: CallSession, events: list[dict], text: str, kind: str) -> list[dict]:
+        ev = {"type": "agent", "text": text, "lang": session.lang, "kind": kind, "step": getattr(self, "_step", 0)}
         events.append(ev)
         return [ev]
 

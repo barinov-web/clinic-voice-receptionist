@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install (no keys)
+        run: pip install -c constraints.txt -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Unit tests
+        run: pytest -q
+      - name: Synthetic clinic and scenarios match the seed
+        run: cvr generate --check
+      - name: Replay the 164 test calls and the voice-menu baseline; same writes, same outcomes; quality bar
+        run: |
+          cvr run --split test --run replay-check --brain replay --replay-from test-haiku --workers 4
+          cvr eval --run replay-check --judge test-haiku --name replay-check --min-success 0.85
+          cvr run --split test --run replay-check-ivr --brain replay --replay-from test-ivr --workers 4
+      - name: Demo data is up to date
+        run: |
+          cvr build-site
+          git diff --exit-code site/data
