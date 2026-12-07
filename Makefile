@@ -29,9 +29,8 @@ eval:             ## replay the 164 held-out test calls with the saved model out
 site:             ## rebuild the demo's data from saved results
 	$(BIN)/cvr build-site
 
-serve: site       ## open the demo at http://localhost:8000
-	@echo "Demo: http://localhost:$(PORT)"
-	cd site && ../$(BIN)/python -m http.server $(PORT)
+serve: site       ## open the demo at http://localhost:8000 (a small server that lets the audio player seek)
+	$(BIN)/python -m cvr.serve $(PORT)
 
 clean:
 	rm -rf results/runs/replay-check results/runs/replay-check-ivr results/evals/replay-check.json work

@@ -244,3 +244,31 @@ def test_retention_purge(tmp_path):
     os.utime(old, (t, t))
     gone = privacy.purge(tmp_path, datetime.now(), cfg)
     assert old in gone and audio in gone and new not in gone and new.exists()
+
+
+def test_slash_forms_are_caught_for_the_voice():
+    assert safety.SLASH_FORM.search("Czy mogę zapisać Pana/Panią na listę?")
+    assert not safety.SLASH_FORM.search("Wizyta 15/12 o 9:20, cena 180 zł.")
+
+
+def test_dates_carry_today_and_tomorrow():
+    m = ClinicSystem(NOW)
+    s = m.search_slots("internist", city="Wrocław", limit=200)
+    rel = {x["start"][:10]: x["relative_day"] for x in s}
+    assert rel.get("2026-12-08") == "today" and rel.get("2026-12-09") == "tomorrow"
+
+
+def test_demo_view_orders_actions_between_lines():
+    from cvr.site_build import call_view
+
+    rec = {"id": "C000", "story": "booking_simple", "lang": "pl", "outcome": "booked", "reception": {"lines": []},
+           "writes": [], "outbox": [], "emergency": None, "handoff": None, "events": [
+               {"type": "agent", "text": "Dzień dobry.", "kind": "greeting"},
+               {"type": "caller", "text": "Chcę się zapisać do internisty."},
+               {"type": "tool", "name": "search_slots", "args": {"specialty": "internist"},
+                "result": {"slots": [], "count": 0}},
+               {"type": "agent", "text": "Nie ma wolnych terminów.", "kind": "reply"}]}
+    v = call_view(rec, None, {"1": "I want to book a GP."}, None)
+    assert [s["who"] for s in v["segments"]] == ["agent", "caller", "agent"]
+    assert v["segments"][1]["en"] == "I want to book a GP."
+    assert v["segments"][1]["t1"] <= v["actions"][0]["t"] <= v["segments"][2]["t0"]
