@@ -390,9 +390,11 @@ class Ivr:
         if m_to and 7 <= int(m_to.group(2)) <= 21:
             t_to = f"{int(m_to.group(2)):02d}:00"
         args = {"specialty": self.spec, "city": self.city, "time_from": t_from, "time_to": t_to}
-        if day_num and month:
-            d = date(m.now.year, month, day_num).isoformat()
-            args.update(date_from=d, date_to=d)
+        if day_num and month:  # "from 12 December": the nearest slots from that day on
+            try:
+                args.update(date_from=date(m.now.year, month, day_num).isoformat())
+            except ValueError:
+                pass
         slots = m.search_slots(self.spec, city=self.city, date_from=args.get("date_from"),
                                date_to=args.get("date_to"), time_from=t_from, time_to=t_to, limit=500)
         if wd is not None and not day_num:

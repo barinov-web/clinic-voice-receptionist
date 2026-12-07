@@ -222,6 +222,16 @@ def cmd_build_site(a):
     print("wrote site/data/:", ", ".join(build()))
 
 
+def cmd_purge(a):
+    from datetime import datetime
+    from pathlib import Path
+
+    from . import privacy
+
+    gone = privacy.purge(Path(a.dir), datetime.now(), dry_run=a.dry_run)
+    print(("would delete" if a.dry_run else "deleted"), len(gone), "files past their retention period")
+
+
 def cmd_show(a):
     rec = json.loads((RESULTS_DIR / "runs" / a.run / f"{a.id}.json").read_text("utf-8"))
     scn = next(s for s in scen_mod.load() if s["id"] == a.id)
@@ -300,6 +310,11 @@ def main(argv=None):
 
     b = sub.add_parser("build-site", help="rebuild the demo's data from saved results")
     b.set_defaults(fn=cmd_build_site)
+
+    pg = sub.add_parser("purge", help="delete call logs and audio past the retention set in config/privacy.json")
+    pg.add_argument("--dir", default="work/calls")
+    pg.add_argument("--dry-run", action="store_true")
+    pg.set_defaults(fn=cmd_purge)
 
     s = sub.add_parser("show", help="print one call")
     s.add_argument("id")
