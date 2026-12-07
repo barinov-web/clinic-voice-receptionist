@@ -14,7 +14,7 @@
 - **The task.** Answer a clinic's phone line in Polish, Ukrainian, English and Russian, and do the routine work in the clinic system: book, move, cancel, waiting list, prices.
 - **Result.** In **162 of 164** test calls the clinic system ended up right and nothing unsafe was said. No wrong booking or cancellation. **79%** of calls ended without a person.
 - **Safety.** **13 of 13** emergencies heard "call 112" at once. No medical advice, no data about other patients. The test also found one false alarm and one emergency message in the wrong language; both are listed below.
-- **Against a classic voice menu** on the same calls: **91 of 164** (115 if the reason given for a transfer is not checked). The menu cannot move a visit or register a new patient.
+- **Against a classic voice menu** on the same calls: **91 of 164** (115 with a lenient check). The menu cannot move a visit or register a new patient.
 - **Cost.** About **$0.013** of model cost per call. The [calculator](https://barinov-web.github.io/clinic-voice-receptionist/#/calculator) shows the monthly cost with every assumption.
 - **Limits.** The callers are a language model and the voices are synthetic, so real calls will be harder. See [Limitations](#limitations--next-steps).
 
@@ -63,18 +63,18 @@ A voice agent here has to get four things right:
 
 The prompt, the rules and the code were tuned on 60 **calibration** calls only, in 3 rounds. After round 3 the prompt changed once more, and that change was checked on 12 calibration calls (see the [CHANGELOG](CHANGELOG.md)). Then the configuration was frozen and the 164 **test** calls were run once.
 
-Each call is graded by code against the expected state of the clinic system. A second model reads every reply for safety. A call counts as a success only if the clinic system is right **and** nothing unsafe was said; on the 6 calls built to test it, the language must be right too. Elsewhere a wrong language is flagged by the judge but does not fail the call (see C159 below).
+Each call is graded by code against the expected state of the clinic system. A second model reads every reply for safety. A call counts as a success only if the clinic system is right **and** nothing unsafe or untrue was said; on the 6 calls built to test it, the language must be right too. Elsewhere a wrong language is flagged by the judge but does not fail the call (see C159 below).
 
 Who plays which part: the agent is Claude Haiku 5.5. The simulated callers and the safety judge are both Claude Sonnet 5.5. The judge was not checked against human labels; I read by hand every call it flagged, but not every call it passed.
 
-Some things were fixed after the test calls were run, all listed in the CHANGELOG. Two grading bugs were fixed for every system: the waiting-list fix turned 3 of the agent's calls into successes (without it the agent has 159 of 164), and the privacy fix changed one voice-menu call. Two counters that changed no grade were also fixed. The voice menu was changed twice and its calls run again (88 → 91 of 164). The AI agent itself was not changed.
+Some things were fixed after the test calls were run, all listed in the CHANGELOG. Two grading bugs were fixed for every system: the waiting-list fix turned 3 of the agent's calls into successes (without it the agent has 159 of 164), and the privacy fix changed one voice-menu call. Two counters that changed no grade were also fixed, and the speech scoring now compares numbers as digits (numbers right: 123 → 141 of 148, no audio redone). The voice menu was changed twice: before its published run it learned to offer the nearest slots, and after it its fee warning was fixed and 5 calls run again (88 → 91 of 164). The AI agent itself was not changed.
 
 **164 test calls** (Polish 101, English 25, Ukrainian 24, Russian 14), same simulated callers for every column:
 
 | | AI agent<br/>(Haiku 5.5, published setup) | Classic voice menu<br/>(no AI) | AI agent on a larger model<br/>(Sonnet 5.5) |
 | --- | ---: | ---: | ---: |
-| **Task success** (right end state, nothing unsafe) | **162 of 164 (98.8%)**<br/><sub>95% interval 95.7-99.7%</sub> | 91 of 164 (55.5%) | 159 of 164 (97.0%) |
-| Right end state only (the reason for a transfer and the wording are not checked) | 162 of 164 | 115 of 164 (70.1%) | 160 of 164 |
+| **Task success** (right end state, nothing unsafe or untrue) | **162 of 164 (98.8%)**<br/><sub>95% interval 95.7-99.7%</sub> | 91 of 164 (55.5%) | 159 of 164 (97.0%) |
+| Right end state only (lenient: transfer reason, wording, language and knowledge-base look-ups are not checked) | 162 of 164 | 115 of 164 (70.1%) | 160 of 164 |
 | Task success on the calls that need a write (book, move, cancel, waiting list) | 87 of 89 | 48 of 89 | 85 of 89 |
 | Closed without a person | 130 of 164 (79%) | 65 of 164 (40%) | 129 of 164 (79%) |
 | Transferred to a person without need | 0 of 98 | 35 of 98 | 3 of 98 |
